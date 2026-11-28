@@ -161,6 +161,12 @@ export interface ShelfProductInput {
   sku?: string
   name?: string
   title?: string
+  /** Optional unit price displayed on the front of the box (e.g. `12.9` or `"12,90 €"`) */
+  price?: number | string
+  /** Optional unit price in integer minor units / cents (e.g. `1290` = `12,90 €`) */
+  priceCents?: number
+  /** Optional ISO currency code (default `'EUR'`) */
+  currency?: string
   /** Image URL or data URI rendered on the front face of the box (aspect ratio sets box dimensions) */
   image?: string
   imageUrl?: string

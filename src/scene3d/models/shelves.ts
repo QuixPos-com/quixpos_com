@@ -15,6 +15,7 @@ import {
   WALL_THICKNESS,
 } from '../config'
 import { markFocusSharp } from '../focusBlurPass'
+import { drawBarcode1D } from '../printers/barcodes'
 import { createShelfLedWashTexture, createWoodTexture } from '../textures'
 import type {
   Disposable,
@@ -37,6 +38,10 @@ interface NormalizedProduct {
   id: string
   sku?: string
   name?: string
+  price?: number | string
+  priceCents?: number
+  currency?: string
+  priceText?: string
   imageUrl?: string
   stock: number
   slotId?: string
@@ -49,7 +54,7 @@ interface NormalizedProduct {
 interface CachedProductImage {
   status: 'queued' | 'loading' | 'loaded' | 'error'
   aspectRatio: number
-  texture: InstanceType<ThreeModule['CanvasTexture']> | null
+  image: HTMLImageElement | null
   callbacks: Array<() => void>
 }
 
@@ -80,6 +85,7 @@ interface ProductRenderState {
 interface ShelfBoxInstance {
   boxId: string
   productId: string
+  slotId: string
   boxGroup: InstanceType<ThreeModule['Group']>
   dims: ReturnType<typeof computeBoxDimensions>
   shelfPos: InstanceType<ThreeModule['Vector3']>
@@ -90,6 +96,7 @@ interface ShelfBoxInstance {
   targetPos: InstanceType<ThreeModule['Vector3']>
   targetQuat: InstanceType<ThreeModule['Quaternion']>
   onTable: boolean
+  tableStackIndex: number
   animating: boolean
 }
 
@@ -173,57 +180,191 @@ function computeSlotLayoutCapacity(
   }
 }
 
-function createProductFallbackTexture(
-  THREE: ThreeModule,
-  title: string,
-  sku?: string,
-) {
-  const canvas = document.createElement('canvas')
-  canvas.width = 256
-  canvas.height = 256
-  const ctx = canvas.getContext('2d')!
+function formatShelfPrice(
+  price?: number | string,
+  priceCents?: number,
+  currency?: string,
+): string | undefined {
+  const cur =
+    typeof currency === 'string' && currency.trim()
+      ? currency.trim().toUpperCase()
+      : 'EUR'
+  const formatAmount = (val: number) => {
+    const num = new Intl.NumberFormat('de-DE', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(val)
+    if (cur === 'EUR') return `${num} €`
+    if (cur === 'USD') return `$${num}`
+    if (cur === 'GBP') return `£${num}`
+    return `${num} ${cur}`
+  }
 
-  ctx.fillStyle = '#f8fafc'
-  ctx.fillRect(0, 0, 256, 256)
-  ctx.strokeStyle = '#cbd5e1'
-  ctx.lineWidth = 6
-  ctx.strokeRect(6, 6, 244, 244)
-
-  ctx.fillStyle = '#0f766e'
-  ctx.fillRect(18, 18, 220, 44)
-  ctx.fillStyle = '#ffffff'
-  ctx.font = 'bold 20px system-ui, -apple-system, sans-serif'
-  ctx.textAlign = 'center'
-  ctx.textBaseline = 'middle'
-  ctx.fillText(sku || 'PRODUKT', 128, 40, 200)
-
-  ctx.fillStyle = '#0f172a'
-  ctx.font = 'bold 24px system-ui, -apple-system, sans-serif'
-  ctx.fillText(title || 'Artikel', 128, 134, 212)
-
-  const tex = new THREE.CanvasTexture(canvas)
-  tex.colorSpace = THREE.SRGBColorSpace
-  tex.anisotropy = 4
-  return tex
+  if (typeof priceCents === 'number' && Number.isFinite(priceCents)) {
+    return formatAmount(priceCents / 100)
+  }
+  if (typeof price === 'number' && Number.isFinite(price)) {
+    return formatAmount(price)
+  }
+  if (typeof price === 'string') {
+    const trimmed = price.trim()
+    if (!trimmed) return undefined
+    // If caller already included a currency symbol/code, keep as-is
+    if (/[€$£]|[A-Z]{3}/i.test(trimmed)) return trimmed
+    const parsed = Number(trimmed.replace(',', '.'))
+    if (Number.isFinite(parsed)) {
+      return formatAmount(parsed)
+    }
+    return trimmed
+  }
+  return undefined
 }
 
-function createLoadedImageTexture(
+function drawPriceBadgeOnLabel(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  priceText: string,
+) {
+  const padX = Math.max(12, Math.round(w * 0.032))
+  const padY = Math.max(7, Math.round(w * 0.018))
+  const fontSize = Math.max(22, Math.min(34, Math.round(w * 0.068)))
+  ctx.save()
+  ctx.font = `800 ${fontSize}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`
+  const textW = Math.ceil(ctx.measureText(priceText).width)
+  const badgeW = textW + padX * 2
+  const badgeH = fontSize + padY * 2
+  const bx = w - badgeW - 14
+  const by = 14
+
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.92)'
+  ctx.strokeStyle = '#ffffff'
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  ctx.roundRect(bx, by, badgeW, badgeH, 10)
+  ctx.fill()
+  ctx.stroke()
+
+  ctx.fillStyle = '#ffffff'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(priceText, bx + badgeW / 2, by + badgeH / 2 + 1)
+  ctx.restore()
+}
+
+function drawSkuBarcodeFooter(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  footerH: number,
+  sku: string,
+) {
+  const footerY = h - footerH
+  ctx.save()
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, footerY, w, footerH)
+
+  ctx.fillStyle = '#cbd5e1'
+  ctx.fillRect(0, footerY, w, 2)
+
+  const barHeight = Math.max(30, footerH - 36)
+  drawBarcode1D(ctx, sku, {
+    x: w / 2,
+    y: footerY + 8,
+    height: barHeight,
+    moduleWidth: 2,
+    maxWidth: Math.max(120, w - 32),
+    hriPosition: 'below',
+    align: 'center',
+    color: '#000000',
+  })
+  ctx.restore()
+}
+
+function createBoxFrontLabelTexture(
   THREE: ThreeModule,
-  img: HTMLImageElement,
-  aspect: number,
+  opts: {
+    img?: HTMLImageElement | null
+    aspect: number
+    title: string
+    sku?: string
+    priceText?: string
+  },
 ) {
   const maxDim = 512
-  const w = aspect >= 1 ? maxDim : Math.max(96, Math.round(maxDim * aspect))
-  const h = aspect >= 1 ? Math.max(96, Math.round(maxDim / aspect)) : maxDim
+  const w =
+    opts.aspect >= 1
+      ? maxDim
+      : Math.max(256, Math.round(maxDim * opts.aspect))
+  const h =
+    opts.aspect >= 1
+      ? Math.max(256, Math.round(maxDim / opts.aspect))
+      : maxDim
 
   const canvas = document.createElement('canvas')
   canvas.width = w
   canvas.height = h
   const ctx = canvas.getContext('2d')!
 
+  const hasSku = Boolean(opts.sku && opts.sku.trim())
+  const footerH = hasSku ? clamp(Math.round(h * 0.25), 78, 124) : 0
+  const bodyH = h - footerH
+
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, w, h)
-  ctx.drawImage(img, 0, 0, w, h)
+
+  if (opts.img) {
+    // Fit product image cleanly into the upper area above the barcode footer
+    const imgAspect =
+      opts.img.naturalHeight > 0
+        ? opts.img.naturalWidth / opts.img.naturalHeight
+        : 1
+    const boxAspect = w / Math.max(1, bodyH)
+    let drawW = w
+    let drawH = bodyH
+    let drawX = 0
+    let drawY = 0
+    if (imgAspect > boxAspect) {
+      drawH = w / imgAspect
+      drawY = (bodyH - drawH) / 2
+    } else {
+      drawW = bodyH * imgAspect
+      drawX = (w - drawW) / 2
+    }
+    ctx.drawImage(opts.img, drawX, drawY, drawW, drawH)
+  } else {
+    ctx.fillStyle = '#f8fafc'
+    ctx.fillRect(0, 0, w, bodyH)
+    ctx.strokeStyle = '#cbd5e1'
+    ctx.lineWidth = 6
+    ctx.strokeRect(6, 6, w - 12, bodyH - 12)
+
+    ctx.fillStyle = '#0f766e'
+    ctx.fillRect(18, 18, w - 36, Math.min(54, Math.round(bodyH * 0.2)))
+    ctx.fillStyle = '#ffffff'
+    ctx.font = 'bold 24px system-ui, -apple-system, sans-serif'
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(
+      opts.sku || 'PRODUKT',
+      30,
+      18 + Math.min(54, Math.round(bodyH * 0.2)) / 2,
+      w - 160,
+    )
+
+    ctx.fillStyle = '#0f172a'
+    ctx.font = 'bold 30px system-ui, -apple-system, sans-serif'
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    ctx.fillText(opts.title || 'Artikel', w / 2, bodyH * 0.58, w - 48)
+  }
+
+  if (opts.priceText) {
+    drawPriceBadgeOnLabel(ctx, w, opts.priceText)
+  }
+
+  if (hasSku && opts.sku) {
+    drawSkuBarcodeFooter(ctx, w, h, footerH, opts.sku)
+  }
 
   const tex = new THREE.CanvasTexture(canvas)
   tex.colorSpace = THREE.SRGBColorSpace
@@ -584,37 +725,73 @@ export function buildWallsAndShelves(
     surfacesDirty = true
   }
 
-  const TABLE_STACK_X = 2500
-  const TABLE_STACK_Z = TABLE_Z - 480
+  const TABLE_STACK_SPOTS = [
+    { x: 2750, z: TABLE_Z - 520 },
+    { x: 1350, z: TABLE_Z - 520 },
+    { x: -50, z: TABLE_Z - 520 },
+    { x: -1450, z: TABLE_Z - 520 },
+    { x: -2850, z: TABLE_Z - 520 },
+  ] as const
+  const TABLE_STACK_MAX_ITEMS = 3
   const TABLE_STACK_BASE_Y = TABLE_TOP_Y
   const TABLE_STACK_GAP_Y = 4
 
   const shelfBoxesById = new Map<string, ShelfBoxInstance>()
-  const tableStack: ShelfBoxInstance[] = []
+  const tableStacks: ShelfBoxInstance[][] = TABLE_STACK_SPOTS.map(() => [])
   let cachedInteractiveBoxMeshes: Array<InstanceType<ThreeModule['Mesh']>> = []
   let boxIdSeq = 0
   let lastAnimMs = 0
 
-  const layoutTableStackTargets = () => {
-    let stackY = TABLE_STACK_BASE_Y
-    for (const box of tableStack) {
-      box.targetPos.set(
-        TABLE_STACK_X + box.tableJitterX,
-        stackY + box.dims.boxD / 2,
-        TABLE_STACK_Z + box.dims.boxH / 2 + box.tableJitterZ,
-      )
-      box.targetQuat.copy(box.tableQuat)
-      box.animating = true
-      stackY += box.dims.boxD + TABLE_STACK_GAP_Y
+  const pickNextTableStackIndex = (): number => {
+    // Fill stacks left-to-right (from counter right to left) up to TABLE_STACK_MAX_ITEMS each
+    for (let i = 0; i < tableStacks.length; i++) {
+      if (tableStacks[i].length < TABLE_STACK_MAX_ITEMS) {
+        return i
+      }
+    }
+    // If all stacks reached the soft cap, place on the shortest stack by height
+    let bestIdx = 0
+    let bestH = Infinity
+    for (let i = 0; i < tableStacks.length; i++) {
+      let h = 0
+      for (const b of tableStacks[i]) h += b.dims.boxD + TABLE_STACK_GAP_Y
+      if (h < bestH) {
+        bestH = h
+        bestIdx = i
+      }
+    }
+    return bestIdx
+  }
+
+  const layoutTableStackTargets = (stackIndex?: number) => {
+    const start = stackIndex !== undefined ? stackIndex : 0
+    const end = stackIndex !== undefined ? stackIndex + 1 : tableStacks.length
+    for (let s = start; s < end; s++) {
+      const spot = TABLE_STACK_SPOTS[s]
+      const stack = tableStacks[s]
+      let stackY = TABLE_STACK_BASE_Y
+      for (const box of stack) {
+        box.tableStackIndex = s
+        box.targetPos.set(
+          spot.x + box.tableJitterX,
+          stackY + box.dims.boxD / 2,
+          spot.z + box.dims.boxH / 2 + box.tableJitterZ,
+        )
+        box.targetQuat.copy(box.tableQuat)
+        box.animating = true
+        stackY += box.dims.boxD + TABLE_STACK_GAP_Y
+      }
     }
   }
 
   const removeProductBoxesFromStack = (productId: string) => {
     let stackChanged = false
-    for (let i = tableStack.length - 1; i >= 0; i--) {
-      if (tableStack[i].productId === productId) {
-        tableStack.splice(i, 1)
-        stackChanged = true
+    for (const stack of tableStacks) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].productId === productId) {
+          stack.splice(i, 1)
+          stackChanged = true
+        }
       }
     }
     for (const [bid, box] of shelfBoxesById.entries()) {
@@ -632,7 +809,7 @@ export function buildWallsAndShelves(
       disposeProductState(id)
     }
     shelfBoxesById.clear()
-    tableStack.length = 0
+    for (const stack of tableStacks) stack.length = 0
     cachedBoxSurfaceMeshes = []
     cachedInteractiveBoxMeshes = []
     surfacesDirty = false
@@ -708,12 +885,8 @@ export function buildWallsAndShelves(
         const natH = img.naturalHeight || 256
         const aspect = clamp(natW / natH, 0.35, 2.4)
         entry.aspectRatio = aspect
-        try {
-          entry.texture = createLoadedImageTexture(THREE, img, aspect)
-          entry.status = 'loaded'
-        } catch {
-          entry.status = 'error'
-        }
+        entry.image = img
+        entry.status = 'loaded'
         finishFetch()
       }
 
@@ -741,7 +914,7 @@ export function buildWallsAndShelves(
     const entry: CachedProductImage = {
       status: 'queued',
       aspectRatio: 1,
-      texture: null,
+      image: null,
       callbacks: [onSettled],
     }
     imageCache.set(url, entry)
@@ -775,6 +948,19 @@ export function buildWallsAndShelves(
         : 1
 
     const cachedAspect = imageUrl ? imageCache.get(imageUrl)?.aspectRatio : undefined
+    const price =
+      typeof raw.price === 'number' || typeof raw.price === 'string'
+        ? raw.price
+        : undefined
+    const priceCents =
+      typeof raw.priceCents === 'number' && Number.isFinite(raw.priceCents)
+        ? Math.round(raw.priceCents)
+        : undefined
+    const currency =
+      typeof raw.currency === 'string' && raw.currency.trim()
+        ? raw.currency.trim().toUpperCase()
+        : undefined
+    const priceText = formatShelfPrice(price, priceCents, currency)
 
     return {
       id,
@@ -785,6 +971,10 @@ export function buildWallsAndShelves(
           : typeof raw.title === 'string'
             ? raw.title.trim()
             : undefined,
+      price,
+      priceCents,
+      currency,
+      priceText,
       imageUrl,
       stock,
       slotId:
@@ -874,18 +1064,13 @@ export function buildWallsAndShelves(
     const cachedImg = product.imageUrl
       ? imageCache.get(product.imageUrl)
       : undefined
-    let frontTex: InstanceType<ThreeModule['CanvasTexture']>
-    let ownsFrontTex = false
-    if (cachedImg?.status === 'loaded' && cachedImg.texture) {
-      frontTex = cachedImg.texture
-    } else {
-      frontTex = createProductFallbackTexture(
-        THREE,
-        product.name ?? product.id,
-        product.sku,
-      )
-      ownsFrontTex = true
-    }
+    const frontTex = createBoxFrontLabelTexture(THREE, {
+      img: cachedImg?.status === 'loaded' ? cachedImg.image : null,
+      aspect: dims.aspect,
+      title: product.name ?? product.id,
+      sku: product.sku,
+      priceText: product.priceText,
+    })
 
     const frontLabelMat = new THREE.MeshStandardMaterial({
       map: frontTex,
@@ -907,13 +1092,11 @@ export function buildWallsAndShelves(
     const stateDisposables: Disposable[] = [
       cardboardMat,
       frontLabelMat,
+      frontTex,
       boxGeo,
       topTapeGeo,
       labelGeo,
     ]
-    if (ownsFrontTex) {
-      stateDisposables.push(frontTex)
-    }
 
     const st: ProductRenderState = {
       product,
@@ -987,6 +1170,7 @@ export function buildWallsAndShelves(
     const boxInstance: ShelfBoxInstance = {
       boxId,
       productId: product.id,
+      slotId: task.slotId,
       boxGroup,
       dims: { ...dims },
       shelfPos: new THREE.Vector3(task.worldX, task.worldY, task.worldZ),
@@ -997,6 +1181,7 @@ export function buildWallsAndShelves(
       targetPos: new THREE.Vector3(task.worldX, task.worldY, task.worldZ),
       targetQuat: shelfQuat.clone(),
       onTable: false,
+      tableStackIndex: -1,
       animating: false,
     }
     shelfBoxesById.set(boxId, boxInstance)
@@ -1176,17 +1361,69 @@ export function buildWallsAndShelves(
     if (!box) return false
 
     if (box.onTable) {
-      const idx = tableStack.indexOf(box)
-      if (idx >= 0) tableStack.splice(idx, 1)
+      const sIdx = box.tableStackIndex
+      if (sIdx >= 0 && sIdx < tableStacks.length) {
+        const stack = tableStacks[sIdx]
+        const idx = stack.indexOf(box)
+        if (idx >= 0) stack.splice(idx, 1)
+      }
       box.onTable = false
+      box.tableStackIndex = -1
+
+      // Keep shelf column physically grounded: if a lower spot in the same column
+      // belongs to another box currently on the table, claim that lowest open spot.
+      let lowestOpenBox = box
+      for (const other of shelfBoxesById.values()) {
+        if (
+          other !== box &&
+          other.onTable &&
+          other.productId === box.productId &&
+          other.slotId === box.slotId &&
+          Math.hypot(
+            other.shelfPos.x - box.shelfPos.x,
+            other.shelfPos.z - box.shelfPos.z,
+          ) < 40 &&
+          other.shelfPos.y < lowestOpenBox.shelfPos.y
+        ) {
+          lowestOpenBox = other
+        }
+      }
+      if (lowestOpenBox !== box) {
+        const tmpPos = box.shelfPos.clone()
+        const tmpQuat = box.shelfQuat.clone()
+        box.shelfPos.copy(lowestOpenBox.shelfPos)
+        box.shelfQuat.copy(lowestOpenBox.shelfQuat)
+        lowestOpenBox.shelfPos.copy(tmpPos)
+        lowestOpenBox.shelfQuat.copy(tmpQuat)
+      }
+
       box.targetPos.copy(box.shelfPos)
       box.targetQuat.copy(box.shelfQuat)
       box.animating = true
-      layoutTableStackTargets()
+      if (sIdx >= 0 && sIdx < tableStacks.length) {
+        layoutTableStackTargets(sIdx)
+      }
     } else {
-      box.onTable = true
-      tableStack.push(box)
-      layoutTableStackTargets()
+      // Unstack from the top of this shelf column so boxes never float
+      let topBox = box
+      for (const other of shelfBoxesById.values()) {
+        if (
+          !other.onTable &&
+          other.slotId === box.slotId &&
+          Math.hypot(
+            other.shelfPos.x - box.shelfPos.x,
+            other.shelfPos.z - box.shelfPos.z,
+          ) < 40 &&
+          other.shelfPos.y > topBox.shelfPos.y
+        ) {
+          topBox = other
+        }
+      }
+      const nextStackIdx = pickNextTableStackIndex()
+      topBox.onTable = true
+      topBox.tableStackIndex = nextStackIdx
+      tableStacks[nextStackIdx].push(topBox)
+      layoutTableStackTargets(nextStackIdx)
     }
     return true
   }
@@ -1261,6 +1498,9 @@ export function buildWallsAndShelves(
         id: prev.id,
         sku: raw.sku ?? prev.sku,
         name: raw.name ?? raw.title ?? prev.name,
+        price: raw.price !== undefined ? raw.price : prev.price,
+        priceCents: raw.priceCents !== undefined ? raw.priceCents : prev.priceCents,
+        currency: raw.currency ?? prev.currency,
         image: raw.image ?? raw.imageUrl ?? raw.picture ?? prev.imageUrl,
         stock: raw.stock !== undefined ? raw.stock : prev.stock,
         slotId: raw.slotId ?? prev.slotId,
@@ -1331,6 +1571,9 @@ export function buildWallsAndShelves(
       id: p.id,
       sku: p.sku,
       name: p.name,
+      price: p.price,
+      priceCents: p.priceCents,
+      currency: p.currency,
       image: p.imageUrl,
       stock: p.stock,
       slotId: p.slotId,
@@ -1344,9 +1587,20 @@ export function buildWallsAndShelves(
     const out: Record<string, Blob> = {}
     for (const [url, entry] of imageCache.entries()) {
       if (url.startsWith('blob:') || url.startsWith('data:')) continue
-      if (entry.status !== 'loaded' || !entry.texture) continue
-      const canvas = entry.texture.image as HTMLCanvasElement | undefined
-      if (!canvas || typeof canvas.toBlob !== 'function') continue
+      if (entry.status !== 'loaded' || !entry.image) continue
+      const img = entry.image
+      const maxDim = 512
+      const aspect = entry.aspectRatio || 1
+      const w = aspect >= 1 ? maxDim : Math.max(96, Math.round(maxDim * aspect))
+      const h = aspect >= 1 ? Math.max(96, Math.round(maxDim / aspect)) : maxDim
+      const canvas = document.createElement('canvas')
+      canvas.width = w
+      canvas.height = h
+      const ctx = canvas.getContext('2d')
+      if (!ctx) continue
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(0, 0, w, h)
+      ctx.drawImage(img, 0, 0, w, h)
       const blob = await new Promise<Blob | null>((resolve) => {
         canvas.toBlob((b) => resolve(b), 'image/webp', 0.86)
       })
@@ -1377,9 +1631,6 @@ export function buildWallsAndShelves(
       pendingBoxTasks.length = 0
       imageFetchQueue.length = 0
       disposeAllProductStates()
-      for (const cached of imageCache.values()) {
-        cached.texture?.dispose()
-      }
       imageCache.clear()
     },
   })

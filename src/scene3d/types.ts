@@ -84,6 +84,9 @@ export interface ShelfProductInput {
   sku?: string
   name?: string
   title?: string
+  price?: number | string
+  priceCents?: number
+  currency?: string
   image?: string
   imageUrl?: string
   picture?: string
