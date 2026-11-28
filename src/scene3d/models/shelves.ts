@@ -75,8 +75,10 @@ interface ProductRenderState {
   boxGeo: InstanceType<ThreeModule['BoxGeometry']>
   topTapeGeo: InstanceType<ThreeModule['BoxGeometry']>
   labelGeo: InstanceType<ThreeModule['PlaneGeometry']>
+  bottomBarcodeGeo: InstanceType<ThreeModule['PlaneGeometry']> | null
   cardboardMat: InstanceType<ThreeModule['MeshStandardMaterial']>
   frontLabelMat: InstanceType<ThreeModule['MeshStandardMaterial']>
+  bottomBarcodeMat: InstanceType<ThreeModule['MeshStandardMaterial']> | null
   dims: ReturnType<typeof computeBoxDimensions>
   placedSlotIds: string[]
   renderedBoxes: number
@@ -251,33 +253,36 @@ function drawPriceBadgeOnLabel(
   ctx.restore()
 }
 
-function drawSkuBarcodeFooter(
-  ctx: CanvasRenderingContext2D,
-  w: number,
-  h: number,
-  footerH: number,
-  sku: string,
-) {
-  const footerY = h - footerH
-  ctx.save()
+function createBottomBarcodeTexture(THREE: ThreeModule, sku: string) {
+  const w = 512
+  const h = 256
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')!
+
+  // Crisp white adhesive sticker background
   ctx.fillStyle = '#ffffff'
-  ctx.fillRect(0, footerY, w, footerH)
+  ctx.fillRect(0, 0, w, h)
+  ctx.strokeStyle = '#cbd5e1'
+  ctx.lineWidth = 4
+  ctx.strokeRect(4, 4, w - 8, h - 8)
 
-  ctx.fillStyle = '#cbd5e1'
-  ctx.fillRect(0, footerY, w, 2)
-
-  const barHeight = Math.max(30, footerH - 36)
   drawBarcode1D(ctx, sku, {
     x: w / 2,
-    y: footerY + 8,
-    height: barHeight,
-    moduleWidth: 2,
-    maxWidth: Math.max(120, w - 32),
+    y: 26,
+    height: 154,
+    moduleWidth: 3,
+    maxWidth: w - 48,
     hriPosition: 'below',
     align: 'center',
     color: '#000000',
   })
-  ctx.restore()
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+  return tex
 }
 
 function createBoxFrontLabelTexture(
@@ -294,10 +299,10 @@ function createBoxFrontLabelTexture(
   const w =
     opts.aspect >= 1
       ? maxDim
-      : Math.max(256, Math.round(maxDim * opts.aspect))
+      : Math.max(192, Math.round(maxDim * opts.aspect))
   const h =
     opts.aspect >= 1
-      ? Math.max(256, Math.round(maxDim / opts.aspect))
+      ? Math.max(192, Math.round(maxDim / opts.aspect))
       : maxDim
 
   const canvas = document.createElement('canvas')
@@ -305,65 +310,36 @@ function createBoxFrontLabelTexture(
   canvas.height = h
   const ctx = canvas.getContext('2d')!
 
-  const hasSku = Boolean(opts.sku && opts.sku.trim())
-  const footerH = hasSku ? clamp(Math.round(h * 0.25), 78, 124) : 0
-  const bodyH = h - footerH
-
   ctx.fillStyle = '#ffffff'
   ctx.fillRect(0, 0, w, h)
 
   if (opts.img) {
-    // Fit product image cleanly into the upper area above the barcode footer
-    const imgAspect =
-      opts.img.naturalHeight > 0
-        ? opts.img.naturalWidth / opts.img.naturalHeight
-        : 1
-    const boxAspect = w / Math.max(1, bodyH)
-    let drawW = w
-    let drawH = bodyH
-    let drawX = 0
-    let drawY = 0
-    if (imgAspect > boxAspect) {
-      drawH = w / imgAspect
-      drawY = (bodyH - drawH) / 2
-    } else {
-      drawW = bodyH * imgAspect
-      drawX = (w - drawW) / 2
-    }
-    ctx.drawImage(opts.img, drawX, drawY, drawW, drawH)
+    ctx.drawImage(opts.img, 0, 0, w, h)
   } else {
     ctx.fillStyle = '#f8fafc'
-    ctx.fillRect(0, 0, w, bodyH)
+    ctx.fillRect(0, 0, w, h)
     ctx.strokeStyle = '#cbd5e1'
     ctx.lineWidth = 6
-    ctx.strokeRect(6, 6, w - 12, bodyH - 12)
+    ctx.strokeRect(6, 6, w - 12, h - 12)
 
+    const hdrH = Math.min(54, Math.round(h * 0.2))
     ctx.fillStyle = '#0f766e'
-    ctx.fillRect(18, 18, w - 36, Math.min(54, Math.round(bodyH * 0.2)))
+    ctx.fillRect(18, 18, w - 36, hdrH)
     ctx.fillStyle = '#ffffff'
     ctx.font = 'bold 24px system-ui, -apple-system, sans-serif'
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText(
-      opts.sku || 'PRODUKT',
-      30,
-      18 + Math.min(54, Math.round(bodyH * 0.2)) / 2,
-      w - 160,
-    )
+    ctx.fillText(opts.sku || 'PRODUKT', 30, 18 + hdrH / 2, w - 160)
 
     ctx.fillStyle = '#0f172a'
     ctx.font = 'bold 30px system-ui, -apple-system, sans-serif'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-    ctx.fillText(opts.title || 'Artikel', w / 2, bodyH * 0.58, w - 48)
+    ctx.fillText(opts.title || 'Artikel', w / 2, h * 0.56, w - 48)
   }
 
   if (opts.priceText) {
     drawPriceBadgeOnLabel(ctx, w, opts.priceText)
-  }
-
-  if (hasSku && opts.sku) {
-    drawSkuBarcodeFooter(ctx, w, h, footerH, opts.sku)
   }
 
   const tex = new THREE.CanvasTexture(canvas)
@@ -1089,6 +1065,8 @@ export function buildWallsAndShelves(
     )
     const labelGeo = new THREE.PlaneGeometry(boxW * 0.92, boxH * 0.92)
 
+    let bottomBarcodeGeo: InstanceType<ThreeModule['PlaneGeometry']> | null = null
+    let bottomBarcodeMat: InstanceType<ThreeModule['MeshStandardMaterial']> | null = null
     const stateDisposables: Disposable[] = [
       cardboardMat,
       frontLabelMat,
@@ -1097,6 +1075,22 @@ export function buildWallsAndShelves(
       topTapeGeo,
       labelGeo,
     ]
+
+    if (product.sku && product.sku.trim()) {
+      const bottomTex = createBottomBarcodeTexture(THREE, product.sku.trim())
+      const stickerW = Math.min(boxW * 0.86, boxD * 1.75)
+      const stickerD = Math.min(boxD * 0.82, stickerW * 0.52)
+      bottomBarcodeGeo = new THREE.PlaneGeometry(stickerW, stickerD)
+      bottomBarcodeMat = new THREE.MeshStandardMaterial({
+        map: bottomTex,
+        roughness: 0.45,
+        metalness: 0.02,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      })
+      stateDisposables.push(bottomTex, bottomBarcodeGeo, bottomBarcodeMat)
+    }
 
     const st: ProductRenderState = {
       product,
@@ -1108,8 +1102,10 @@ export function buildWallsAndShelves(
       boxGeo,
       topTapeGeo,
       labelGeo,
+      bottomBarcodeGeo,
       cardboardMat,
       frontLabelMat,
+      bottomBarcodeMat,
       dims,
       placedSlotIds: [],
       renderedBoxes: 0,
@@ -1160,6 +1156,15 @@ export function buildWallsAndShelves(
     frontLabel.userData = boxUserData
     boxGroup.add(frontLabel)
 
+    let bottomBarcode: InstanceType<ThreeModule['Mesh']> | null = null
+    if (st.bottomBarcodeGeo && st.bottomBarcodeMat) {
+      bottomBarcode = new THREE.Mesh(st.bottomBarcodeGeo, st.bottomBarcodeMat)
+      bottomBarcode.position.set(0, -2, 0)
+      bottomBarcode.rotation.x = Math.PI / 2
+      bottomBarcode.userData = boxUserData
+      boxGroup.add(bottomBarcode)
+    }
+
     const jitterSeed = ((boxIdSeq * 2654435761) >>> 0) / 0xffffffff
     const jitterSeed2 = (((boxIdSeq * 2246822519) ^ 0x5bd1e995) >>> 0) / 0xffffffff
     const tableYawJitter = (jitterSeed - 0.5) * 0.1
@@ -1190,6 +1195,9 @@ export function buildWallsAndShelves(
     st.group.add(boxGroup)
     st.meshes.push(mesh)
     st.interactiveMeshes.push(mesh, frontLabel, topTape)
+    if (bottomBarcode) {
+      st.interactiveMeshes.push(bottomBarcode)
+    }
     st.boxIds.push(boxId)
     st.renderedBoxes++
     if (!st.placedSlotIds.includes(task.slotId)) {
