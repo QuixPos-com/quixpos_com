@@ -195,33 +195,40 @@ export function buildStationLoupes(
   ) => {
     const loupeGroup = new THREE.Group()
 
+    // Inner upright sub-group: stands the loupe vertically with the pommel base at y = 0
+    // and the magnifying lens facing forward (+Z) toward the viewer.
+    const uprightGroup = new THREE.Group()
+    uprightGroup.position.y = 61.9
+    uprightGroup.rotation.x = Math.PI / 2
+    loupeGroup.add(uprightGroup)
+
     const bezel = new THREE.Mesh(loupeBezelGeo, loupeFrameMat)
     bezel.castShadow = true
     bezel.receiveShadow = true
     bezel.userData = userData
-    loupeGroup.add(bezel)
+    uprightGroup.add(bezel)
 
     const innerTrim = new THREE.Mesh(loupeInnerTrimGeo, loupeChromeMat)
     innerTrim.rotation.x = Math.PI / 2
     innerTrim.position.y = 2.9
     innerTrim.userData = userData
-    loupeGroup.add(innerTrim)
+    uprightGroup.add(innerTrim)
 
     const lens = new THREE.Mesh(loupeLensGeo, loupeLensMat)
     lens.scale.set(1, 0.22, 1)
     lens.userData = userData
-    loupeGroup.add(lens)
+    uprightGroup.add(lens)
 
     const glint = new THREE.Mesh(loupeGlintGeo, loupeGlintMat)
     glint.rotation.x = Math.PI / 2
     glint.rotation.z = Math.PI * 0.72
     glint.position.set(0, 3.65, 0)
     glint.userData = userData
-    loupeGroup.add(glint)
+    uprightGroup.add(glint)
 
-    // Handle sub-group oriented along the (+X, +Z) 45° diagonal
+    // Handle sub-group oriented straight down (-Y in world space after uprightGroup's X rotation)
     const handleGroup = new THREE.Group()
-    handleGroup.rotation.y = -Math.PI / 4
+    handleGroup.rotation.y = -Math.PI / 2
 
     const ferrule = new THREE.Mesh(loupeFerruleGeo, loupeChromeMat)
     ferrule.rotation.z = -Math.PI / 2
@@ -262,7 +269,7 @@ export function buildStationLoupes(
     pommel.userData = userData
     handleGroup.add(pommel)
 
-    loupeGroup.add(handleGroup)
+    uprightGroup.add(handleGroup)
 
     plateTargets.push(
       bezel,
@@ -313,8 +320,8 @@ export function buildStationLoupes(
     plateTargets.push(plate)
 
     const baseScale = (nameplateD / 145) * 1.95
-    const baseY = TABLE_TOP_Y + 42
-    const baseZ = TABLET_Z + 422
+    const baseY = TABLE_TOP_Y + 24
+    const baseZ = TABLET_Z + 440
     const loupeGroup = buildLoupeGroup(userData)
     loupeGroup.position.set(station.x + nameplateW * 0.372, baseY, baseZ)
     loupeGroup.scale.setScalar(baseScale)
@@ -355,7 +362,7 @@ export function buildStationLoupes(
   plateTargets.push(drawerSocket)
 
   const drawerLoupeBaseScale = 2.0
-  const drawerBaseY = TABLE_TOP_Y + 34
+  const drawerBaseY = TABLE_TOP_Y + 14
   const drawerBaseZ = drawerLoupeZ
   const drawerLoupeGroup = buildLoupeGroup(drawerUserData)
   drawerLoupeGroup.position.set(drawerLoupeX, drawerBaseY, drawerBaseZ)
