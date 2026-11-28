@@ -195,12 +195,15 @@ export function buildStationLoupes(
   ) => {
     const loupeGroup = new THREE.Group()
 
-    // Inner upright sub-group: stands the loupe vertically with the pommel base at y = 0
-    // and the magnifying lens facing forward (+Z) toward the viewer.
+    // Inner angled sub-group: pivots at the pommel tip (0, 0, 0) and tilts 45° upright
+    // so the magnifying lens faces 45° forward/upward toward the viewer.
+    const pivotGroup = new THREE.Group()
+    pivotGroup.rotation.x = Math.PI / 4
+    loupeGroup.add(pivotGroup)
+
     const uprightGroup = new THREE.Group()
-    uprightGroup.position.y = 61.9
-    uprightGroup.rotation.x = Math.PI / 2
-    loupeGroup.add(uprightGroup)
+    uprightGroup.position.z = -61.9
+    pivotGroup.add(uprightGroup)
 
     const bezel = new THREE.Mesh(loupeBezelGeo, loupeFrameMat)
     bezel.castShadow = true
