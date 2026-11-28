@@ -56,9 +56,9 @@ export function formatEscPosReadable(bytes: Uint8Array): string {
   return out
 }
 
-const PAPER_WIDTH_DOTS = 576 // Standard 80mm thermal paper @ 203 dpi (576 dots, 48 cols Font A)
-const MARGIN_X = 20
-const PRINTABLE_WIDTH = PAPER_WIDTH_DOTS - MARGIN_X * 2
+const PRINTABLE_WIDTH = 576 // Standard 80mm Epson TM-m30III printable width (72mm @ 203 dpi, 48 cols Font A)
+const MARGIN_X = 36 // ~4.5mm unprinted thermal paper margin on left & right edges
+const PAPER_WIDTH_DOTS = PRINTABLE_WIDTH + MARGIN_X * 2 // 648 dots (~80mm full paper roll width)
 
 const CP858_MAP: Record<number, string> = {
   0x80: 'Ç', 0x81: 'ü', 0x82: 'é', 0x83: 'â', 0x84: 'ä', 0x85: 'à', 0x86: 'å', 0x87: 'ç',
