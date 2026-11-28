@@ -1,6 +1,7 @@
 import type {
   FocusViewId,
   ScreenPowerSummary,
+  SoloEmulatorStatus,
   TabletInstance,
   ZebraMediaInfo,
 } from './types'
@@ -25,6 +26,7 @@ export interface ScenePresenceState {
   pointerLocked: boolean
   screens: Record<string, ScreenPowerSummary>
   zebraMedia: ZebraMediaInfo
+  solo?: SoloEmulatorStatus
 }
 
 export interface ScenePresencePayload extends ScenePresenceState {
@@ -124,7 +126,12 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     data: SceneMessageData,
     sender: string,
   ) => {
-    if (disposed || !tablet.poweredOn || !loadedTablets.has(tablet.spec.id)) {
+    if (
+      disposed ||
+      !tablet.poweredOn ||
+      !tablet.iframeEl ||
+      !loadedTablets.has(tablet.spec.id)
+    ) {
       return
     }
     const win = tablet.iframeEl.contentWindow
@@ -175,6 +182,7 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
       pointerLocked: state.pointerLocked,
       screens: state.screens,
       zebraMedia: state.zebraMedia,
+      ...(state.solo ? { solo: state.solo } : {}),
       peers: tablets.map((t) => t.spec.id),
     }
 
@@ -212,7 +220,7 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     if (!name) return
 
     const senderTablet = tablets.find(
-      (t) => t.iframeEl.contentWindow === event.source,
+      (t) => t.iframeEl !== null && t.iframeEl.contentWindow === event.source,
     )
     if (!senderTablet || !senderTablet.poweredOn) return
 
@@ -237,6 +245,12 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
       name !== 'printer:info' &&
       name !== 'printer:media:get' &&
       name !== 'shelves:getSlots' &&
+      name !== 'solo:ping' &&
+      name !== 'solo:status:get' &&
+      name !== 'solo:pay' &&
+      name !== 'solo:payment:start' &&
+      name !== 'solo:cancel' &&
+      name !== 'solo:payment:cancel' &&
       name !== 'input:middleClick' &&
       name !== 'input:lookStart' &&
       name !== 'input:lookMove' &&
@@ -322,17 +336,19 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     getPresenceState = presenceStateGetter
 
     for (const tablet of tablets) {
+      const iframe = tablet.iframeEl
+      if (!iframe) continue
       const onLoad = () => {
         if (disposed || !tablet.poweredOn) return
-        const src = tablet.iframeEl.getAttribute('src') || ''
+        const src = iframe.getAttribute('src') || ''
         if (!src || src === 'about:blank') return
         loadedTablets.add(tablet.spec.id)
         sendPresenceToTablet(tablet)
         onTabletLoaded?.(tablet.spec.id)
       }
-      tablet.iframeEl.addEventListener('load', onLoad)
+      iframe.addEventListener('load', onLoad)
       tabletCleanupFns.push(() => {
-        tablet.iframeEl.removeEventListener('load', onLoad)
+        iframe.removeEventListener('load', onLoad)
       })
     }
   }

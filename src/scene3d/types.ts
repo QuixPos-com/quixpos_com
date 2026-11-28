@@ -121,11 +121,46 @@ export interface ScreenPowerSummary {
   enabled: boolean
 }
 
+export type SoloPaymentStatus =
+  | 'idle'
+  | 'pending'
+  | 'processing'
+  | 'completed'
+  | 'cancelled'
+  | 'failed'
+
+export interface SoloPaymentInfo {
+  [key: string]: unknown
+  paymentId: string
+  amount: number
+  cents: number
+  currency: string
+  reference?: string
+  description?: string
+  status: SoloPaymentStatus
+  requestedBy: string
+  startedAt: number
+  completedAt?: number
+  reason?: string
+  transactionCode?: string
+}
+
+export interface SoloEmulatorStatus {
+  [key: string]: unknown
+  available: boolean
+  tabletId: string
+  poweredOn: boolean
+  enabled: boolean
+  status: SoloPaymentStatus
+  activePayment: SoloPaymentInfo | null
+}
+
 export interface TabletSpec {
   id: string
   title: string
   subtitle: string
   url: string
+  kind?: 'iframe' | 'solo-emulator'
   x: number
   cssW: number
   cssH: number
@@ -171,7 +206,8 @@ export interface TabletInstance {
   fullscreenPressAnim: number
   cssObject: InstanceType<CSS3DObjectConstructor>
   wrapperEl: HTMLDivElement
-  iframeEl: HTMLIFrameElement
+  iframeEl: HTMLIFrameElement | null
+  contentEl: HTMLElement
   tabletW: number
   tabletH: number
   centerY: number

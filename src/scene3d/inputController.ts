@@ -435,7 +435,7 @@ export function attachInputController({
     for (const t of tabletInstances) {
       if (t.poweredOn && t.wrapperEl.style.visibility !== 'hidden') {
         t.wrapperEl.style.pointerEvents = mode
-        t.iframeEl.style.pointerEvents = mode
+        t.contentEl.style.pointerEvents = mode
       }
     }
   }
@@ -682,7 +682,7 @@ export function attachInputController({
     window.setTimeout(() => {
       if (disposed || state.pointerLocked) return
       const activeEl = document.activeElement
-      const hit = tabletInstances.find((t) => t.iframeEl === activeEl)
+      const hit = tabletInstances.find((t) => t.iframeEl !== null && t.iframeEl === activeEl)
       if (!hit) return
       if (
         getHeldMode() !== 'none' ||

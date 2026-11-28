@@ -69,6 +69,7 @@ import {
   playScannerBeep,
   warmScannerDecoder,
 } from './scanner/barcodeSpotDecoder'
+import { createSumUpSoloEmulator } from './solo/sumupSoloEmulator'
 import type {
   BarcodeScanEvent,
   Disposable,
@@ -84,6 +85,7 @@ import type {
   ScreenPowerSummary,
   ShelfProductInput,
   ShelfProductSummary,
+  SoloEmulatorStatus,
   TouchStickRefs,
   ZebraMediaInfo,
   ZebraReelId,
@@ -300,6 +302,38 @@ export function mountSceneEngine({
     )
     const { wallAndShelfSurfaceMeshes } = shelvesController
 
+    const SOLO_TABLET_ID = 'sumup-far-right'
+    let getSoloStatusSnapshot: () => SoloEmulatorStatus = () => ({
+      available: true,
+      tabletId: SOLO_TABLET_ID,
+      poweredOn: false,
+      enabled: false,
+      status: 'idle',
+      activePayment: null,
+    })
+
+    const soloEmulator = createSumUpSoloEmulator({
+      isAudioMuted,
+      onStatusChange: () => {
+        channel.send('solo:status', getSoloStatusSnapshot())
+      },
+      onPaymentStarted: (payment) => {
+        channel.send('solo:payment:started', payment)
+      },
+      onPaymentProcessing: (payment) => {
+        channel.send('solo:payment:processing', payment)
+      },
+      onPaymentResult: (payment) => {
+        channel.send('solo:payment:result', payment)
+        if (payment.status === 'completed') {
+          channel.send('solo:payment:completed', payment)
+        } else if (payment.status === 'cancelled') {
+          channel.send('solo:payment:cancelled', payment)
+        }
+      },
+    })
+    disposables.push(soloEmulator)
+
     const {
       tabletInstances,
       cutoutTargets,
@@ -322,7 +356,21 @@ export function mountSceneEngine({
       cssScene,
       touchCapable,
       disposables,
+      {
+        [SOLO_TABLET_ID]: soloEmulator.rootEl,
+      },
     )
+
+    getSoloStatusSnapshot = () => {
+      const soloTablet = tabletInstances.find(
+        (t) => t.spec.id === SOLO_TABLET_ID,
+      )
+      return soloEmulator.getStatusSnapshot(
+        SOLO_TABLET_ID,
+        Boolean(soloTablet?.poweredOn),
+        Boolean(soloTablet?.enabledByMain),
+      )
+    }
 
     const {
       drawerTrayGroup,
@@ -763,7 +811,12 @@ export function mountSceneEngine({
           target.wrapperEl.style.visibility = 'visible'
           // Mount wrapperEl into CSS3DRenderer's DOM tree before navigating src
           cssRenderer.render(cssScene, camera)
-          target.iframeEl.src = target.spec.url
+          if (target.iframeEl) {
+            target.iframeEl.src = target.spec.url
+          }
+          if (target.spec.id === SOLO_TABLET_ID) {
+            soloEmulator.handlePowerChange(true)
+          }
         } else {
           target.reloadFlash = 0
           applyTabletPowerButtonVisual(target)
@@ -777,11 +830,16 @@ export function mountSceneEngine({
           target.cssObject.visible = false
           target.wrapperEl.style.visibility = 'hidden'
           target.wrapperEl.style.pointerEvents = 'none'
-          target.iframeEl.style.pointerEvents = 'none'
-          if (document.activeElement === target.iframeEl) {
-            window.focus()
+          target.contentEl.style.pointerEvents = 'none'
+          if (target.iframeEl) {
+            if (document.activeElement === target.iframeEl) {
+              window.focus()
+            }
+            target.iframeEl.src = 'about:blank'
           }
-          target.iframeEl.src = 'about:blank'
+          if (target.spec.id === SOLO_TABLET_ID) {
+            soloEmulator.handlePowerChange(false)
+          }
           if (!target.enabledByMain) {
             clearPendingPairing(target.spec.id)
           }
@@ -844,9 +902,14 @@ export function mountSceneEngine({
       if (target.spec.canControlScreens) {
         clearPendingPairing()
       }
+      if (target.spec.id === SOLO_TABLET_ID) {
+        soloEmulator.reset()
+        return
+      }
+      if (!target.iframeEl) return
       target.iframeEl.src = 'about:blank'
       requestAnimationFrame(() => {
-        if (!disposed && target.poweredOn) {
+        if (!disposed && target.poweredOn && target.iframeEl) {
           target.iframeEl.src = target.spec.url
         }
       })
@@ -1066,6 +1129,7 @@ export function mountSceneEngine({
         pointerLocked: state.pointerLocked,
         screens: getControllableScreensMap(),
         zebraMedia: activeZebraMedia,
+        solo: getSoloStatusSnapshot(),
       }),
       (loadedTabletId) => {
         deliverPendingPairingToTablet(loadedTabletId)
@@ -1076,7 +1140,7 @@ export function mountSceneEngine({
     // into the live DOM before assigning iframe.src (avoids aborted navigation on Mobile Chrome)
     cssRenderer.render(cssScene, camera)
     for (const t of tabletInstances) {
-      if (t.poweredOn) {
+      if (t.poweredOn && t.iframeEl) {
         t.iframeEl.src = t.spec.url
       }
     }
@@ -1508,6 +1572,111 @@ export function mountSceneEngine({
         slots: shelvesController.shelfSlots,
         products: shelvesController.getSummary(),
       })
+    })
+
+    // ── SumUp Solo Emulator Channel Commands ────────────────────────────────
+    const handleSoloPing = (
+      data: Record<string, unknown>,
+      reply: (name: string, payload?: Record<string, unknown>) => void,
+    ) => {
+      const requestId =
+        typeof data.requestId === 'string' && data.requestId
+          ? data.requestId
+          : undefined
+      reply('solo:status', {
+        ...getSoloStatusSnapshot(),
+        ...(requestId ? { requestId } : {}),
+      })
+    }
+
+    const handleSoloStartPayment = (
+      data: Record<string, unknown>,
+      sender: string,
+      reply: (name: string, payload?: Record<string, unknown>) => void,
+    ) => {
+      if (replayState) return
+      const soloTablet = tabletInstances.find(
+        (t) => t.spec.id === SOLO_TABLET_ID,
+      )
+      if (soloTablet && !soloTablet.poweredOn && data.autoPowerOn !== false) {
+        setSingleTabletPower(SOLO_TABLET_ID, true, true, true)
+      }
+
+      const outcome = soloEmulator.startPayment({
+        amount:
+          typeof data.amount === 'number' || typeof data.amount === 'string'
+            ? data.amount
+            : undefined,
+        cents: typeof data.cents === 'number' ? data.cents : undefined,
+        amountCents:
+          typeof data.amountCents === 'number' ? data.amountCents : undefined,
+        currency:
+          typeof data.currency === 'string' ? data.currency : undefined,
+        paymentId:
+          typeof data.paymentId === 'string' ? data.paymentId : undefined,
+        reference:
+          typeof data.reference === 'string' ? data.reference : undefined,
+        description:
+          typeof data.description === 'string' ? data.description : undefined,
+        force: data.force === true,
+        requestedBy: sender,
+      })
+
+      if (!outcome.ok) {
+        const failedPayload = {
+          paymentId:
+            typeof data.paymentId === 'string' ? data.paymentId : undefined,
+          status: 'failed',
+          reason: outcome.reason ?? 'unknown',
+          activePayment: outcome.payment ?? null,
+          requestedBy: sender,
+          timestamp: Date.now(),
+        }
+        reply('solo:payment:failed', failedPayload)
+        reply('solo:payment:result', failedPayload)
+      }
+    }
+
+    const handleSoloCancelPayment = (
+      data: Record<string, unknown>,
+      reply: (name: string, payload?: Record<string, unknown>) => void,
+    ) => {
+      if (replayState) return
+      const paymentId =
+        typeof data.paymentId === 'string' && data.paymentId.trim()
+          ? data.paymentId.trim()
+          : undefined
+      const reason =
+        typeof data.reason === 'string' && data.reason.trim()
+          ? data.reason.trim()
+          : 'remote_cancelled'
+      const outcome = soloEmulator.cancelPayment(paymentId, reason)
+      if (!outcome.ok) {
+        reply('solo:status', {
+          ...getSoloStatusSnapshot(),
+          cancelled: false,
+          reason: outcome.reason,
+        })
+      }
+    }
+
+    channel.on('solo:ping', (data, meta) => {
+      handleSoloPing(data, meta.reply)
+    })
+    channel.on('solo:status:get', (data, meta) => {
+      handleSoloPing(data, meta.reply)
+    })
+    channel.on('solo:pay', (data, meta) => {
+      handleSoloStartPayment(data, meta.sender, meta.reply)
+    })
+    channel.on('solo:payment:start', (data, meta) => {
+      handleSoloStartPayment(data, meta.sender, meta.reply)
+    })
+    channel.on('solo:cancel', (data, meta) => {
+      handleSoloCancelPayment(data, meta.reply)
+    })
+    channel.on('solo:payment:cancel', (data, meta) => {
+      handleSoloCancelPayment(data, meta.reply)
     })
 
     navigateImpl = (view: NavPresetId) => {
@@ -2118,7 +2287,7 @@ export function mountSceneEngine({
           t.cssObject.visible = false
           t.wrapperEl.style.visibility = 'hidden'
           t.wrapperEl.style.pointerEvents = 'none'
-          t.iframeEl.style.pointerEvents = 'none'
+          t.contentEl.style.pointerEvents = 'none'
         }
         applyTabletPowerButtonVisual(t)
       }
@@ -3240,7 +3409,7 @@ export function mountSceneEngine({
           t.cssObject.visible = false
           t.wrapperEl.style.visibility = 'hidden'
           t.wrapperEl.style.pointerEvents = 'none'
-          t.iframeEl.style.pointerEvents = 'none'
+          t.contentEl.style.pointerEvents = 'none'
         }
       } else {
         for (const t of tabletInstances) {
@@ -3254,11 +3423,11 @@ export function mountSceneEngine({
           if (!t.poweredOn) {
             t.wrapperEl.style.visibility = 'hidden'
             t.wrapperEl.style.pointerEvents = 'none'
-            t.iframeEl.style.pointerEvents = 'none'
+            t.contentEl.style.pointerEvents = 'none'
           } else if (!isFrontFacing) {
             t.wrapperEl.style.visibility = 'hidden'
             t.wrapperEl.style.pointerEvents = 'none'
-            t.iframeEl.style.pointerEvents = 'none'
+            t.contentEl.style.pointerEvents = 'none'
           } else {
             t.wrapperEl.style.visibility = 'visible'
             const interactive =
@@ -3266,7 +3435,7 @@ export function mountSceneEngine({
                 ? 'auto'
                 : 'none'
             t.wrapperEl.style.pointerEvents = interactive
-            t.iframeEl.style.pointerEvents = interactive
+            t.contentEl.style.pointerEvents = interactive
           }
         }
       }

@@ -26,6 +26,7 @@ export function buildTablets(
   cssScene: InstanceType<ThreeModule['Scene']>,
   touchCapable: boolean,
   disposables: Disposable[],
+  customContentById?: Record<string, HTMLElement>,
 ) {
   const shellMat = new THREE.MeshStandardMaterial({
     color: '#1b2230',
@@ -392,27 +393,42 @@ export function buildTablets(
       wrapperEl.style.pointerEvents = 'none'
     }
 
-    const iframeEl = document.createElement('iframe')
-    iframeEl.className = 'tablet-screen-iframe'
-    iframeEl.name = `${SCENE_WINDOW_NAME_PREFIX}${spec.id}`
-    iframeEl.style.width = `${domCssW}px`
-    iframeEl.style.height = `${domCssH}px`
-    if (!poweredOn) {
-      iframeEl.style.pointerEvents = 'none'
-    }
-    iframeEl.title = `${spec.title} (${spec.subtitle})`
-    iframeEl.allow = 'clipboard-read; clipboard-write'
+    const customEl = customContentById?.[spec.id] ?? null
+    let iframeEl: HTMLIFrameElement | null = null
+    let contentEl: HTMLElement
 
-    if (spec.crop) {
-      const cropEl = document.createElement('div')
-      cropEl.className = 'tablet-screen-crop'
-      iframeEl.style.position = 'relative'
-      iframeEl.style.left = `${-spec.crop.x}px`
-      iframeEl.style.top = `${-spec.crop.y}px`
-      cropEl.appendChild(iframeEl)
-      wrapperEl.appendChild(cropEl)
+    if (customEl) {
+      customEl.style.width = `${domVisibleW}px`
+      customEl.style.height = `${domVisibleH}px`
+      if (!poweredOn) {
+        customEl.style.pointerEvents = 'none'
+      }
+      wrapperEl.appendChild(customEl)
+      contentEl = customEl
     } else {
-      wrapperEl.appendChild(iframeEl)
+      iframeEl = document.createElement('iframe')
+      iframeEl.className = 'tablet-screen-iframe'
+      iframeEl.name = `${SCENE_WINDOW_NAME_PREFIX}${spec.id}`
+      iframeEl.style.width = `${domCssW}px`
+      iframeEl.style.height = `${domCssH}px`
+      if (!poweredOn) {
+        iframeEl.style.pointerEvents = 'none'
+      }
+      iframeEl.title = `${spec.title} (${spec.subtitle})`
+      iframeEl.allow = 'clipboard-read; clipboard-write'
+
+      if (spec.crop) {
+        const cropEl = document.createElement('div')
+        cropEl.className = 'tablet-screen-crop'
+        iframeEl.style.position = 'relative'
+        iframeEl.style.left = `${-spec.crop.x}px`
+        iframeEl.style.top = `${-spec.crop.y}px`
+        cropEl.appendChild(iframeEl)
+        wrapperEl.appendChild(cropEl)
+      } else {
+        wrapperEl.appendChild(iframeEl)
+      }
+      contentEl = iframeEl
     }
 
     const cssObject = new CSS3DObject(wrapperEl)
@@ -446,6 +462,7 @@ export function buildTablets(
       cssObject,
       wrapperEl,
       iframeEl,
+      contentEl,
       tabletW,
       tabletH,
       centerY,

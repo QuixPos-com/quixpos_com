@@ -7,7 +7,7 @@ This note is for developers of the web applications embedded as screens inside t
 | `dash-left` | Artikelverwaltung (Backoffice) | `https://dashdemo.quixpos.com` | **ON** | Control station (`canControlScreens: true`) |
 | `pos-center` | POS (Main Register) | `https://pos.quixpos.com` | **OFF** | Controlled screen |
 | `pos-vertical` | Kundendisplay (Customer Display) | `https://posdemo.quixpos.com` | **OFF** | Controlled screen |
-| `sumup-far-right` | SumUp Virtual Solo | `https://virtual-solo.sumup.com` | **OFF** | Controlled screen |
+| `sumup-far-right` | SumUp Solo | Built-in SumUp Solo Emulator | **OFF** | Controlled screen / Payment terminal |
 
 When `/3d` opens, **only the leftmost screen (`dash-left`) boots immediately**. The other 3 screens (`pos-center`, `pos-vertical`, `sumup-far-right`) start **switched OFF and disabled** (`poweredOn: false, enabled: false`). If a visitor clicks a physical 3D bezel power button on any of those 3 screens before `dash-left` enables or turns them on, the screen stays off and displays **`<- Login first`** (and emits `'screen:powerBlocked'`).
 
@@ -96,11 +96,19 @@ const tabletId = isIn3DScene
       },
       "sumup-far-right": {
         "id": "sumup-far-right",
-        "title": "SumUp Virtual Solo",
-        "subtitle": "virtual-solo.sumup.com",
+        "title": "SumUp Solo",
+        "subtitle": "SumUp Solo Emulator",
         "poweredOn": false,
         "enabled": false
       }
+    },
+    "solo": {
+      "available": true,
+      "tabletId": "sumup-far-right",
+      "poweredOn": false,
+      "enabled": false,
+      "status": "idle",
+      "activePayment": null
     },
     "peers": ["dash-left", "pos-center", "pos-vertical", "sumup-far-right"]
   }
@@ -334,7 +342,66 @@ window.addEventListener('message', (event) => {
 
 ---
 
-## 6. All Built-in Host Commands & Events
+## 6. SumUp Solo Payment Terminal Emulator (`'solo:*'`)
+
+The far-right 3D screen (`sumup-far-right`) runs a built-in **SumUp Solo Emulator** that the cash register iframe (`pos-center`) or any powered-on iframe can call directly over the channel:
+
+- **Idle screen**: displays the SumUp Solo idle logo (`solologo.png`).
+- **Active payment screen**: displays the contactless tap screen (`solo.png`) with the formatted payment amount overlaid. Visitors can click the **contactless tap icon** to simulate tapping a card (progress dots animate 1 → 4 → green checkmark) or click the **trash-can icon** in the top-right to cancel.
+- If the Solo screen is currently OFF when a payment is issued, the host automatically powers it ON (unless `autoPowerOn: false`).
+
+### Wire Commands (Iframe -> 3D Scene)
+
+| Message `name` | `data` object | Description |
+| --- | --- | --- |
+| `'solo:ping'` *(alias `'solo:status:get'`)* | `{ requestId?: string }` | Tests whether the SumUp Solo emulator exists; replies directly with `'solo:status'`. |
+| `'solo:pay'` *(alias `'solo:payment:start'`)* | `{ amount?: number \| string, cents?: number, currency?: string, paymentId?: string, reference?: string, description?: string, autoPowerOn?: boolean, force?: boolean }` | Issues a payment on the Solo emulator and shows the amount & contactless prompt. |
+| `'solo:cancel'` *(alias `'solo:payment:cancel'`)* | `{ paymentId?: string, reason?: string }` | Cancels the active payment (or only if it matches `paymentId`). |
+
+### Wire Events (3D Scene -> Powered-On Iframes)
+
+| Message `name` | `data` object | When it fires |
+| --- | --- | --- |
+| `'solo:status'` | `{ available: true, tabletId: 'sumup-far-right', poweredOn, enabled, status, activePayment, requestId? }` | Direct reply to `'solo:ping'` / `'solo:status:get'`, and broadcast on status changes. |
+| `'solo:payment:started'` | `{ paymentId, amount, cents, currency, reference?, description?, status: 'pending', requestedBy, startedAt }` | When a payment starts and appears on the Solo screen. |
+| `'solo:payment:processing'` | `{ paymentId, ..., status: 'processing' }` | When the visitor taps the contactless area on the Solo screen. |
+| `'solo:payment:completed'` | `{ paymentId, ..., status: 'completed', completedAt, transactionCode }` | When contactless authorization succeeds. |
+| `'solo:payment:cancelled'` | `{ paymentId, ..., status: 'cancelled', completedAt, reason }` | When cancelled at the Solo trash button (`'user_cancelled'`), from the POS (`'remote_cancelled'`), or on power-off (`'powered_off'`). |
+| `'solo:payment:failed'` | `{ paymentId?, status: 'failed', reason: 'invalid_amount' \| 'busy', activePayment? }` | Direct reply if a payment request could not be started. |
+| `'solo:payment:result'` | Terminal `SoloPaymentPayload` (`status: 'completed' \| 'cancelled' \| 'failed'`) | Always emitted on any terminal payment outcome (simplest event to await). |
+
+### Client Helper Usage (`iframeClient.ts`)
+
+```ts
+import { createSceneChannelClient } from './iframeClient'
+
+const scene = createSceneChannelClient()
+
+// 1. Test for existence
+if (await scene.hasSoloEmulator()) {
+  // 2. Issue a payment & wait for completion or cancellation
+  const { paymentId, promise, cancel } = scene.payWithSolo({
+    amount: 11.5,
+    currency: 'EUR',
+    reference: 'BON-1042',
+  })
+
+  // Optional: cancel from a POS "Abbrechen" button
+  // cancel()  // or scene.cancelSoloPayment(paymentId)
+
+  // 3. Await cancel or completion
+  const result = await promise
+  if (result.status === 'completed') {
+    console.log('Paid!', result.transactionCode)
+  } else {
+    console.log('Not paid:', result.status, result.reason)
+  }
+}
+```
+
+---
+
+## 7. All Built-in Host Commands & Events
 
 ### Built-in Host Commands (Iframe -> 3D Scene)
 

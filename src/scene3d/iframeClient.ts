@@ -49,11 +49,66 @@ export interface ScenePresenceInfo {
   canControlScreens: boolean
   printers: Array<'zebra' | 'epson'>
   zebraMedia?: ZebraMediaInfo
+  solo?: SoloStatusPayload
   activeView: 'total' | 'left' | 'center' | 'right' | 'drawer' | null
   drawerOpen: boolean
   pointerLocked: boolean
   screens: Record<string, ScreenPowerSummary>
   peers: string[]
+}
+
+export type SoloPaymentStatus =
+  | 'idle'
+  | 'pending'
+  | 'processing'
+  | 'completed'
+  | 'cancelled'
+  | 'failed'
+
+export interface SoloPaymentPayload {
+  [key: string]: unknown
+  paymentId: string
+  amount: number
+  cents: number
+  currency: string
+  reference?: string
+  description?: string
+  status: SoloPaymentStatus
+  requestedBy?: string
+  startedAt?: number
+  completedAt?: number
+  reason?: string
+  transactionCode?: string
+}
+
+export interface SoloStatusPayload {
+  [key: string]: unknown
+  available: boolean
+  tabletId: string
+  poweredOn: boolean
+  enabled: boolean
+  status: SoloPaymentStatus
+  activePayment: SoloPaymentPayload | null
+  requestId?: string
+}
+
+export interface SoloPaymentRequest {
+  /** Payment amount in major currency units (e.g. `11.5` for €11.50) */
+  amount?: number | string
+  /** Payment amount in integer minor units / cents (e.g. `1150` for €11.50) */
+  cents?: number
+  /** ISO 4217 currency code (default: `'EUR'`) */
+  currency?: string
+  /** Optional caller-supplied payment ID (auto-generated if omitted) */
+  paymentId?: string
+  /** Optional receipt/order reference */
+  reference?: string
+  /** Optional description */
+  description?: string
+  /** Automatically power on the 3D SumUp Solo screen if currently OFF (default: `true`) */
+  autoPowerOn?: boolean
+  /** Cancel any existing pending payment and replace it (default: `false`) */
+  force?: boolean
 }
 
 export interface PrinterPrintedPayload {
@@ -268,13 +323,16 @@ export function createSceneChannelClient(options: SceneClientOptions = {}) {
   const pairingListeners = new Set<PosPairingCallback>()
   const pairingListenerLastKey = new WeakMap<PosPairingCallback, string>()
   const zebraMediaListeners = new Set<(media: ZebraMediaInfo) => void>()
+  const soloStatusListeners = new Set<(status: SoloStatusPayload) => void>()
 
   let disposed = false
   let hostOrigin: string | null = null
   let presenceInfo: ScenePresenceInfo | null = null
   let latestZebraMedia: ZebraMediaInfo | null = null
+  let latestSoloStatus: SoloStatusPayload | null = null
   let latestPairingPayload: PosPairingPayload | null = null
   let latestPairingEntry: PosPairingEntry | null = null
+  let soloRequestSeq = 0
 
   const getCurrentTabletId = (): string | null =>
     presenceInfo?.tabletId ?? getSceneTabletIdSync()
@@ -390,8 +448,24 @@ export function createSceneChannelClient(options: SceneClientOptions = {}) {
           cb(latestZebraMedia)
         }
       }
+      if (isPlainObject(presenceInfo.solo)) {
+        latestSoloStatus = presenceInfo.solo as SoloStatusPayload
+        for (const cb of Array.from(soloStatusListeners)) {
+          cb(latestSoloStatus)
+        }
+      }
       for (const cb of Array.from(presenceListeners)) {
         cb(presenceInfo)
+      }
+    } else if (name === 'solo:status') {
+      if (typeof data.available === 'boolean') {
+        latestSoloStatus = data as unknown as SoloStatusPayload
+        if (presenceInfo) {
+          presenceInfo = { ...presenceInfo, solo: latestSoloStatus }
+        }
+        for (const cb of Array.from(soloStatusListeners)) {
+          cb(latestSoloStatus)
+        }
       }
     } else if (name === 'printer:mediaChanged' || name === 'printer:media') {
       if (typeof data.dpi === 'number' && typeof data.heightPx === 'number') {
@@ -927,6 +1001,174 @@ export function createSceneChannelClient(options: SceneClientOptions = {}) {
     })
   }
 
+  // ── SumUp Solo Emulator Helpers ──────────────────────────────────────────
+
+  /** Synchronous getter for the latest cached SumUp Solo emulator status, if known */
+  const getCachedSoloStatus = (): SoloStatusPayload | null => latestSoloStatus
+
+  /**
+   * Query the 3D scene host for the SumUp Solo emulator status.
+   * Resolves with `SoloStatusPayload` if present, or `null` if not embedded / timed out.
+   */
+  const getSoloStatus = (
+    timeoutMs = 1500,
+  ): Promise<SoloStatusPayload | null> => {
+    if (typeof window === 'undefined' || window.parent === window) {
+      return Promise.resolve(null)
+    }
+    const requestId = `solo-ping-${Date.now()}-${++soloRequestSeq}`
+    return new Promise((resolve) => {
+      let settled = false
+      const timer = window.setTimeout(() => {
+        if (settled) return
+        settled = true
+        unsub()
+        resolve(null)
+      }, timeoutMs)
+
+      const unsub = on<SoloStatusPayload>('solo:status', (data) => {
+        if (settled) return
+        if (data.requestId && data.requestId !== requestId) return
+        settled = true
+        window.clearTimeout(timer)
+        unsub()
+        resolve(data)
+      })
+
+      send('solo:ping', { requestId })
+    })
+  }
+
+  /**
+   * Test whether the 3D scene provides a SumUp Solo emulator.
+   * Resolves `true` if available, `false` otherwise.
+   */
+  const hasSoloEmulator = async (timeoutMs = 1500): Promise<boolean> => {
+    if (latestSoloStatus?.available) return true
+    const status = await getSoloStatus(timeoutMs)
+    return Boolean(status?.available)
+  }
+
+  /**
+   * Subscribe to `'solo:status'` updates from the SumUp Solo emulator.
+   * Fires immediately if status is already cached.
+   */
+  const onSoloStatus = (
+    callback: (status: SoloStatusPayload) => void,
+  ): (() => void) => {
+    soloStatusListeners.add(callback)
+    if (latestSoloStatus) {
+      callback(latestSoloStatus)
+    }
+    return () => {
+      soloStatusListeners.delete(callback)
+    }
+  }
+
+  /**
+   * Subscribe to terminal payment results (`'completed' | 'cancelled' | 'failed'`).
+   */
+  const onSoloPaymentResult = (
+    callback: (result: SoloPaymentPayload) => void,
+  ): (() => void) => {
+    return on<SoloPaymentPayload>('solo:payment:result', (data) => {
+      callback(data)
+    })
+  }
+
+  /**
+   * Issue a payment on the 3D SumUp Solo emulator.
+   * Returns the generated or caller-supplied `paymentId` so you can wait on or cancel it.
+   */
+  const startSoloPayment = (request: SoloPaymentRequest): string => {
+    const paymentId =
+      typeof request.paymentId === 'string' && request.paymentId.trim()
+        ? request.paymentId.trim()
+        : `solo-${Date.now()}-${++soloRequestSeq}`
+    send('solo:pay', {
+      ...request,
+      paymentId,
+    })
+    return paymentId
+  }
+
+  /**
+   * Cancel an active payment on the 3D SumUp Solo emulator.
+   * If `paymentId` is omitted, cancels whichever payment is currently active.
+   */
+  const cancelSoloPayment = (paymentId?: string, reason?: string) => {
+    send('solo:cancel', {
+      ...(paymentId ? { paymentId } : {}),
+      ...(reason ? { reason } : {}),
+    })
+  }
+
+  /**
+   * Wait for a SumUp Solo payment to complete, be cancelled, or fail.
+   * Optionally filter by `paymentId` and/or specify a `timeoutMs` (0 = wait indefinitely).
+   */
+  const waitForSoloPayment = (
+    paymentId?: string,
+    timeoutMs = 0,
+  ): Promise<SoloPaymentPayload> => {
+    return new Promise((resolve) => {
+      let settled = false
+      let timer: number | null = null
+
+      const finish = (result: SoloPaymentPayload) => {
+        if (settled) return
+        settled = true
+        if (timer !== null) window.clearTimeout(timer)
+        unsub()
+        resolve(result)
+      }
+
+      const unsub = on<SoloPaymentPayload>('solo:payment:result', (data) => {
+        if (paymentId && data.paymentId && data.paymentId !== paymentId) {
+          return
+        }
+        finish(data)
+      })
+
+      if (timeoutMs > 0) {
+        timer = window.setTimeout(() => {
+          finish({
+            paymentId: paymentId ?? '',
+            amount: 0,
+            cents: 0,
+            currency: 'EUR',
+            status: 'cancelled',
+            reason: 'timeout',
+          })
+        }, timeoutMs)
+      }
+    })
+  }
+
+  /**
+   * Convenience helper: issue a payment on the 3D SumUp Solo emulator and await its
+   * completion, cancellation, or failure.
+   */
+  const payWithSolo = (
+    request: SoloPaymentRequest,
+    timeoutMs = 0,
+  ): { paymentId: string; promise: Promise<SoloPaymentPayload>; cancel: () => void } => {
+    const paymentId =
+      typeof request.paymentId === 'string' && request.paymentId.trim()
+        ? request.paymentId.trim()
+        : `solo-${Date.now()}-${++soloRequestSeq}`
+    const promise = waitForSoloPayment(paymentId, timeoutMs)
+    send('solo:pay', {
+      ...request,
+      paymentId,
+    })
+    return {
+      paymentId,
+      promise,
+      cancel: () => cancelSoloPayment(paymentId),
+    }
+  }
+
   const dispose = () => {
     if (disposed) return
     disposed = true
@@ -945,7 +1187,9 @@ export function createSceneChannelClient(options: SceneClientOptions = {}) {
     presenceListeners.clear()
     pairingListeners.clear()
     zebraMediaListeners.clear()
+    soloStatusListeners.clear()
     latestZebraMedia = null
+    latestSoloStatus = null
     latestPairingEntry = null
     latestPairingPayload = null
   }
@@ -997,6 +1241,15 @@ export function createSceneChannelClient(options: SceneClientOptions = {}) {
     clearShelves,
     requestShelfSlots,
     onShelvesUpdated,
+    getCachedSoloStatus,
+    getSoloStatus,
+    hasSoloEmulator,
+    onSoloStatus,
+    onSoloPaymentResult,
+    startSoloPayment,
+    cancelSoloPayment,
+    waitForSoloPayment,
+    payWithSolo,
     dispose,
   }
 }
