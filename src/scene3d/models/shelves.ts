@@ -1078,8 +1078,8 @@ export function buildWallsAndShelves(
 
     if (product.sku && product.sku.trim()) {
       const bottomTex = createBottomBarcodeTexture(THREE, product.sku.trim())
-      const stickerW = Math.min(boxW * 0.86, boxD * 1.75)
-      const stickerD = Math.min(boxD * 0.82, stickerW * 0.52)
+      const stickerW = Math.min(boxW * 0.43, boxD * 0.88)
+      const stickerD = Math.min(boxD * 0.41, stickerW * 0.52)
       bottomBarcodeGeo = new THREE.PlaneGeometry(stickerW, stickerD)
       bottomBarcodeMat = new THREE.MeshStandardMaterial({
         map: bottomTex,
