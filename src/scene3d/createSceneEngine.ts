@@ -961,6 +961,11 @@ export function mountSceneEngine({
       scannerTargets,
       scannerDockTargets,
       getZebraLabelTargets: () => printManager.getZebraLabelTargets(),
+      getShelfBoxTargets: () => shelvesController.getInteractiveBoxTargets(),
+      toggleShelfBox: (target) => {
+        if (replayState) return false
+        return shelvesController.toggleBoxOnTable(target)
+      },
       getHeldMode: () => heldMode,
       canPlaceHeldLabel: () => printManager.canPlaceHeldLabel(),
       pickUpZebraLabel,

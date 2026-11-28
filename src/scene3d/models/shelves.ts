@@ -10,6 +10,8 @@ import {
   SHELF_HEIGHT,
   SHELF_LEVEL_YS,
   SIDE_SHELF_BAYS,
+  TABLE_TOP_Y,
+  TABLE_Z,
   WALL_THICKNESS,
 } from '../config'
 import { markFocusSharp } from '../focusBlurPass'
@@ -62,6 +64,8 @@ interface ProductRenderState {
   product: NormalizedProduct
   group: InstanceType<ThreeModule['Group']>
   meshes: Array<InstanceType<ThreeModule['Mesh']>>
+  interactiveMeshes: Array<InstanceType<ThreeModule['Mesh']>>
+  boxIds: string[]
   disposables: Disposable[]
   boxGeo: InstanceType<ThreeModule['BoxGeometry']>
   topTapeGeo: InstanceType<ThreeModule['BoxGeometry']>
@@ -71,6 +75,22 @@ interface ProductRenderState {
   dims: ReturnType<typeof computeBoxDimensions>
   placedSlotIds: string[]
   renderedBoxes: number
+}
+
+interface ShelfBoxInstance {
+  boxId: string
+  productId: string
+  boxGroup: InstanceType<ThreeModule['Group']>
+  dims: ReturnType<typeof computeBoxDimensions>
+  shelfPos: InstanceType<ThreeModule['Vector3']>
+  shelfQuat: InstanceType<ThreeModule['Quaternion']>
+  tableQuat: InstanceType<ThreeModule['Quaternion']>
+  tableJitterX: number
+  tableJitterZ: number
+  targetPos: InstanceType<ThreeModule['Vector3']>
+  targetQuat: InstanceType<ThreeModule['Quaternion']>
+  onTable: boolean
+  animating: boolean
 }
 
 interface PendingBoxTask {
@@ -564,21 +584,70 @@ export function buildWallsAndShelves(
     surfacesDirty = true
   }
 
+  const TABLE_STACK_X = 2500
+  const TABLE_STACK_Z = TABLE_Z - 480
+  const TABLE_STACK_BASE_Y = TABLE_TOP_Y
+  const TABLE_STACK_GAP_Y = 4
+
+  const shelfBoxesById = new Map<string, ShelfBoxInstance>()
+  const tableStack: ShelfBoxInstance[] = []
+  let cachedInteractiveBoxMeshes: Array<InstanceType<ThreeModule['Mesh']>> = []
+  let boxIdSeq = 0
+  let lastAnimMs = 0
+
+  const layoutTableStackTargets = () => {
+    let stackY = TABLE_STACK_BASE_Y
+    for (const box of tableStack) {
+      box.targetPos.set(
+        TABLE_STACK_X + box.tableJitterX,
+        stackY + box.dims.boxD / 2,
+        TABLE_STACK_Z + box.dims.boxH / 2 + box.tableJitterZ,
+      )
+      box.targetQuat.copy(box.tableQuat)
+      box.animating = true
+      stackY += box.dims.boxD + TABLE_STACK_GAP_Y
+    }
+  }
+
+  const removeProductBoxesFromStack = (productId: string) => {
+    let stackChanged = false
+    for (let i = tableStack.length - 1; i >= 0; i--) {
+      if (tableStack[i].productId === productId) {
+        tableStack.splice(i, 1)
+        stackChanged = true
+      }
+    }
+    for (const [bid, box] of shelfBoxesById.entries()) {
+      if (box.productId === productId) {
+        shelfBoxesById.delete(bid)
+      }
+    }
+    if (stackChanged) {
+      layoutTableStackTargets()
+    }
+  }
+
   const disposeAllProductStates = () => {
     for (const id of [...productStates.keys()]) {
       disposeProductState(id)
     }
+    shelfBoxesById.clear()
+    tableStack.length = 0
     cachedBoxSurfaceMeshes = []
+    cachedInteractiveBoxMeshes = []
     surfacesDirty = false
   }
 
   const rebuildBoxSurfaceCache = () => {
     if (!surfacesDirty) return
     const next: Array<InstanceType<ThreeModule['Mesh']>> = []
+    const nextInteractive: Array<InstanceType<ThreeModule['Mesh']>> = []
     for (const st of productStates.values()) {
       for (const m of st.meshes) next.push(m)
+      for (const m of st.interactiveMeshes) nextInteractive.push(m)
     }
     cachedBoxSurfaceMeshes = next
+    cachedInteractiveBoxMeshes = nextInteractive
     surfacesDirty = false
   }
 
@@ -850,6 +919,8 @@ export function buildWallsAndShelves(
       product,
       group,
       meshes: [],
+      interactiveMeshes: [],
+      boxIds: [],
       disposables: stateDisposables,
       boxGeo,
       topTapeGeo,
@@ -874,27 +945,67 @@ export function buildWallsAndShelves(
       st = createProductStateForPlan(plan)
     }
 
+    const boxId = `shelf-box-${++boxIdSeq}`
+    const boxUserData = {
+      kind: 'shelf-box' as const,
+      shelfBoxId: boxId,
+      productId: product.id,
+    }
+
     const boxGroup = new THREE.Group()
     boxGroup.position.set(task.worldX, task.worldY, task.worldZ)
-    boxGroup.rotation.y = task.yaw
+    const shelfQuat = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(0, task.yaw, 0, 'YXZ'),
+    )
+    boxGroup.quaternion.copy(shelfQuat)
+    boxGroup.userData = boxUserData
 
     const mesh = new THREE.Mesh(st.boxGeo, st.cardboardMat)
     mesh.position.set(0, boxH / 2, 0)
     mesh.castShadow = true
     mesh.receiveShadow = true
+    mesh.userData = boxUserData
     boxGroup.add(mesh)
 
     const topTape = new THREE.Mesh(st.topTapeGeo, tapeMat)
     topTape.position.set(0, boxH + 2, 0)
+    topTape.userData = boxUserData
     boxGroup.add(topTape)
 
     const frontLabel = new THREE.Mesh(st.labelGeo, st.frontLabelMat)
     frontLabel.position.set(0, boxH / 2, boxD / 2 + 2)
+    frontLabel.userData = boxUserData
     boxGroup.add(frontLabel)
+
+    const jitterSeed = ((boxIdSeq * 2654435761) >>> 0) / 0xffffffff
+    const jitterSeed2 = (((boxIdSeq * 2246822519) ^ 0x5bd1e995) >>> 0) / 0xffffffff
+    const tableYawJitter = (jitterSeed - 0.5) * 0.1
+    const tableQuat = new THREE.Quaternion().setFromEuler(
+      new THREE.Euler(-Math.PI / 2, tableYawJitter, 0, 'YXZ'),
+    )
+
+    const boxInstance: ShelfBoxInstance = {
+      boxId,
+      productId: product.id,
+      boxGroup,
+      dims: { ...dims },
+      shelfPos: new THREE.Vector3(task.worldX, task.worldY, task.worldZ),
+      shelfQuat,
+      tableQuat,
+      tableJitterX: (jitterSeed - 0.5) * 44,
+      tableJitterZ: (jitterSeed2 - 0.5) * 44,
+      targetPos: new THREE.Vector3(task.worldX, task.worldY, task.worldZ),
+      targetQuat: shelfQuat.clone(),
+      onTable: false,
+      animating: false,
+    }
+    shelfBoxesById.set(boxId, boxInstance)
 
     markFocusSharp(boxGroup)
     st.group.add(boxGroup)
     st.meshes.push(mesh)
+    st.interactiveMeshes.push(mesh, frontLabel, topTape)
+    st.boxIds.push(boxId)
     st.renderedBoxes++
     if (!st.placedSlotIds.includes(task.slotId)) {
       st.placedSlotIds.push(task.slotId)
@@ -1048,8 +1159,61 @@ export function buildWallsAndShelves(
     }
   }
 
+  const toggleBoxOnTable = (
+    hitObject: InstanceType<ThreeModule['Object3D']>,
+  ): boolean => {
+    let cur: InstanceType<ThreeModule['Object3D']> | null = hitObject
+    let boxId: string | null = null
+    while (cur) {
+      if (typeof cur.userData?.shelfBoxId === 'string') {
+        boxId = cur.userData.shelfBoxId
+        break
+      }
+      cur = cur.parent
+    }
+    if (!boxId) return false
+    const box = shelfBoxesById.get(boxId)
+    if (!box) return false
+
+    if (box.onTable) {
+      const idx = tableStack.indexOf(box)
+      if (idx >= 0) tableStack.splice(idx, 1)
+      box.onTable = false
+      box.targetPos.copy(box.shelfPos)
+      box.targetQuat.copy(box.shelfQuat)
+      box.animating = true
+      layoutTableStackTargets()
+    } else {
+      box.onTable = true
+      tableStack.push(box)
+      layoutTableStackTargets()
+    }
+    return true
+  }
+
   const update = (nowMs: number) => {
-    if (disposed || pendingBoxTasks.length === 0) {
+    if (disposed) return
+
+    // Smoothly animate boxes moving between shelf slots and the tabletop stack
+    const dtSec =
+      lastAnimMs > 0 ? Math.min(0.05, Math.max(0.001, (nowMs - lastAnimMs) / 1000)) : 0.016
+    lastAnimMs = nowMs
+    const alpha = 1 - Math.exp(-12 * dtSec)
+    for (const box of shelfBoxesById.values()) {
+      if (!box.animating) continue
+      box.boxGroup.position.lerp(box.targetPos, alpha)
+      box.boxGroup.quaternion.slerp(box.targetQuat, alpha)
+      if (
+        box.boxGroup.position.distanceToSquared(box.targetPos) < 0.25 &&
+        1 - Math.abs(box.boxGroup.quaternion.dot(box.targetQuat)) < 0.0001
+      ) {
+        box.boxGroup.position.copy(box.targetPos)
+        box.boxGroup.quaternion.copy(box.targetQuat)
+        box.animating = false
+      }
+    }
+
+    if (pendingBoxTasks.length === 0) {
       if (summaryDirty && nowMs - lastSummaryEmitMs >= SUMMARY_EMIT_INTERVAL_MS) {
         lastSummaryEmitMs = nowMs
         emitSummaryNow()
@@ -1140,6 +1304,7 @@ export function buildWallsAndShelves(
               pendingBoxTasks.splice(i, 1)
             }
           }
+          removeProductBoxesFromStack(idStr)
           disposeProductState(idStr)
           enqueueProductBoxes(existingPlan, renderGeneration)
           activeSummary = buildSummaryFromPlans()
@@ -1226,6 +1391,11 @@ export function buildWallsAndShelves(
       rebuildBoxSurfaceCache()
       return cachedBoxSurfaceMeshes
     },
+    getInteractiveBoxTargets: () => {
+      rebuildBoxSurfaceCache()
+      return cachedInteractiveBoxMeshes
+    },
+    toggleBoxOnTable,
     shelfSlots,
     update,
     setProducts,

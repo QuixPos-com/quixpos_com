@@ -37,6 +37,10 @@ export interface InputControllerParams {
   scannerTargets: Array<InstanceType<ThreeModule['Mesh']>>
   scannerDockTargets: Array<InstanceType<ThreeModule['Mesh']>>
   getZebraLabelTargets: () => Array<InstanceType<ThreeModule['Mesh']>>
+  getShelfBoxTargets?: () => Array<InstanceType<ThreeModule['Mesh']>>
+  toggleShelfBox?: (
+    target: InstanceType<ThreeModule['Object3D']>,
+  ) => boolean
   getHeldMode: () => HeldItemMode
   canPlaceHeldLabel: () => boolean
   pickUpZebraLabel: (
@@ -77,6 +81,8 @@ export function attachInputController({
   scannerTargets,
   scannerDockTargets,
   getZebraLabelTargets,
+  getShelfBoxTargets,
+  toggleShelfBox,
   getHeldMode,
   canPlaceHeldLabel,
   pickUpZebraLabel,
@@ -405,6 +411,15 @@ export function attachInputController({
 
   const hitZebraLabelAtClient = (clientX: number, clientY: number) => {
     const targets = getZebraLabelTargets()
+    if (targets.length === 0 || !setNdcFromClient(clientX, clientY)) return null
+    const hits = raycaster.intersectObjects(targets, false)
+    if (hits.length === 0) return null
+    return hits[0].object
+  }
+
+  const hitShelfBoxAtClient = (clientX: number, clientY: number) => {
+    if (!getShelfBoxTargets) return null
+    const targets = getShelfBoxTargets()
     if (targets.length === 0 || !setNdcFromClient(clientX, clientY)) return null
     const hits = raycaster.intersectObjects(targets, false)
     if (hits.length === 0) return null
@@ -891,6 +906,15 @@ export function attachInputController({
         !hitZebra &&
         !hitPlate &&
         hitDrawerAtClient(e.clientX, e.clientY)
+      const hitShelfBox =
+        !hitLabel &&
+        !hitScanner &&
+        !hitPower &&
+        !hitFullscreen &&
+        !hitZebra &&
+        !hitPlate &&
+        !hitDrawer &&
+        Boolean(hitShelfBoxAtClient(e.clientX, e.clientY))
       stageEl.style.cursor =
         hitLabel ||
         hitScanner ||
@@ -899,6 +923,7 @@ export function attachInputController({
         hitZebra ||
         hitDrawer ||
         hitPlate ||
+        hitShelfBox ||
         isFocusedWithBlur()
           ? 'pointer'
           : ''
@@ -1224,6 +1249,10 @@ export function attachInputController({
           toggleCashDrawer()
           return
         }
+        const shelfBoxHit = hitShelfBoxAtClient(e.clientX, e.clientY)
+        if (shelfBoxHit && toggleShelfBox?.(shelfBoxHit)) {
+          return
+        }
         // Clicking the blurred backdrop around the focused item returns to previous position
         if (isFocusedWithBlur()) {
           returnToPreviousPose()
@@ -1387,8 +1416,16 @@ export function attachInputController({
                     }
                   } else if (hitDrawerAtClient(touch.clientX, touch.clientY)) {
                     toggleCashDrawer()
-                  } else if (isFocusedWithBlur()) {
-                    returnToPreviousPose()
+                  } else {
+                    const shelfBoxHit = hitShelfBoxAtClient(
+                      touch.clientX,
+                      touch.clientY,
+                    )
+                    if (shelfBoxHit && toggleShelfBox?.(shelfBoxHit)) {
+                      // Toggled parcel between shelf and tabletop stack
+                    } else if (isFocusedWithBlur()) {
+                      returnToPreviousPose()
+                    }
                   }
                 }
               }
