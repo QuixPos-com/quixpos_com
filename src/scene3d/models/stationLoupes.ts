@@ -40,6 +40,70 @@ const TABLETOP_STATIONS: TabletopStationSpec[] = [
   },
 ]
 
+function createExitSignTexture(THREE: ThreeModule) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 256
+  canvas.height = 160
+  const ctx = canvas.getContext('2d')!
+
+  // Classic illuminated safety-green background
+  const grad = ctx.createLinearGradient(0, 0, 0, 160)
+  grad.addColorStop(0, '#059669')
+  grad.addColorStop(1, '#047857')
+  ctx.fillStyle = grad
+  ctx.fillRect(0, 0, 256, 160)
+
+  // Crisp white rounded inner border
+  ctx.strokeStyle = '#ffffff'
+  ctx.lineWidth = 8
+  ctx.beginPath()
+  ctx.roundRect(12, 12, 232, 136, 14)
+  ctx.stroke()
+
+  // Left-pointing arrow + doorway/running figure pictogram (left half)
+  ctx.fillStyle = '#ffffff'
+  // Doorway frame
+  ctx.fillRect(34, 34, 48, 92)
+  ctx.fillStyle = '#047857'
+  ctx.fillRect(42, 42, 32, 76)
+
+  // White running figure exiting doorway
+  ctx.fillStyle = '#ffffff'
+  // Head
+  ctx.beginPath()
+  ctx.arc(62, 56, 7.5, 0, Math.PI * 2)
+  ctx.fill()
+  // Torso & limbs
+  ctx.strokeStyle = '#ffffff'
+  ctx.lineWidth = 7
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.beginPath()
+  ctx.moveTo(60, 65)
+  ctx.lineTo(54, 86)
+  ctx.lineTo(43, 106)
+  ctx.moveTo(54, 86)
+  ctx.lineTo(67, 102)
+  ctx.lineTo(75, 112)
+  ctx.moveTo(58, 70)
+  ctx.lineTo(44, 78)
+  ctx.moveTo(58, 70)
+  ctx.lineTo(74, 76)
+  ctx.stroke()
+
+  // Bold "EXIT" label on the right half
+  ctx.fillStyle = '#ffffff'
+  ctx.font = '800 54px system-ui, -apple-system, BlinkMacSystemFont, sans-serif'
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText('EXIT', 164, 84)
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+  return tex
+}
+
 export function buildStationLoupes(
   THREE: ThreeModule,
   webglScene: InstanceType<ThreeModule['Scene']>,
@@ -163,6 +227,25 @@ export function buildStationLoupes(
   ]
   const drawerSocketGeo = new THREE.LatheGeometry(drawerSocketProfile, 36)
 
+  // Illuminated 3D Exit Sign geometry & materials (shown when a station is focused)
+  const exitSignTex = createExitSignTexture(THREE)
+  const exitFaceMat = new THREE.MeshStandardMaterial({
+    map: exitSignTex,
+    emissive: '#34d399',
+    emissiveMap: exitSignTex,
+    emissiveIntensity: 0.45,
+    roughness: 0.28,
+    metalness: 0.05,
+  })
+  const exitHousingMat = new THREE.MeshStandardMaterial({
+    color: '#1e293b',
+    roughness: 0.32,
+    metalness: 0.68,
+  })
+  const exitBoardGeo = new THREE.BoxGeometry(68, 44, 10)
+  const exitStemGeo = new THREE.CylinderGeometry(4.2, 5.2, 24, 18)
+  const exitBaseGeo = new THREE.CylinderGeometry(13, 14.5, 4.5, 22)
+
   disposables.push(
     standMat,
     loupeFrameMat,
@@ -181,6 +264,12 @@ export function buildStationLoupes(
     loupeGripTrimGeo,
     loupePommelGeo,
     drawerSocketGeo,
+    exitSignTex,
+    exitFaceMat,
+    exitHousingMat,
+    exitBoardGeo,
+    exitStemGeo,
+    exitBaseGeo,
   )
 
   const loupeInstances: LoupeInstance[] = []
@@ -271,6 +360,39 @@ export function buildStationLoupes(
 
     uprightGroup.add(handleGroup)
 
+    // Illuminated 3D Exit Sign sub-group (replaces the loupe while this station is active)
+    const exitGroup = new THREE.Group()
+    exitGroup.visible = false
+
+    const exitBase = new THREE.Mesh(exitBaseGeo, loupeChromeMat)
+    exitBase.position.y = 2.25
+    exitBase.castShadow = true
+    exitBase.receiveShadow = true
+    exitBase.userData = userData
+    exitGroup.add(exitBase)
+
+    const exitStem = new THREE.Mesh(exitStemGeo, loupeChromeMat)
+    exitStem.position.y = 14
+    exitStem.castShadow = true
+    exitStem.userData = userData
+    exitGroup.add(exitStem)
+
+    const exitBoard = new THREE.Mesh(exitBoardGeo, [
+      exitHousingMat,
+      exitHousingMat,
+      exitHousingMat,
+      exitHousingMat,
+      exitFaceMat,
+      exitFaceMat,
+    ])
+    exitBoard.position.y = 46
+    exitBoard.castShadow = true
+    exitBoard.receiveShadow = true
+    exitBoard.userData = userData
+    exitGroup.add(exitBoard)
+
+    loupeGroup.add(exitGroup)
+
     plateTargets.push(
       bezel,
       innerTrim,
@@ -279,9 +401,16 @@ export function buildStationLoupes(
       collarBand,
       grip,
       pommel,
+      exitBase,
+      exitStem,
+      exitBoard,
     )
 
-    return loupeGroup
+    return {
+      loupeGroup,
+      loupeVisual: uprightGroup,
+      exitVisual: exitGroup,
+    }
   }
 
   // 1. Three tabletop station nameplates + 3D loupes matching Linke Seite, Mitte, Rechte Gruppe
@@ -322,7 +451,7 @@ export function buildStationLoupes(
     const baseScale = (nameplateD / 145) * 1.95
     const baseY = TABLE_TOP_Y + 24
     const baseZ = TABLET_Z + 440
-    const loupeGroup = buildLoupeGroup(userData)
+    const { loupeGroup, loupeVisual, exitVisual } = buildLoupeGroup(userData)
     loupeGroup.position.set(station.x + nameplateW * 0.372, baseY, baseZ)
     loupeGroup.scale.setScalar(baseScale)
 
@@ -332,6 +461,8 @@ export function buildStationLoupes(
     loupeInstances.push({
       viewId: station.viewId,
       loupeGroup,
+      loupeVisual,
+      exitVisual,
       plateMesh: plate,
       baseScale,
       baseY,
@@ -364,7 +495,11 @@ export function buildStationLoupes(
   const drawerLoupeBaseScale = 2.0
   const drawerBaseY = TABLE_TOP_Y + 14
   const drawerBaseZ = drawerLoupeZ
-  const drawerLoupeGroup = buildLoupeGroup(drawerUserData)
+  const {
+    loupeGroup: drawerLoupeGroup,
+    loupeVisual: drawerLoupeVisual,
+    exitVisual: drawerExitVisual,
+  } = buildLoupeGroup(drawerUserData)
   drawerLoupeGroup.position.set(drawerLoupeX, drawerBaseY, drawerBaseZ)
   drawerLoupeGroup.scale.setScalar(drawerLoupeBaseScale)
 
@@ -374,6 +509,8 @@ export function buildStationLoupes(
   loupeInstances.push({
     viewId: 'drawer',
     loupeGroup: drawerLoupeGroup,
+    loupeVisual: drawerLoupeVisual,
+    exitVisual: drawerExitVisual,
     plateMesh: drawerSocket,
     baseScale: drawerLoupeBaseScale,
     baseY: drawerBaseY,

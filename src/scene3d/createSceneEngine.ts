@@ -2623,9 +2623,10 @@ export function mountSceneEngine({
       const hoverSmooth = 1 - Math.exp(-16 * dt)
       for (const l of loupeInstances) {
         const isAlreadyFocused = state.activeView === l.viewId
-        const targetHover =
-          !scannerActive && !isAlreadyFocused
-            ? Math.max(
+        l.loupeVisual.visible = !isAlreadyFocused
+        l.exitVisual.visible = isAlreadyFocused
+        const targetHover = !scannerActive
+          ? Math.max(
               getCursorProximity(
                 l.loupeGroup,
                 150,
@@ -2636,16 +2637,16 @@ export function mountSceneEngine({
               ),
               l.plateMesh
                 ? getCursorProximity(
-                  l.plateMesh,
-                  130,
-                  state,
-                  stageEl,
-                  camera,
-                  tmpProjVec,
-                ) * 0.75
+                    l.plateMesh,
+                    130,
+                    state,
+                    stageEl,
+                    camera,
+                    tmpProjVec,
+                  ) * 0.75
                 : 0,
             )
-            : 0
+          : 0
 
         l.hover += (targetHover - l.hover) * hoverSmooth
         l.loupeGroup.scale.setScalar(l.baseScale * (1 + 0.58 * l.hover))

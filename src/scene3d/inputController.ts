@@ -1213,7 +1213,11 @@ export function attachInputController({
         }
         const plateId = hitPlateAtClient(e.clientX, e.clientY)
         if (plateId) {
-          navigateToFocusView(plateId)
+          if (state.activeView === plateId) {
+            returnToPreviousPose()
+          } else {
+            navigateToFocusView(plateId)
+          }
           return
         }
         if (hitDrawerAtClient(e.clientX, e.clientY)) {
@@ -1376,7 +1380,11 @@ export function attachInputController({
                 } else {
                   const plateId = hitPlateAtClient(touch.clientX, touch.clientY)
                   if (plateId) {
-                    navigateToFocusView(plateId)
+                    if (state.activeView === plateId) {
+                      returnToPreviousPose()
+                    } else {
+                      navigateToFocusView(plateId)
+                    }
                   } else if (hitDrawerAtClient(touch.clientX, touch.clientY)) {
                     toggleCashDrawer()
                   } else if (isFocusedWithBlur()) {

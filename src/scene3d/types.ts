@@ -217,6 +217,8 @@ export interface TabletInstance {
 export interface LoupeInstance {
   viewId: NavPresetId
   loupeGroup: InstanceType<ThreeModule['Group']>
+  loupeVisual: InstanceType<ThreeModule['Group']>
+  exitVisual: InstanceType<ThreeModule['Group']>
   plateMesh: InstanceType<ThreeModule['Mesh']> | null
   baseScale: number
   baseY: number
