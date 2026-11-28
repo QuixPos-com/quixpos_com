@@ -167,6 +167,7 @@ export interface TabletSpec {
   physicalScale: number
   bezelPad: number
   bottomClearance: number
+  tiltAngle?: number
   initialPower?: boolean
   canControlScreens?: boolean
   crop?: {

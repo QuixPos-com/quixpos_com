@@ -55,7 +55,7 @@ export const DRAWER_OPEN_OFFSET = 820
 
 // Epson TM-m30III thermal receipt printer
 export const PRINTER_SIZE = 340
-export const PRINTER_X = 2118
+export const PRINTER_X = 2490
 export const PRINTER_Z = TABLE_Z + 900
 
 // Zebra ZD420 shipping label printer
@@ -118,7 +118,7 @@ export function getZebraReelById(id: string): ZebraMediaInfo {
 }
 
 // Inateck BCST-70 barcode scanner
-export const SCANNER_X = 2580
+export const SCANNER_X = 3120
 export const SCANNER_Z = TABLE_Z + 920
 
 export const TABLETS: TabletSpec[] = [
@@ -168,12 +168,13 @@ export const TABLETS: TabletSpec[] = [
     subtitle: 'SumUp Solo Emulator',
     url: '',
     kind: 'solo-emulator',
-    x: 1684,
+    x: 1860,
     cssW: 400,
     cssH: 400,
     physicalScale: 0.85,
-    bezelPad: 24,
-    bottomClearance: 380,
+    bezelPad: 44,
+    bottomClearance: 64,
+    tiltAngle: -0.52,
     initialPower: false,
   },
 ]

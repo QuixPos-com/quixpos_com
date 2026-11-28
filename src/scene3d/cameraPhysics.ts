@@ -155,18 +155,18 @@ export function getViewCameraPose(
   }
 
   if (view === 'right') {
-    // Frames Kundendisplay + SumUp Virtual Solo + Epson TM-m30III + Inateck BCST-70 scanner, slightly pulled back and angled left
+    // Frames Kundendisplay + SumUp Solo + Epson TM-m30III + Inateck BCST-70 scanner, slightly pulled back and angled left
     return frameBoxPose(
       THREE,
       cameraFov,
       stageWidth,
       stageHeight,
-      1825,
-      3445,
+      2090,
+      3420,
       TABLE_Z + 950,
-      1860,
+      2360,
       980,
-      1920,
+      2050,
       0.56,
       0.66,
       0.2,
@@ -219,8 +219,9 @@ export function getTabletFullscreenPose(
   const dist = Math.max(dVert, dHoriz, 240)
 
   // Position camera strictly along the tilted screen's outward surface normal
-  const normalY = -Math.sin(TILT_ANGLE)
-  const normalZ = Math.cos(TILT_ANGLE)
+  const tilt = tablet.spec.tiltAngle ?? TILT_ANGLE
+  const normalY = -Math.sin(tilt)
+  const normalZ = Math.cos(tilt)
   const screenWorldPos = new THREE.Vector3()
   tablet.cutoutMesh.getWorldPosition(screenWorldPos)
 
@@ -229,7 +230,7 @@ export function getTabletFullscreenPose(
     y: screenWorldPos.y + normalY * dist,
     z: screenWorldPos.z + normalZ * dist,
     yaw: 0,
-    pitch: TILT_ANGLE,
+    pitch: tilt,
   }
 }
 

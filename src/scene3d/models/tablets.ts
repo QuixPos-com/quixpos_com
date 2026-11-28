@@ -12,6 +12,7 @@ import {
   createLoginFirstOsdTexture,
   createPowerButtonTexture,
 } from '../textures'
+import { buildSumUpSoloHardware } from './sumupSoloHardware'
 import type {
   CSS3DObjectConstructor,
   Disposable,
@@ -135,19 +136,11 @@ export function buildTablets(
     const tabletW = screenW + spec.bezelPad * 2
     const tabletH = screenH + spec.bezelPad * 2
 
-    const centerYOffset = (tabletH / 2) * Math.cos(TILT_ANGLE) + spec.bottomClearance
+    const tiltAngle = spec.tiltAngle ?? TILT_ANGLE
+    const centerYOffset =
+      (tabletH / 2) * Math.cos(tiltAngle) + spec.bottomClearance
     const centerY = TABLE_TOP_Y + centerYOffset
     const standBaseY = TABLE_TOP_Y
-
-    const backShellGeo = new THREE.BoxGeometry(tabletW, tabletH, TABLET_DEPTH - 8)
-    const bezelTopGeo = new THREE.BoxGeometry(tabletW, spec.bezelPad, 10)
-    const bezelSideGeo = new THREE.BoxGeometry(spec.bezelPad, screenH, 10)
-    // Extend cutout 6 units under the opaque front bezel bars so NoBlending's un-antialiased edge is hidden behind MSAA bezel geometry
-    const cutoutGeo = new THREE.PlaneGeometry(screenW + 12, screenH + 12)
-    const footW = Math.min(580, Math.max(280, Math.round(tabletW * 0.65)))
-    const baseFootGeo = new THREE.BoxGeometry(footW, 32, 340)
-    const neckH = Math.max(240, Math.round(centerY - standBaseY))
-    const neckGeo = new THREE.BoxGeometry(110, neckH, 64)
 
     const poweredOn = spec.initialPower !== false
     const controllablePower = !spec.canControlScreens
@@ -174,200 +167,287 @@ export function buildTablets(
       polygonOffsetUnits: -1,
     })
 
-    disposables.push(
-      backShellGeo,
-      bezelTopGeo,
-      bezelSideGeo,
-      cutoutGeo,
-      baseFootGeo,
-      neckGeo,
-      powerFaceMat,
-      fullscreenFaceMat,
-    )
+    disposables.push(powerFaceMat, fullscreenFaceMat)
 
-    // Stand on tabletop
-    const foot = new THREE.Mesh(baseFootGeo, standMat)
-    foot.position.set(spec.x, standBaseY + 16, TABLET_Z - 140)
-    foot.castShadow = true
-    foot.receiveShadow = true
-    webglScene.add(foot)
+    let cutoutMesh: InstanceType<ThreeModule['Mesh']>
+    let loginOsdMesh: InstanceType<ThreeModule['Mesh']>
+    let loginOsdMat: InstanceType<ThreeModule['MeshBasicMaterial']>
+    let camDot: InstanceType<ThreeModule['Mesh']>
+    let powerBtnGroup: InstanceType<ThreeModule['Group']>
+    let powerUserData: TabletInstance['powerUserData']
+    let powerBaseZ: number
+    let fullscreenBtnGroup: InstanceType<ThreeModule['Group']>
+    let fullscreenBaseZ: number
 
-    const neck = new THREE.Mesh(neckGeo, standMat)
-    neck.position.set(spec.x, standBaseY + neckH / 2 + 16, TABLET_Z - 140)
-    neck.castShadow = true
-    neck.receiveShadow = true
-    webglScene.add(neck)
+    if (spec.kind === 'solo-emulator') {
+      const soloHw = buildSumUpSoloHardware({
+        THREE,
+        spec,
+        screenW,
+        screenH,
+        tabletW,
+        tabletH,
+        centerY,
+        tiltAngle,
+        poweredOn,
+        controllablePower,
+        touchCapable,
+        webglScene,
+        disposables,
+        shared: {
+          bezelMat,
+          powerRimMat,
+          cutoutOnMat,
+          screenOffMat,
+          camDotOnMat,
+          camDotOffMat,
+          powerFaceMat,
+          fullscreenFaceMat,
+          loginFirstOsdTex,
+          camDotGeo,
+          powerBossGeo,
+          powerBodyGeo,
+          powerFaceGeo,
+        },
+        powerTargets,
+        fullscreenTargets,
+        cutoutTargets,
+        tabletSurfaceMeshes,
+      })
+      cutoutMesh = soloHw.cutoutMesh
+      loginOsdMesh = soloHw.loginOsdMesh
+      loginOsdMat = soloHw.loginOsdMat
+      camDot = soloHw.camDot
+      powerBtnGroup = soloHw.powerBtnGroup
+      powerUserData = soloHw.powerUserData
+      powerBaseZ = soloHw.powerBaseZ
+      fullscreenBtnGroup = soloHw.fullscreenBtnGroup
+      fullscreenBaseZ = soloHw.fullscreenBaseZ
+    } else {
+      const backShellGeo = new THREE.BoxGeometry(
+        tabletW,
+        tabletH,
+        TABLET_DEPTH - 8,
+      )
+      const bezelTopGeo = new THREE.BoxGeometry(tabletW, spec.bezelPad, 10)
+      const bezelSideGeo = new THREE.BoxGeometry(spec.bezelPad, screenH, 10)
+      // Extend cutout 6 units under the opaque front bezel bars so NoBlending's un-antialiased edge is hidden behind MSAA bezel geometry
+      const cutoutGeo = new THREE.PlaneGeometry(screenW + 12, screenH + 12)
+      const footW = Math.min(580, Math.max(280, Math.round(tabletW * 0.65)))
+      const baseFootGeo = new THREE.BoxGeometry(footW, 32, 340)
+      const neckH = Math.max(240, Math.round(centerY - standBaseY))
+      const neckGeo = new THREE.BoxGeometry(110, neckH, 64)
 
-    const vesaArm = new THREE.Mesh(vesaArmGeo, standMat)
-    vesaArm.position.set(spec.x, centerY, TABLET_Z - 96)
-    vesaArm.castShadow = true
-    webglScene.add(vesaArm)
+      disposables.push(
+        backShellGeo,
+        bezelTopGeo,
+        bezelSideGeo,
+        cutoutGeo,
+        baseFootGeo,
+        neckGeo,
+      )
 
-    // Tablet body group
-    const tabletGroup = new THREE.Group()
-    tabletGroup.position.set(spec.x, centerY, TABLET_Z)
-    tabletGroup.rotation.x = TILT_ANGLE
+      // Stand on tabletop
+      const foot = new THREE.Mesh(baseFootGeo, standMat)
+      foot.position.set(spec.x, standBaseY + 16, TABLET_Z - 140)
+      foot.castShadow = true
+      foot.receiveShadow = true
+      webglScene.add(foot)
 
-    // Back aluminum shell
-    const backShell = new THREE.Mesh(backShellGeo, shellMat)
-    backShell.position.set(0, 0, -12)
-    backShell.castShadow = true
-    backShell.receiveShadow = true
-    tabletGroup.add(backShell)
+      const neck = new THREE.Mesh(neckGeo, standMat)
+      neck.position.set(spec.x, standBaseY + neckH / 2 + 16, TABLET_Z - 140)
+      neck.castShadow = true
+      neck.receiveShadow = true
+      webglScene.add(neck)
 
-    // Rear VESA plate flush against the back shell
-    const vesaPlate = new THREE.Mesh(vesaPlateGeo, standMat)
-    vesaPlate.position.set(0, 0, -28)
-    vesaPlate.castShadow = true
-    tabletGroup.add(vesaPlate)
+      const vesaArm = new THREE.Mesh(vesaArmGeo, standMat)
+      vesaArm.position.set(spec.x, centerY, TABLET_Z - 96)
+      vesaArm.castShadow = true
+      webglScene.add(vesaArm)
 
-    // Four bezel bars surrounding the screen cutout
-    const topBezel = new THREE.Mesh(bezelTopGeo, bezelMat)
-    topBezel.position.set(0, (screenH + spec.bezelPad) / 2, 3)
-    topBezel.castShadow = true
-    tabletGroup.add(topBezel)
+      // Tablet body group
+      const tabletGroup = new THREE.Group()
+      tabletGroup.position.set(spec.x, centerY, TABLET_Z)
+      tabletGroup.rotation.x = tiltAngle
 
-    const bottomBezel = new THREE.Mesh(bezelTopGeo, bezelMat)
-    bottomBezel.position.set(0, -(screenH + spec.bezelPad) / 2, 3)
-    bottomBezel.castShadow = true
-    tabletGroup.add(bottomBezel)
+      // Back aluminum shell
+      const backShell = new THREE.Mesh(backShellGeo, shellMat)
+      backShell.position.set(0, 0, -12)
+      backShell.castShadow = true
+      backShell.receiveShadow = true
+      tabletGroup.add(backShell)
 
-    const leftBezel = new THREE.Mesh(bezelSideGeo, bezelMat)
-    leftBezel.position.set(-(screenW + spec.bezelPad) / 2, 0, 3)
-    leftBezel.castShadow = true
-    tabletGroup.add(leftBezel)
+      // Rear VESA plate flush against the back shell
+      const vesaPlate = new THREE.Mesh(vesaPlateGeo, standMat)
+      vesaPlate.position.set(0, 0, -28)
+      vesaPlate.castShadow = true
+      tabletGroup.add(vesaPlate)
 
-    const rightBezel = new THREE.Mesh(bezelSideGeo, bezelMat)
-    rightBezel.position.set((screenW + spec.bezelPad) / 2, 0, 3)
-    rightBezel.castShadow = true
-    tabletGroup.add(rightBezel)
+      // Four bezel bars surrounding the screen cutout
+      const topBezel = new THREE.Mesh(bezelTopGeo, bezelMat)
+      topBezel.position.set(0, (screenH + spec.bezelPad) / 2, 3)
+      topBezel.castShadow = true
+      tabletGroup.add(topBezel)
 
-    // Front webcam indicator dot
-    const camDot = new THREE.Mesh(
-      camDotGeo,
-      poweredOn ? camDotOnMat : camDotOffMat,
-    )
-    camDot.position.set(0, (screenH + spec.bezelPad) / 2, 9)
-    tabletGroup.add(camDot)
+      const bottomBezel = new THREE.Mesh(bezelTopGeo, bezelMat)
+      bottomBezel.position.set(0, -(screenH + spec.bezelPad) / 2, 3)
+      bottomBezel.castShadow = true
+      tabletGroup.add(bottomBezel)
 
-    // Bottom-right bezel Power / Reload button (strictly outside screen cutout bounds)
-    const powerBtnX = tabletW / 2 - 38
-    const powerBtnY = -screenH / 2 - Math.max(spec.bezelPad / 2, 26)
-    const powerBaseZ = 11
+      const leftBezel = new THREE.Mesh(bezelSideGeo, bezelMat)
+      leftBezel.position.set(-(screenW + spec.bezelPad) / 2, 0, 3)
+      leftBezel.castShadow = true
+      tabletGroup.add(leftBezel)
 
-    const powerUserData = {
-      tabletTitle: spec.title,
-      tabletId: spec.id,
-      kind: 'power' as const,
-      poweredOn,
-      controllablePower,
+      const rightBezel = new THREE.Mesh(bezelSideGeo, bezelMat)
+      rightBezel.position.set((screenW + spec.bezelPad) / 2, 0, 3)
+      rightBezel.castShadow = true
+      tabletGroup.add(rightBezel)
+
+      // Front webcam indicator dot
+      camDot = new THREE.Mesh(
+        camDotGeo,
+        poweredOn ? camDotOnMat : camDotOffMat,
+      )
+      camDot.position.set(0, (screenH + spec.bezelPad) / 2, 9)
+      tabletGroup.add(camDot)
+
+      // Bottom-right bezel Power / Reload button (strictly outside screen cutout bounds)
+      const powerBtnX = tabletW / 2 - 38
+      const powerBtnY = -screenH / 2 - Math.max(spec.bezelPad / 2, 26)
+      powerBaseZ = 11
+
+      powerUserData = {
+        tabletTitle: spec.title,
+        tabletId: spec.id,
+        kind: 'power' as const,
+        poweredOn,
+        controllablePower,
+      }
+
+      const powerBoss = new THREE.Mesh(powerBossGeo, bezelMat)
+      powerBoss.rotation.x = Math.PI / 2
+      powerBoss.position.set(powerBtnX, powerBtnY, 2)
+      powerBoss.castShadow = true
+      powerBoss.userData = powerUserData
+      tabletGroup.add(powerBoss)
+      powerTargets.push(powerBoss)
+
+      powerBtnGroup = new THREE.Group()
+      powerBtnGroup.position.set(powerBtnX, powerBtnY, powerBaseZ)
+      tabletGroup.add(powerBtnGroup)
+
+      const powerBody = new THREE.Mesh(powerBodyGeo, powerRimMat)
+      powerBody.rotation.x = Math.PI / 2
+      powerBody.castShadow = true
+      powerBody.userData = powerUserData
+      powerBtnGroup.add(powerBody)
+
+      const powerFace = new THREE.Mesh(powerFaceGeo, powerFaceMat)
+      powerFace.position.set(0, 0, 5.2)
+      powerFace.userData = powerUserData
+      powerBtnGroup.add(powerFace)
+
+      markFocusSharp(powerBoss)
+      markFocusSharp(powerBtnGroup)
+      powerTargets.push(powerBody, powerFace)
+
+      // Bottom-right bezel Fullscreen focus button (mounted immediately left of the power button)
+      const fullscreenBtnX = powerBtnX - 66
+      const fullscreenBtnY = powerBtnY
+      fullscreenBaseZ = powerBaseZ
+
+      const fullscreenUserData = {
+        tabletTitle: spec.title,
+        tabletId: spec.id,
+        kind: 'fullscreen' as const,
+      }
+
+      const fullscreenBoss = new THREE.Mesh(powerBossGeo, bezelMat)
+      fullscreenBoss.rotation.x = Math.PI / 2
+      fullscreenBoss.position.set(fullscreenBtnX, fullscreenBtnY, 2)
+      fullscreenBoss.castShadow = true
+      fullscreenBoss.userData = fullscreenUserData
+      tabletGroup.add(fullscreenBoss)
+      fullscreenTargets.push(fullscreenBoss)
+
+      fullscreenBtnGroup = new THREE.Group()
+      fullscreenBtnGroup.position.set(
+        fullscreenBtnX,
+        fullscreenBtnY,
+        fullscreenBaseZ,
+      )
+      tabletGroup.add(fullscreenBtnGroup)
+
+      const fullscreenBody = new THREE.Mesh(powerBodyGeo, powerRimMat)
+      fullscreenBody.rotation.x = Math.PI / 2
+      fullscreenBody.castShadow = true
+      fullscreenBody.userData = fullscreenUserData
+      fullscreenBtnGroup.add(fullscreenBody)
+
+      const fullscreenFace = new THREE.Mesh(powerFaceGeo, fullscreenFaceMat)
+      fullscreenFace.position.set(0, 0, 5.2)
+      fullscreenFace.userData = fullscreenUserData
+      fullscreenBtnGroup.add(fullscreenFace)
+
+      markFocusSharp(fullscreenBoss)
+      markFocusSharp(fullscreenBtnGroup)
+      fullscreenTargets.push(fullscreenBody, fullscreenFace)
+
+      // Transparent NoBlending cutout plane (when ON) or dark screen surface (when OFF)
+      cutoutMesh = new THREE.Mesh(
+        cutoutGeo,
+        poweredOn ? cutoutOnMat : screenOffMat,
+      )
+      cutoutMesh.position.set(0, 0, 2)
+      if (!touchCapable && poweredOn) {
+        cutoutMesh.layers.enable(FOCUS_SHARP_LAYER)
+      }
+      cutoutMesh.userData = {
+        tabletTitle: spec.title,
+        tabletId: spec.id,
+        kind: 'screen',
+        poweredOn,
+        controllablePower,
+      }
+      tabletGroup.add(cutoutMesh)
+
+      // On-screen "<- Login first" OSD prompt when pressing power on a disabled screen
+      const osdW = Math.min(460, Math.round(screenW * 0.84))
+      const osdH = Math.round(osdW * (144 / 512))
+      const loginOsdGeo = new THREE.PlaneGeometry(osdW, osdH)
+      loginOsdMat = new THREE.MeshBasicMaterial({
+        map: loginFirstOsdTex,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
+      })
+      disposables.push(loginOsdGeo, loginOsdMat)
+
+      loginOsdMesh = new THREE.Mesh(loginOsdGeo, loginOsdMat)
+      loginOsdMesh.position.set(0, 0, 5)
+      loginOsdMesh.visible = false
+      tabletGroup.add(loginOsdMesh)
+
+      webglScene.add(tabletGroup)
+      tabletGroup.updateMatrixWorld(true)
+
+      tabletSurfaceMeshes.push(
+        foot,
+        neck,
+        vesaArm,
+        backShell,
+        vesaPlate,
+        topBezel,
+        bottomBezel,
+        leftBezel,
+        rightBezel,
+      )
+      cutoutTargets.push(cutoutMesh)
     }
-
-    const powerBoss = new THREE.Mesh(powerBossGeo, bezelMat)
-    powerBoss.rotation.x = Math.PI / 2
-    powerBoss.position.set(powerBtnX, powerBtnY, 2)
-    powerBoss.castShadow = true
-    powerBoss.userData = powerUserData
-    tabletGroup.add(powerBoss)
-    powerTargets.push(powerBoss)
-
-    const powerBtnGroup = new THREE.Group()
-    powerBtnGroup.position.set(powerBtnX, powerBtnY, powerBaseZ)
-    tabletGroup.add(powerBtnGroup)
-
-    const powerBody = new THREE.Mesh(powerBodyGeo, powerRimMat)
-    powerBody.rotation.x = Math.PI / 2
-    powerBody.castShadow = true
-    powerBody.userData = powerUserData
-    powerBtnGroup.add(powerBody)
-
-    const powerFace = new THREE.Mesh(powerFaceGeo, powerFaceMat)
-    powerFace.position.set(0, 0, 5.2)
-    powerFace.userData = powerUserData
-    powerBtnGroup.add(powerFace)
-
-    markFocusSharp(powerBoss)
-    markFocusSharp(powerBtnGroup)
-    powerTargets.push(powerBody, powerFace)
-
-    // Bottom-right bezel Fullscreen focus button (mounted immediately left of the power button)
-    const fullscreenBtnX = powerBtnX - 66
-    const fullscreenBtnY = powerBtnY
-    const fullscreenBaseZ = powerBaseZ
-
-    const fullscreenUserData = {
-      tabletTitle: spec.title,
-      tabletId: spec.id,
-      kind: 'fullscreen' as const,
-    }
-
-    const fullscreenBoss = new THREE.Mesh(powerBossGeo, bezelMat)
-    fullscreenBoss.rotation.x = Math.PI / 2
-    fullscreenBoss.position.set(fullscreenBtnX, fullscreenBtnY, 2)
-    fullscreenBoss.castShadow = true
-    fullscreenBoss.userData = fullscreenUserData
-    tabletGroup.add(fullscreenBoss)
-    fullscreenTargets.push(fullscreenBoss)
-
-    const fullscreenBtnGroup = new THREE.Group()
-    fullscreenBtnGroup.position.set(fullscreenBtnX, fullscreenBtnY, fullscreenBaseZ)
-    tabletGroup.add(fullscreenBtnGroup)
-
-    const fullscreenBody = new THREE.Mesh(powerBodyGeo, powerRimMat)
-    fullscreenBody.rotation.x = Math.PI / 2
-    fullscreenBody.castShadow = true
-    fullscreenBody.userData = fullscreenUserData
-    fullscreenBtnGroup.add(fullscreenBody)
-
-    const fullscreenFace = new THREE.Mesh(powerFaceGeo, fullscreenFaceMat)
-    fullscreenFace.position.set(0, 0, 5.2)
-    fullscreenFace.userData = fullscreenUserData
-    fullscreenBtnGroup.add(fullscreenFace)
-
-    markFocusSharp(fullscreenBoss)
-    markFocusSharp(fullscreenBtnGroup)
-    fullscreenTargets.push(fullscreenBody, fullscreenFace)
-
-    // Transparent NoBlending cutout plane (when ON) or dark screen surface (when OFF)
-    const cutoutMesh = new THREE.Mesh(
-      cutoutGeo,
-      poweredOn ? cutoutOnMat : screenOffMat,
-    )
-    cutoutMesh.position.set(0, 0, 2)
-    if (!touchCapable && poweredOn) {
-      cutoutMesh.layers.enable(FOCUS_SHARP_LAYER)
-    }
-    cutoutMesh.userData = {
-      tabletTitle: spec.title,
-      tabletId: spec.id,
-      kind: 'screen',
-      poweredOn,
-      controllablePower,
-    }
-    tabletGroup.add(cutoutMesh)
-
-    // On-screen "<- Login first" OSD prompt when pressing power on a disabled screen
-    const osdW = Math.min(460, Math.round(screenW * 0.84))
-    const osdH = Math.round(osdW * (144 / 512))
-    const loginOsdGeo = new THREE.PlaneGeometry(osdW, osdH)
-    const loginOsdMat = new THREE.MeshBasicMaterial({
-      map: loginFirstOsdTex,
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -2,
-    })
-    disposables.push(loginOsdGeo, loginOsdMat)
-
-    const loginOsdMesh = new THREE.Mesh(loginOsdGeo, loginOsdMat)
-    loginOsdMesh.position.set(0, 0, 5)
-    loginOsdMesh.visible = false
-    tabletGroup.add(loginOsdMesh)
-
-    webglScene.add(tabletGroup)
-    tabletGroup.updateMatrixWorld(true)
 
     // Real DOM iframe inside CSS3DObject
     // On mobile/touch GPUs (DPR 2.6-3.0), cap uncropped widescreen CSS resolution to 1280px
@@ -467,18 +547,6 @@ export function buildTablets(
       tabletH,
       centerY,
     })
-    tabletSurfaceMeshes.push(
-      foot,
-      neck,
-      vesaArm,
-      backShell,
-      vesaPlate,
-      topBezel,
-      bottomBezel,
-      leftBezel,
-      rightBezel,
-    )
-    cutoutTargets.push(cutoutMesh)
   }
 
   return {

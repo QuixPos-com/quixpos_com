@@ -35,7 +35,7 @@ const TABLETOP_STATIONS: TabletopStationSpec[] = [
     viewId: 'right',
     title: 'Kunde',
     subtitle: 'Kundendisplay · SumUp · Beleg',
-    x: 1825,
+    x: 2080,
     width: 700,
   },
 ]
