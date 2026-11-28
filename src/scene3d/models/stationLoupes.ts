@@ -195,15 +195,12 @@ export function buildStationLoupes(
   ) => {
     const loupeGroup = new THREE.Group()
 
-    // Inner angled sub-group: pivots at the pommel tip (0, 0, 0) and tilts 45° upright
-    // so the magnifying lens faces 45° forward/upward toward the viewer.
-    const pivotGroup = new THREE.Group()
-    pivotGroup.rotation.x = Math.PI / 4
-    loupeGroup.add(pivotGroup)
-
+    // Inner upright sub-group: stands the loupe vertically facing forward (+Z)
+    // with the handle angled down-right at 45° (classic 🔍 silhouette) and pommel resting at y = 0.
     const uprightGroup = new THREE.Group()
-    uprightGroup.position.z = -61.9
-    pivotGroup.add(uprightGroup)
+    uprightGroup.position.set(-16, 47.6, 0)
+    uprightGroup.rotation.x = Math.PI / 2
+    loupeGroup.add(uprightGroup)
 
     const bezel = new THREE.Mesh(loupeBezelGeo, loupeFrameMat)
     bezel.castShadow = true
@@ -229,9 +226,9 @@ export function buildStationLoupes(
     glint.userData = userData
     uprightGroup.add(glint)
 
-    // Handle sub-group oriented straight down (-Y in world space after uprightGroup's X rotation)
+    // Handle sub-group angled at 45° down-right in the vertical front plane
     const handleGroup = new THREE.Group()
-    handleGroup.rotation.y = -Math.PI / 2
+    handleGroup.rotation.y = -Math.PI / 4
 
     const ferrule = new THREE.Mesh(loupeFerruleGeo, loupeChromeMat)
     ferrule.rotation.z = -Math.PI / 2
