@@ -1214,7 +1214,7 @@ export function attachInputController({
         const plateId = hitPlateAtClient(e.clientX, e.clientY)
         if (plateId) {
           if (state.activeView === plateId) {
-            returnToPreviousPose()
+            navigateToFocusView('total')
           } else {
             navigateToFocusView(plateId)
           }
@@ -1381,7 +1381,7 @@ export function attachInputController({
                   const plateId = hitPlateAtClient(touch.clientX, touch.clientY)
                   if (plateId) {
                     if (state.activeView === plateId) {
-                      returnToPreviousPose()
+                      navigateToFocusView('total')
                     } else {
                       navigateToFocusView(plateId)
                     }
