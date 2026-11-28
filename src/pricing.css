@@ -205,6 +205,24 @@
   white-space: nowrap;
 }
 
+.pricing-card-btn:disabled {
+  border: none;
+  font-family: inherit;
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.pricing-card-btn:disabled:hover {
+  background: var(--ink);
+  transform: none;
+}
+
+.pricing-card-btn:disabled:hover .btn-arrow {
+  transform: none;
+}
+
 .pricing-card-btn-featured {
   background: var(--teal-bright);
   color: var(--ink);

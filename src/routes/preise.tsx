@@ -63,7 +63,7 @@ export function PreiseRoute() {
             </p>
             <div class="pricing-card-cta">
               <Link class="btn pricing-card-btn pricing-card-btn-featured" href="/account?plan=cloud">
-                Kaufen für 9,90 / Monat
+                Mieten für 9,90 / Monat
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </Link>
               <span class="pricing-cta-note">Jederzeit kündbar.</span>
@@ -87,10 +87,11 @@ export function PreiseRoute() {
               Installation auf AWS t3.small, Raspberry oder Windows Service.
             </p>
             <div class="pricing-card-cta">
-              <Link class="btn btn-primary pricing-card-btn" href="/account?plan=onprem">
+              <button type="button" class="btn btn-primary pricing-card-btn" disabled>
                 Kaufen für 99,-
                 <span class="btn-arrow" aria-hidden="true">→</span>
-              </Link>
+              </button>
+              <span class="pricing-cta-note">Verfügbar 1. Juni 2027</span>
             </div>
           </article>
         </section>
@@ -175,6 +176,34 @@ export function PreiseRoute() {
                   </td>
                   <td>
                     <span class="matrix-value">Jederzeit, jede Richtung</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="matrix-row-label">Daten</span>
+                  </th>
+                  <td>
+                    <span class="matrix-value">EU Datenzentrum</span>
+                  </td>
+                  <td class="col-featured">
+                    <span class="matrix-value">EU Datenzentrum</span>
+                  </td>
+                  <td>
+                    <span class="matrix-value">Zuhause oder am anderen Ende der Welt</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="matrix-row-label">Backup</span>
+                  </th>
+                  <td>
+                    <span class="matrix-value">Täglich</span>
+                  </td>
+                  <td class="col-featured">
+                    <span class="matrix-value">Täglich</span>
+                  </td>
+                  <td>
+                    <span class="matrix-value">Nicht automatisch</span>
                   </td>
                 </tr>
               </tbody>
