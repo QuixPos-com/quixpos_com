@@ -133,9 +133,9 @@ function computeSlotLayoutCapacity(
   boxH: number,
   boxD: number,
 ) {
-  const gapX = 80
-  const gapZ = 80
-  const gapY = 20
+  const gapX = 220
+  const gapZ = 220
+  const gapY = 24
   const cols = Math.max(1, Math.floor((slot.usableWidth + gapX) / (boxW + gapX)))
   const rows = Math.max(1, Math.floor((slot.usableDepth + gapZ) / (boxD + gapZ)))
   const stacks = Math.max(

@@ -33,8 +33,8 @@ export function buildLightingAndFloor(
   dirLight.shadow.mapSize.width = 2048
   dirLight.shadow.mapSize.height = 2048
   dirLight.shadow.camera.near = 2000
-  dirLight.shadow.camera.far = 55000
-  const shadowExtent = 14800
+  dirLight.shadow.camera.far = 68000
+  const shadowExtent = 21000
   dirLight.shadow.camera.left = -shadowExtent
   dirLight.shadow.camera.right = shadowExtent
   dirLight.shadow.camera.top = shadowExtent
@@ -49,7 +49,7 @@ export function buildLightingAndFloor(
   const tableRoomLight = new THREE.SpotLight(
     '#fff4e2',
     1.25,
-    28000,
+    38000,
     Math.PI * 0.44,
     0.85,
     0,
@@ -60,14 +60,14 @@ export function buildLightingAndFloor(
   tableRoomLight.shadow.mapSize.width = 1024
   tableRoomLight.shadow.mapSize.height = 1024
   tableRoomLight.shadow.camera.near = 1500
-  tableRoomLight.shadow.camera.far = 22000
+  tableRoomLight.shadow.camera.far = 26000
   tableRoomLight.shadow.bias = -0.0005
   markFocusSharp(tableRoomLight)
   markFocusSharp(tableRoomLight.target)
   webglScene.add(tableRoomLight)
   webglScene.add(tableRoomLight.target)
 
-  const roomFillLight = new THREE.PointLight('#f8efe2', 0.42, 28000, 0)
+  const roomFillLight = new THREE.PointLight('#f8efe2', 0.42, 38000, 0)
   roomFillLight.position.set(0, ROOM_HEIGHT - 1400, TABLE_Z + 2200)
   roomFillLight.castShadow = false
   markFocusSharp(roomFillLight)

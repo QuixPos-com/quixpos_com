@@ -20,16 +20,16 @@ export const PLAYER_RADIUS = 650
 export const ARENA_HALF = 72000 // 18m
 
 // Shop room walls & shelving
-export const ROOM_HALF_W = 11200 // 5.60m wide
-export const ROOM_BACK_Z = -6400 // 3.60m behind table center
-export const ROOM_FRONT_Z = 20800 // 3.20m in front of table center
-export const ROOM_HEIGHT = 11200 // 2.80m wall height
+export const ROOM_HALF_W = 15600 // 7.80m wide
+export const ROOM_BACK_Z = -10400 // 4.60m behind table center
+export const ROOM_FRONT_Z = 25600 // 4.40m in front of table center
+export const ROOM_HEIGHT = 12800 // 3.20m wall height
 export const WALL_THICKNESS = 400
-export const SHELF_DEPTH = 1360 // 0.34m deep
+export const SHELF_DEPTH = 1640 // 0.41m deep
 export const SHELF_BAY_W = 3600 // 0.90m wide per bay
-export const SHELF_HEIGHT = 8600 // 2.15m upright height
+export const SHELF_HEIGHT = 9800 // 2.45m upright height
 export const SHELF_BOARD_THICKNESS = 90
-export const SHELF_LEVEL_YS = [1100, 3300, 5500, 7700] as const
+export const SHELF_LEVEL_YS = [1100, 3600, 6100, 8600] as const
 export const BACK_SHELF_BAYS = 4
 export const SIDE_SHELF_BAYS = 2
 
