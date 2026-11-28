@@ -675,6 +675,50 @@ export function mountSceneEngine({
       }
     }
 
+    const playDrawerKickSound = () => {
+      if (isAudioMuted?.() || typeof window === 'undefined') return
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext
+      if (!AudioCtx) return
+      try {
+        const ctx = new AudioCtx()
+        const now = ctx.currentTime
+        // Mechanical solenoid click
+        const clickOsc = ctx.createOscillator()
+        const clickGain = ctx.createGain()
+        clickOsc.type = 'triangle'
+        clickOsc.frequency.setValueAtTime(190, now)
+        clickOsc.frequency.exponentialRampToValueAtTime(65, now + 0.05)
+        clickGain.gain.setValueAtTime(0.11, now)
+        clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06)
+        clickOsc.connect(clickGain)
+        clickGain.connect(ctx.destination)
+        clickOsc.start(now)
+        clickOsc.stop(now + 0.07)
+
+        // Subtle register bell ping
+        const bellOsc = ctx.createOscillator()
+        const bellGain = ctx.createGain()
+        bellOsc.type = 'sine'
+        bellOsc.frequency.setValueAtTime(2093, now + 0.02)
+        bellGain.gain.setValueAtTime(0.0001, now + 0.02)
+        bellGain.gain.exponentialRampToValueAtTime(0.055, now + 0.03)
+        bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28)
+        bellOsc.connect(bellGain)
+        bellGain.connect(ctx.destination)
+        bellOsc.start(now + 0.02)
+        bellOsc.stop(now + 0.3)
+
+        window.setTimeout(() => {
+          ctx.close().catch(() => {})
+        }, 450)
+      } catch {
+        // Ignore audio context restrictions
+      }
+    }
+
     const setCashDrawerOpen = (nextOpen: boolean, fromReplay = false) => {
       if (replayState && !fromReplay) return
       if (drawerOpen === nextOpen) return
@@ -688,6 +732,9 @@ export function mountSceneEngine({
       drawerBtnFaceMat.map = drawerOpen ? closeBtnTex : openBtnTex
       drawerBtnFaceMat.needsUpdate = true
       if (!fromReplay) {
+        if (nextOpen) {
+          playDrawerKickSound()
+        }
         pushRecordedEvent({ type: 'drawer:state', open: drawerOpen })
       }
       sceneCallbacks.onDrawerChange(drawerOpen)
@@ -1485,27 +1532,29 @@ export function mountSceneEngine({
         messageName,
         jobId,
       })
-      pushRecordedEvent({
-        type: 'print:escpos',
-        sheetId: outcome.sheetId,
-        base64: outcome.escposBase64 ?? '',
-        jobId,
-        sender,
-        kickDrawer: outcome.kickDrawer,
-      })
       if (outcome.kickDrawer) {
         setCashDrawerOpen(true)
       }
-      channel.send('printer:printed', {
-        printer: 'epson',
-        protocol: 'escpos',
-        jobId,
-        droppedPrevious: outcome.droppedPrevious,
-        requestedBy: sender,
-        dpi: outcome.dpi,
-        widthPx: outcome.widthPx,
-        heightPx: outcome.heightPx,
-      })
+      if (outcome.printedSheet !== false) {
+        pushRecordedEvent({
+          type: 'print:escpos',
+          sheetId: outcome.sheetId,
+          base64: outcome.escposBase64 ?? '',
+          jobId,
+          sender,
+          kickDrawer: outcome.kickDrawer,
+        })
+        channel.send('printer:printed', {
+          printer: 'epson',
+          protocol: 'escpos',
+          jobId,
+          droppedPrevious: outcome.droppedPrevious,
+          requestedBy: sender,
+          dpi: outcome.dpi,
+          widthPx: outcome.widthPx,
+          heightPx: outcome.heightPx,
+        })
+      }
     }
 
     channel.on('printer:zpl', (data, meta) => {

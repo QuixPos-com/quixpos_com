@@ -95,6 +95,7 @@ export interface PrintJobOutcome {
   sheetId: string
   droppedPrevious: boolean
   kickDrawer: boolean
+  printedSheet?: boolean
   dpi: number
   widthPx: number
   heightPx: number
@@ -878,11 +879,10 @@ export function createPrintManager(
   ) => {
     const bytes = normalizeEscPosBytes(input)
     const rendered = renderEscPosToCanvas(bytes)
-    const { droppedPrevious, sheetId } = spawnSheetFromCanvas(
-      'epson',
-      rendered.canvas,
-      explicitSheetId,
-    )
+    const isPureDrawerKick = rendered.kickDrawer && !rendered.hasPrintableContent
+    const { droppedPrevious, sheetId } = isPureDrawerKick
+      ? { droppedPrevious: false, sheetId: '' }
+      : spawnSheetFromCanvas('epson', rendered.canvas, explicitSheetId)
     const escposBase64 = escPosBytesToBase64(bytes)
 
     if (!explicitSheetId) {
@@ -939,9 +939,10 @@ export function createPrintManager(
       sheetId,
       droppedPrevious,
       kickDrawer: rendered.kickDrawer,
+      printedSheet: !isPureDrawerKick,
       dpi: ZEBRA_DPI,
-      widthPx: rendered.widthDots,
-      heightPx: rendered.heightDots,
+      widthPx: isPureDrawerKick ? 0 : rendered.widthDots,
+      heightPx: isPureDrawerKick ? 0 : rendered.heightDots,
       escposBase64,
     }
   }

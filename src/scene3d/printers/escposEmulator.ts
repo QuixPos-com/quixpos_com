@@ -5,6 +5,7 @@ export interface EscPosRenderResult {
   widthDots: number
   heightDots: number
   kickDrawer: boolean
+  hasPrintableContent: boolean
   commandsUsed: string[]
   unhandledCommands: string[]
 }
@@ -899,11 +900,20 @@ export function renderEscPosToCanvas(bytes: Uint8Array): EscPosRenderResult {
     }
   }
 
+  const hasPrintableContent = drawTasks.some(
+    (t) =>
+      t.kind === 'barcode' ||
+      t.kind === 'qr' ||
+      t.kind === 'raster' ||
+      (t.kind === 'line' && t.spans.some((s) => s.text.trim().length > 0)),
+  )
+
   return {
     canvas,
     widthDots: PAPER_WIDTH_DOTS,
     heightDots: totalHeight,
     kickDrawer,
+    hasPrintableContent,
     commandsUsed: Array.from(commandsUsedSet),
     unhandledCommands: Array.from(unhandledCommandsSet),
   }
