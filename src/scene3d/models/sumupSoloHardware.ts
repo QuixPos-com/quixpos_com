@@ -284,7 +284,9 @@ export function buildSumUpSoloHardware(opts: BuildSoloHardwareOptions) {
     curveSegments: 22,
   })
   const soloShell = new THREE.Mesh(shellGeo, soloWhiteMat)
-  soloShell.position.set(0, 0, -bodyDepth - 6)
+  // Extrude spans local z = -11..+51; placing at -bodyDepth - 12 (-52) puts the front face at z = -1,
+  // cleanly behind cutoutMesh (z = +2) so the CSS3D Solo screen shows through unobstructed.
+  soloShell.position.set(0, 0, -bodyDepth - 12)
   soloShell.castShadow = true
   soloShell.receiveShadow = true
   tabletGroup.add(soloShell)
@@ -302,7 +304,7 @@ export function buildSumUpSoloHardware(opts: BuildSoloHardwareOptions) {
     curveSegments: 16,
   })
   const rearPlate = new THREE.Mesh(rearPlateGeo, soloRearAccentMat)
-  rearPlate.position.set(0, 0, -bodyDepth - 19)
+  rearPlate.position.set(0, 0, -bodyDepth - 25)
   tabletGroup.add(rearPlate)
 
   // Glossy black edge-to-edge glass front bezel with punched screen opening
@@ -326,18 +328,18 @@ export function buildSumUpSoloHardware(opts: BuildSoloHardwareOptions) {
   // Top-edge EMV chip card insertion slot (signature SumUp Solo feature)
   const emvTrimGeo = new THREE.BoxGeometry(236, 12, 20)
   const emvTrim = new THREE.Mesh(emvTrimGeo, emvSlotTrimMat)
-  emvTrim.position.set(0, tabletH / 2 + 1, -18)
+  emvTrim.position.set(0, tabletH / 2 + 1, -26)
   tabletGroup.add(emvTrim)
 
   const emvSlitGeo = new THREE.BoxGeometry(220, 10, 9)
   const emvSlit = new THREE.Mesh(emvSlitGeo, emvSlotDarkMat)
-  emvSlit.position.set(0, tabletH / 2 + 4, -18)
+  emvSlit.position.set(0, tabletH / 2 + 4, -26)
   tabletGroup.add(emvSlit)
 
   // Right-edge tactile side power key
   const sideKeyGeo = new THREE.BoxGeometry(10, 56, 16)
   const sideKey = new THREE.Mesh(sideKeyGeo, soloRearAccentMat)
-  sideKey.position.set(tabletW / 2 + 3, 70, -24)
+  sideKey.position.set(tabletW / 2 + 3, 70, -30)
   sideKey.castShadow = true
   tabletGroup.add(sideKey)
 
