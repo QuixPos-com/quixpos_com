@@ -117,6 +117,10 @@ export function ShowroomChallengeWidget({
     }
   }, [])
 
+  if (allDone && !toast) {
+    return null
+  }
+
   return (
     <div
       class={`scene3d-challenge ${collapsed ? 'is-collapsed' : ''} ${
@@ -125,107 +129,108 @@ export function ShowroomChallengeWidget({
       role="region"
       aria-label="Showroom Mini-Challenge"
     >
-      {collapsed ? (
-        <button
-          type="button"
-          class="scene3d-pill scene3d-challenge-pill"
-          onClick={() => setCollapsed(false)}
-          aria-expanded="false"
-          title="Challenge-Fortschritt anzeigen"
-        >
-          <span class="scene3d-challenge-trophy" aria-hidden="true">
-            {allDone ? '★' : '◈'}
-          </span>
-          <span>Challenge</span>
-          <span class="scene3d-challenge-badge">
-            {doneCount}/{totalCount}
-          </span>
-        </button>
-      ) : (
-        <div class="scene3d-challenge-card">
-          <div class="scene3d-challenge-head">
-            <div class="scene3d-challenge-title-row">
-              <span class="scene3d-challenge-trophy" aria-hidden="true">
-                {allDone ? '★' : '◈'}
-              </span>
-              <span class="scene3d-challenge-title">Mini-Challenge</span>
-            </div>
-            <div class="scene3d-challenge-actions">
-              <span class="scene3d-challenge-badge">
-                {doneCount}/{totalCount}
-              </span>
-              {doneCount > 0 && (
+      {!allDone &&
+        (collapsed ? (
+          <button
+            type="button"
+            class="scene3d-pill scene3d-challenge-pill"
+            onClick={() => setCollapsed(false)}
+            aria-expanded="false"
+            title="Challenge-Fortschritt anzeigen"
+          >
+            <span class="scene3d-challenge-trophy" aria-hidden="true">
+              ◈
+            </span>
+            <span>Challenge</span>
+            <span class="scene3d-challenge-badge">
+              {doneCount}/{totalCount}
+            </span>
+          </button>
+        ) : (
+          <div class="scene3d-challenge-card">
+            <div class="scene3d-challenge-head">
+              <div class="scene3d-challenge-title-row">
+                <span class="scene3d-challenge-trophy" aria-hidden="true">
+                  ◈
+                </span>
+                <span class="scene3d-challenge-title">Mini-Challenge</span>
+              </div>
+              <div class="scene3d-challenge-actions">
+                <span class="scene3d-challenge-badge">
+                  {doneCount}/{totalCount}
+                </span>
+                {doneCount > 0 && (
+                  <button
+                    type="button"
+                    class="scene3d-challenge-icon-btn"
+                    onClick={onReset}
+                    title="Challenge zurücksetzen"
+                    aria-label="Challenge zurücksetzen"
+                  >
+                    ↺
+                  </button>
+                )}
                 <button
                   type="button"
                   class="scene3d-challenge-icon-btn"
-                  onClick={onReset}
-                  title="Challenge zurücksetzen"
-                  aria-label="Challenge zurücksetzen"
+                  onClick={() => setCollapsed(true)}
+                  title="Minimieren"
+                  aria-label="Challenge minimieren"
+                  aria-expanded="true"
                 >
-                  ↺
+                  ▾
                 </button>
-              )}
-              <button
-                type="button"
-                class="scene3d-challenge-icon-btn"
-                onClick={() => setCollapsed(true)}
-                title="Minimieren"
-                aria-label="Challenge minimieren"
-                aria-expanded="true"
-              >
-                ▾
-              </button>
+              </div>
             </div>
-          </div>
 
-          <div class="scene3d-challenge-bar" aria-hidden="true">
-            <div
-              class="scene3d-challenge-bar-fill"
-              style={{ width: `${(doneCount / totalCount) * 100}%` }}
-            />
-          </div>
+            <div class="scene3d-challenge-bar" aria-hidden="true">
+              <div
+                class="scene3d-challenge-bar-fill"
+                style={{ width: `${(doneCount / totalCount) * 100}%` }}
+              />
+            </div>
 
-          <ul class="scene3d-challenge-list">
-            {CHALLENGE_STEPS.map((step) => {
-              const done = progress[step.id]
-              const isNext = step.id === nextStepId
-              return (
-                <li key={step.id}>
-                  <button
-                    type="button"
-                    class={`scene3d-challenge-item ${done ? 'is-done' : ''} ${
-                      isNext ? 'is-next' : ''
-                    }`}
-                    onClick={() => {
-                      if (!done) onSelectView(step.view)
-                    }}
-                    disabled={done}
-                    title={done ? 'Abgeschlossen' : 'Zur passenden Ansicht wechseln'}
-                  >
-                    <span class="scene3d-challenge-check" aria-hidden="true">
-                      {done ? (
-                        <svg
-                          viewBox="0 0 16 16"
-                          width="11"
-                          height="11"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2.4"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        >
-                          <polyline points="3.2 8.4 6.5 11.6 12.8 4.6" />
-                        </svg>
-                      ) : null}
-                    </span>
-                    <span class="scene3d-challenge-label">{step.label}</span>
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      )}
+            <ul class="scene3d-challenge-list">
+              {CHALLENGE_STEPS.map((step) => {
+                const done = progress[step.id]
+                const isNext = step.id === nextStepId
+                return (
+                  <li key={step.id}>
+                    <button
+                      type="button"
+                      class={`scene3d-challenge-item ${done ? 'is-done' : ''} ${
+                        isNext ? 'is-next' : ''
+                      }`}
+                      onClick={() => {
+                        if (!done) onSelectView(step.view)
+                      }}
+                      disabled={done}
+                      title={done ? 'Abgeschlossen' : 'Zur passenden Ansicht wechseln'}
+                    >
+                      <span class="scene3d-challenge-check" aria-hidden="true">
+                        {done ? (
+                          <svg
+                            viewBox="0 0 16 16"
+                            width="11"
+                            height="11"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.4"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <polyline points="3.2 8.4 6.5 11.6 12.8 4.6" />
+                          </svg>
+                        ) : null}
+                      </span>
+                      <span class="scene3d-challenge-label">{step.label}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        ))}
 
       {toast && (
         <div
