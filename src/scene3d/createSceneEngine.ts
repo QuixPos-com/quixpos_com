@@ -22,7 +22,10 @@ import {
   createFocusBlurPass,
   FOCUS_SHARP_LAYER,
 } from './focusBlurPass'
-import { createOutlineOverlayPass } from './outlineOverlayPass'
+import {
+  createOutlineOverlayPass,
+  markOutlineOccluder,
+} from './outlineOverlayPass'
 import {
   createSceneBroadcastChannel,
   type PosPairingEntry,
@@ -421,7 +424,7 @@ export function mountSceneEngine({
     }
 
     const {
-      drawerGroup,
+      drawerOutlineObjects,
       drawerTrayGroup,
       cashBtnMesh,
       drawerBtnFaceMat,
@@ -469,7 +472,7 @@ export function mountSceneEngine({
         ],
       ],
       ['center', [...(tabletById.get('pos-center')?.outlineObjects ?? [])]],
-      ['drawer', [drawerGroup]],
+      ['drawer', drawerOutlineObjects],
       [
         'right',
         [
@@ -478,6 +481,17 @@ export function mountSceneEngine({
         ],
       ],
     ])
+    for (const m of tableMeshes) markOutlineOccluder(m)
+    for (const t of tabletInstances) {
+      for (const obj of t.outlineObjects) markOutlineOccluder(obj)
+    }
+    markOutlineOccluder(zebraGroup)
+    for (const m of epsonSurfaceMeshes) markOutlineOccluder(m)
+    for (const m of drawerOutlineObjects) markOutlineOccluder(m)
+    for (const l of loupeInstances) {
+      markOutlineOccluder(l.loupeGroup)
+      if (l.plateMesh) markOutlineOccluder(l.plateMesh)
+    }
     setZebraReelVisual(activeZebraMedia.widthMm)
 
     const {
@@ -2970,34 +2984,45 @@ export function mountSceneEngine({
 
       // Proximity grow animations for the 4 navigation loupes & cash drawer button
       // Disabled while holding the barcode scanner so aiming/clicking never triggers loupes or buttons
+      // Only the single closest/strongest hovered loupe activates so adjacent loupes (Kasse & Kassenschublade) never overlap
       const scannerActive = heldMode === 'scanner'
       const hoverSmooth = 1 - Math.exp(-16 * dt)
+      let activeHoveredLoupe: (typeof loupeInstances)[number] | null = null
+      let activeHoveredRaw = 0
+      if (!scannerActive) {
+        for (const l of loupeInstances) {
+          const rawHover = Math.max(
+            getCursorProximity(
+              l.loupeGroup,
+              150,
+              state,
+              stageEl,
+              camera,
+              tmpProjVec,
+            ),
+            l.plateMesh
+              ? getCursorProximity(
+                  l.plateMesh,
+                  130,
+                  state,
+                  stageEl,
+                  camera,
+                  tmpProjVec,
+                ) * 0.75
+              : 0,
+          )
+          if (rawHover > activeHoveredRaw) {
+            activeHoveredRaw = rawHover
+            activeHoveredLoupe = l
+          }
+        }
+      }
+
       for (const l of loupeInstances) {
         const isAlreadyFocused = state.activeView === l.viewId
         l.loupeVisual.visible = !isAlreadyFocused
         l.exitVisual.visible = isAlreadyFocused
-        const targetHover = !scannerActive
-          ? Math.max(
-              getCursorProximity(
-                l.loupeGroup,
-                150,
-                state,
-                stageEl,
-                camera,
-                tmpProjVec,
-              ),
-              l.plateMesh
-                ? getCursorProximity(
-                    l.plateMesh,
-                    130,
-                    state,
-                    stageEl,
-                    camera,
-                    tmpProjVec,
-                  ) * 0.75
-                : 0,
-            )
-          : 0
+        const targetHover = l === activeHoveredLoupe ? activeHoveredRaw : 0
 
         const [nextHover] = stepSmooth(
           l.hover,
@@ -4053,12 +4078,20 @@ export function mountSceneEngine({
         }
         focusBlurPass.render(focusBlurAmount)
         if (state.fullscreenTabletId === null) {
+          let outlineLoupe: (typeof loupeInstances)[number] | null = null
           for (const l of loupeInstances) {
-            if (l.hover > 0.002 && state.activeView !== l.viewId) {
-              const targets = outlineTargetsByView.get(l.viewId)
-              if (targets && targets.length > 0) {
-                outlineOverlayPass.render(targets, l.hover)
-              }
+            if (
+              l.hover > 0.002 &&
+              state.activeView !== l.viewId &&
+              (!outlineLoupe || l.hover > outlineLoupe.hover)
+            ) {
+              outlineLoupe = l
+            }
+          }
+          if (outlineLoupe) {
+            const targets = outlineTargetsByView.get(outlineLoupe.viewId)
+            if (targets && targets.length > 0) {
+              outlineOverlayPass.render(targets, outlineLoupe.hover)
             }
           }
         }

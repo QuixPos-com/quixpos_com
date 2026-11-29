@@ -638,6 +638,21 @@ export function buildCashDrawer(
 
   return {
     drawerGroup,
+    drawerOutlineObjects: [
+      dBottom,
+      dTop,
+      dLeft,
+      dRight,
+      dBack,
+      trayFront,
+      handleBar,
+      lockCylinder,
+      cashBtnMesh,
+      trayFloor,
+      trayLeft,
+      trayRight,
+      trayBackWall,
+    ],
     drawerTrayGroup,
     cashBtnMesh,
     drawerBtnFaceMat,
