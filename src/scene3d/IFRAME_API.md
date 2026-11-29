@@ -5,8 +5,8 @@ This note is for developers of the web applications embedded as screens inside t
 | `tabletId` | Screen | URL | Initial Power | Role |
 | --- | --- | --- | --- | --- |
 | `dash-left` | Artikelverwaltung (Backoffice) | `https://dashdemo.quixpos.com` | **ON** | Control station (`canControlScreens: true`) |
-| `pos-center` | POS (Main Register) | `https://pos.quixpos.com` | **OFF** | Controlled screen |
-| `pos-vertical` | Kundendisplay (Customer Display) | `https://posdemo.quixpos.com` | **OFF** | Controlled screen |
+| `pos-center` | POS (Main Register) | `https://posdemo.quixpos.com` | **OFF** | Controlled screen |
+| `pos-vertical` | Kundendisplay (Customer Display) | `https://posdemo2.quixpos.com` | **OFF** | Controlled screen |
 | `sumup-far-right` | SumUp Solo | Built-in SumUp Solo Emulator | **OFF** | Controlled screen / Payment terminal |
 
 When `/3d` opens, **only the leftmost screen (`dash-left`) boots immediately**. The other 3 screens (`pos-center`, `pos-vertical`, `sumup-far-right`) start **switched OFF and disabled** (`poweredOn: false, enabled: false`). If a visitor clicks a physical 3D bezel power button on any of those 3 screens before `dash-left` enables or turns them on, the screen stays off and displays **`<- Login first`** (and emits `'screen:powerBlocked'`).
@@ -15,7 +15,7 @@ When `/3d` opens, **only the leftmost screen (`dash-left`) boots immediately**. 
 
 ## Overview & Why `postMessage`
 
-Because the 3D host (`quixpos.com`) and the embedded apps (`dashdemo.quixpos.com`, `pos.quixpos.com`, `posdemo.quixpos.com`, etc.) run on **different origins**, the browser's native `BroadcastChannel` API cannot bridge them due to origin partitioning.
+Because the 3D host (`quixpos.com`) and the embedded apps (`dashdemo.quixpos.com`, `posdemo.quixpos.com`, `posdemo2.quixpos.com`, etc.) run on **different origins**, the browser's native `BroadcastChannel` API cannot bridge them due to origin partitioning.
 
 Instead, the 3D scene exposes a **cross-origin Broadcast Message Channel** over `window.postMessage`. Every message on the channel consists of:
 
@@ -24,7 +24,7 @@ Instead, the 3D scene exposes a **cross-origin Broadcast Message Channel** over 
 
 Any message sent by a powered-on iframe is:
 - **Delivered to the 3D host** (to trigger 3D hardware actions or host callbacks), and
-- **Broadcast to all other powered-on iframes** in the 3D scene (so `dashdemo.quixpos.com`, `pos.quixpos.com`, and `posdemo.quixpos.com` can also communicate directly with each other on the same channel).
+- **Broadcast to all other powered-on iframes** in the 3D scene (so `dashdemo.quixpos.com`, `posdemo.quixpos.com`, and `posdemo2.quixpos.com` can also communicate directly with each other on the same channel).
 
 ---
 
@@ -83,14 +83,14 @@ const tabletId = isIn3DScene
       "pos-center": {
         "id": "pos-center",
         "title": "POS",
-        "subtitle": "pos.quixpos.com",
+        "subtitle": "posdemo.quixpos.com",
         "poweredOn": false,
         "enabled": false
       },
       "pos-vertical": {
         "id": "pos-vertical",
         "title": "Kundendisplay",
-        "subtitle": "posdemo.quixpos.com",
+        "subtitle": "posdemo2.quixpos.com",
         "poweredOn": false,
         "enabled": false
       },
@@ -289,7 +289,7 @@ Visitors in `/3d` can click printed Zebra labels to peel & stick them onto the d
 
 While held in hand, the 3D scene takes live optical screenshots of the small spot around the scanner's laser crosshair and decodes 1D barcodes (`Code128`, `EAN13`, `EAN8`, `UPCA`, `Code39`, `ITF`, etc.) and 2D codes (`QRCode`, `DataMatrix`, `PDF417`, `Aztec`) via WebAssembly (`zxing-wasm`).
 
-Whenever a barcode or QR code is scanned, the 3D host sends **`'scanner:scan'`** directly to the **12" center POS tablet (`tabletId: 'pos-center'`, `pos.quixpos.com`)**:
+Whenever a barcode or QR code is scanned, the 3D host sends **`'scanner:scan'`** directly to the **12" center POS tablet (`tabletId: 'pos-center'`, `posdemo.quixpos.com`)**:
 
 ### Wire Message (`postMessage` to `'pos-center'`)
 

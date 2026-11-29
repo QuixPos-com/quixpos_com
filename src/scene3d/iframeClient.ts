@@ -1,6 +1,6 @@
 /**
  * Drop-in client helper for pages embedded inside the QuixPOS 3D Scene
- * (e.g. dashdemo.quixpos.com, pos.quixpos.com, posdemo.quixpos.com).
+ * (e.g. dashdemo.quixpos.com, posdemo.quixpos.com, posdemo2.quixpos.com).
  *
  * Zero dependencies — can be copied directly into any embedded web app.
  */

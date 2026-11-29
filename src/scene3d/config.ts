@@ -139,8 +139,8 @@ export const TABLETS: TabletSpec[] = [
   {
     id: 'pos-center',
     title: 'POS',
-    subtitle: 'pos.quixpos.com',
-    url: 'https://pos.quixpos.com',
+    subtitle: 'posdemo.quixpos.com',
+    url: 'https://posdemo.quixpos.com',
     x: 74,
     cssW: 1024,
     cssH: 640,
@@ -152,8 +152,8 @@ export const TABLETS: TabletSpec[] = [
   {
     id: 'pos-vertical',
     title: 'Kundendisplay',
-    subtitle: 'posdemo.quixpos.com',
-    url: 'https://posdemo.quixpos.com',
+    subtitle: 'posdemo2.quixpos.com',
+    url: 'https://posdemo2.quixpos.com',
     x: 1186,
     cssW: 432,
     cssH: 688,

@@ -30,7 +30,7 @@ const TABLETOP_STATIONS: TabletopStationSpec[] = [
   {
     viewId: 'center',
     title: 'Kasse',
-    subtitle: 'POS · pos.quixpos.com',
+    subtitle: 'POS · posdemo.quixpos.com',
     x: 74,
     width: 640,
   },
