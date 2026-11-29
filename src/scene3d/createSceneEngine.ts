@@ -201,6 +201,9 @@ export function mountSceneEngine({
         channel.send('camera:viewChanged', { view })
       }
     },
+    onFullscreenTabletChange: (tabletId) => {
+      callbacks.onFullscreenTabletChange?.(tabletId)
+    },
     onDrawerChange: (isOpen) => {
       callbacks.onDrawerChange(isOpen)
       channel.send('drawer:changed', { open: isOpen })
@@ -2037,6 +2040,7 @@ export function mountSceneEngine({
         state.activeView = snap.activeView
         state.fullscreenTabletId = snap.fullscreenTabletId
         callbacks.onActiveViewChange(snap.activeView)
+        callbacks.onFullscreenTabletChange?.(snap.fullscreenTabletId)
 
         for (const t of tabletInstances) {
           const sc = snap.screens[t.spec.id] ?? {
@@ -2075,6 +2079,7 @@ export function mountSceneEngine({
               state.activeView = ev.activeView
               state.fullscreenTabletId = ev.fullscreenTabletId
               callbacks.onActiveViewChange(ev.activeView)
+              callbacks.onFullscreenTabletChange?.(ev.fullscreenTabletId)
               break
             case 'tablet:power':
               setTabletVisualPowerForReplay(
@@ -2207,6 +2212,7 @@ export function mountSceneEngine({
             state.activeView = ev.activeView
             state.fullscreenTabletId = ev.fullscreenTabletId
             callbacks.onActiveViewChange(ev.activeView)
+            callbacks.onFullscreenTabletChange?.(ev.fullscreenTabletId)
             break
           case 'tablet:power': {
             setTabletVisualPowerForReplay(
@@ -2497,6 +2503,7 @@ export function mountSceneEngine({
       state.activeView = saved.activeView
       state.fullscreenTabletId = saved.fullscreenTabletId
       callbacks.onActiveViewChange(saved.activeView)
+      callbacks.onFullscreenTabletChange?.(saved.fullscreenTabletId)
       refreshInputShield?.()
       requestRender(true)
     }

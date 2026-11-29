@@ -146,6 +146,9 @@ export function ThreeDRecRoute() {
 
   const [isTouchMode, setIsTouchMode] = useState(false)
   const [activeView, setActiveView] = useState<FocusViewId | null>('total')
+  const [fullscreenTabletId, setFullscreenTabletId] = useState<string | null>(
+    null,
+  )
   const [isAudioMuted, setIsAudioMuted] = useState(false)
   const [heldMode, setHeldMode] = useState<HeldItemMode>('none')
   const [lastScan, setLastScan] = useState<BarcodeScanEvent | null>(null)
@@ -223,6 +226,7 @@ export function ThreeDRecRoute() {
       isAudioMuted: () => audioMutedRef.current,
       callbacks: {
         onActiveViewChange: setActiveView,
+        onFullscreenTabletChange: setFullscreenTabletId,
         onDrawerChange: () => {},
         onZebraReelChange: setZebraMedia,
         onZebraReelPickerOpen: () => setIsReelPickerOpen(true),
@@ -600,7 +604,7 @@ export function ThreeDRecRoute() {
     <div
       class={`scene3d-page ${isTouchMode ? 'is-touch' : ''} ${
         isCleanRecActive ? 'is-clean-recording' : ''
-      }`}
+      } ${fullscreenTabletId ? 'is-screen-fullscreen' : ''}`}
     >
       <div ref={stageRef} class="scene3d-stage is-cursor-mode">
         <div ref={cssLayerRef} class="scene3d-css-layer" />

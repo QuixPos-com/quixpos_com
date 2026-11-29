@@ -162,12 +162,18 @@ export function attachInputController({
     callbacks.onActiveViewChange(view)
   }
 
+  const setFullscreenTabletId = (tabletId: string | null) => {
+    if (state.fullscreenTabletId === tabletId) return
+    state.fullscreenTabletId = tabletId
+    callbacks.onFullscreenTabletChange?.(tabletId)
+  }
+
   const isFocusedWithBlur = () =>
     (state.activeView !== null && state.activeView !== 'total') ||
     state.fullscreenTabletId !== null
 
   const clearActiveFocusForFreeMove = () => {
-    state.fullscreenTabletId = null
+    setFullscreenTabletId(null)
     if (state.activeView !== null) {
       setActiveView(null)
     }
@@ -250,7 +256,7 @@ export function attachInputController({
       ensureCashDrawerOpen()
     }
 
-    state.fullscreenTabletId = null
+    setFullscreenTabletId(null)
     setActiveView(view)
     if (getHeldMode() === 'none') {
       stageEl.style.cursor = ''
@@ -309,7 +315,7 @@ export function attachInputController({
       pushCurrentPoseToHistory()
     }
 
-    state.fullscreenTabletId = tabletId
+    setFullscreenTabletId(tabletId)
     setActiveView(null)
     if (getHeldMode() === 'none') {
       stageEl.style.cursor = ''
@@ -343,7 +349,7 @@ export function attachInputController({
     state.velZ = 0
     const prev = state.poseHistory.pop()
     if (prev) {
-      state.fullscreenTabletId = prev.fullscreenTabletId ?? null
+      setFullscreenTabletId(prev.fullscreenTabletId ?? null)
       setActiveView(prev.activeView)
       state.cameraTween = createCameraTween(
         camera.position,
@@ -358,7 +364,7 @@ export function attachInputController({
       state.targetYaw = state.cameraTween.toYaw
       state.targetPitch = prev.pitch
     } else if (isFocusedWithBlur()) {
-      state.fullscreenTabletId = null
+      setFullscreenTabletId(null)
       setActiveView('total')
       state.cameraTween = createCameraTween(
         camera.position,

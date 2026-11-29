@@ -308,6 +308,7 @@ export interface TouchStickRefs {
 
 export interface SceneCallbacks {
   onActiveViewChange: (view: FocusViewId | null) => void
+  onFullscreenTabletChange?: (tabletId: string | null) => void
   onDrawerChange: (isOpen: boolean) => void
   onZebraReelChange?: (media: ZebraMediaInfo) => void
   onZebraReelPickerOpen?: () => void

@@ -1528,3 +1528,13 @@
     bottom: 16px;
   }
 }
+
+/* Hide touch/stick inputs in screen fullscreen mode */
+.scene3d-page.is-screen-fullscreen .scene3d-stick,
+.scene3d-page.is-screen-fullscreen .scene3d-stick-mirror,
+.scene3d-page.is-screen-fullscreen .scene3d-zoom-ctrl,
+.scene3d-page.is-screen-fullscreen .scene3d-scanner-btn {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
