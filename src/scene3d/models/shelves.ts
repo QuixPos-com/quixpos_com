@@ -1673,6 +1673,7 @@ export function buildWallsAndShelves(
       return cachedInteractiveBoxMeshes
     },
     toggleBoxOnTable,
+    getTableBoxCount: () => tableStacks.reduce((sum, s) => sum + s.length, 0),
     shelfSlots,
     update,
     setProducts,

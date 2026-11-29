@@ -3,12 +3,14 @@ import { useEffect } from 'preact/hooks'
 import { Link } from '../components/Router'
 import { ZEBRA_REELS } from './config'
 import { OfficeGoogleLoginOverlay } from './OfficeGoogleLoginOverlay'
+import { ShowroomChallengeWidget } from './ShowroomChallengeWidget'
 import type {
   BarcodeScanEvent,
   FocusViewId,
   HeldItemMode,
   NavPresetId,
   OfficeGoogleLoginState,
+  ShowroomChallengeProgress,
   TouchStickRefs,
   ZebraMediaInfo,
   ZebraReelId,
@@ -22,6 +24,7 @@ export interface SceneHudProps {
   zebraMedia: ZebraMediaInfo
   isReelPickerOpen: boolean
   officeGoogleLogin: OfficeGoogleLoginState | null
+  challengeProgress: ShowroomChallengeProgress
   stickRefs: TouchStickRefs
   laserReticleRef: RefObject<HTMLDivElement | null>
   scannerPreviewCanvasRef: RefObject<HTMLCanvasElement | null>
@@ -39,6 +42,7 @@ export interface SceneHudProps {
     idToken?: string
   }) => void
   onSyncOfficeLoginOverlay: () => void
+  onResetChallenge: () => void
 }
 
 const NAV_ITEMS: Array<{
@@ -60,6 +64,7 @@ export function SceneHud({
   zebraMedia,
   isReelPickerOpen,
   officeGoogleLogin,
+  challengeProgress,
   stickRefs,
   laserReticleRef,
   scannerPreviewCanvasRef,
@@ -74,6 +79,7 @@ export function SceneHud({
   onToggleScanner,
   onStartOfficeGoogleLogin,
   onSyncOfficeLoginOverlay,
+  onResetChallenge,
 }: SceneHudProps) {
   useEffect(() => {
     if (!isReelPickerOpen) return
@@ -179,6 +185,12 @@ export function SceneHud({
           })}
         </nav>
       </div>
+
+      <ShowroomChallengeWidget
+        progress={challengeProgress}
+        onReset={onResetChallenge}
+        onSelectView={onSelectView}
+      />
 
       {heldMode !== 'none' && (
         <div class="scene3d-hud-bottom">

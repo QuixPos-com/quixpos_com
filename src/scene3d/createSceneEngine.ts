@@ -211,6 +211,7 @@ export function mountSceneEngine({
     onHeldModeChange: callbacks.onHeldModeChange,
     onBarcodeScan: (scan) => {
       callbacks.onBarcodeScan?.(scan)
+      callbacks.onChallengeAdvance?.('scan')
       for (const cb of Array.from(scanListeners)) {
         cb(scan)
       }
@@ -1063,7 +1064,12 @@ export function mountSceneEngine({
       getShelfBoxTargets: () => shelvesController.getInteractiveBoxTargets(),
       toggleShelfBox: (target) => {
         if (replayState) return false
-        return shelvesController.toggleBoxOnTable(target)
+        const prevCount = shelvesController.getTableBoxCount()
+        const changed = shelvesController.toggleBoxOnTable(target)
+        if (changed && shelvesController.getTableBoxCount() > prevCount) {
+          callbacks.onChallengeAdvance?.('pickFromShelf')
+        }
+        return changed
       },
       getHeldMode: () => heldMode,
       canPlaceHeldLabel: () => printManager.canPlaceHeldLabel(),
@@ -1316,7 +1322,11 @@ export function mountSceneEngine({
 
     channel.on('screen:on', (data, meta) => {
       if (!isAuthorizedScreenController(meta.sender)) return
-      setMultipleTabletsPower(resolveTargetScreenIds(data), true, true)
+      const ids = resolveTargetScreenIds(data)
+      setMultipleTabletsPower(ids, true, true)
+      if (!replayState && meta.sender === 'dash-left' && ids.length > 0) {
+        callbacks.onChallengeAdvance?.('login')
+      }
     })
 
     channel.on('screen:off', (data, meta) => {
@@ -1349,6 +1359,9 @@ export function mountSceneEngine({
           screens: getControllableScreensMap(),
         })
       }
+      if (!replayState && meta.sender === 'dash-left' && ids.length > 0) {
+        callbacks.onChallengeAdvance?.('login')
+      }
     })
 
     channel.on('screen:disable', (data, meta) => {
@@ -1367,11 +1380,16 @@ export function mountSceneEngine({
       if (nextOn === null) return
       const explicitEnabled =
         typeof data.enabled === 'boolean' ? data.enabled : nextOn
-      setMultipleTabletsPower(
-        resolveTargetScreenIds(data),
-        nextOn,
-        explicitEnabled,
-      )
+      const ids = resolveTargetScreenIds(data)
+      setMultipleTabletsPower(ids, nextOn, explicitEnabled)
+      if (
+        !replayState &&
+        meta.sender === 'dash-left' &&
+        ids.length > 0 &&
+        (nextOn || explicitEnabled)
+      ) {
+        callbacks.onChallengeAdvance?.('login')
+      }
     })
 
     channel.on('screen:toggle', (data, meta) => {
@@ -1400,6 +1418,9 @@ export function mountSceneEngine({
     channel.on('pos:pairing', (data, meta) => {
       if (!isAuthorizedScreenController(meta.sender)) return
       storePairingFromMain(data)
+      if (!replayState && meta.sender === 'dash-left') {
+        callbacks.onChallengeAdvance?.('login')
+      }
     })
 
     channel.on('pos:pairing:get', (_data, meta) => {
@@ -1454,6 +1475,9 @@ export function mountSceneEngine({
         })
       } else {
         setOfficeGoogleLoginState(null)
+        if (!replayState) {
+          callbacks.onChallengeAdvance?.('login')
+        }
       }
     })
 
@@ -1656,6 +1680,7 @@ export function mountSceneEngine({
           widthPx: outcome.widthPx,
           heightPx: outcome.heightPx,
         })
+        callbacks.onChallengeAdvance?.('printReceipt')
       }
     }
 

@@ -963,7 +963,7 @@ export function attachInputController({
     if (
       target &&
       target.closest(
-        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint',
+        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge',
       )
     ) {
       return
@@ -1026,7 +1026,7 @@ export function attachInputController({
     if (
       target &&
       target.closest(
-        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint',
+        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge',
       )
     ) {
       return
@@ -1293,7 +1293,7 @@ export function attachInputController({
     if (
       target &&
       target.closest(
-        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint',
+        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge',
       )
     ) {
       return
@@ -1468,7 +1468,9 @@ export function attachInputController({
     const target = e.target as HTMLElement | null
     if (
       target &&
-      target.closest('.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal')
+      target.closest(
+        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-challenge',
+      )
     ) {
       return
     }

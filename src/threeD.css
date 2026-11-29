@@ -1538,3 +1538,284 @@
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* Showroom Mini-Challenge (Advancements Checklist) */
+.scene3d-challenge {
+  position: absolute;
+  top: 60px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.scene3d-challenge-pill,
+.scene3d-challenge-card {
+  pointer-events: auto;
+}
+
+.scene3d-challenge-pill {
+  padding: 6px 11px;
+  font-size: 0.78rem;
+}
+
+.scene3d-challenge.is-complete .scene3d-challenge-pill,
+.scene3d-challenge.is-complete .scene3d-challenge-card {
+  border-color: rgba(30, 201, 168, 0.55);
+}
+
+.scene3d-challenge-card {
+  width: 224px;
+  padding: 10px 11px;
+  border-radius: 14px;
+  background: rgba(11, 18, 32, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(11, 18, 32, 0.28);
+  color: #f8fafc;
+}
+
+.scene3d-challenge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.scene3d-challenge-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.scene3d-challenge-trophy {
+  color: #1ec9a8;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.scene3d-challenge.is-complete .scene3d-challenge-trophy {
+  color: #fbbf24;
+}
+
+.scene3d-challenge-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f8fafc;
+}
+
+.scene3d-challenge-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.scene3d-challenge-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.scene3d-challenge.is-complete .scene3d-challenge-badge {
+  background: rgba(15, 159, 134, 0.28);
+  color: #5eead4;
+}
+
+.scene3d-challenge-icon-btn {
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.scene3d-challenge-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.scene3d-challenge-bar {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.scene3d-challenge-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f9f86, #1ec9a8);
+  transition: width 0.28s ease;
+}
+
+.scene3d-challenge.is-complete .scene3d-challenge-bar-fill {
+  background: linear-gradient(90deg, #1ec9a8, #fbbf24);
+}
+
+.scene3d-challenge-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.scene3d-challenge-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.scene3d-challenge-item:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.scene3d-challenge-item.is-next {
+  background: rgba(30, 201, 168, 0.09);
+  border-color: rgba(30, 201, 168, 0.28);
+  color: #f8fafc;
+}
+
+.scene3d-challenge-item.is-done {
+  cursor: default;
+  color: #94a3b8;
+}
+
+.scene3d-challenge-check {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(148, 163, 184, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.scene3d-challenge-item.is-next .scene3d-challenge-check {
+  border-color: #1ec9a8;
+  box-shadow: 0 0 0 2px rgba(30, 201, 168, 0.16);
+}
+
+.scene3d-challenge-item.is-done .scene3d-challenge-check {
+  background: #1ec9a8;
+  border-color: #1ec9a8;
+  color: #0b1220;
+}
+
+.scene3d-challenge-item.is-done .scene3d-challenge-label {
+  text-decoration: line-through;
+  text-decoration-color: rgba(148, 163, 184, 0.55);
+}
+
+.scene3d-challenge-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 201, 168, 0.55);
+  box-shadow: 0 10px 28px rgba(11, 18, 32, 0.42);
+  color: #f8fafc;
+  animation: scene3d-toast-in 0.22s ease;
+}
+
+.scene3d-challenge-toast.is-all-done {
+  border-color: rgba(251, 191, 36, 0.65);
+}
+
+.scene3d-challenge-toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(30, 201, 168, 0.2);
+  color: #34d399;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene3d-challenge-toast.is-all-done .scene3d-challenge-toast-icon {
+  background: rgba(251, 191, 36, 0.22);
+  color: #fbbf24;
+}
+
+.scene3d-challenge-toast-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5eead4;
+  line-height: 1.2;
+}
+
+.scene3d-challenge-toast.is-all-done .scene3d-challenge-toast-title {
+  color: #fde68a;
+}
+
+.scene3d-challenge-toast-sub {
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  line-height: 1.25;
+}
+
+@keyframes scene3d-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .scene3d-challenge {
+    top: 96px;
+    left: 10px;
+  }
+}

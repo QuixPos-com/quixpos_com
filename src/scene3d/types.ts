@@ -31,6 +31,19 @@ export type TargetKind =
 
 export type HeldItemMode = 'none' | 'label' | 'scanner'
 
+export type ShowroomChallengeStepId =
+  | 'login'
+  | 'pickFromShelf'
+  | 'scan'
+  | 'printReceipt'
+
+export interface ShowroomChallengeProgress {
+  login: boolean
+  pickFromShelf: boolean
+  scan: boolean
+  printReceipt: boolean
+}
+
 export interface OfficeGoogleLoginState {
   waiting: boolean
   tabletId: string
@@ -315,6 +328,7 @@ export interface SceneCallbacks {
   onHeldModeChange?: (mode: HeldItemMode) => void
   onBarcodeScan?: (scan: BarcodeScanEvent) => void
   onOfficeGoogleLoginChange?: (state: OfficeGoogleLoginState | null) => void
+  onChallengeAdvance?: (step: ShowroomChallengeStepId) => void
 }
 
 export interface SceneRecordingStartOptions {

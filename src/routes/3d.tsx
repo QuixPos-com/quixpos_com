@@ -13,9 +13,17 @@ import type {
   HeldItemMode,
   OfficeGoogleLoginState,
   SceneController,
+  ShowroomChallengeProgress,
   ZebraMediaInfo,
   ZebraReelId,
 } from '../scene3d/types'
+
+const INITIAL_CHALLENGE_PROGRESS: ShowroomChallengeProgress = {
+  login: false,
+  pickFromShelf: false,
+  scan: false,
+  printReceipt: false,
+}
 import '../threeD.css'
 
 export function ThreeDRoute() {
@@ -59,6 +67,8 @@ export function ThreeDRoute() {
   const [isReelPickerOpen, setIsReelPickerOpen] = useState(false)
   const [officeGoogleLogin, setOfficeGoogleLogin] =
     useState<OfficeGoogleLoginState | null>(null)
+  const [challengeProgress, setChallengeProgress] =
+    useState<ShowroomChallengeProgress>(INITIAL_CHALLENGE_PROGRESS)
 
   useEffect(() => {
     const stageEl = stageRef.current
@@ -112,6 +122,11 @@ export function ThreeDRoute() {
         },
         onBarcodeScan: setLastScan,
         onOfficeGoogleLoginChange: setOfficeGoogleLogin,
+        onChallengeAdvance: (step) => {
+          setChallengeProgress((prev) =>
+            prev[step] ? prev : { ...prev, [step]: true },
+          )
+        },
       },
     })
 
@@ -190,6 +205,7 @@ export function ThreeDRoute() {
           zebraMedia={zebraMedia}
           isReelPickerOpen={isReelPickerOpen}
           officeGoogleLogin={officeGoogleLogin}
+          challengeProgress={challengeProgress}
           stickRefs={stickRefs}
           laserReticleRef={laserReticleRef}
           scannerPreviewCanvasRef={scannerPreviewCanvasRef}
@@ -207,6 +223,9 @@ export function ThreeDRoute() {
           }
           onSyncOfficeLoginOverlay={() =>
             controllerRef.current?.syncOfficeLoginOverlay()
+          }
+          onResetChallenge={() =>
+            setChallengeProgress(INITIAL_CHALLENGE_PROGRESS)
           }
         />
       </div>
