@@ -637,6 +637,7 @@ export function buildCashDrawer(
   rebuildCashMeshes(currentBreakdown)
 
   return {
+    drawerGroup,
     drawerTrayGroup,
     cashBtnMesh,
     drawerBtnFaceMat,

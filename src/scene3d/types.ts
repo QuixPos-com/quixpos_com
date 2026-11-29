@@ -235,6 +235,7 @@ export interface TabletInstance {
   tabletW: number
   tabletH: number
   centerY: number
+  outlineObjects: Array<InstanceType<ThreeModule['Object3D']>>
 }
 
 export interface LoupeInstance {

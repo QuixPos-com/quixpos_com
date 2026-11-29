@@ -511,5 +511,6 @@ export function buildSumUpSoloHardware(opts: BuildSoloHardwareOptions) {
     powerBaseZ,
     fullscreenBtnGroup,
     fullscreenBaseZ,
+    outlineObjects: [tabletGroup, cradleGroup],
   }
 }

@@ -167,6 +167,7 @@ export function buildZebraPrinter(
   }
 
   return {
+    zebraGroup,
     zebraTargets,
     zebraLatchMat,
     setZebraReelVisual,

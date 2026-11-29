@@ -178,6 +178,7 @@ export function buildTablets(
     let powerBaseZ: number
     let fullscreenBtnGroup: InstanceType<ThreeModule['Group']>
     let fullscreenBaseZ: number
+    let outlineObjects: Array<InstanceType<ThreeModule['Object3D']>>
 
     if (spec.kind === 'solo-emulator') {
       const soloHw = buildSumUpSoloHardware({
@@ -223,6 +224,7 @@ export function buildTablets(
       powerBaseZ = soloHw.powerBaseZ
       fullscreenBtnGroup = soloHw.fullscreenBtnGroup
       fullscreenBaseZ = soloHw.fullscreenBaseZ
+      outlineObjects = soloHw.outlineObjects
     } else {
       const backShellGeo = new THREE.BoxGeometry(
         tabletW,
@@ -447,6 +449,7 @@ export function buildTablets(
         rightBezel,
       )
       cutoutTargets.push(cutoutMesh)
+      outlineObjects = [tabletGroup, foot, neck, vesaArm]
     }
 
     // Real DOM iframe inside CSS3DObject
@@ -546,6 +549,7 @@ export function buildTablets(
       tabletW,
       tabletH,
       centerY,
+      outlineObjects,
     })
   }
 

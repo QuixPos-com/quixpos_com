@@ -22,6 +22,7 @@ import {
   createFocusBlurPass,
   FOCUS_SHARP_LAYER,
 } from './focusBlurPass'
+import { createOutlineOverlayPass } from './outlineOverlayPass'
 import {
   createSceneBroadcastChannel,
   type PosPairingEntry,
@@ -303,6 +304,17 @@ export function mountSceneEngine({
     )
     disposables.push(focusBlurPass)
 
+    const outlineOverlayPass = createOutlineOverlayPass(
+      THREE,
+      webglRenderer,
+      webglScene,
+      camera,
+      stageEl.clientWidth,
+      stageEl.clientHeight,
+      webglRenderer.getPixelRatio(),
+    )
+    disposables.push(outlineOverlayPass)
+
     // 3. Environment & POS Hardware Models
     const { floorMesh, updateBerlinTimeLighting } = buildLightingAndFloor(
       THREE,
@@ -409,6 +421,7 @@ export function mountSceneEngine({
     }
 
     const {
+      drawerGroup,
       drawerTrayGroup,
       cashBtnMesh,
       drawerBtnFaceMat,
@@ -436,11 +449,42 @@ export function mountSceneEngine({
       disposables,
     )
     const {
+      zebraGroup,
       zebraTargets,
       zebraLatchMat,
       setZebraReelVisual,
       zebraSurfaceMeshes,
     } = buildZebraPrinter(THREE, webglScene, disposables)
+
+    const tabletById = new Map(tabletInstances.map((t) => [t.spec.id, t]))
+    type OutlineViewId = 'left' | 'center' | 'drawer' | 'right'
+    const OUTLINE_VIEW_IDS: readonly OutlineViewId[] = [
+      'left',
+      'center',
+      'drawer',
+      'right',
+    ]
+    const outlineTargetsByView: Record<
+      OutlineViewId,
+      Array<InstanceType<typeof THREE.Object3D>>
+    > = {
+      left: [
+        ...(tabletById.get('dash-left')?.outlineObjects ?? []),
+        zebraGroup,
+      ],
+      center: [...(tabletById.get('pos-center')?.outlineObjects ?? [])],
+      drawer: [drawerGroup],
+      right: [
+        ...(tabletById.get('sumup-far-right')?.outlineObjects ?? []),
+        ...(tabletById.get('pos-vertical')?.outlineObjects ?? []),
+      ],
+    }
+    const outlineHover: Record<OutlineViewId, number> = {
+      left: 0,
+      center: 0,
+      drawer: 0,
+      right: 0,
+    }
     setZebraReelVisual(activeZebraMedia.widthMm)
 
     const {
@@ -2715,6 +2759,7 @@ export function mountSceneEngine({
       camera.updateProjectionMatrix()
       webglRenderer.setSize(w, h)
       focusBlurPass.setSize(w, h, webglRenderer.getPixelRatio())
+      outlineOverlayPass.setSize(w, h, webglRenderer.getPixelRatio())
       cssRenderer.setSize(w, h)
       requestRender(false)
     }
@@ -2812,6 +2857,18 @@ export function mountSceneEngine({
 
     // 5. Animation Loop
     const aimNdc = new THREE.Vector2(0, 0)
+    const hoverNdc = new THREE.Vector2(0, 0)
+    const hoverRaycaster = new THREE.Raycaster()
+    const isObjectChainVisible = (
+      obj: InstanceType<typeof THREE.Object3D> | null,
+    ) => {
+      let cur = obj
+      while (cur) {
+        if (!cur.visible) return false
+        cur = cur.parent
+      }
+      return true
+    }
     const tmpNormal = new THREE.Vector3()
     const tmpToCam = new THREE.Vector3()
     const tmpWorldPos = new THREE.Vector3()
@@ -2983,6 +3040,59 @@ export function mountSceneEngine({
             1 + 0.08 * l.hover,
           )
         }
+      }
+
+      // Highlight the station hardware targeted by whichever loupe is hovered
+      let hoveredOutlineView: OutlineViewId | null = null
+      if (
+        !scannerActive &&
+        heldMode === 'none' &&
+        !state.dragTurning &&
+        state.fullscreenTabletId === null &&
+        (state.pointerLocked ||
+          (state.lastMouseX >= 0 && state.lastMouseY >= 0))
+      ) {
+        const rect = stageEl.getBoundingClientRect()
+        if (rect.width > 0 && rect.height > 0) {
+          if (state.pointerLocked) {
+            hoverNdc.set(0, 0)
+          } else {
+            hoverNdc.set(
+              ((state.lastMouseX - rect.left) / rect.width) * 2 - 1,
+              -((state.lastMouseY - rect.top) / rect.height) * 2 + 1,
+            )
+          }
+          hoverRaycaster.setFromCamera(hoverNdc, camera)
+          const hits = hoverRaycaster.intersectObjects(plateTargets, false)
+          for (const hit of hits) {
+            if (!isObjectChainVisible(hit.object)) continue
+            const vid = hit.object.userData?.tabletId as
+              | NavPresetId
+              | undefined
+            if (
+              vid &&
+              vid !== state.activeView &&
+              (vid === 'left' ||
+                vid === 'center' ||
+                vid === 'drawer' ||
+                vid === 'right')
+            ) {
+              hoveredOutlineView = vid
+            }
+            break
+          }
+        }
+      }
+
+      for (const vid of OUTLINE_VIEW_IDS) {
+        const targetOutline = hoveredOutlineView === vid ? 1 : 0
+        const [nextOutline] = stepSmooth(
+          outlineHover[vid],
+          targetOutline,
+          hoverSmooth,
+        )
+        outlineHover[vid] = nextOutline
+        if (outlineHover[vid] !== targetOutline) keepAnimating = true
       }
 
       // Subtle orange glow on the Zebra side latches when hovered
@@ -4014,6 +4124,14 @@ export function mountSceneEngine({
           shadowsDirty = false
         }
         focusBlurPass.render(focusBlurAmount)
+        for (const vid of OUTLINE_VIEW_IDS) {
+          if (outlineHover[vid] > 0.002) {
+            outlineOverlayPass.render(
+              outlineTargetsByView[vid],
+              outlineHover[vid],
+            )
+          }
+        }
         cssRenderer.render(cssScene, camera)
         renderedFrameCount++
       }
