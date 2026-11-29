@@ -1096,6 +1096,7 @@ export function mountSceneEngine({
       beginExternalLook,
       applyExternalLookDelta,
       endExternalLook,
+      getHoveredPlateId,
       cleanup: cleanupInput,
     } = attachInputController({
       stageEl,
@@ -2982,47 +2983,18 @@ export function mountSceneEngine({
         }
       }
 
-      // Proximity grow animations for the 4 navigation loupes & cash drawer button
-      // Disabled while holding the barcode scanner so aiming/clicking never triggers loupes or buttons
-      // Only the single closest/strongest hovered loupe activates so adjacent loupes (Kasse & Kassenschublade) never overlap
+      // Hover animations for the 4 navigation loupes (strictly synced with clickable raycast hits)
       const scannerActive = heldMode === 'scanner'
       const hoverSmooth = 1 - Math.exp(-16 * dt)
-      let activeHoveredLoupe: (typeof loupeInstances)[number] | null = null
-      let activeHoveredRaw = 0
-      if (!scannerActive) {
-        for (const l of loupeInstances) {
-          const rawHover = Math.max(
-            getCursorProximity(
-              l.loupeGroup,
-              150,
-              state,
-              stageEl,
-              camera,
-              tmpProjVec,
-            ),
-            l.plateMesh
-              ? getCursorProximity(
-                  l.plateMesh,
-                  130,
-                  state,
-                  stageEl,
-                  camera,
-                  tmpProjVec,
-                ) * 0.75
-              : 0,
-          )
-          if (rawHover > activeHoveredRaw) {
-            activeHoveredRaw = rawHover
-            activeHoveredLoupe = l
-          }
-        }
-      }
-
       for (const l of loupeInstances) {
         const isAlreadyFocused = state.activeView === l.viewId
         l.loupeVisual.visible = !isAlreadyFocused
         l.exitVisual.visible = isAlreadyFocused
-        const targetHover = l === activeHoveredLoupe ? activeHoveredRaw : 0
+      }
+      const hoveredLoupeViewId = getHoveredPlateId()
+
+      for (const l of loupeInstances) {
+        const targetHover = hoveredLoupeViewId === l.viewId ? 1 : 0
 
         const [nextHover] = stepSmooth(
           l.hover,

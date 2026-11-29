@@ -120,6 +120,7 @@ export function attachInputController({
   let mouseStickMode: 'move' | 'aim' | 'zoom' | null = null
 
   let hoveredTabletId: string | null = null
+  let pointerOverHud = false
   let hasPointerActivity = false
   let lastTouchTime = 0
   let moveTouchId: number | null = null
@@ -406,11 +407,25 @@ export function attachInputController({
     return (hits[0].object.userData.tabletId as string) ?? null
   }
 
+  const isObjectChainVisible = (
+    obj: InstanceType<ThreeModule['Object3D']> | null,
+  ) => {
+    let cur = obj
+    while (cur) {
+      if (!cur.visible) return false
+      cur = cur.parent
+    }
+    return true
+  }
+
   const hitPlateAtClient = (clientX: number, clientY: number) => {
     if (!setNdcFromClient(clientX, clientY)) return null
     const hits = raycaster.intersectObjects(plateTargets, false)
-    if (hits.length === 0) return null
-    return (hits[0].object.userData.tabletId as FocusViewId) ?? null
+    for (const hit of hits) {
+      if (!isObjectChainVisible(hit.object)) continue
+      return (hit.object.userData.tabletId as FocusViewId) ?? null
+    }
+    return null
   }
 
   const hitDrawerAtClient = (clientX: number, clientY: number) => {
@@ -450,6 +465,29 @@ export function attachInputController({
     if (getHeldMode() !== 'scanner') return false
     if (!setNdcFromClient(clientX, clientY)) return false
     return raycaster.intersectObjects(scannerDockTargets, false).length > 0
+  }
+
+  const getClickablePlateAtClient = (
+    clientX: number,
+    clientY: number,
+  ): FocusViewId | null => {
+    if (
+      state.pointerLocked ||
+      state.dragTurning ||
+      getHeldMode() !== 'none' ||
+      hoveredTabletId !== null ||
+      pointerOverHud ||
+      clientX < 0 ||
+      clientY < 0
+    ) {
+      return null
+    }
+    if (hitZebraLabelAtClient(clientX, clientY)) return null
+    if (hitScannerAtClient(clientX, clientY)) return null
+    if (hitPowerAtClient(clientX, clientY)) return null
+    if (hitFullscreenAtClient(clientX, clientY)) return null
+    if (hitZebraLatchAtClient(clientX, clientY)) return null
+    return hitPlateAtClient(clientX, clientY)
   }
 
   const setIframeDragShield = (shielded: boolean) => {
@@ -814,6 +852,13 @@ export function attachInputController({
     onActivity?.()
     state.lastMouseX = e.clientX
     state.lastMouseY = e.clientY
+    const moveTarget = e.target as HTMLElement | null
+    pointerOverHud = Boolean(
+      moveTarget &&
+        moveTarget.closest(
+          '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge',
+        ),
+    )
 
     if (mouseStickMode === 'move') {
       updateStickVector(
@@ -1536,6 +1581,8 @@ export function attachInputController({
     beginExternalLook,
     applyExternalLookDelta,
     endExternalLook,
+    getHoveredPlateId: () =>
+      getClickablePlateAtClient(state.lastMouseX, state.lastMouseY),
     cleanup,
   }
 }
