@@ -979,11 +979,24 @@ export function buildBarcodeScanner(
     const dockTargetIntensity = held
       ? 0.45 + dockHoverAmount * 0.75
       : 0.1 + hoverAmount * 0.35
-    dockRingMat.emissiveIntensity +=
-      (dockTargetIntensity - dockRingMat.emissiveIntensity) * blendRate
+    const dockDelta = dockTargetIntensity - dockRingMat.emissiveIntensity
+    if (Math.abs(dockDelta) <= 0.001) {
+      dockRingMat.emissiveIntensity = dockTargetIntensity
+    } else {
+      dockRingMat.emissiveIntensity += dockDelta * blendRate
+    }
     const dockScale =
       SCANNER_REST_SCALE * (1 + (held ? dockHoverAmount * 0.09 : 0))
     dockGroup.scale.set(dockScale, 1, dockScale)
+
+    const isScannerBusy =
+      held ||
+      handBlend > 0.002 ||
+      Math.abs(dockTargetIntensity - dockRingMat.emissiveIntensity) > 0.001 ||
+      hoverAmount > 0.001 ||
+      dockHoverAmount > 0.001 ||
+      triggerAnim > 0 ||
+      successFlash > 0
 
     // Scanner status LED & beam colors (emerald flash on successful decode)
     if (successFlash > 0.01) {
@@ -1019,7 +1032,7 @@ export function buildBarcodeScanner(
       scannerGroup.scale.setScalar(hoverScale)
       setWorldShadowCasting(true)
       laserVisualsGroup.visible = false
-      return
+      return isScannerBusy
     }
 
     // Disable viewmodel shadow-casting while held near the camera so it doesn't cast giant shadows across the room
@@ -1126,6 +1139,7 @@ export function buildBarcodeScanner(
     } else {
       laserVisualsGroup.visible = false
     }
+    return isScannerBusy
   }
 
   return {

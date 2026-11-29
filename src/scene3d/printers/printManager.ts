@@ -150,6 +150,7 @@ export interface PrintManager extends Disposable {
   cancelHeldLabel: () => void
   fastForward: (durationSec: number) => void
   resetAllSheets: () => void
+  hasActiveAnimations: () => boolean
   update: (dt: number) => void
 }
 
@@ -1089,6 +1090,19 @@ export function createPrintManager(
       previewBorderMat.dispose()
     }
 
+    const hasActiveAnimations = (): boolean => {
+      if (heldLabel !== null) return true
+      if (droppingSheets.length > 0) return true
+      for (const kind of ['zebra', 'epson'] as const) {
+        const sheet = activeSheets[kind]
+        if (sheet && sheet.emerged < sheet.targetEmerged) return true
+      }
+      if (epsonNetLedMat && epsonNetLedMat.emissiveIntensity !== 0.8) {
+        return true
+      }
+      return false
+    }
+
     return {
       setZebraMedia,
       getZebraMedia,
@@ -1101,6 +1115,7 @@ export function createPrintManager(
       getHeldLabelInfo,
       setHeldLabelYawOffset,
       canPlaceHeldLabel,
+      hasActiveAnimations,
       pickUpLabel,
       rotateHeldLabel,
       updateHeldLabelPreview,

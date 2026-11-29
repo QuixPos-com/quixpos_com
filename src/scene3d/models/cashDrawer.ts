@@ -647,6 +647,8 @@ export function buildCashDrawer(
     setCashCents,
     getCashBreakdown,
     updateCoinPhysics,
+    isCoinsSleeping: () => coinSim.isSleeping(),
+    freezeCoins: () => coinSim.sleepAll(),
     drawerSurfaceMeshes: [
       dBottom,
       dTop,

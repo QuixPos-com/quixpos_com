@@ -59,6 +59,7 @@ export interface InputControllerParams {
   ensureCashDrawerOpen: () => void
   reloadTablet: (tabletId: string) => void
   openZebraReelPicker: () => void
+  onActivity?: () => void
 }
 
 const MAX_POSE_HISTORY = 20
@@ -99,6 +100,7 @@ export function attachInputController({
   ensureCashDrawerOpen,
   reloadTablet,
   openZebraReelPicker,
+  onActivity,
 }: InputControllerParams) {
   let disposed = false
   let leftNavHeld = false
@@ -137,10 +139,12 @@ export function attachInputController({
       hasPointerActivity = true
       state.lastMouseX = -9999
       state.lastMouseY = -9999
+      onActivity?.()
     }
     const onLeave = () => {
       if (hoveredTabletId === t.spec.id) {
         hoveredTabletId = null
+        onActivity?.()
       }
     }
     t.wrapperEl.addEventListener('pointerenter', onEnter)
@@ -167,6 +171,7 @@ export function attachInputController({
     if (state.activeView !== null) {
       setActiveView(null)
     }
+    onActivity?.()
   }
 
   const pushCurrentPoseToHistory = () => {
@@ -269,6 +274,7 @@ export function attachInputController({
     )
     state.targetYaw = state.cameraTween.toYaw
     state.targetPitch = pose.pitch
+    onActivity?.()
   }
 
   const navigateToTabletFullscreen = (tabletId: string) => {
@@ -327,10 +333,12 @@ export function attachInputController({
     )
     state.targetYaw = state.cameraTween.toYaw
     state.targetPitch = pose.pitch
+    onActivity?.()
   }
 
   const returnToPreviousPose = () => {
     window.focus()
+    onActivity?.()
     state.velX = 0
     state.velZ = 0
     const prev = state.poseHistory.pop()
@@ -634,13 +642,16 @@ export function attachInputController({
 
   const onPointerLockChange = () => {
     syncPointerMode(document.pointerLockElement === stageEl)
+    onActivity?.()
   }
 
   const onPointerLockError = () => {
     syncPointerMode(false)
+    onActivity?.()
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
+    onActivity?.()
     const code = e.code
     const held = getHeldMode()
     if (
@@ -672,9 +683,11 @@ export function attachInputController({
 
   const onKeyUp = (e: KeyboardEvent) => {
     state.pressedKeys.delete(e.code)
+    onActivity?.()
   }
 
   const onWindowBlur = () => {
+    onActivity?.()
     state.pressedKeys.clear()
     state.mouseMoveX = 0
     state.mouseMoveY = 0
@@ -761,9 +774,11 @@ export function attachInputController({
     if (getHeldMode() !== 'none') return
     externalLooking = true
     setIframeDragShield(true)
+    onActivity?.()
   }
 
   const applyExternalLookDelta = (dx: number, dy: number) => {
+    onActivity?.()
     if (state.pointerLocked) return
     if (!externalLooking) {
       beginExternalLook()
@@ -785,10 +800,12 @@ export function attachInputController({
     if (!leftNavHeld && !rightNavHeld) {
       setIframeDragShield(false)
     }
+    onActivity?.()
   }
 
   const onMouseMove = (e: MouseEvent) => {
     if (Date.now() - lastTouchTime < 700) return
+    onActivity?.()
     state.lastMouseX = e.clientX
     state.lastMouseY = e.clientY
 
@@ -958,6 +975,7 @@ export function attachInputController({
   }
 
   const onStageMouseDown = (e: MouseEvent) => {
+    onActivity?.()
     suppressNextContextMenu = false
     if (Date.now() - lastTouchTime < 700 || mouseStickMode !== null) return
 
@@ -1105,6 +1123,7 @@ export function attachInputController({
   }
 
   const onWindowMouseUp = (e: MouseEvent) => {
+    onActivity?.()
     if (mouseStickMode === 'move') {
       resetStick(true)
       mouseStickMode = null
@@ -1262,6 +1281,7 @@ export function attachInputController({
   }
 
   const onStageTouchStart = (e: TouchEvent) => {
+    onActivity?.()
     lastTouchTime = Date.now()
     const target = e.target as HTMLElement | null
     if (
@@ -1328,6 +1348,7 @@ export function attachInputController({
   }
 
   const onWindowTouchMove = (e: TouchEvent) => {
+    onActivity?.()
     lastTouchTime = Date.now()
     for (let i = 0; i < e.changedTouches.length; i++) {
       const touch = e.changedTouches[i]
@@ -1361,6 +1382,7 @@ export function attachInputController({
   }
 
   const onWindowTouchEnd = (e: TouchEvent) => {
+    onActivity?.()
     lastTouchTime = Date.now()
     for (let i = 0; i < e.changedTouches.length; i++) {
       const touch = e.changedTouches[i]
@@ -1447,11 +1469,13 @@ export function attachInputController({
     e.preventDefault()
     const step = -Math.sign(e.deltaY) * Math.min(0.14, Math.max(0.05, Math.abs(e.deltaY) * 0.0012))
     adjustZoom(step)
+    onActivity?.()
   }
 
   const onZoomDoubleClick = (e: MouseEvent) => {
     e.stopPropagation()
     resetZoom()
+    onActivity?.()
   }
 
   document.addEventListener('pointerlockchange', onPointerLockChange)

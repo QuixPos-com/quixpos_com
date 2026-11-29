@@ -224,8 +224,30 @@ export function mountSceneEngine({
     webglRenderer.setSize(stageEl.clientWidth, stageEl.clientHeight)
     webglRenderer.shadowMap.enabled = true
     webglRenderer.shadowMap.type = THREE.PCFSoftShadowMap
+    webglRenderer.shadowMap.autoUpdate = false
+    webglRenderer.shadowMap.needsUpdate = true
     webglRenderer.localClippingEnabled = true
     webglRenderer.outputColorSpace = THREE.SRGBColorSpace
+
+    let shadowsDirty = true
+    let tickFn: ((now: number) => void) | null = null
+    let lastTime = performance.now()
+    let smoothedDt = 1 / 60
+
+    const isDocumentHidden = () =>
+      typeof document !== 'undefined' && document.hidden
+
+    const requestRender = (updateShadows = false) => {
+      if (disposed) return
+      if (updateShadows) {
+        shadowsDirty = true
+      }
+      if (tickFn && !isDocumentHidden() && animId === 0) {
+        lastTime = performance.now()
+        smoothedDt = 1 / 60
+        animId = requestAnimationFrame(tickFn)
+      }
+    }
 
     const cssRenderer = new CSS3DRenderer({ element: cssLayerEl })
     cssRenderer.setSize(stageEl.clientWidth, stageEl.clientHeight)
@@ -299,6 +321,7 @@ export function mountSceneEngine({
       webglScene,
       disposables,
       broadcastShelvesUpdated,
+      () => requestRender(true),
     )
     const { wallAndShelfSurfaceMeshes } = shelvesController
 
@@ -383,6 +406,8 @@ export function mountSceneEngine({
       setCashCents,
       getCashBreakdown,
       updateCoinPhysics,
+      isCoinsSleeping,
+      freezeCoins,
       drawerSurfaceMeshes,
     } = buildCashDrawer(THREE, webglScene, disposables)
 
@@ -558,6 +583,7 @@ export function mountSceneEngine({
       }
       refreshInputShield?.()
       sceneCallbacks.onHeldModeChange?.(nextMode)
+      requestRender(true)
     }
 
     const pickUpZebraLabel = (
@@ -610,6 +636,7 @@ export function mountSceneEngine({
           type: 'label:place',
           ...placed,
         })
+        requestRender(true)
         return true
       }
       return false
@@ -618,6 +645,7 @@ export function mountSceneEngine({
     const handleRotateHeldLabel = () => {
       if (replayState) return
       printManager.rotateHeldLabel()
+      requestRender(true)
       const info = printManager.getHeldLabelInfo()
       if (info) {
         pushRecordedEvent({ type: 'label:rotate', yawOffset: info.yawOffset })
@@ -636,6 +664,7 @@ export function mountSceneEngine({
       scannerTriggerAnim = 0.65
       setHeldMode('scanner')
       pushRecordedEvent({ type: 'scanner:pickup' })
+      requestRender(true)
     }
 
     const putDownScanner = () => {
@@ -644,6 +673,7 @@ export function mountSceneEngine({
       pendingScanTrigger = false
       setHeldMode('none')
       pushRecordedEvent({ type: 'scanner:putdown' })
+      requestRender(true)
     }
 
     const toggleScanner = () => {
@@ -661,6 +691,7 @@ export function mountSceneEngine({
       scannerTriggerAnim = 1
       pendingScanTrigger = true
       pushRecordedEvent({ type: 'scanner:pulse' })
+      requestRender(false)
     }
 
     const cancelHeldItem = () => {
@@ -670,6 +701,7 @@ export function mountSceneEngine({
         printManager.cancelHeldLabel()
         setHeldMode('none')
         pushRecordedEvent({ type: 'label:cancel', sheetId: info?.sheetId })
+        requestRender(true)
       } else if (heldMode === 'scanner') {
         putDownScanner()
       }
@@ -738,6 +770,7 @@ export function mountSceneEngine({
         pushRecordedEvent({ type: 'drawer:state', open: drawerOpen })
       }
       sceneCallbacks.onDrawerChange(drawerOpen)
+      requestRender(true)
     }
 
     const toggleCashDrawer = () => {
@@ -807,6 +840,7 @@ export function mountSceneEngine({
           reason: 'login_required',
         })
       }
+      requestRender(false)
     }
 
     const setSingleTabletPower = (
@@ -908,6 +942,7 @@ export function mountSceneEngine({
           screens: getControllableScreensMap(),
         })
       }
+      requestRender(false)
       return true
     }
 
@@ -951,8 +986,10 @@ export function mountSceneEngine({
       }
       if (target.spec.id === SOLO_TABLET_ID) {
         soloEmulator.reset()
+        requestRender(false)
         return
       }
+      requestRender(false)
       if (!target.iframeEl) return
       target.iframeEl.src = 'about:blank'
       requestAnimationFrame(() => {
@@ -1033,6 +1070,7 @@ export function mountSceneEngine({
         pushRecordedEvent({ type: 'zebra:pickerModal', open: true })
         callbacks.onZebraReelPickerOpen?.()
       },
+      onActivity: () => requestRender(false),
     })
     refreshInputShield = refreshCursorAndShield
 
@@ -1391,6 +1429,7 @@ export function mountSceneEngine({
         }
       }
       if (!breakdown) return
+      requestRender(true)
       pushRecordedEvent({ type: 'drawer:cash', cents: breakdown.cents })
       channel.send('drawer:cashChanged', {
         currency: 'EUR',
@@ -1437,6 +1476,7 @@ export function mountSceneEngine({
       activeZebraMedia = next
       printManager.setZebraMedia(next)
       setZebraReelVisual(next.widthMm)
+      requestRender(true)
       callbacks.onZebraReelChange?.(next)
       if (!fromReplay) {
         pushRecordedEvent({ type: 'zebra:reel', reelId: next.id })
@@ -1489,6 +1529,7 @@ export function mountSceneEngine({
         messageName,
         jobId,
       })
+      requestRender(true)
       pushRecordedEvent({
         type: 'print:zpl',
         sheetId: outcome.sheetId,
@@ -1536,6 +1577,7 @@ export function mountSceneEngine({
         setCashDrawerOpen(true)
       }
       if (outcome.printedSheet !== false) {
+        requestRender(true)
         pushRecordedEvent({
           type: 'print:escpos',
           sheetId: outcome.sheetId,
@@ -1858,6 +1900,7 @@ export function mountSceneEngine({
         replayState.projector.clearTabletCache(tabletId)
       }
       applyTabletPowerButtonVisual(target)
+      requestRender(false)
     }
 
     const remapProductsWithOfflineMap = (
@@ -1882,9 +1925,11 @@ export function mountSceneEngine({
       drawerMotion.settled = true
       drawerMotion.bouncePhase = 0
       drawerTrayGroup.position.z = drawerMotion.z
+      freezeCoins()
       drawerBtnFaceMat.map = drawerOpen ? closeBtnTex : openBtnTex
       drawerBtnFaceMat.needsUpdate = true
       callbacks.onDrawerChange(drawerOpen)
+      requestRender(true)
     }
 
     const applyReplayEventsUpTo = (
@@ -2275,6 +2320,7 @@ export function mountSceneEngine({
         shelfProducts: shelvesController.getProductsSnapshot(),
         hudExclusionRects: options.getHudExclusionRects(),
       }
+      requestRender(false)
       return true
     }
 
@@ -2365,6 +2411,7 @@ export function mountSceneEngine({
       state.fullscreenTabletId = saved.fullscreenTabletId
       callbacks.onActiveViewChange(saved.activeView)
       refreshInputShield?.()
+      requestRender(true)
     }
 
     enterReplayImpl = (
@@ -2466,8 +2513,15 @@ export function mountSceneEngine({
           session.manifest.durationMs,
           false,
         )
+        requestRender(false)
+      }
+      const onVideoSeeked = () => {
+        if (replayState !== rs) return
+        requestRender(false)
       }
       projector.videoEl.addEventListener('ended', onVideoEnded)
+      projector.videoEl.addEventListener('seeked', onVideoSeeked)
+      requestRender(true)
 
       return {
         play: async () => {
@@ -2478,6 +2532,7 @@ export function mountSceneEngine({
             applyReplayEventsUpTo(rs, 0, true)
           }
           await projector.videoEl.play().catch(() => {})
+          requestRender(false)
         },
         pause: () => {
           if (replayState !== rs) return
@@ -2487,6 +2542,7 @@ export function mountSceneEngine({
             session.manifest.durationMs,
             false,
           )
+          requestRender(false)
         },
         seek: (timeMs: number) => {
           if (replayState !== rs) return
@@ -2502,6 +2558,7 @@ export function mountSceneEngine({
             session.manifest.durationMs,
             !projector.videoEl.paused,
           )
+          requestRender(false)
         },
         setPlaybackRate: (rate: number) => {
           if (replayState !== rs) return
@@ -2520,9 +2577,11 @@ export function mountSceneEngine({
             state.velZ = 0
           }
           rs.callbacks?.onCameraFollowChange?.(mode)
+          requestRender(false)
         },
         exit: () => {
           projector.videoEl.removeEventListener('ended', onVideoEnded)
+          projector.videoEl.removeEventListener('seeked', onVideoSeeked)
           if (replayState === rs) {
             exitActiveReplay()
           }
@@ -2538,12 +2597,72 @@ export function mountSceneEngine({
       webglRenderer.setSize(w, h)
       focusBlurPass.setSize(w, h, webglRenderer.getPixelRatio())
       cssRenderer.setSize(w, h)
+      requestRender(false)
     }
 
     const resizeObserver =
       typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null
     resizeObserver?.observe(stageEl)
     window.addEventListener('resize', onResize)
+
+    const onVisibilityChange = () => {
+      if (isDocumentHidden()) {
+        if (animId) {
+          cancelAnimationFrame(animId)
+          animId = 0
+        }
+      } else {
+        requestRender(false)
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
+
+    const onContextLost = (e: Event) => {
+      console.error('[scene3d] WebGL context LOST', e, webglRenderer.info.memory)
+    }
+    const onContextRestored = () => {
+      console.warn('[scene3d] WebGL context restored')
+      requestRender(true)
+    }
+    canvasEl.addEventListener('webglcontextlost', onContextLost)
+    canvasEl.addEventListener('webglcontextrestored', onContextRestored)
+
+    let renderedFrameCount = 0
+    let diagTimer = 0
+    if (new URLSearchParams(window.location.search).has('diag')) {
+      const diagStart = performance.now()
+      let prevRenderedFrames = 0
+      const logDiag = () => {
+        const perfMem = (
+          performance as Performance & {
+            memory?: { usedJSHeapSize: number; totalJSHeapSize: number }
+          }
+        ).memory
+        const info = webglRenderer.info
+        const deltaFrames = renderedFrameCount - prevRenderedFrames
+        prevRenderedFrames = renderedFrameCount
+        console.log('[scene3d diag]', {
+          minutes: Number(((performance.now() - diagStart) / 60000).toFixed(1)),
+          renderedFrames30s: deltaFrames,
+          idleSleeping: animId === 0,
+          heapMB: perfMem ? Math.round(perfMem.usedJSHeapSize / 1048576) : null,
+          domNodes: document.getElementsByTagName('*').length,
+          geometries: info.memory.geometries,
+          textures: info.memory.textures,
+          programs: info.programs?.length ?? null,
+          drawCalls: info.render.calls,
+          triangles: info.render.triangles,
+        })
+      }
+      logDiag()
+      diagTimer = window.setInterval(logDiag, 30000)
+    }
+
+    const sunSyncTimer = window.setInterval(() => {
+      if (disposed || isDocumentHidden()) return
+      updateBerlinTimeLighting(new Date())
+      requestRender(true)
+    }, 30000)
 
     cleanupFns.push(() => {
       if (replayState) {
@@ -2553,6 +2672,11 @@ export function mountSceneEngine({
       cleanupInput()
       resizeObserver?.disconnect()
       window.removeEventListener('resize', onResize)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      canvasEl.removeEventListener('webglcontextlost', onContextLost)
+      canvasEl.removeEventListener('webglcontextrestored', onContextRestored)
+      if (diagTimer) window.clearInterval(diagTimer)
+      window.clearInterval(sunSyncTimer)
 
       if (document.pointerLockElement === stageEl) {
         document.exitPointerLock()
@@ -2580,24 +2704,35 @@ export function mountSceneEngine({
     const tmpScannerAimPoint = new THREE.Vector3()
     const tmpScannerHitNormal = new THREE.Vector3()
 
-    let lastTime = performance.now()
-    let lastSunSyncMs = lastTime
-    let smoothedDt = 1 / 60
     let focusBlurAmount = 0
+    let wasReplaySeeking = false
+
+    const stepSmooth = (
+      current: number,
+      target: number,
+      alpha: number,
+      epsilon = 0.001,
+    ): [number, boolean] => {
+      if (current === target) return [target, false]
+      const next = current + (target - current) * alpha
+      if (Math.abs(target - next) <= epsilon) return [target, true]
+      return [next, true]
+    }
 
     const tick = (now: number) => {
+      animId = 0
       if (disposed) return
       const rawDt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000))
       lastTime = now
       smoothedDt += (rawDt - smoothedDt) * 0.35
       const dt = smoothedDt
 
-      if (now - lastSunSyncMs >= 30000) {
-        lastSunSyncMs = now
-        updateBerlinTimeLighting(new Date())
-      }
+      let keepAnimating = false
 
-      shelvesController.update(now)
+      if (shelvesController.update(now)) {
+        keepAnimating = true
+        shadowsDirty = true
+      }
 
       // Advance replay timeline & resolve frame-synced sample directly from decoded video
       let activeReplaySample: InterpolatedFrameSample | null = null
@@ -2610,6 +2745,7 @@ export function mountSceneEngine({
         activeReplaySample = synced.sample
 
         if (!videoEl.paused && !videoEl.ended && !videoEl.seeking) {
+          keepAnimating = true
           replayState.currentTimeMs = Math.min(
             replayState.session.manifest.durationMs,
             synced.mediaTimeMs,
@@ -2627,6 +2763,10 @@ export function mountSceneEngine({
             synced.mediaTimeMs,
           )
         }
+        if (videoEl.seeking || wasReplaySeeking) {
+          if (videoEl.seeking) keepAnimating = true
+        }
+        wasReplaySeeking = videoEl.seeking
 
         const recAspect = Math.max(
           0.25,
@@ -2702,7 +2842,13 @@ export function mountSceneEngine({
             )
           : 0
 
-        l.hover += (targetHover - l.hover) * hoverSmooth
+        const [nextHover] = stepSmooth(
+          l.hover,
+          targetHover,
+          hoverSmooth,
+        )
+        l.hover = nextHover
+        if (l.hover !== targetHover) keepAnimating = true
         l.loupeGroup.scale.setScalar(l.baseScale * (1 + 0.58 * l.hover))
         if (l.liftAxis === 'y') {
           l.loupeGroup.position.y = l.baseY + 18 * l.hover
@@ -2736,16 +2882,27 @@ export function mountSceneEngine({
         }
       }
       zebraLatchMat.emissive.set('#f59e0b')
-      zebraLatchMat.emissiveIntensity +=
-        (0.08 + zebraLatchProx * 0.65 - zebraLatchMat.emissiveIntensity) *
-        hoverSmooth
+      const targetLatchEmissive = 0.08 + zebraLatchProx * 0.65
+      const [nextLatchEmissive] = stepSmooth(
+        zebraLatchMat.emissiveIntensity,
+        targetLatchEmissive,
+        hoverSmooth,
+      )
+      zebraLatchMat.emissiveIntensity = nextLatchEmissive
+      if (nextLatchEmissive !== targetLatchEmissive) keepAnimating = true
 
       // Barcode scanner & tabletop dock proximity hover
       const scannerProxTarget =
         heldMode === 'none'
           ? getCursorProximity(scannerGroup, 135, state, stageEl, camera, tmpProjVec)
           : 0
-      scannerHover += (scannerProxTarget - scannerHover) * hoverSmooth
+      const [nextScannerHover] = stepSmooth(
+        scannerHover,
+        scannerProxTarget,
+        hoverSmooth,
+      )
+      scannerHover = nextScannerHover
+      if (scannerHover !== scannerProxTarget) keepAnimating = true
 
       const dockProxTarget =
         heldMode === 'scanner' && scannerDockTargets[0]
@@ -2758,13 +2915,21 @@ export function mountSceneEngine({
             tmpProjVec,
           )
           : 0
-      scannerDockHover += (dockProxTarget - scannerDockHover) * hoverSmooth
+      const [nextDockHover] = stepSmooth(
+        scannerDockHover,
+        dockProxTarget,
+        hoverSmooth,
+      )
+      scannerDockHover = nextDockHover
+      if (scannerDockHover !== dockProxTarget) keepAnimating = true
 
       if (scannerTriggerAnim > 0) {
         scannerTriggerAnim = Math.max(0, scannerTriggerAnim - dt * 5.2)
+        if (scannerTriggerAnim > 0) keepAnimating = true
       }
       if (scanSuccessFlash > 0) {
         scanSuccessFlash = Math.max(0, scanSuccessFlash - dt * 2.8)
+        if (scanSuccessFlash > 0) keepAnimating = true
       }
 
       const btnTargetHover = scannerActive
@@ -2777,7 +2942,13 @@ export function mountSceneEngine({
           camera,
           tmpProjVec,
         )
-      cashBtnHover += (btnTargetHover - cashBtnHover) * hoverSmooth
+      const [nextCashBtnHover] = stepSmooth(
+        cashBtnHover,
+        btnTargetHover,
+        hoverSmooth,
+      )
+      cashBtnHover = nextCashBtnHover
+      if (cashBtnHover !== btnTargetHover) keepAnimating = true
       const btnScale = 1 + 0.42 * cashBtnHover
       cashBtnMesh.scale.set(btnScale, btnScale, 1 + 0.25 * cashBtnHover)
 
@@ -2793,7 +2964,13 @@ export function mountSceneEngine({
             camera,
             tmpProjVec,
           )
-        t.powerHover += (pTargetHover - t.powerHover) * hoverSmooth
+        const [nextPowerHover] = stepSmooth(
+          t.powerHover,
+          pTargetHover,
+          hoverSmooth,
+        )
+        t.powerHover = nextPowerHover
+        if (t.powerHover !== pTargetHover) keepAnimating = true
         const pScale = 1 + 0.45 * t.powerHover
         t.powerBtnGroup.scale.set(pScale, pScale, 1 + 0.2 * t.powerHover)
 
@@ -2801,6 +2978,7 @@ export function mountSceneEngine({
           t.powerPressAnim = Math.max(0, t.powerPressAnim - dt * 5.5)
           t.powerBtnGroup.position.z =
             t.powerBaseZ - Math.sin(t.powerPressAnim * Math.PI) * 6.5
+          if (t.powerPressAnim > 0) keepAnimating = true
         } else {
           t.powerBtnGroup.position.z = t.powerBaseZ
         }
@@ -2809,6 +2987,8 @@ export function mountSceneEngine({
           t.reloadFlash = Math.max(0, t.reloadFlash - dt * 1.8)
           if (t.reloadFlash === 0) {
             applyTabletPowerButtonVisual(t)
+          } else {
+            keepAnimating = true
           }
         }
 
@@ -2823,7 +3003,13 @@ export function mountSceneEngine({
             camera,
             tmpProjVec,
           )
-        t.fullscreenHover += (fsTargetHover - t.fullscreenHover) * hoverSmooth
+        const [nextFsHover] = stepSmooth(
+          t.fullscreenHover,
+          fsTargetHover,
+          hoverSmooth,
+        )
+        t.fullscreenHover = nextFsHover
+        if (t.fullscreenHover !== fsTargetHover) keepAnimating = true
         const fsScale = 1 + 0.45 * t.fullscreenHover
         t.fullscreenBtnGroup.scale.set(
           fsScale,
@@ -2835,6 +3021,7 @@ export function mountSceneEngine({
           t.fullscreenPressAnim = Math.max(0, t.fullscreenPressAnim - dt * 5.5)
           t.fullscreenBtnGroup.position.z =
             t.fullscreenBaseZ - Math.sin(t.fullscreenPressAnim * Math.PI) * 6.5
+          if (t.fullscreenPressAnim > 0) keepAnimating = true
         } else {
           t.fullscreenBtnGroup.position.z = t.fullscreenBaseZ
         }
@@ -2860,6 +3047,7 @@ export function mountSceneEngine({
           t.loginOsdMat.opacity = alpha
           const popScale = 0.94 + 0.06 * fadeIn
           t.loginOsdMesh.scale.set(popScale, popScale, 1)
+          if (t.loginPromptTimer > 0) keepAnimating = true
         } else if (t.loginOsdMesh.visible) {
           t.loginPromptTimer = 0
           t.loginOsdMesh.visible = false
@@ -2877,16 +3065,25 @@ export function mountSceneEngine({
       pendingDrawerKickDv = 0
       drawerTrayGroup.position.z = drawerStep.z
       updateCoinPhysics(dt, drawerStep)
+      if (drawerStep.active || !isCoinsSleeping()) {
+        keepAnimating = true
+        shadowsDirty = true
+      }
 
       if (btnPressAnim > 0) {
         btnPressAnim = Math.max(0, btnPressAnim - dt * 5)
         cashBtnMesh.position.z = DRAWER_D / 2 + 8 - Math.sin(btnPressAnim * Math.PI) * 14
+        if (btnPressAnim > 0) keepAnimating = true
       } else {
         cashBtnMesh.position.z = DRAWER_D / 2 + 8
       }
 
       // Printer label/receipt emerging & floor-drop physics
       printManager.update(dt)
+      if (printManager.hasActiveAnimations()) {
+        keepAnimating = true
+        shadowsDirty = true
+      }
 
       // Smooth focus / return-to-previous camera transition + drive virtual sticks during flight
       let tweenStickMoveX = 0
@@ -3314,7 +3511,7 @@ export function mountSceneEngine({
         1,
         Math.hypot(state.velX, state.velZ) / WALK_SPEED,
       )
-      updateScannerPose({
+      const scannerBusy = updateScannerPose({
         held: heldMode === 'scanner',
         dt,
         camera: operatorCamera,
@@ -3328,6 +3525,12 @@ export function mountSceneEngine({
         moveSpeedNorm,
         timeSec: now * 0.001,
       })
+      if (scannerBusy) {
+        keepAnimating = true
+        if (heldMode !== 'scanner') {
+          shadowsDirty = true
+        }
+      }
 
       // Capture spot around the laser crosshair: live HUD viewfinder while aiming,
       // and decode via zxing-wasm ONLY on actual click/trigger; auto-return to dock after one successful scan.
@@ -3590,13 +3793,59 @@ export function mountSceneEngine({
       if (Math.abs(focusBlurAmount - targetBlur) < 0.002) {
         focusBlurAmount = targetBlur
       }
+      if (focusBlurAmount !== targetBlur) {
+        keepAnimating = true
+      }
 
-      focusBlurPass.render(focusBlurAmount)
-      cssRenderer.render(cssScene, camera)
-      animId = requestAnimationFrame(tick)
+      if (
+        recordingActive ||
+        state.cameraTween !== null ||
+        state.pressedKeys.size > 0 ||
+        state.dragTurning ||
+        state.pointerLocked ||
+        state.moveStickEngaged ||
+        state.aimStickEngaged ||
+        state.zoomEngaged ||
+        state.touchAimX !== 0 ||
+        state.touchAimY !== 0 ||
+        state.touchMoveX !== 0 ||
+        state.touchMoveY !== 0 ||
+        state.mouseMoveX !== 0 ||
+        state.mouseMoveY !== 0 ||
+        Math.abs(state.targetYaw - state.yaw) > 1e-5 ||
+        Math.abs(state.targetPitch - state.pitch) > 1e-5 ||
+        Math.abs(smoothKeyForward) > 0 ||
+        Math.abs(smoothKeyRight) > 0 ||
+        keyStickVisualX !== 0 ||
+        keyStickVisualY !== 0 ||
+        mouseStickVisualX !== 0 ||
+        mouseStickVisualY !== 0 ||
+        state.mouseAimVisualX !== 0 ||
+        state.mouseAimVisualY !== 0 ||
+        Math.hypot(state.velX, state.velZ) > 0.5 ||
+        Math.abs(state.targetZoomNorm - state.zoomNorm) > 0.0005 ||
+        Math.abs(camera.fov - (MAX_ZOOM_FOV - state.zoomNorm * (MAX_ZOOM_FOV - MIN_ZOOM_FOV))) > 0.005
+      ) {
+        keepAnimating = true
+      }
+
+      if (!isDocumentHidden()) {
+        if (shadowsDirty) {
+          webglRenderer.shadowMap.needsUpdate = true
+          shadowsDirty = false
+        }
+        focusBlurPass.render(focusBlurAmount)
+        cssRenderer.render(cssScene, camera)
+        renderedFrameCount++
+      }
+
+      if (keepAnimating && !isDocumentHidden() && animId === 0) {
+        animId = requestAnimationFrame(tick)
+      }
     }
 
-    animId = requestAnimationFrame(tick)
+    tickFn = tick
+    requestRender(true)
   })
 
   return {

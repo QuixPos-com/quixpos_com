@@ -266,11 +266,15 @@ const floorOffsetForTilt = (
   return radius * Math.sin(tiltMag) + thickness * 0.5 * Math.cos(tiltMag)
 }
 
+const MAX_OPEN_SETTLE_DAMP_SEC = 1.4
+const MAX_OPEN_FREEZE_SEC = 2.2
+
 export class CoinCupSimulation {
   private readonly cups: CoinBody[][] = Array.from({ length: 8 }, () => [])
   private readonly bounds: CoinCupBounds[]
   private readonly cupSleeping: boolean[] = Array.from({ length: 8 }, () => true)
   private readonly cupCalmTime: number[] = Array.from({ length: 8 }, () => 0)
+  private timeSinceDrawerMotion = 0
   // Reusable per-cup scratch arrays to avoid allocations during animation ticks
   private readonly supportYScratch: number[] = []
   private readonly onFloorScratch: boolean[] = []
@@ -287,6 +291,7 @@ export class CoinCupSimulation {
       this.cupSleeping[i] = true
       this.cupCalmTime[i] = 0
     }
+    this.timeSinceDrawerMotion = 0
   }
 
   addCoin(body: Omit<CoinBody, 'vx' | 'vy' | 'vz' | 'tiltX' | 'tiltZ' | 'vTiltX' | 'vTiltZ' | 'vYaw'>): void {
@@ -314,6 +319,28 @@ export class CoinCupSimulation {
         this.cupCalmTime[i] = 0
       }
     }
+    this.timeSinceDrawerMotion = 0
+  }
+
+  private sleepCup(cupIdx: number): void {
+    const coins = this.cups[cupIdx]
+    for (let i = 0; i < coins.length; i++) {
+      const c = coins[i]
+      c.vx = 0
+      c.vy = 0
+      c.vz = 0
+      c.vTiltX = 0
+      c.vTiltZ = 0
+      c.vYaw = 0
+    }
+    this.cupSleeping[cupIdx] = true
+    this.cupCalmTime[cupIdx] = 0
+  }
+
+  sleepAll(): void {
+    for (let cupIdx = 0; cupIdx < this.cups.length; cupIdx++) {
+      this.sleepCup(cupIdx)
+    }
   }
 
   getCups(): readonly (readonly CoinBody[])[] {
@@ -336,7 +363,25 @@ export class CoinCupSimulation {
 
     if (this.isSleeping()) return
 
+    // Once the drawer is latched closed, freeze hidden coins immediately
+    if (!hasMotion && motion.z <= 1) {
+      this.sleepAll()
+      return
+    }
+
     const clampedDt = Math.min(0.05, Math.max(0.0005, dt))
+
+    // After staying open for a short settle window, smoothly freeze any lingering coin micro-rattle
+    if (!hasMotion) {
+      this.timeSinceDrawerMotion += clampedDt
+      if (this.timeSinceDrawerMotion >= MAX_OPEN_FREEZE_SEC) {
+        this.sleepAll()
+        return
+      }
+    } else {
+      this.timeSinceDrawerMotion = 0
+    }
+
     const substeps = Math.min(MAX_SUBSTEPS, Math.max(1, Math.ceil(clampedDt / SUB_DT)))
     const h = clampedDt / substeps
 
@@ -344,6 +389,11 @@ export class CoinCupSimulation {
     if (hasImpulse) {
       this.applyDrawerImpulse(motion.impulseZ, motion.shockY)
     }
+
+    const extraDamp =
+      !hasMotion && this.timeSinceDrawerMotion > MAX_OPEN_SETTLE_DAMP_SEC
+        ? Math.exp(-7 * clampedDt)
+        : 1
 
     for (let cupIdx = 0; cupIdx < this.cups.length; cupIdx++) {
       const coins = this.cups[cupIdx]
@@ -358,6 +408,14 @@ export class CoinCupSimulation {
       let maxEnergy = 0
       for (let i = 0; i < coins.length; i++) {
         const c = coins[i]
+        if (extraDamp < 1) {
+          c.vx *= extraDamp
+          c.vy *= extraDamp
+          c.vz *= extraDamp
+          c.vTiltX *= extraDamp
+          c.vTiltZ *= extraDamp
+          c.vYaw *= extraDamp
+        }
         if (c.mesh) {
           c.mesh.position.set(c.x, c.y, c.z)
           c.mesh.rotation.set(c.tiltX, c.yaw, c.tiltZ)
@@ -374,16 +432,7 @@ export class CoinCupSimulation {
       if (!hasMotion && maxEnergy < 24) {
         this.cupCalmTime[cupIdx] += clampedDt
         if (this.cupCalmTime[cupIdx] > 0.3) {
-          for (let i = 0; i < coins.length; i++) {
-            const c = coins[i]
-            c.vx = 0
-            c.vy = 0
-            c.vz = 0
-            c.vTiltX = 0
-            c.vTiltZ = 0
-            c.vYaw = 0
-          }
-          this.cupSleeping[cupIdx] = true
+          this.sleepCup(cupIdx)
         }
       } else {
         this.cupCalmTime[cupIdx] = 0

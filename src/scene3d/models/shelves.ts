@@ -353,6 +353,7 @@ export function buildWallsAndShelves(
   webglScene: InstanceType<ThreeModule['Scene']>,
   disposables: Disposable[],
   onBoxesChanged?: (summary: ShelfProductSummary[]) => void,
+  onScheduleRender?: () => void,
 ) {
   const roomGroup = new THREE.Group()
   const staticSurfaceMeshes: Array<InstanceType<ThreeModule['Mesh']>> = []
@@ -1023,6 +1024,9 @@ export function buildWallsAndShelves(
         }
       }
     }
+    if (pendingBoxTasks.length > 0) {
+      onScheduleRender?.()
+    }
   }
 
   const createProductStateForPlan = (plan: ProductPlan): ProductRenderState => {
@@ -1225,6 +1229,7 @@ export function buildWallsAndShelves(
     if (activeProducts.length === 0) {
       activePlans = []
       emitSummaryNow()
+      onScheduleRender?.()
       return
     }
 
@@ -1440,19 +1445,22 @@ export function buildWallsAndShelves(
       tableStacks[nextStackIdx].push(topBox)
       layoutTableStackTargets(nextStackIdx)
     }
+    onScheduleRender?.()
     return true
   }
 
-  const update = (nowMs: number) => {
-    if (disposed) return
+  const update = (nowMs: number): boolean => {
+    if (disposed) return false
 
     // Smoothly animate boxes moving between shelf slots and the tabletop stack
     const dtSec =
       lastAnimMs > 0 ? Math.min(0.05, Math.max(0.001, (nowMs - lastAnimMs) / 1000)) : 0.016
     lastAnimMs = nowMs
     const alpha = 1 - Math.exp(-12 * dtSec)
+    let anyAnimating = false
     for (const box of shelfBoxesById.values()) {
       if (!box.animating) continue
+      anyAnimating = true
       box.boxGroup.position.lerp(box.targetPos, alpha)
       box.boxGroup.quaternion.slerp(box.targetQuat, alpha)
       if (
@@ -1470,18 +1478,20 @@ export function buildWallsAndShelves(
         lastSummaryEmitMs = nowMs
         emitSummaryNow()
       }
-      return
+      return anyAnimating
     }
 
     if (nowMs - lastBoxSpawnMs < BOX_SPAWN_INTERVAL_MS) {
-      return
+      return true
     }
 
+    let spawned = false
     while (pendingBoxTasks.length > 0) {
       const task = pendingBoxTasks.shift()!
       if (task.generation !== renderGeneration) continue
       spawnOneBoxFromTask(task)
       lastBoxSpawnMs = nowMs
+      spawned = true
       break
     }
 
@@ -1493,6 +1503,7 @@ export function buildWallsAndShelves(
       lastSummaryEmitMs = nowMs
       emitSummaryNow()
     }
+    return anyAnimating || spawned || pendingBoxTasks.length > 0
   }
 
   const setProducts = (products: ShelfProductInput[]): ShelfProductSummary[] => {
