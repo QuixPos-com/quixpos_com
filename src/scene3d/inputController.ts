@@ -12,6 +12,7 @@ import {
   STICK_MAX_R,
   STICK_MOVE_SENSITIVITY,
 } from './config'
+import { PLATE_HIT_LAYER } from './models/stationLoupes'
 import type {
   FocusViewId,
   HeldItemMode,
@@ -131,6 +132,8 @@ export function attachInputController({
   let tapStartY = 0
 
   const pointerNdc = new THREE.Vector2(0, 0)
+  const plateRaycaster = new THREE.Raycaster()
+  plateRaycaster.layers.set(PLATE_HIT_LAYER)
   const cleanupFns: Array<() => void> = []
 
   for (const t of tabletInstances) {
@@ -420,7 +423,8 @@ export function attachInputController({
 
   const hitPlateAtClient = (clientX: number, clientY: number) => {
     if (!setNdcFromClient(clientX, clientY)) return null
-    const hits = raycaster.intersectObjects(plateTargets, false)
+    plateRaycaster.setFromCamera(pointerNdc, camera)
+    const hits = plateRaycaster.intersectObjects(plateTargets, false)
     for (const hit of hits) {
       if (!isObjectChainVisible(hit.object)) continue
       return (hit.object.userData.tabletId as FocusViewId) ?? null

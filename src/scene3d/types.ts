@@ -243,6 +243,8 @@ export interface LoupeInstance {
   loupeGroup: InstanceType<ThreeModule['Group']>
   loupeVisual: InstanceType<ThreeModule['Group']>
   exitVisual: InstanceType<ThreeModule['Group']>
+  loupeHitGroup: InstanceType<ThreeModule['Group']>
+  exitHitGroup: InstanceType<ThreeModule['Group']>
   plateMesh: InstanceType<ThreeModule['Mesh']> | null
   baseScale: number
   baseY: number

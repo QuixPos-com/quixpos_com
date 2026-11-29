@@ -2990,6 +2990,8 @@ export function mountSceneEngine({
         const isAlreadyFocused = state.activeView === l.viewId
         l.loupeVisual.visible = !isAlreadyFocused
         l.exitVisual.visible = isAlreadyFocused
+        l.loupeHitGroup.visible = !isAlreadyFocused
+        l.exitHitGroup.visible = isAlreadyFocused
       }
       const hoveredLoupeViewId = getHoveredPlateId()
 

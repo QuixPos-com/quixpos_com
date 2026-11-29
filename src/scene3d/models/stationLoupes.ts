@@ -8,6 +8,9 @@ import type {
   ThreeModule,
 } from '../types'
 
+/** Non-rendered Three.js layer holding stationary hit proxies for loupes & nameplates */
+export const PLATE_HIT_LAYER = 4
+
 interface TabletopStationSpec {
   viewId: NavPresetId
   title: string
@@ -246,6 +249,16 @@ export function buildStationLoupes(
   const exitStemGeo = new THREE.CylinderGeometry(4.2, 5.2, 24, 18)
   const exitBaseGeo = new THREE.CylinderGeometry(13, 14.5, 4.5, 22)
 
+  // Stationary hit-proxy geometries (on PLATE_HIT_LAYER so hover lift/scale never moves the hitbox)
+  const hitProxyMat = new THREE.MeshBasicMaterial({
+    colorWrite: false,
+    depthWrite: false,
+    depthTest: false,
+  })
+  const hitLensGeo = new THREE.CylinderGeometry(28, 28, 16, 16)
+  const hitHandleGeo = new THREE.BoxGeometry(50, 16, 16)
+  const hitExitGeo = new THREE.BoxGeometry(70, 68, 16)
+
   disposables.push(
     standMat,
     loupeFrameMat,
@@ -270,6 +283,10 @@ export function buildStationLoupes(
     exitBoardGeo,
     exitStemGeo,
     exitBaseGeo,
+    hitProxyMat,
+    hitLensGeo,
+    hitHandleGeo,
+    hitExitGeo,
   )
 
   const loupeInstances: LoupeInstance[] = []
@@ -393,23 +410,38 @@ export function buildStationLoupes(
 
     loupeGroup.add(exitGroup)
 
-    plateTargets.push(
-      bezel,
-      innerTrim,
-      lens,
-      ferrule,
-      collarBand,
-      grip,
-      pommel,
-      exitBase,
-      exitStem,
-      exitBoard,
-    )
+    // Stationary hit proxies matching the loupe's rest silhouette (never moved by hover animation)
+    const loupeHitGroup = new THREE.Group()
+    const lensHit = new THREE.Mesh(hitLensGeo, hitProxyMat)
+    lensHit.rotation.x = Math.PI / 2
+    lensHit.position.set(-16, 47.6, 0)
+    lensHit.layers.set(PLATE_HIT_LAYER)
+    lensHit.userData = userData
+    loupeHitGroup.add(lensHit)
+
+    const handleHit = new THREE.Mesh(hitHandleGeo, hitProxyMat)
+    handleHit.rotation.z = -Math.PI / 4
+    handleHit.position.set(9, 22.6, 0)
+    handleHit.layers.set(PLATE_HIT_LAYER)
+    handleHit.userData = userData
+    loupeHitGroup.add(handleHit)
+
+    const exitHitGroup = new THREE.Group()
+    exitHitGroup.visible = false
+    const exitHit = new THREE.Mesh(hitExitGeo, hitProxyMat)
+    exitHit.position.set(0, 34, 0)
+    exitHit.layers.set(PLATE_HIT_LAYER)
+    exitHit.userData = userData
+    exitHitGroup.add(exitHit)
+
+    plateTargets.push(lensHit, handleHit, exitHit)
 
     return {
       loupeGroup,
       loupeVisual: uprightGroup,
       exitVisual: exitGroup,
+      loupeHitGroup,
+      exitHitGroup,
     }
   }
 
@@ -446,23 +478,45 @@ export function buildStationLoupes(
     plate.userData = userData
     markFocusSharp(plate)
     webglScene.add(plate)
-    plateTargets.push(plate)
+
+    const plateHit = new THREE.Mesh(nameplateGeo, hitProxyMat)
+    plateHit.position.copy(plate.position)
+    plateHit.layers.set(PLATE_HIT_LAYER)
+    plateHit.userData = userData
+    webglScene.add(plateHit)
+    plateTargets.push(plateHit)
 
     const baseScale = (nameplateD / 145) * 1.95
     const baseY = TABLE_TOP_Y + 24
     const baseZ = TABLET_Z + 440
-    const { loupeGroup, loupeVisual, exitVisual } = buildLoupeGroup(userData)
-    loupeGroup.position.set(station.x + nameplateW * 0.372, baseY, baseZ)
+    const {
+      loupeGroup,
+      loupeVisual,
+      exitVisual,
+      loupeHitGroup,
+      exitHitGroup,
+    } = buildLoupeGroup(userData)
+    const loupeX = station.x + nameplateW * 0.372
+    loupeGroup.position.set(loupeX, baseY, baseZ)
     loupeGroup.scale.setScalar(baseScale)
+
+    loupeHitGroup.position.set(loupeX, baseY, baseZ)
+    loupeHitGroup.scale.setScalar(baseScale)
+    exitHitGroup.position.set(loupeX, baseY, baseZ)
+    exitHitGroup.scale.setScalar(baseScale)
 
     markFocusSharp(loupeGroup)
     webglScene.add(loupeGroup)
+    webglScene.add(loupeHitGroup)
+    webglScene.add(exitHitGroup)
 
     loupeInstances.push({
       viewId: station.viewId,
       loupeGroup,
       loupeVisual,
       exitVisual,
+      loupeHitGroup,
+      exitHitGroup,
       plateMesh: plate,
       baseScale,
       baseY,
@@ -490,7 +544,13 @@ export function buildStationLoupes(
 
   markFocusSharp(drawerSocket)
   webglScene.add(drawerSocket)
-  plateTargets.push(drawerSocket)
+
+  const drawerSocketHit = new THREE.Mesh(drawerSocketGeo, hitProxyMat)
+  drawerSocketHit.position.copy(drawerSocket.position)
+  drawerSocketHit.layers.set(PLATE_HIT_LAYER)
+  drawerSocketHit.userData = drawerUserData
+  webglScene.add(drawerSocketHit)
+  plateTargets.push(drawerSocketHit)
 
   const drawerLoupeBaseScale = 2.0
   const drawerBaseY = TABLE_TOP_Y + 14
@@ -499,18 +559,29 @@ export function buildStationLoupes(
     loupeGroup: drawerLoupeGroup,
     loupeVisual: drawerLoupeVisual,
     exitVisual: drawerExitVisual,
+    loupeHitGroup: drawerLoupeHitGroup,
+    exitHitGroup: drawerExitHitGroup,
   } = buildLoupeGroup(drawerUserData)
   drawerLoupeGroup.position.set(drawerLoupeX, drawerBaseY, drawerBaseZ)
   drawerLoupeGroup.scale.setScalar(drawerLoupeBaseScale)
 
+  drawerLoupeHitGroup.position.set(drawerLoupeX, drawerBaseY, drawerBaseZ)
+  drawerLoupeHitGroup.scale.setScalar(drawerLoupeBaseScale)
+  drawerExitHitGroup.position.set(drawerLoupeX, drawerBaseY, drawerBaseZ)
+  drawerExitHitGroup.scale.setScalar(drawerLoupeBaseScale)
+
   markFocusSharp(drawerLoupeGroup)
   webglScene.add(drawerLoupeGroup)
+  webglScene.add(drawerLoupeHitGroup)
+  webglScene.add(drawerExitHitGroup)
 
   loupeInstances.push({
     viewId: 'drawer',
     loupeGroup: drawerLoupeGroup,
     loupeVisual: drawerLoupeVisual,
     exitVisual: drawerExitVisual,
+    loupeHitGroup: drawerLoupeHitGroup,
+    exitHitGroup: drawerExitHitGroup,
     plateMesh: drawerSocket,
     baseScale: drawerLoupeBaseScale,
     baseY: drawerBaseY,
