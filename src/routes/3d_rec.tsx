@@ -37,6 +37,7 @@ import type {
   BarcodeScanEvent,
   FocusViewId,
   HeldItemMode,
+  OfficeGoogleLoginState,
   SceneController,
   SceneReplayHandle,
   ZebraMediaInfo,
@@ -131,6 +132,8 @@ export function ThreeDRecRoute() {
 
   const laserReticleRef = useRef<HTMLDivElement>(null)
   const scannerPreviewCanvasRef = useRef<HTMLCanvasElement>(null)
+  const officeLoginOverlayRef = useRef<HTMLDivElement>(null)
+  const officeLoginHintRef = useRef<HTMLButtonElement>(null)
   const syncStampCanvasRef = useRef<HTMLCanvasElement>(null)
   const audioMutedRef = useRef(false)
 
@@ -150,6 +153,8 @@ export function ThreeDRecRoute() {
     getZebraReelById(DEFAULT_ZEBRA_REEL_ID),
   )
   const [isReelPickerOpen, setIsReelPickerOpen] = useState(false)
+  const [officeGoogleLogin, setOfficeGoogleLogin] =
+    useState<OfficeGoogleLoginState | null>(null)
 
   // Recorder & Replay state
   const [recStatus, setRecStatus] = useState<RecorderStatus>('idle')
@@ -213,6 +218,8 @@ export function ThreeDRecRoute() {
       },
       laserReticleRef,
       scannerPreviewCanvasRef,
+      officeLoginOverlayRef,
+      officeLoginHintRef,
       isAudioMuted: () => audioMutedRef.current,
       callbacks: {
         onActiveViewChange: setActiveView,
@@ -226,6 +233,7 @@ export function ThreeDRecRoute() {
           }
         },
         onBarcodeScan: setLastScan,
+        onOfficeGoogleLoginChange: setOfficeGoogleLogin,
       },
     })
 
@@ -609,9 +617,12 @@ export function ThreeDRecRoute() {
           lastScan={lastScan}
           zebraMedia={zebraMedia}
           isReelPickerOpen={isReelPickerOpen}
+          officeGoogleLogin={officeGoogleLogin}
           stickRefs={stickRefs}
           laserReticleRef={laserReticleRef}
           scannerPreviewCanvasRef={scannerPreviewCanvasRef}
+          officeLoginOverlayRef={officeLoginOverlayRef}
+          officeLoginHintRef={officeLoginHintRef}
           onSelectView={(view) => controllerRef.current?.navigateToView(view)}
           onToggleAudioMute={handleToggleAudioMute}
           onSelectZebraReel={handleSelectZebraReel}
@@ -619,6 +630,12 @@ export function ThreeDRecRoute() {
           onRotateHeldLabel={() => controllerRef.current?.rotateHeldLabel()}
           onDropHeldItem={() => controllerRef.current?.dropHeldItem()}
           onToggleScanner={() => controllerRef.current?.toggleScanner()}
+          onStartOfficeGoogleLogin={(payload) =>
+            controllerRef.current?.startOfficeGoogleLogin(payload)
+          }
+          onSyncOfficeLoginOverlay={() =>
+            controllerRef.current?.syncOfficeLoginOverlay()
+          }
         />
       </div>
 

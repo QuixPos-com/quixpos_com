@@ -75,6 +75,7 @@ import type {
   Disposable,
   HeldItemMode,
   NavPresetId,
+  OfficeGoogleLoginState,
   SceneCallbacks,
   SceneController,
   SceneRecordingStartOptions,
@@ -99,6 +100,8 @@ export interface MountSceneOptions {
   stickRefs: TouchStickRefs
   laserReticleRef?: RefObject<HTMLDivElement | null>
   scannerPreviewCanvasRef?: RefObject<HTMLCanvasElement | null>
+  officeLoginOverlayRef?: RefObject<HTMLDivElement | null>
+  officeLoginHintRef?: RefObject<HTMLButtonElement | null>
   isAudioMuted?: () => boolean
   callbacks: SceneCallbacks
 }
@@ -123,6 +126,8 @@ export function mountSceneEngine({
   stickRefs,
   laserReticleRef,
   scannerPreviewCanvasRef,
+  officeLoginOverlayRef,
+  officeLoginHintRef,
   isAudioMuted,
   callbacks,
 }: MountSceneOptions): SceneController {
@@ -146,6 +151,10 @@ export function mountSceneEngine({
   let rotateHeldLabelImpl: (() => void) | null = null
   let dropHeldItemImpl: (() => void) | null = null
   let toggleScannerImpl: (() => void) | null = null
+  let startOfficeGoogleLoginImpl:
+    | ((payload?: { credential?: string; idToken?: string }) => void)
+    | null = null
+  let syncOfficeLoginOverlayImpl: (() => void) | null = null
   let setShelfProductsImpl:
     | ((products: ShelfProductInput[]) => ShelfProductSummary[])
     | null = null
@@ -981,6 +990,9 @@ export function mountSceneEngine({
 
       pushRecordedEvent({ type: 'tablet:reload', tabletId })
       channel.notifyTabletReloading(tabletId)
+      if (tabletId === 'dash-left') {
+        setOfficeGoogleLoginState(null)
+      }
       if (target.spec.canControlScreens) {
         clearPendingPairing()
       }
@@ -1085,6 +1097,25 @@ export function mountSceneEngine({
     let pendingPairingHost = ''
     let pendingPairingOrigin = ''
     const pendingPairingByTablet = new Map<string, PosPairingEntry>()
+    let officeGoogleLoginState: OfficeGoogleLoginState | null = null
+
+    const setOfficeGoogleLoginState = (next: OfficeGoogleLoginState | null) => {
+      const normalized = next && next.waiting ? next : null
+      const prevClient = officeGoogleLoginState?.googleClientId ?? ''
+      const nextClient = normalized?.googleClientId ?? ''
+      const prevOrigin = officeGoogleLoginState?.origin ?? ''
+      const nextOrigin = normalized?.origin ?? ''
+      if (
+        Boolean(officeGoogleLoginState) === Boolean(normalized) &&
+        prevClient === nextClient &&
+        prevOrigin === nextOrigin
+      ) {
+        return
+      }
+      officeGoogleLoginState = normalized
+      callbacks.onOfficeGoogleLoginChange?.(officeGoogleLoginState)
+      requestRender(false)
+    }
 
     const isPlainRecord = (v: unknown): v is Record<string, unknown> =>
       typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -1395,6 +1426,32 @@ export function mountSceneEngine({
 
     channel.on('scene:ping', (_data, meta) => {
       deliverPendingPairingToTablet(meta.sender)
+    })
+
+    channel.on('auth:waitingForGoogleLogin', (data, meta) => {
+      const senderId =
+        typeof data.tabletId === 'string' && data.tabletId.trim()
+          ? data.tabletId.trim()
+          : meta.sender
+      if (meta.sender !== 'dash-left' || senderId !== 'dash-left') return
+      if (data.waiting === true) {
+        const googleClientId =
+          typeof data.googleClientId === 'string'
+            ? data.googleClientId.trim()
+            : ''
+        const origin =
+          typeof data.origin === 'string' && data.origin.trim()
+            ? data.origin.trim()
+            : meta.origin
+        setOfficeGoogleLoginState({
+          waiting: true,
+          tabletId: 'dash-left',
+          ...(googleClientId ? { googleClientId } : {}),
+          ...(origin ? { origin } : {}),
+        })
+      } else {
+        setOfficeGoogleLoginState(null)
+      }
     })
 
     channel.on('drawer:open', () => {
@@ -1836,6 +1893,36 @@ export function mountSceneEngine({
 
     toggleScannerImpl = () => {
       toggleScanner()
+    }
+
+    startOfficeGoogleLoginImpl = (payload?: {
+      credential?: string
+      idToken?: string
+    }) => {
+      if (replayState) return
+      const dashTablet = tabletInstances.find((t) => t.spec.id === 'dash-left')
+      if (!dashTablet || !dashTablet.poweredOn) return
+      const data: Record<string, unknown> = {
+        tabletId: 'dash-left',
+      }
+      const token =
+        typeof payload?.credential === 'string' && payload.credential
+          ? payload.credential
+          : typeof payload?.idToken === 'string' && payload.idToken
+            ? payload.idToken
+            : ''
+      if (token) {
+        data.credential = token
+        data.idToken =
+          typeof payload?.idToken === 'string' && payload.idToken
+            ? payload.idToken
+            : token
+      }
+      channel.sendTo('dash-left', 'auth:startGoogleLogin', data)
+    }
+
+    syncOfficeLoginOverlayImpl = () => {
+      requestRender(false)
     }
 
     setShelfProductsImpl = (products: ShelfProductInput[]) => {
@@ -3698,6 +3785,66 @@ export function mountSceneEngine({
         }
       }
 
+      // Project 3D office screen ('dash-left') position for the Google login overlay
+      const officeOverlayEl = officeLoginOverlayRef?.current ?? null
+      const officeHintEl = officeLoginHintRef?.current ?? null
+      if (officeOverlayEl || officeHintEl) {
+        const dashTablet = tabletInstances.find(
+          (t) => t.spec.id === 'dash-left',
+        )
+        const activeWaiting =
+          !replayState &&
+          Boolean(officeGoogleLoginState?.waiting) &&
+          Boolean(dashTablet?.poweredOn) &&
+          heldMode === 'none'
+
+        if (!activeWaiting || !dashTablet) {
+          officeOverlayEl?.classList.remove('is-visible', 'is-shielded')
+          officeHintEl?.classList.remove('is-visible')
+        } else {
+          dashTablet.cutoutMesh.getWorldPosition(tmpWorldPos)
+          dashTablet.cutoutMesh.getWorldQuaternion(tmpWorldQuat)
+          tmpNormal.set(0, 0, 1).applyQuaternion(tmpWorldQuat)
+          tmpToCam.copy(camera.position).sub(tmpWorldPos)
+          const isFrontFacing = tmpNormal.dot(tmpToCam) > 0
+
+          tmpProjVec.copy(tmpWorldPos).project(camera)
+          const centerInFront = tmpProjVec.z > -1 && tmpProjVec.z < 1
+          const sx = (tmpProjVec.x * 0.5 + 0.5) * stageW
+          const sy = (-tmpProjVec.y * 0.5 + 0.5) * stageH
+          const inViewport =
+            isFrontFacing &&
+            centerInFront &&
+            sx >= -40 &&
+            sx <= stageW + 40 &&
+            sy >= -40 &&
+            sy <= stageH + 40
+
+          if (inViewport && officeOverlayEl) {
+            const halfW = Math.max(120, (officeOverlayEl.offsetWidth || 300) * 0.5)
+            const halfH = Math.max(70, (officeOverlayEl.offsetHeight || 160) * 0.5)
+            const clampedX =
+              stageW >= halfW * 2 + 24
+                ? Math.max(halfW + 12, Math.min(stageW - halfW - 12, sx))
+                : stageW * 0.5
+            const clampedY =
+              stageH >= halfH * 2 + 88
+                ? Math.max(halfH + 64, Math.min(stageH - halfH - 24, sy))
+                : stageH * 0.5
+            officeOverlayEl.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, -50%)`
+            officeOverlayEl.classList.add('is-visible')
+            officeOverlayEl.classList.toggle(
+              'is-shielded',
+              state.pointerLocked || state.dragTurning,
+            )
+            officeHintEl?.classList.remove('is-visible')
+          } else {
+            officeOverlayEl?.classList.remove('is-visible', 'is-shielded')
+            officeHintEl?.classList.add('is-visible')
+          }
+        }
+      }
+
       if (recordingActive && !replayState) {
         if (
           state.activeView !== lastRecordedActiveView ||
@@ -3871,6 +4018,8 @@ export function mountSceneEngine({
         scanListeners.delete(callback)
       }
     },
+    startOfficeGoogleLogin: (payload) => startOfficeGoogleLoginImpl?.(payload),
+    syncOfficeLoginOverlay: () => syncOfficeLoginOverlayImpl?.(),
     setShelfProducts: (products) => setShelfProductsImpl?.(products) ?? [],
     upsertShelfProduct: (product) => upsertShelfProductImpl?.(product) ?? [],
     clearShelves: () => clearShelvesImpl?.(),

@@ -2,6 +2,7 @@ declare global {
   interface Window {
     google?: any
     _quixpos_gsi_initialized?: boolean
+    _quixpos_gsi_client_id?: string
   }
 }
 
@@ -75,7 +76,7 @@ export function initAndRenderGsiButton(
   if (typeof window === 'undefined' || !window.google?.accounts?.id) return
   registerAuthCallback(onCredential)
 
-  if (!window._quixpos_gsi_initialized) {
+  if (!window._quixpos_gsi_initialized || window._quixpos_gsi_client_id !== clientId) {
     window.google.accounts.id.initialize({
       client_id: clientId,
       use_fedcm_for_button: true,
@@ -86,8 +87,10 @@ export function initAndRenderGsiButton(
       },
     })
     window._quixpos_gsi_initialized = true
+    window._quixpos_gsi_client_id = clientId
   }
 
+  container.innerHTML = ''
   window.google.accounts.id.renderButton(container, {
     theme: 'outline',
     size: 'large',

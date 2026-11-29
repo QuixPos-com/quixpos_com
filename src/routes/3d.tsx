@@ -11,6 +11,7 @@ import type {
   BarcodeScanEvent,
   FocusViewId,
   HeldItemMode,
+  OfficeGoogleLoginState,
   SceneController,
   ZebraMediaInfo,
   ZebraReelId,
@@ -37,6 +38,8 @@ export function ThreeDRoute() {
 
   const laserReticleRef = useRef<HTMLDivElement>(null)
   const scannerPreviewCanvasRef = useRef<HTMLCanvasElement>(null)
+  const officeLoginOverlayRef = useRef<HTMLDivElement>(null)
+  const officeLoginHintRef = useRef<HTMLButtonElement>(null)
   const audioMutedRef = useRef(false)
 
   const controllerRef = useRef<SceneController | null>(null)
@@ -51,6 +54,8 @@ export function ThreeDRoute() {
     getZebraReelById(DEFAULT_ZEBRA_REEL_ID),
   )
   const [isReelPickerOpen, setIsReelPickerOpen] = useState(false)
+  const [officeGoogleLogin, setOfficeGoogleLogin] =
+    useState<OfficeGoogleLoginState | null>(null)
 
   useEffect(() => {
     const stageEl = stageRef.current
@@ -87,6 +92,8 @@ export function ThreeDRoute() {
       },
       laserReticleRef,
       scannerPreviewCanvasRef,
+      officeLoginOverlayRef,
+      officeLoginHintRef,
       isAudioMuted: () => audioMutedRef.current,
       callbacks: {
         onActiveViewChange: setActiveView,
@@ -100,6 +107,7 @@ export function ThreeDRoute() {
           }
         },
         onBarcodeScan: setLastScan,
+        onOfficeGoogleLoginChange: setOfficeGoogleLogin,
       },
     })
 
@@ -173,9 +181,12 @@ export function ThreeDRoute() {
           lastScan={lastScan}
           zebraMedia={zebraMedia}
           isReelPickerOpen={isReelPickerOpen}
+          officeGoogleLogin={officeGoogleLogin}
           stickRefs={stickRefs}
           laserReticleRef={laserReticleRef}
           scannerPreviewCanvasRef={scannerPreviewCanvasRef}
+          officeLoginOverlayRef={officeLoginOverlayRef}
+          officeLoginHintRef={officeLoginHintRef}
           onSelectView={(view) => controllerRef.current?.navigateToView(view)}
           onToggleAudioMute={handleToggleAudioMute}
           onSelectZebraReel={handleSelectZebraReel}
@@ -183,6 +194,12 @@ export function ThreeDRoute() {
           onRotateHeldLabel={() => controllerRef.current?.rotateHeldLabel()}
           onDropHeldItem={() => controllerRef.current?.dropHeldItem()}
           onToggleScanner={() => controllerRef.current?.toggleScanner()}
+          onStartOfficeGoogleLogin={(payload) =>
+            controllerRef.current?.startOfficeGoogleLogin(payload)
+          }
+          onSyncOfficeLoginOverlay={() =>
+            controllerRef.current?.syncOfficeLoginOverlay()
+          }
         />
       </div>
     </div>

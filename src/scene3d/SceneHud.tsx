@@ -2,11 +2,13 @@ import type { RefObject } from 'preact'
 import { useEffect } from 'preact/hooks'
 import { Link } from '../components/Router'
 import { ZEBRA_REELS } from './config'
+import { OfficeGoogleLoginOverlay } from './OfficeGoogleLoginOverlay'
 import type {
   BarcodeScanEvent,
   FocusViewId,
   HeldItemMode,
   NavPresetId,
+  OfficeGoogleLoginState,
   TouchStickRefs,
   ZebraMediaInfo,
   ZebraReelId,
@@ -19,9 +21,12 @@ export interface SceneHudProps {
   lastScan: BarcodeScanEvent | null
   zebraMedia: ZebraMediaInfo
   isReelPickerOpen: boolean
+  officeGoogleLogin: OfficeGoogleLoginState | null
   stickRefs: TouchStickRefs
   laserReticleRef: RefObject<HTMLDivElement | null>
   scannerPreviewCanvasRef: RefObject<HTMLCanvasElement | null>
+  officeLoginOverlayRef: RefObject<HTMLDivElement | null>
+  officeLoginHintRef: RefObject<HTMLButtonElement | null>
   onSelectView: (view: NavPresetId) => void
   onToggleAudioMute: () => void
   onSelectZebraReel: (reelId: ZebraReelId) => void
@@ -29,6 +34,11 @@ export interface SceneHudProps {
   onRotateHeldLabel: () => void
   onDropHeldItem: () => void
   onToggleScanner: () => void
+  onStartOfficeGoogleLogin: (payload?: {
+    credential?: string
+    idToken?: string
+  }) => void
+  onSyncOfficeLoginOverlay: () => void
 }
 
 const NAV_ITEMS: Array<{
@@ -49,9 +59,12 @@ export function SceneHud({
   lastScan,
   zebraMedia,
   isReelPickerOpen,
+  officeGoogleLogin,
   stickRefs,
   laserReticleRef,
   scannerPreviewCanvasRef,
+  officeLoginOverlayRef,
+  officeLoginHintRef,
   onSelectView,
   onToggleAudioMute,
   onSelectZebraReel,
@@ -59,6 +72,8 @@ export function SceneHud({
   onRotateHeldLabel,
   onDropHeldItem,
   onToggleScanner,
+  onStartOfficeGoogleLogin,
+  onSyncOfficeLoginOverlay,
 }: SceneHudProps) {
   useEffect(() => {
     if (!isReelPickerOpen) return
@@ -88,6 +103,15 @@ export function SceneHud({
         <span class="scene3d-laser-line-v" />
         <span class="scene3d-laser-dot" />
       </div>
+
+      <OfficeGoogleLoginOverlay
+        loginState={officeGoogleLogin}
+        overlayRef={officeLoginOverlayRef}
+        hintRef={officeLoginHintRef}
+        onStartGoogleLogin={onStartOfficeGoogleLogin}
+        onFocusOffice={() => onSelectView('left')}
+        onSyncOverlay={onSyncOfficeLoginOverlay}
+      />
 
       <div class="scene3d-hud-top">
         <div class="scene3d-hud-group">

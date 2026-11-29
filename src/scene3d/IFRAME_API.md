@@ -425,6 +425,7 @@ if (await scene.hasSoloEmulator()) {
 | `'shelves:clear'` | `{}` | Removes all product boxes from the shelves. |
 | `'shelves:getSlots'` | `{}` | Replies directly to the caller with `'shelves:slots'` `{ slots, products }`. |
 | `'tablet:reload'` | `{ tabletId?: string }` | Reloads a powered-on tablet screen (defaults to caller's own `tabletId`). |
+| `'auth:waitingForGoogleLogin'` | `{ waiting: boolean, tabletId?: string, googleClientId?: string, origin?: string }` | *(Authorized for `dash-left`)* Shows or hides the host Google login overlay anchored to the office screen. |
 | `'input:middleClick'` | `{}` | *(Host-only, auto-sent by `iframeClient.ts`)* Toggles the 3D barcode scanner on middle-click over an iframe. |
 | `'input:lookStart'` / `'input:lookMove'` / `'input:lookEnd'` | `{}` / `{ dx: number, dy: number }` / `{}` | *(Host-only, auto-sent by `iframeClient.ts`)* Forwards right-click drag look-around (*Umsehen*) while keeping left-click and scroll wheel native to the iframe. |
 
@@ -444,6 +445,7 @@ if (await scene.hasSoloEmulator()) {
 | `'shelves:slots'` | `{ slots, products }` | Direct reply to `'shelves:getSlots'`. |
 | `'camera:viewChanged'` | `{ view: 'total' \| 'left' \| 'center' \| 'right' \| 'drawer' \| null }` | Whenever the active camera preset changes (or `null` during free walk/look). |
 | `'scene:lockChanged'` | `{ locked: boolean }` | Whenever first-person pointer-lock crosshair mode toggles. |
+| `'auth:startGoogleLogin'` | `{ tabletId: 'dash-left', credential?: string, idToken?: string }` | *(Sent to `'dash-left'`)* Triggered when the visitor signs in or initiates Google login from the host office-screen overlay. |
 | *Custom names* | `{ ... }` | Any custom `(name, data)` broadcast by another iframe (`sender` = peer `tabletId`) or the host (`sender` = `'host'`). |
 
 ---

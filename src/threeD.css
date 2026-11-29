@@ -1292,3 +1292,239 @@
   font-weight: 600;
   color: #64748b;
 }
+
+/* Office Screen ('dash-left') Google Login Overlay */
+.scene3d-office-gsi-hidden {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 250px;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene3d-office-login {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+  transition: opacity 0.16s ease, visibility 0.16s ease;
+}
+
+.scene3d-office-login.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.scene3d-office-login.is-shielded {
+  pointer-events: none;
+}
+
+.scene3d-office-login-card {
+  width: min(310px, calc(100vw - 24px));
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(11, 18, 32, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(30, 201, 168, 0.5);
+  box-shadow: 0 18px 42px rgba(11, 18, 32, 0.52);
+  color: #f8fafc;
+}
+
+.scene3d-office-login-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.scene3d-office-login-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.scene3d-office-login-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1ec9a8;
+  box-shadow: 0 0 8px rgba(30, 201, 168, 0.85);
+  flex-shrink: 0;
+}
+
+.scene3d-office-login-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+.scene3d-office-login-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scene3d-office-login-close {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.scene3d-office-login-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.scene3d-office-login-desc {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.scene3d-google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.scene3d-google-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.scene3d-google-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.scene3d-google-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.scene3d-google-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.scene3d-office-login-reopen {
+  border-color: rgba(30, 201, 168, 0.55);
+  background: rgba(11, 18, 32, 0.88);
+}
+
+.scene3d-office-login-msg {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  line-height: 1.38;
+}
+
+.scene3d-office-login-msg.is-error {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
+.scene3d-office-login-msg.is-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+
+.scene3d-office-login-fallback {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.2);
+  color: #fef3c7;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.scene3d-office-login-fallback:hover {
+  background: rgba(245, 158, 11, 0.34);
+}
+
+.scene3d-office-login-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 10;
+  border-color: rgba(30, 201, 168, 0.55);
+  background: rgba(11, 18, 32, 0.88);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+}
+
+.scene3d-office-login-hint.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 960px) {
+  .scene3d-office-login-hint {
+    bottom: 168px;
+  }
+}
+
+@media (max-width: 720px), (max-height: 500px) {
+  .scene3d-office-login-hint {
+    bottom: 144px;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 620px) {
+  .scene3d-office-login-hint {
+    bottom: 16px;
+  }
+}

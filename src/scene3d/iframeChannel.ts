@@ -254,7 +254,8 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
       name !== 'input:middleClick' &&
       name !== 'input:lookStart' &&
       name !== 'input:lookMove' &&
-      name !== 'input:lookEnd'
+      name !== 'input:lookEnd' &&
+      name !== 'auth:waitingForGoogleLogin'
     ) {
       // Relay broadcast message to all other loaded iframes on the channel
       for (const peer of tablets) {

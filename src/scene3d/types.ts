@@ -31,6 +31,13 @@ export type TargetKind =
 
 export type HeldItemMode = 'none' | 'label' | 'scanner'
 
+export interface OfficeGoogleLoginState {
+  waiting: boolean
+  tabletId: string
+  googleClientId?: string
+  origin?: string
+}
+
 export interface BarcodeScanEvent {
   code: string
   format: string
@@ -306,6 +313,7 @@ export interface SceneCallbacks {
   onZebraReelPickerOpen?: () => void
   onHeldModeChange?: (mode: HeldItemMode) => void
   onBarcodeScan?: (scan: BarcodeScanEvent) => void
+  onOfficeGoogleLoginChange?: (state: OfficeGoogleLoginState | null) => void
 }
 
 export interface SceneRecordingStartOptions {
@@ -360,6 +368,11 @@ export interface SceneController {
   dropHeldItem: () => void
   toggleScanner: () => void
   onBarcodeScan: (callback: (scan: BarcodeScanEvent) => void) => () => void
+  startOfficeGoogleLogin: (payload?: {
+    credential?: string
+    idToken?: string
+  }) => void
+  syncOfficeLoginOverlay: () => void
   setShelfProducts: (products: ShelfProductInput[]) => ShelfProductSummary[]
   upsertShelfProduct: (
     product: Partial<ShelfProductInput> & { id: string | number },
