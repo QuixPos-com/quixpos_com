@@ -1212,7 +1212,14 @@ export function buildWallsAndShelves(
     renderGeneration++
     const currentGen = renderGeneration
     pendingBoxTasks.length = 0
-    imageFetchQueue.length = 0
+    // Keep imageFetchQueue intact: clearing it stranded 'queued' cache entries forever
+    // (never fetched, callbacks piling up on every resync). Instead drop the stale
+    // callbacks — they are no-ops for older generations anyway.
+    for (const entry of imageCache.values()) {
+      if (entry.status === 'queued' || entry.status === 'loading') {
+        entry.callbacks.length = 0
+      }
+    }
     disposeAllProductStates()
 
     if (activeProducts.length === 0) {
