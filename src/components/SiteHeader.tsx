@@ -21,8 +21,8 @@ export function SiteHeader({ actions }: { actions?: ComponentChildren }) {
         <Link class="nav-link-docs" href="/account">
           Konto
         </Link>
-        {actions}
       </nav>
+      <div class="header-actions">{actions}</div>
     </header>
   )
 }
