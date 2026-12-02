@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../components/Router'
+import { SiteHeader } from '../components/SiteHeader'
 import * as api from '../api'
 import type { ApiUser, Instance, Subscription, Tier } from '../api'
 import { clearUserAction, initAndRenderGsiButton, loadGsi, markUserActionStart } from '../gsi'
@@ -379,17 +380,10 @@ export function AccountRoute() {
 
   return (
     <div class="account-page">
-      <header class="account-header">
-        <Link class="logo" href="/">
-          <span class="logo-mark" aria-hidden="true" />
-          QuixPOS
-        </Link>
-        <div class="account-user">
-          <Link class="acc-nav-link" href="/preise">
-            Preise
-          </Link>
-          {user && (
-            <>
+      <SiteHeader
+        actions={
+          user && (
+            <span class="account-user">
               {user.picture && (
                 <img
                   src={api.pictureSrc(user.picture)}
@@ -402,10 +396,10 @@ export function AccountRoute() {
               <button class="acc-btn secondary" onClick={onLogout} disabled={busy}>
                 Abmelden
               </button>
-            </>
-          )}
-        </div>
-      </header>
+            </span>
+          )
+        }
+      />
 
       <main class="account-main">
         <h1>Mein Konto</h1>

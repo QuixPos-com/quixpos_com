@@ -1,6 +1,7 @@
+import type { ComponentChildren } from 'preact'
 import { Link } from './Router'
 
-export function SiteHeader() {
+export function SiteHeader({ actions }: { actions?: ComponentChildren }) {
   return (
     <header class="site-header">
       <Link class="logo" href="/" aria-label="QuixPOS Startseite">
@@ -20,6 +21,7 @@ export function SiteHeader() {
         <Link class="nav-link-docs" href="/account">
           Konto
         </Link>
+        {actions}
       </nav>
     </header>
   )

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../components/Router'
+import { SiteHeader } from '../components/SiteHeader'
 import * as api from '../api'
 import type { ApiUser, OAuthAuthorizeContext } from '../api'
 import { clearUserAction, initAndRenderGsiButton, loadGsi, markUserActionStart } from '../gsi'
@@ -159,28 +160,26 @@ export function OAuthAuthorizeRoute() {
 
   return (
     <div class="account-page">
-      <header class="account-header">
-        <Link class="logo" href="/">
-          <span class="logo-mark" aria-hidden="true" />
-          QuixPOS
-        </Link>
-        {user && (
-          <div class="account-user">
-            {user.picture && (
-              <img
-                src={api.pictureSrc(user.picture)}
-                alt={user.email}
-                title={user.email}
-                width="32"
-                height="32"
-              />
-            )}
-            <button class="acc-btn secondary" onClick={handleSwitchAccount} disabled={busy !== null}>
-              Konto wechseln
-            </button>
-          </div>
-        )}
-      </header>
+      <SiteHeader
+        actions={
+          user && (
+            <span class="account-user">
+              {user.picture && (
+                <img
+                  src={api.pictureSrc(user.picture)}
+                  alt={user.email}
+                  title={user.email}
+                  width="32"
+                  height="32"
+                />
+              )}
+              <button class="acc-btn secondary" onClick={handleSwitchAccount} disabled={busy !== null}>
+                Konto wechseln
+              </button>
+            </span>
+          )
+        }
+      />
 
       <main class="account-main">
         <h1>QuixPOS Anmeldung</h1>
