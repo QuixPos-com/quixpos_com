@@ -309,20 +309,6 @@ export function SceneHud({
               <div class="scene3d-held-actions">
                 <button
                   type="button"
-                  class="scene3d-held-btn"
-                  onClick={() =>
-                    onSelectScannerTarget(
-                      scannerTarget === 'pos-center'
-                        ? 'dash-left'
-                        : 'pos-center',
-                    )
-                  }
-                  title="Zielgerät für Barcode-Scanner umschalten"
-                >
-                  ⇄ {scannerTarget === 'pos-center' ? 'Büro-PC' : 'Kasse'}
-                </button>
-                <button
-                  type="button"
                   class="scene3d-held-btn is-secondary"
                   onClick={onDropHeldItem}
                 >
