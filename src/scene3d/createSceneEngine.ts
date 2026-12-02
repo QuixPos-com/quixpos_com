@@ -80,6 +80,7 @@ import type {
   HeldItemMode,
   NavPresetId,
   OfficeGoogleLoginState,
+  ScannerTargetId,
   SceneCallbacks,
   SceneController,
   SceneRecordingStartOptions,
@@ -155,6 +156,7 @@ export function mountSceneEngine({
   let rotateHeldLabelImpl: (() => void) | null = null
   let dropHeldItemImpl: (() => void) | null = null
   let toggleScannerImpl: (() => void) | null = null
+  let scannerTarget: ScannerTargetId = 'pos-center'
   let startOfficeGoogleLoginImpl:
     | ((payload?: { credential?: string; idToken?: string }) => void)
     | null = null
@@ -194,6 +196,14 @@ export function mountSceneEngine({
   const channel = createSceneBroadcastChannel()
   if (typeof window !== 'undefined') {
     window.quixposSceneChannel = channel
+  }
+
+  const setScannerTarget = (target: ScannerTargetId) => {
+    if (target !== 'pos-center' && target !== 'dash-left') return
+    if (scannerTarget === target) return
+    scannerTarget = target
+    callbacks.onScannerTargetChange?.(scannerTarget)
+    channel.send('scanner:targetChanged', { tabletId: scannerTarget })
   }
 
   let lastBroadcastView: NavPresetId | null = 'total'
@@ -1311,6 +1321,7 @@ export function mountSceneEngine({
         pointerLocked: state.pointerLocked,
         screens: getControllableScreensMap(),
         zebraMedia: activeZebraMedia,
+        scannerTarget,
         solo: getSoloStatusSnapshot(),
       }),
       (loadedTabletId) => {
@@ -2218,7 +2229,7 @@ export function mountSceneEngine({
               callbacks.onBarcodeScan?.({
                 code: ev.code,
                 format: ev.format,
-                tabletId: 'pos-center',
+                tabletId: ev.tabletId ?? 'pos-center',
                 deliveredToTablet: ev.deliveredToTablet,
                 timestamp: Date.now(),
               })
@@ -2395,7 +2406,7 @@ export function mountSceneEngine({
             callbacks.onBarcodeScan?.({
               code: ev.code,
               format: ev.format,
-              tabletId: 'pos-center',
+              tabletId: ev.tabletId ?? 'pos-center',
               deliveredToTablet: ev.deliveredToTablet,
               timestamp: Date.now(),
             })
@@ -3776,32 +3787,34 @@ export function mountSceneEngine({
               scanSuccessFlash = 1
               playScannerBeep(Boolean(isAudioMuted?.()))
 
-              const posCenterTablet = tabletInstances.find(
-                (t) => t.spec.id === 'pos-center',
+              const targetTabletId: ScannerTargetId = scannerTarget
+              const targetTablet = tabletInstances.find(
+                (t) => t.spec.id === targetTabletId,
               )
-              const deliveredToTablet = Boolean(posCenterTablet?.poweredOn)
+              const deliveredToTablet = Boolean(targetTablet?.poweredOn)
               const timestamp = Date.now()
 
               pushRecordedEvent({
                 type: 'scanner:decoded',
                 code: decoded.code,
                 format: decoded.format,
+                tabletId: targetTabletId,
                 deliveredToTablet,
               })
 
-              // Emit scanned string to the 12" wide center POS tablet ('pos-center')
-              channel.sendTo('pos-center', 'scanner:scan', {
+              // Emit scanned string to the connected tablet ('pos-center' or 'dash-left')
+              channel.sendTo(targetTabletId, 'scanner:scan', {
                 code: decoded.code,
                 text: decoded.code,
                 format: decoded.format,
-                tabletId: 'pos-center',
+                tabletId: targetTabletId,
                 timestamp,
               })
 
               sceneCallbacks.onBarcodeScan?.({
                 code: decoded.code,
                 format: decoded.format,
-                tabletId: 'pos-center',
+                tabletId: targetTabletId,
                 deliveredToTablet,
                 timestamp,
               })
@@ -4099,6 +4112,8 @@ export function mountSceneEngine({
     rotateHeldLabel: () => rotateHeldLabelImpl?.(),
     dropHeldItem: () => dropHeldItemImpl?.(),
     toggleScanner: () => toggleScannerImpl?.(),
+    setScannerTarget,
+    getScannerTarget: () => scannerTarget,
     onBarcodeScan: (callback) => {
       scanListeners.add(callback)
       return () => {

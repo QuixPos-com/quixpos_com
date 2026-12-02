@@ -1,5 +1,6 @@
 import type {
   FocusViewId,
+  ScannerTargetId,
   ScreenPowerSummary,
   SoloEmulatorStatus,
   TabletInstance,
@@ -26,6 +27,7 @@ export interface ScenePresenceState {
   pointerLocked: boolean
   screens: Record<string, ScreenPowerSummary>
   zebraMedia: ZebraMediaInfo
+  scannerTarget?: ScannerTargetId
   solo?: SoloEmulatorStatus
 }
 
@@ -182,6 +184,7 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
       pointerLocked: state.pointerLocked,
       screens: state.screens,
       zebraMedia: state.zebraMedia,
+      ...(state.scannerTarget ? { scannerTarget: state.scannerTarget } : {}),
       ...(state.solo ? { solo: state.solo } : {}),
       peers: tablets.map((t) => t.spec.id),
     }

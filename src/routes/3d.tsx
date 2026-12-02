@@ -12,6 +12,7 @@ import type {
   FocusViewId,
   HeldItemMode,
   OfficeGoogleLoginState,
+  ScannerTargetId,
   SceneController,
   ShowroomChallengeProgress,
   ZebraMediaInfo,
@@ -60,6 +61,8 @@ export function ThreeDRoute() {
   )
   const [isAudioMuted, setIsAudioMuted] = useState(false)
   const [heldMode, setHeldMode] = useState<HeldItemMode>('none')
+  const [scannerTarget, setScannerTarget] =
+    useState<ScannerTargetId>('pos-center')
   const [lastScan, setLastScan] = useState<BarcodeScanEvent | null>(null)
   const [zebraMedia, setZebraMedia] = useState<ZebraMediaInfo>(() =>
     getZebraReelById(DEFAULT_ZEBRA_REEL_ID),
@@ -121,6 +124,7 @@ export function ThreeDRoute() {
           }
         },
         onBarcodeScan: setLastScan,
+        onScannerTargetChange: setScannerTarget,
         onOfficeGoogleLoginChange: setOfficeGoogleLogin,
         onChallengeAdvance: (step) => {
           setChallengeProgress((prev) =>
@@ -201,6 +205,7 @@ export function ThreeDRoute() {
           isAudioMuted={isAudioMuted}
           activeView={activeView}
           heldMode={heldMode}
+          scannerTarget={scannerTarget}
           lastScan={lastScan}
           zebraMedia={zebraMedia}
           isReelPickerOpen={isReelPickerOpen}
@@ -218,6 +223,9 @@ export function ThreeDRoute() {
           onRotateHeldLabel={() => controllerRef.current?.rotateHeldLabel()}
           onDropHeldItem={() => controllerRef.current?.dropHeldItem()}
           onToggleScanner={() => controllerRef.current?.toggleScanner()}
+          onSelectScannerTarget={(target) =>
+            controllerRef.current?.setScannerTarget(target)
+          }
           onStartOfficeGoogleLogin={(payload) =>
             controllerRef.current?.startOfficeGoogleLogin(payload)
           }

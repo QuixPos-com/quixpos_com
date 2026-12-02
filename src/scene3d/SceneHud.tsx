@@ -10,6 +10,7 @@ import type {
   HeldItemMode,
   NavPresetId,
   OfficeGoogleLoginState,
+  ScannerTargetId,
   ShowroomChallengeProgress,
   TouchStickRefs,
   ZebraMediaInfo,
@@ -20,6 +21,7 @@ export interface SceneHudProps {
   isAudioMuted: boolean
   activeView: FocusViewId | null
   heldMode: HeldItemMode
+  scannerTarget: ScannerTargetId
   lastScan: BarcodeScanEvent | null
   zebraMedia: ZebraMediaInfo
   isReelPickerOpen: boolean
@@ -37,6 +39,7 @@ export interface SceneHudProps {
   onRotateHeldLabel: () => void
   onDropHeldItem: () => void
   onToggleScanner: () => void
+  onSelectScannerTarget: (target: ScannerTargetId) => void
   onStartOfficeGoogleLogin: (payload?: {
     credential?: string
     idToken?: string
@@ -60,6 +63,7 @@ export function SceneHud({
   isAudioMuted,
   activeView,
   heldMode,
+  scannerTarget,
   lastScan,
   zebraMedia,
   isReelPickerOpen,
@@ -77,6 +81,7 @@ export function SceneHud({
   onRotateHeldLabel,
   onDropHeldItem,
   onToggleScanner,
+  onSelectScannerTarget,
   onStartOfficeGoogleLogin,
   onSyncOfficeLoginOverlay,
   onResetChallenge,
@@ -167,6 +172,50 @@ export function SceneHud({
               </svg>
             )}
           </button>
+          <div
+            class="scene3d-scanner-target"
+            role="group"
+            aria-label="Barcode-Scanner verbunden mit"
+            title="Barcode-Scanner verbinden mit Kasse oder Büro-PC"
+          >
+            <svg
+              class="scene3d-scanner-target-icon"
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6.5 C4 5.1 5.1 4 6.5 4 H16.5 C17.9 4 19 5.1 19 6.5 V9.5 C19 10.6 18.1 11.5 17 11.5 H12.5 L10.2 19.5 C9.9 20.4 9.1 21 8.1 21 H7.4 C6.3 21 5.5 20 5.8 18.9 L7.4 11.5 H6.5 C5.1 11.5 4 10.4 4 9 V6.5 Z" />
+              <line x1="21" y1="6" x2="22.5" y2="5.2" />
+              <line x1="21" y1="8.2" x2="23" y2="8.2" />
+              <line x1="21" y1="10.4" x2="22.5" y2="11.2" />
+            </svg>
+            <button
+              type="button"
+              class={`scene3d-scanner-target-btn ${
+                scannerTarget === 'pos-center' ? 'is-active' : ''
+              }`}
+              aria-pressed={scannerTarget === 'pos-center'}
+              onClick={() => onSelectScannerTarget('pos-center')}
+            >
+              Kasse
+            </button>
+            <button
+              type="button"
+              class={`scene3d-scanner-target-btn ${
+                scannerTarget === 'dash-left' ? 'is-active' : ''
+              }`}
+              aria-pressed={scannerTarget === 'dash-left'}
+              onClick={() => onSelectScannerTarget('dash-left')}
+            >
+              Büro-PC
+            </button>
+          </div>
         </div>
 
         <nav class="scene3d-hud-nav" aria-label="Kamera-Ansichten">
@@ -236,7 +285,8 @@ export function SceneHud({
 
               <div class="scene3d-scanner-info">
                 <div class="scene3d-scanner-title">
-                  Barcode-Scanner in der Hand
+                  Barcode-Scanner →{' '}
+                  {scannerTarget === 'dash-left' ? 'Büro-PC' : 'Kasse'}
                 </div>
                 {lastScan ? (
                   <div class="scene3d-scanner-readout is-decoded">
@@ -244,8 +294,8 @@ export function SceneHud({
                     <span class="scene3d-scanner-meta">
                       ({lastScan.format}
                       {lastScan.deliveredToTablet
-                        ? ' → Kasse'
-                        : ' · Kasse ausgeschaltet'}
+                        ? ` → ${lastScan.tabletId === 'dash-left' ? 'Büro-PC' : 'Kasse'}`
+                        : ` · ${lastScan.tabletId === 'dash-left' ? 'Büro-PC' : 'Kasse'} ausgeschaltet`}
                       )
                     </span>
                   </div>
@@ -257,6 +307,20 @@ export function SceneHud({
               </div>
 
               <div class="scene3d-held-actions">
+                <button
+                  type="button"
+                  class="scene3d-held-btn"
+                  onClick={() =>
+                    onSelectScannerTarget(
+                      scannerTarget === 'pos-center'
+                        ? 'dash-left'
+                        : 'pos-center',
+                    )
+                  }
+                  title="Zielgerät für Barcode-Scanner umschalten"
+                >
+                  ⇄ {scannerTarget === 'pos-center' ? 'Büro-PC' : 'Kasse'}
+                </button>
                 <button
                   type="button"
                   class="scene3d-held-btn is-secondary"

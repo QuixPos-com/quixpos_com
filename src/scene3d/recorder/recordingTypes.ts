@@ -156,6 +156,7 @@ export type RecordedSceneEvent =
       type: 'scanner:decoded'
       code: string
       format: string
+      tabletId?: 'pos-center' | 'dash-left'
       deliveredToTablet: boolean
     }
   | { t: number; type: 'shelves:setProducts'; products: ShelfProductInput[] }

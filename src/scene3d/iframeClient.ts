@@ -123,6 +123,8 @@ export interface PrinterPrintedPayload {
   heightPx: number
 }
 
+export type ScannerTargetId = 'pos-center' | 'dash-left'
+
 export interface BarcodeScanPayload {
   [key: string]: unknown
   /** Decoded 1D barcode or 2D QR code string */
@@ -131,8 +133,8 @@ export interface BarcodeScanPayload {
   text: string
   /** Detected symbology, e.g. 'Code128', 'EAN13', 'QRCode' */
   format: string
-  /** Target tablet ID ('pos-center') */
-  tabletId: 'pos-center'
+  /** Target tablet ID ('pos-center' or 'dash-left') */
+  tabletId: ScannerTargetId
   /** Unix timestamp in ms (`Date.now()`) */
   timestamp: number
 }
@@ -924,7 +926,7 @@ export function createSceneChannelClient(options: SceneClientOptions = {}) {
 
   /**
    * Register a callback for hardware barcode / QR scans collected by the 3D handheld
-   * barcode scanner (delivered to the 12" center POS tablet `'pos-center'`).
+   * barcode scanner (delivered to the connected tablet: `'pos-center'` or `'dash-left'`).
    * Invokes `callback(code, payload)` with the scanned string as the first argument.
    * Returns an unsubscribe function.
    */

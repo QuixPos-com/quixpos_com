@@ -51,10 +51,12 @@ export interface OfficeGoogleLoginState {
   origin?: string
 }
 
+export type ScannerTargetId = 'pos-center' | 'dash-left'
+
 export interface BarcodeScanEvent {
   code: string
   format: string
-  tabletId: 'pos-center'
+  tabletId: ScannerTargetId
   deliveredToTablet: boolean
   timestamp: number
 }
@@ -330,6 +332,7 @@ export interface SceneCallbacks {
   onZebraReelPickerOpen?: () => void
   onHeldModeChange?: (mode: HeldItemMode) => void
   onBarcodeScan?: (scan: BarcodeScanEvent) => void
+  onScannerTargetChange?: (target: ScannerTargetId) => void
   onOfficeGoogleLoginChange?: (state: OfficeGoogleLoginState | null) => void
   onChallengeAdvance?: (step: ShowroomChallengeStepId) => void
 }
@@ -385,6 +388,8 @@ export interface SceneController {
   rotateHeldLabel: () => void
   dropHeldItem: () => void
   toggleScanner: () => void
+  setScannerTarget: (target: ScannerTargetId) => void
+  getScannerTarget: () => ScannerTargetId
   onBarcodeScan: (callback: (scan: BarcodeScanEvent) => void) => () => void
   startOfficeGoogleLogin: (payload?: {
     credential?: string

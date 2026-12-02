@@ -283,15 +283,15 @@ window.parent.postMessage(
 
 ---
 
-## 5. Handheld 3D Barcode / QR Scanner (`'scanner:scan'` -> `'pos-center'`)
+## 5. Handheld 3D Barcode / QR Scanner (`'scanner:scan'` -> `'pos-center'` | `'dash-left'`)
 
 Visitors in `/3d` can click printed Zebra labels to peel & stick them onto the desk or other items, then click the **Inateck BCST-70 3D barcode scanner** on the right side of the desk to pick it up into their hand.
 
 While held in hand, the 3D scene takes live optical screenshots of the small spot around the scanner's laser crosshair and decodes 1D barcodes (`Code128`, `EAN13`, `EAN8`, `UPCA`, `Code39`, `ITF`, etc.) and 2D codes (`QRCode`, `DataMatrix`, `PDF417`, `Aztec`) via WebAssembly (`zxing-wasm`).
 
-Whenever a barcode or QR code is scanned, the 3D host sends **`'scanner:scan'`** directly to the **12" center POS tablet (`tabletId: 'pos-center'`, `posdemo.quixpos.com`)**:
+A HUD toggle lets the visitor connect the barcode scanner to either **Kasse** (`'pos-center'`, `posdemo.quixpos.com`, default) or **Büro-PC** (`'dash-left'`, `dashdemo.quixpos.com`). Whenever a barcode or QR code is scanned, the 3D host sends **`'scanner:scan'`** directly to the connected screen:
 
-### Wire Message (`postMessage` to `'pos-center'`)
+### Wire Message (`postMessage` to connected screen)
 
 ```json
 {
@@ -434,7 +434,8 @@ if (await scene.hasSoloEmulator()) {
 | Message `name` | `data` object | When it fires |
 | --- | --- | --- |
 | `'scene:presence'` | `{ version, tabletId, title, canControlScreens, printers, activeView, drawerOpen, pointerLocked, screens, peers }` | On iframe `load` and in response to `'scene:ping'`. |
-| `'scanner:scan'` | `{ code: string, text: string, format: string, tabletId: 'pos-center', timestamp: number }` | *(Sent to `'pos-center'`)* Whenever the 3D handheld barcode scanner decodes a 1D barcode or 2D QR code under the laser crosshair. |
+| `'scanner:scan'` | `{ code: string, text: string, format: string, tabletId: 'pos-center' \| 'dash-left', timestamp: number }` | *(Sent to connected screen: `'pos-center'` or `'dash-left'`)* Whenever the 3D handheld barcode scanner decodes a 1D barcode or 2D QR code under the laser crosshair. |
+| `'scanner:targetChanged'` | `{ tabletId: 'pos-center' \| 'dash-left' }` | Whenever the visitor switches the barcode scanner connection between Kasse (`'pos-center'`) and Büro-PC (`'dash-left'`). |
 | `'printer:printed'` | `{ printer: 'zebra' \| 'epson', protocol: 'zpl' \| 'escpos', jobId?, droppedPrevious, requestedBy }` | Whenever a ZPL or ESC/POS print job begins feeding out of a printer. |
 | `'screens:changed'` | `{ tabletId?, poweredOn?, enabled?, screens }` | Whenever any of the 3 controllable screens changes power or enabled state. |
 | `'screen:powerBlocked'` | `{ tabletId, reason: 'login_required' }` | When a visitor clicks the 3D power button on an off screen not yet enabled by `dash-left` (`<- Login first` shown). |
