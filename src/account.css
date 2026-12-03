@@ -275,3 +275,4 @@
   .acc-billing-grid { grid-template-columns: 1fr; }
   .acc-field.span-2 { grid-column: auto; }
 }
+.acc-address { font-style: normal; display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6rem; }

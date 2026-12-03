@@ -369,6 +369,11 @@ export function AccountRoute() {
     })
   }
 
+  const onCancelAddressEdit = () => {
+    setEditingAddress(false)
+    void loadBilling()
+  }
+
   const onSaveAddress = (e: Event) => {
     e.preventDefault()
     run(async () => {
@@ -817,54 +822,80 @@ export function AccountRoute() {
               </section>
             )}
 
-            {(invoices.length > 0 || hasSavedAddress) && (
-              <section class="acc-card">
-                <div class="acc-card-head">
-                  <h2>Rechnungen</h2>
-                  {hasSavedAddress && !activeCheckout && (
-                    <button
-                      type="button"
-                      class="acc-btn secondary"
-                      onClick={() => setEditingAddress((v) => !v)}
-                    >
-                      {editingAddress ? 'Schließen' : 'Rechnungsadresse ändern'}
-                    </button>
-                  )}
-                </div>
+            <section class="acc-card">
+              <div class="acc-card-head">
+                <h2>Rechnungsadresse</h2>
+                {!editingAddress && (
+                  <button
+                    type="button"
+                    class="acc-btn secondary"
+                    disabled={busy}
+                    onClick={() => {
+                      setInfo('')
+                      setEditingAddress(true)
+                    }}
+                  >
+                    {hasSavedAddress ? 'Bearbeiten' : 'Hinzufügen'}
+                  </button>
+                )}
+              </div>
 
-                {editingAddress ? (
-                  <form onSubmit={onSaveAddress}>
-                    <BillingAddressFields
-                      value={billingAddress}
-                      onChange={setBillingAddress}
-                      countries={countries}
-                      disabled={busy}
-                      idPrefix="bill-edit"
-                    />
+              {editingAddress ? (
+                <form onSubmit={onSaveAddress}>
+                  <BillingAddressFields
+                    value={billingAddress}
+                    onChange={setBillingAddress}
+                    countries={countries}
+                    disabled={busy}
+                    idPrefix="bill-edit"
+                  />
+                  <div class="acc-btn-row">
                     <button class="acc-btn" type="submit" disabled={busy || !isBillingAddressComplete(billingAddress)}>
-                      Rechnungsadresse speichern
+                      Speichern
                     </button>
-                  </form>
-                ) : hasSavedAddress ? (
-                  <p class="hint acc-address-summary">
+                    <button type="button" class="acc-btn secondary" disabled={busy} onClick={onCancelAddressEdit}>
+                      Abbrechen
+                    </button>
+                  </div>
+                </form>
+              ) : hasSavedAddress ? (
+                <>
+                  <address class="acc-address">
                     {[
                       billingAddress.company,
                       billingAddress.name,
                       billingAddress.street,
                       billingAddress.addressLine2,
                       `${billingAddress.postalCode} ${billingAddress.city}`,
-                      billingAddress.countryCode !== 'DE' ? billingAddress.countryCode : '',
-                      billingAddress.vatId ? `USt-IdNr. ${billingAddress.vatId}` : '',
+                      countries[billingAddress.countryCode] || billingAddress.countryCode,
                     ]
                       .filter((s) => s && s.trim())
-                      .join(' · ')}
+                      .map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                  </address>
+                  {(billingAddress.vatId || billingAddress.buyerReference) && (
+                    <p class="hint" style={{ margin: '0.5rem 0 0' }}>
+                      {billingAddress.vatId && <>USt-IdNr.: {billingAddress.vatId}{billingAddress.vatIdVerified ? ' (VIES geprüft)' : ''}</>}
+                      {billingAddress.vatId && billingAddress.buyerReference && ' · '}
+                      {billingAddress.buyerReference && <>Referenz: {billingAddress.buyerReference}</>}
+                    </p>
+                  )}
+                  <p class="hint" style={{ margin: '0.5rem 0 0' }}>
+                    Änderungen gelten für alle künftigen Rechnungen (auch automatische Verlängerungen).
+                    Bereits ausgestellte Rechnungen bleiben unverändert.
                   </p>
-                ) : null}
+                </>
+              ) : (
+                <p class="hint">Noch keine Rechnungsadresse hinterlegt.</p>
+              )}
+            </section>
 
-                {invoices.length === 0 ? (
-                  <p class="hint">Noch keine Rechnungen vorhanden.</p>
-                ) : (
-                  <div class="acc-invoice-wrap">
+            {invoices.length > 0 && (
+              <section class="acc-card">
+                <h2>Rechnungen</h2>
+
+                <div class="acc-invoice-wrap">
                     <table class="acc-invoices">
                       <thead>
                         <tr>
@@ -909,8 +940,7 @@ export function AccountRoute() {
                         ))}
                       </tbody>
                     </table>
-                  </div>
-                )}
+                </div>
               </section>
             )}
           </>
