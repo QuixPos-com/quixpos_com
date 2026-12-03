@@ -96,6 +96,12 @@ export function PreiseRoute() {
           </article>
         </section>
 
+        <p class="pricing-cta-note" style={{ textAlign: 'center', marginTop: '1rem' }}>
+          Alle Preise inkl. gesetzlicher Umsatzsteuer. Unternehmen aus dem EU-Ausland mit gültiger
+          USt-IdNr. erhalten Netto-Rechnungen (Reverse Charge). Zu jeder Zahlung gibt es eine
+          E-Rechnung (ZUGFeRD / XRechnung).
+        </p>
+
         <section class="pricing-matrix-section" aria-labelledby="matrix-heading">
           <h2 class="pricing-matrix-heading" id="matrix-heading">
             Versionsvergleich

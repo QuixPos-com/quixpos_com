@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { Link } from '../components/Router'
 import { SiteHeader } from '../components/SiteHeader'
 import * as api from '../api'
-import type { ApiUser, Instance, Subscription, Tier } from '../api'
+import type { ApiUser, BillingAddress, Instance, Invoice, Subscription, TaxCategory, Tier } from '../api'
+import { BillingAddressFields, isBillingAddressComplete } from '../components/BillingAddressFields'
 import { clearUserAction, initAndRenderGsiButton, loadGsi, markUserActionStart } from '../gsi'
 import { mountSumUpCard, type SumUpCardInstance } from '../sumupWidget'
 import '../account.css'
 
 const fmtDate = (iso: string) => new Date(iso).toLocaleDateString('de-DE')
+const fmtEur = (value: string | number) =>
+  Number(value).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })
 
 const TIER_LABELS: Record<Tier, string> = {
   free: 'Geteilte Cloud-Instanz (Kostenlos)',
@@ -31,6 +34,11 @@ interface ActiveCheckout {
   checkoutId: string
   plan: 'cloud' | 'onprem'
   amount: string
+  netAmount: string
+  taxAmount: string
+  taxRate: number
+  taxCategory: TaxCategory
+  taxLabel: string
   recurring: boolean
 }
 
@@ -51,6 +59,11 @@ export function AccountRoute() {
   const [name, setName] = useState('')
   const [nameState, setNameState] = useState<'idle' | 'checking' | 'free' | 'taken' | 'invalid'>('idle')
   const [busy, setBusy] = useState(false)
+  const [billingAddress, setBillingAddress] = useState<BillingAddress>(api.EMPTY_BILLING_ADDRESS)
+  const [hasSavedAddress, setHasSavedAddress] = useState(false)
+  const [countries, setCountries] = useState<Record<string, string>>({})
+  const [invoices, setInvoices] = useState<Invoice[]>([])
+  const [editingAddress, setEditingAddress] = useState(false)
   const [fedcmBlocked, setFedcmBlocked] = useState(false)
   const [acceptedTerms, setAcceptedTerms] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false
@@ -77,6 +90,29 @@ export function AccountRoute() {
     return r
   }
 
+  const loadInvoices = async () => {
+    try {
+      const r = await api.listInvoices()
+      setInvoices(r.invoices)
+    } catch {
+      /* non-critical */
+    }
+  }
+
+  const loadBilling = async () => {
+    try {
+      const r = await api.getBillingAddress()
+      setCountries(r.countries || {})
+      if (r.address) {
+        setBillingAddress({ ...api.EMPTY_BILLING_ADDRESS, ...r.address })
+        setHasSavedAddress(true)
+      }
+    } catch {
+      /* non-critical */
+    }
+    await loadInvoices()
+  }
+
   const confirmAndApply = async (checkoutId: string, retries = 3) => {
     setConfirmingPayment(true)
     setError('')
@@ -96,7 +132,8 @@ export function AccountRoute() {
           }
           setActiveCheckout(null)
           setShowPlanPicker(false)
-          setInfo('Zahlung erfolgreich bestätigt. Dein Tarif ist jetzt aktiv.')
+          setInfo('Zahlung erfolgreich bestätigt. Dein Tarif ist jetzt aktiv. Die Rechnung findest du unten unter „Rechnungen“.')
+          void loadInvoices()
           return
         }
         if (attempt < retries) {
@@ -133,6 +170,7 @@ export function AccountRoute() {
       const { user } = await api.login(credential)
       setUser(user)
       await loadSubscription()
+      void loadBilling()
     } catch (e: any) {
       setError(e.message)
     }
@@ -174,6 +212,7 @@ export function AccountRoute() {
         setUser(r.user)
         if (r.user) {
           await loadSubscription()
+          void loadBilling()
           const returnedCheckoutId = readCheckoutIdFromQuery()
           if (returnedCheckoutId) {
             await confirmAndApply(returnedCheckoutId)
@@ -314,13 +353,30 @@ export function AccountRoute() {
     e.preventDefault()
     run(async () => {
       const needsName = plan === 'cloud' && !instance
-      const chk = await api.createBillingCheckout(plan, needsName ? name : undefined)
+      const chk = await api.createBillingCheckout(plan, needsName ? name : undefined, billingAddress)
+      setHasSavedAddress(true)
       setActiveCheckout({
         checkoutId: chk.checkoutId,
         plan: chk.plan,
         amount: chk.amount,
+        netAmount: chk.netAmount,
+        taxAmount: chk.taxAmount,
+        taxRate: chk.taxRate,
+        taxCategory: chk.taxCategory,
+        taxLabel: chk.taxLabel,
         recurring: chk.recurring,
       })
+    })
+  }
+
+  const onSaveAddress = (e: Event) => {
+    e.preventDefault()
+    run(async () => {
+      const r = await api.saveBillingAddress(billingAddress)
+      setBillingAddress({ ...api.EMPTY_BILLING_ADDRESS, ...r.address })
+      setHasSavedAddress(true)
+      setEditingAddress(false)
+      setInfo('Rechnungsadresse gespeichert. Sie wird für künftige Rechnungen verwendet.')
     })
   }
 
@@ -354,6 +410,10 @@ export function AccountRoute() {
       setUser(null)
       setSub(null)
       setInstance(null)
+      setInvoices([])
+      setBillingAddress(api.EMPTY_BILLING_ADDRESS)
+      setHasSavedAddress(false)
+      setEditingAddress(false)
     })
 
   const onCopyLicense = async () => {
@@ -619,12 +679,17 @@ export function AccountRoute() {
                       <div>
                         <strong>
                           {activeCheckout.plan === 'cloud'
-                            ? 'Eigene Cloud-Instanz – 9,90 € / Monat'
-                            : 'On-Premise – 99,00 € einmalig'}
+                            ? `Eigene Cloud-Instanz – ${fmtEur(activeCheckout.amount)} / Monat`
+                            : `On-Premise – ${fmtEur(activeCheckout.amount)} einmalig`}
                         </strong>
                         <p class="hint" style={{ margin: '0.25rem 0 0' }}>
+                          {activeCheckout.taxCategory === 'S'
+                            ? `Netto ${fmtEur(activeCheckout.netAmount)} zzgl. ${activeCheckout.taxRate} % USt. (${fmtEur(activeCheckout.taxAmount)})`
+                            : activeCheckout.taxLabel}
+                        </p>
+                        <p class="hint" style={{ margin: '0.25rem 0 0' }}>
                           {activeCheckout.plan === 'cloud'
-                            ? 'SumUp prüft deine Karte per 1,00 € Autorisierung (wird sofort erstattet) und bucht anschließend monatlich 9,90 € ab. Jederzeit im Konto kündbar.'
+                            ? `SumUp prüft deine Karte per 1,00 € Autorisierung (wird sofort erstattet) und bucht anschließend monatlich ${fmtEur(activeCheckout.amount)} ab. Jederzeit im Konto kündbar.`
                             : 'Einmalzahlung über SumUp – beinhaltet 1 Jahr Updates und persönlichen Support.'}
                         </p>
                       </div>
@@ -702,10 +767,22 @@ export function AccountRoute() {
                         Vorhandener Instanzname wird weiterverwendet: <strong>{instance.name}</strong>
                       </p>
                     )}
+                    <BillingAddressFields
+                      value={billingAddress}
+                      onChange={setBillingAddress}
+                      countries={countries}
+                      disabled={busy}
+                      idPrefix="bill-cloud"
+                    />
                     <button
                       class="acc-btn"
                       type="submit"
-                      disabled={busy || !sumupConfigured || (needsInstanceName && nameState !== 'free')}
+                      disabled={
+                        busy ||
+                        !sumupConfigured ||
+                        (needsInstanceName && nameState !== 'free') ||
+                        !isBillingAddressComplete(billingAddress)
+                      }
                     >
                       Weiter zur Zahlung (9,90 € / Monat)
                     </button>
@@ -721,14 +798,118 @@ export function AccountRoute() {
                         SumUp ist auf dem Server noch nicht konfiguriert (`SUMUP_API_KEY` fehlt).
                       </p>
                     )}
+                    <BillingAddressFields
+                      value={billingAddress}
+                      onChange={setBillingAddress}
+                      countries={countries}
+                      disabled={busy}
+                      idPrefix="bill-onprem"
+                    />
                     <button
                       class="acc-btn"
                       type="submit"
-                      disabled={busy || !sumupConfigured}
+                      disabled={busy || !sumupConfigured || !isBillingAddressComplete(billingAddress)}
                     >
                       Weiter zur Zahlung (99,00 €)
                     </button>
                   </form>
+                )}
+              </section>
+            )}
+
+            {(invoices.length > 0 || hasSavedAddress) && (
+              <section class="acc-card">
+                <div class="acc-card-head">
+                  <h2>Rechnungen</h2>
+                  {hasSavedAddress && !activeCheckout && (
+                    <button
+                      type="button"
+                      class="acc-btn secondary"
+                      onClick={() => setEditingAddress((v) => !v)}
+                    >
+                      {editingAddress ? 'Schließen' : 'Rechnungsadresse ändern'}
+                    </button>
+                  )}
+                </div>
+
+                {editingAddress ? (
+                  <form onSubmit={onSaveAddress}>
+                    <BillingAddressFields
+                      value={billingAddress}
+                      onChange={setBillingAddress}
+                      countries={countries}
+                      disabled={busy}
+                      idPrefix="bill-edit"
+                    />
+                    <button class="acc-btn" type="submit" disabled={busy || !isBillingAddressComplete(billingAddress)}>
+                      Rechnungsadresse speichern
+                    </button>
+                  </form>
+                ) : hasSavedAddress ? (
+                  <p class="hint acc-address-summary">
+                    {[
+                      billingAddress.company,
+                      billingAddress.name,
+                      billingAddress.street,
+                      billingAddress.addressLine2,
+                      `${billingAddress.postalCode} ${billingAddress.city}`,
+                      billingAddress.countryCode !== 'DE' ? billingAddress.countryCode : '',
+                      billingAddress.vatId ? `USt-IdNr. ${billingAddress.vatId}` : '',
+                    ]
+                      .filter((s) => s && s.trim())
+                      .join(' · ')}
+                  </p>
+                ) : null}
+
+                {invoices.length === 0 ? (
+                  <p class="hint">Noch keine Rechnungen vorhanden.</p>
+                ) : (
+                  <div class="acc-invoice-wrap">
+                    <table class="acc-invoices">
+                      <thead>
+                        <tr>
+                          <th scope="col">Rechnung</th>
+                          <th scope="col">Datum</th>
+                          <th scope="col">Leistung</th>
+                          <th scope="col" class="num">Betrag</th>
+                          <th scope="col">Download</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {invoices.map((inv) => (
+                          <tr key={inv.id}>
+                            <td class="mono">{inv.invoiceNumber}</td>
+                            <td>{fmtDate(inv.issueDate)}</td>
+                            <td>
+                              {inv.description}
+                              {inv.periodStart && inv.periodEnd && (
+                                <span class="acc-invoice-period">
+                                  {fmtDate(inv.periodStart)} – {fmtDate(inv.periodEnd)}
+                                </span>
+                              )}
+                            </td>
+                            <td class="num">{fmtEur(inv.grossAmount)}</td>
+                            <td class="acc-invoice-links">
+                              <a
+                                href={api.invoiceDownloadUrl(inv.id, 'pdf')}
+                                download
+                                title="PDF mit eingebetteter E-Rechnung (ZUGFeRD / Factur-X, EN 16931)"
+                              >
+                                PDF
+                              </a>
+                              <a
+                                href={api.invoiceDownloadUrl(inv.id, 'xml')}
+                                download
+                                title="XRechnung 3.0 (XML)"
+                              >
+                                XRechnung
+                              </a>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 )}
               </section>
             )}

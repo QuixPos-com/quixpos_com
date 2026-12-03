@@ -82,11 +82,89 @@ export const checkName = (name: string) =>
 
 export const getSubscription = () => request<SubscriptionSnapshot>('/subscription')
 
-export const createBillingCheckout = (plan: 'cloud' | 'onprem', name?: string) =>
-  request<{ checkoutId: string; plan: 'cloud' | 'onprem'; amount: string; currency: string; recurring: boolean }>(
-    '/billing/checkout',
-    { method: 'POST', body: JSON.stringify({ plan, name }) },
-  )
+/** Rechnungsadresse. Either `name` or `company` is required. */
+export interface BillingAddress {
+  company: string
+  name: string
+  street: string
+  addressLine2: string
+  postalCode: string
+  city: string
+  countryCode: string
+  vatId: string
+  buyerReference: string
+  vatIdVerified?: boolean
+}
+
+export const EMPTY_BILLING_ADDRESS: BillingAddress = {
+  company: '',
+  name: '',
+  street: '',
+  addressLine2: '',
+  postalCode: '',
+  city: '',
+  countryCode: 'DE',
+  vatId: '',
+  buyerReference: '',
+}
+
+export type TaxCategory = 'S' | 'AE' | 'E'
+
+export interface BillingCheckout {
+  checkoutId: string
+  plan: 'cloud' | 'onprem'
+  /** Gross amount charged, e.g. "9.90" */
+  amount: string
+  netAmount: string
+  taxAmount: string
+  taxRate: number
+  taxCategory: TaxCategory
+  taxLabel: string
+  currency: string
+  recurring: boolean
+}
+
+export const createBillingCheckout = (
+  plan: 'cloud' | 'onprem',
+  name?: string,
+  billingAddress?: BillingAddress,
+) =>
+  request<BillingCheckout>('/billing/checkout', {
+    method: 'POST',
+    body: JSON.stringify({ plan, name, billingAddress }),
+  })
+
+export const getBillingAddress = () =>
+  request<{ address: BillingAddress | null; countries: Record<string, string> }>('/billing/address')
+
+export const saveBillingAddress = (address: BillingAddress) =>
+  request<{ address: BillingAddress }>('/billing/address', {
+    method: 'PUT',
+    body: JSON.stringify(address),
+  })
+
+export interface Invoice {
+  id: number
+  invoiceNumber: string
+  issueDate: string
+  deliveryDate: string | null
+  periodStart: string | null
+  periodEnd: string | null
+  plan: 'cloud' | 'onprem'
+  description: string
+  currency: string
+  netAmount: number
+  taxRate: number
+  taxAmount: number
+  grossAmount: number
+  taxCategory: TaxCategory
+}
+
+export const listInvoices = () => request<{ invoices: Invoice[] }>('/billing/invoices')
+
+/** PDF = ZUGFeRD 2 / Factur-X (EN 16931, PDF/A-3), XML = XRechnung 3.0 (CII). */
+export const invoiceDownloadUrl = (id: number, kind: 'pdf' | 'xml') =>
+  `${API_URL}/billing/invoices/${id}/${kind}`
 
 export const confirmBillingCheckout = (checkoutId: string) =>
   request<{ status: 'PAID' | 'PENDING' } & Partial<SubscriptionSnapshot>>('/billing/confirm', {
