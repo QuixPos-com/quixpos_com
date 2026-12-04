@@ -65,10 +65,32 @@ function cleanOldPngs(dir) {
   }
 }
 
-function needsUpdate(srcPath, outDir, baseName) {
+function cleanStaleImages(dir, expectedOutNames, preservePrefixes = []) {
+  if (!fs.existsSync(dir)) return 0;
+  let removed = 0;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    if (!/\.(avif|svg)$/i.test(entry.name)) continue;
+    if (preservePrefixes.some((prefix) => entry.name.startsWith(prefix))) continue;
+    if (!expectedOutNames.has(entry.name)) {
+      try {
+        fs.unlinkSync(path.join(dir, entry.name));
+        removed++;
+      } catch (_) {}
+    }
+  }
+  return removed;
+}
+
+function getOutName(baseName) {
   const ext = path.extname(baseName).toLowerCase();
   const nameWithoutExt = path.basename(baseName, ext);
-  const outName = ext === '.svg' ? baseName : `${nameWithoutExt}.avif`;
+  return ext === '.svg' ? baseName : `${nameWithoutExt}.avif`;
+}
+
+function needsUpdate(srcPath, outDir, baseName) {
+  const outName = getOutName(baseName);
   const destPath = path.join(outDir, outName);
 
   if (!fs.existsSync(destPath)) {
@@ -141,6 +163,7 @@ async function main() {
   // Build task list
   const allTasks = [];
   const tasksToUpdate = [];
+  let removedStale = 0;
 
   for (const [targetKey, sourceDirName] of Object.entries(deviceMap)) {
     const srcPath = path.join(screenshotsRootDir, sourceDirName);
@@ -149,6 +172,8 @@ async function main() {
       fs.mkdirSync(targetPath, { recursive: true });
     }
     const images = collectImages(srcPath);
+    const expectedOutNames = new Set(images.map((img) => getOutName(img.name)));
+    removedStale += cleanStaleImages(targetPath, expectedOutNames);
     for (const img of images) {
       const task = {
         srcPath: img.fullPath,
@@ -165,6 +190,8 @@ async function main() {
   // Add default root images (tab-s7plus-landscape -> root destDir)
   const defaultSrcPath = path.join(screenshotsRootDir, 'tab-s7plus-landscape');
   const defaultImages = collectImages(defaultSrcPath);
+  const expectedRootOutNames = new Set(defaultImages.map((img) => getOutName(img.name)));
+  removedStale += cleanStaleImages(destDir, expectedRootOutNames, ['quixpos-']);
   for (const img of defaultImages) {
     const task = {
       srcPath: img.fullPath,
@@ -175,6 +202,10 @@ async function main() {
     if (needsUpdate(img.fullPath, destDir, img.name)) {
       tasksToUpdate.push(task);
     }
+  }
+
+  if (removedStale > 0) {
+    console.log(`Removed ${removedStale} stale screenshot(s) not present in source.`);
   }
 
   console.log(`Total images checked: ${allTasks.length}. Images needing update: ${tasksToUpdate.length}.`);

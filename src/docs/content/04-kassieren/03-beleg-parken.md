@@ -15,8 +15,6 @@ Wenn ein Kunde noch weitere Artikel holen möchte oder eine andere Kassenkraft e
 - Der Beleg wird mit Zeitstempel, Positionen und Summe in der Parkliste gesichert.
 - Die Kasse ist sofort wieder leer und bereit für den nächsten Kunden.
 
-![Detaildialog für geparkte Belege](/docs/images/dialog-parked-receipts.avif)
-
 ## Geparkten Beleg wieder aufrufen
 
 1. Klicke auf die Schaltfläche **Geparkte Belege** in der Menüleiste.
