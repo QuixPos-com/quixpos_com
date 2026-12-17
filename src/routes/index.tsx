@@ -92,7 +92,16 @@ export class IndexRoute extends Component<object, IndexRouteState> {
         <main>
           <section class="hero" aria-labelledby="brand">
             <div class="hero-copy">
-              <p class="brand" id="brand">QuixPOS</p>
+              <p class="brand" id="brand" aria-label="QuixPOS">
+                <img
+                  class="brand-logo"
+                  src="/quixpos-logo-chromatic.svg"
+                  alt="Q"
+                  width="72"
+                  height="72"
+                />
+                uixPOS
+              </p>
               <h1 class="headline">Kasse. Klar. Schnell.</h1>
               <p class="lede">
                 Das Kassensystem für den Alltag im Laden - verkaufen am Tresen,

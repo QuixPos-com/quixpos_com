@@ -171,24 +171,17 @@ img {
 }
 
 .logo-mark {
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 0.35rem;
-  background: var(--ink);
-  position: relative;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: block;
   flex-shrink: 0;
+  object-fit: contain;
+  filter: brightness(0.84) contrast(1.08) saturate(1.06);
 }
 
-.logo-mark::before {
-  content: '';
-  position: absolute;
-  left: 22%;
-  top: 28%;
-  width: 56%;
-  height: 28%;
-  border: 2px solid var(--teal-bright);
-  border-right: none;
-  border-radius: 2px 0 0 2px;
+.logo-mark-sm {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .nav {
@@ -256,6 +249,9 @@ img {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
   margin: 0 0 0.85rem;
   font-family: var(--font-display);
   font-weight: 800;
@@ -263,6 +259,17 @@ img {
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+.brand-logo {
+  width: 0.86em;
+  height: 0.86em;
+  margin-right: -0.04em;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  transform: translateY(0.03em);
+  filter: brightness(0.78) contrast(1.12) saturate(1.08);
 }
 
 .headline {
@@ -629,6 +636,13 @@ img {
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: 0.92rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
 }
 
 .logo-inline {

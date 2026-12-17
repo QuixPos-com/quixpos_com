@@ -700,3 +700,81 @@ export function createShelfLedWashTexture(THREE: ThreeModule) {
   tex.colorSpace = THREE.SRGBColorSpace
   return tex
 }
+
+export function createWallLogoLampHaloTexture(
+  THREE: ThreeModule,
+  pathDs: string[],
+  colorHex: string,
+  onLoaded?: () => void,
+) {
+  const size = 512
+  const pad = 96
+  const drawSize = size - pad * 2
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')!
+  ctx.clearRect(0, 0, size, size)
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.anisotropy = 4
+
+  let cancelled = false
+  let blobUrl: string | null = null
+
+  const revokeBlob = () => {
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl)
+      blobUrl = null
+    }
+  }
+
+  // Render a crisp single-color silhouette of the mark, then blur in two passes for a realistic lamp wall wash
+  const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" width="${drawSize}" height="${drawSize}"><g transform="translate(11 10)" fill="${colorHex}">${pathDs
+    .map((d) => `<path d="${d}" />`)
+    .join('')}</g></svg>`
+  const blob = new Blob([maskSvg], { type: 'image/svg+xml;charset=utf-8' })
+  blobUrl = URL.createObjectURL(blob)
+
+  const img = new Image()
+  img.width = drawSize
+  img.height = drawSize
+  img.onload = () => {
+    if (cancelled) {
+      revokeBlob()
+      return
+    }
+    ctx.clearRect(0, 0, size, size)
+
+    // Wide ambient lamp bloom on the wall
+    ctx.save()
+    ctx.filter = 'blur(26px)'
+    ctx.globalAlpha = 0.72
+    ctx.drawImage(img, pad, pad, drawSize, drawSize)
+    ctx.restore()
+
+    // Tighter, brighter core glow right behind the lamp tube
+    ctx.save()
+    ctx.filter = 'blur(9px)'
+    ctx.globalAlpha = 0.92
+    ctx.drawImage(img, pad, pad, drawSize, drawSize)
+    ctx.restore()
+
+    revokeBlob()
+    tex.needsUpdate = true
+    onLoaded?.()
+  }
+  img.onerror = () => {
+    revokeBlob()
+  }
+  img.src = blobUrl
+
+  return {
+    texture: tex,
+    cancel: () => {
+      cancelled = true
+      revokeBlob()
+    },
+  }
+}

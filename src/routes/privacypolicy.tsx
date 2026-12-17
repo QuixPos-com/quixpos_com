@@ -6,7 +6,14 @@ export function PrivacyPolicyRoute() {
     <div class="legal-page">
       <header class="legal-header">
         <Link class="logo" href="/">
-          <span class="logo-mark" aria-hidden="true" />
+          <img
+            class="logo-mark"
+            src="/quixpos-logo-chromatic.svg"
+            alt=""
+            width="28"
+            height="28"
+            aria-hidden="true"
+          />
           QuixPOS
         </Link>
       </header>

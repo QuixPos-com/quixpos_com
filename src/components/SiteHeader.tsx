@@ -5,7 +5,14 @@ export function SiteHeader({ actions }: { actions?: ComponentChildren }) {
   return (
     <header class="site-header">
       <Link class="logo" href="/" aria-label="QuixPOS Startseite">
-        <span class="logo-mark" aria-hidden="true" />
+        <img
+          class="logo-mark"
+          src="/quixpos-logo-chromatic.svg"
+          alt=""
+          width="28"
+          height="28"
+          aria-hidden="true"
+        />
         QuixPOS
       </Link>
       <nav class="nav" aria-label="Hauptnavigation">

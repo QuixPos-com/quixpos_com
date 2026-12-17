@@ -27,7 +27,17 @@ export function SiteFooter() {
 
   return (
     <footer class="site-footer">
-      <p><span class="logo-inline">QuixPOS</span> · Kassensystem</p>
+      <p class="footer-brand">
+        <img
+          class="logo-mark logo-mark-sm"
+          src="/quixpos-logo-chromatic.svg"
+          alt=""
+          width="20"
+          height="20"
+          aria-hidden="true"
+        />
+        <span class="logo-inline">QuixPOS</span> · Kassensystem
+      </p>
       <p class="footer-links">
         <a
           class="footer-apk-link"

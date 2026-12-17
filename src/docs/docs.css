@@ -162,6 +162,10 @@
   text-decoration: none;
 }
 
+.docs-logo .logo-mark {
+  filter: none;
+}
+
 .docs-badge-sub {
   font-family: 'Figtree', sans-serif;
   font-size: 0.72rem;

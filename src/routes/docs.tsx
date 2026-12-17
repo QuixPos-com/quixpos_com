@@ -89,7 +89,14 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
               ☰
             </button>
             <Link class="docs-logo" href="/docs">
-              <span class="logo-mark" aria-hidden="true" />
+              <img
+                class="logo-mark"
+                src="/quixpos-logo-chromatic.svg"
+                alt=""
+                width="28"
+                height="28"
+                aria-hidden="true"
+              />
               QuixPOS
               <span class="docs-badge-sub">Docs</span>
             </Link>

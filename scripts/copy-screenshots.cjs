@@ -217,11 +217,11 @@ async function main() {
     console.log('All AVIF screenshots are up to date with source images. Nothing to convert.');
   }
 
-  // Handle Logo
+  // Handle Logo (prefer canonical chromatic SVG in public/)
   const logoCandidates = [
-    path.resolve(baseDir, '../../Pos420/src/assets/quixpos-logo.png'),
-    path.resolve(process.cwd(), '../Pos420/src/assets/quixpos-logo.png'),
-    'C:/src/Pos420/src/assets/quixpos-logo.png',
+    path.resolve(baseDir, '../public/quixpos-logo-chromatic.svg'),
+    path.resolve(baseDir, '../../dash/dashfront/public/quixpos-logo-chromatic.svg'),
+    path.resolve(process.cwd(), 'public/quixpos-logo-chromatic.svg'),
   ];
   const logoSrc = logoCandidates.find((p) => fs.existsSync(p));
   if (logoSrc) {
@@ -232,14 +232,12 @@ async function main() {
     const pngNeedsUpdate = !fs.existsSync(logoDestPng) || srcMtime > fs.statSync(logoDestPng).mtimeMs;
 
     if (avifNeedsUpdate) {
-      await convertAndSaveImage({ srcPath: logoSrc, outDir: destDir, baseName: 'quixpos-logo.png' });
+      await sharp(logoSrc, { density: 300 }).resize(512, 512).avif({ quality: 80 }).toFile(logoDestAvif);
       console.log('Updated logo AVIF.');
     }
     if (pngNeedsUpdate) {
-      try {
-        fs.copyFileSync(logoSrc, logoDestPng);
-        console.log('Updated logo PNG fallback.');
-      } catch (_) {}
+      await sharp(logoSrc, { density: 300 }).resize(512, 512).png().toFile(logoDestPng);
+      console.log('Updated logo PNG fallback.');
     }
   }
 

@@ -16,7 +16,11 @@ import {
 } from '../config'
 import { markFocusSharp } from '../focusBlurPass'
 import { drawBarcode1D } from '../printers/barcodes'
-import { createShelfLedWashTexture, createWoodTexture } from '../textures'
+import {
+  createShelfLedWashTexture,
+  createWallLogoLampHaloTexture,
+  createWoodTexture,
+} from '../textures'
 import type {
   Disposable,
   ShelfProductInput,
@@ -429,6 +433,233 @@ export function buildWallsAndShelves(
   addRoomMesh(capXGeo, wallCapMat, 0, ROOM_HEIGHT + capH / 2, ROOM_FRONT_Z + WALL_THICKNESS / 2, false)
   addRoomMesh(capZGeo, wallCapMat, -ROOM_HALF_W - WALL_THICKNESS / 2, ROOM_HEIGHT + capH / 2, roomMidZ, false)
   addRoomMesh(capZGeo, wallCapMat, ROOM_HALF_W + WALL_THICKNESS / 2, ROOM_HEIGHT + capH / 2, roomMidZ, false)
+
+  // Large 3D QuixPOS chromatic wall sculpture on the wall behind spawn (visible when player turns 180°):
+  // - Front #43d7aa emblem stands proud above the wall on dark metallic standoffs
+  // - Magenta (#ff2e63) and cyan (#00c8ff) color layers glow like neon/LED lamps behind it
+  const wallLogoGroup = new THREE.Group()
+  wallLogoGroup.position.set(0, ROOM_HEIGHT / 2, ROOM_FRONT_Z)
+  wallLogoGroup.rotation.y = Math.PI
+  roomGroup.add(wallLogoGroup)
+
+  const wallLogoDisposables: Disposable[] = []
+  let wallLogoCancelled = false
+  disposables.push({
+    dispose: () => {
+      wallLogoCancelled = true
+      for (const d of wallLogoDisposables) {
+        try {
+          d.dispose()
+        } catch {
+          // ignore
+        }
+      }
+      wallLogoDisposables.length = 0
+    },
+  })
+
+  void Promise.all([
+    import('three/examples/jsm/loaders/SVGLoader.js'),
+    fetch('/quixpos-logo-chromatic.svg').then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return res.text()
+    }),
+  ])
+    .then(([{ SVGLoader }, svgText]) => {
+      if (wallLogoCancelled) return
+
+      const pathDs = Array.from(
+        svgText.matchAll(/<path[^>]*\bd="([^"]+)"/gi),
+        (m) => m[1],
+      )
+      if (pathDs.length === 0) return
+
+      // Unwrap #qp-mark paths into a standalone SVG so SVGLoader parses all shapes + inner P-hole cleanly
+      const standaloneSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264">${pathDs
+        .map((d) => `<path d="${d}" />`)
+        .join('')}</svg>`
+      const parsed = new SVGLoader().parse(standaloneSvg)
+      const shapes = parsed.paths.flatMap((p) => p.toShapes())
+      if (shapes.length === 0) return
+
+      const wallLogoSize = 8400
+      const svgScale = wallLogoSize / 264
+
+      const buildExtrudedLogoGeo = (
+        depthWorld: number,
+        bevelWorld: number,
+        bevelSegments: number,
+      ) => {
+        const geo = new THREE.ExtrudeGeometry(shapes, {
+          depth: depthWorld / svgScale,
+          bevelEnabled: bevelWorld > 0,
+          bevelThickness: bevelWorld / svgScale,
+          bevelSize: bevelWorld / svgScale,
+          bevelSegments,
+          curveSegments: 24,
+        })
+        // Center #qp-mark around SVG viewBox center (132 - 11 = 121, 132 - 10 = 122)
+        geo.translate(-121, -122, 0)
+        // Rigid 180° X rotation flips SVG Y-down -> Three.js Y-up while keeping outward normals & winding
+        geo.rotateX(Math.PI)
+        geo.scale(svgScale, svgScale, svgScale)
+        geo.computeBoundingBox()
+        if (geo.boundingBox) {
+          geo.translate(0, 0, -geo.boundingBox.min.z)
+        }
+        return geo
+      }
+
+      // 1. Soft colored LED wall-wash halos cast onto the plaster wall behind the lamps
+      const haloPlaneSize = wallLogoSize * (512 / (512 - 96 * 2))
+      const haloGeo = new THREE.PlaneGeometry(haloPlaneSize, haloPlaneSize)
+      wallLogoDisposables.push(haloGeo)
+
+      const lampSpecs: Array<{
+        color: string
+        litColor: string
+        svgOffsetX: number
+        svgOffsetY: number
+        haloZ: number
+        lampZ: number
+        lightPos: [number, number, number]
+      }> = [
+        {
+          color: '#00c8ff',
+          litColor: '#7ae9ff',
+          svgOffsetX: 5.8,
+          svgOffsetY: 1.8,
+          haloZ: 6,
+          lampZ: 22,
+          lightPos: [2150, -850, 260],
+        },
+        {
+          color: '#ff2e63',
+          litColor: '#ff7aa0',
+          svgOffsetX: -5.8,
+          svgOffsetY: -1.8,
+          haloZ: 12,
+          lampZ: 46,
+          lightPos: [-2150, 850, 260],
+        },
+      ]
+
+      // 2. Glowing 3D lamp layers (cyan & magenta chromatic layers behind the floating sign)
+      const lampGeo = buildExtrudedLogoGeo(72, 16, 2)
+      wallLogoDisposables.push(lampGeo)
+
+      for (const spec of lampSpecs) {
+        const ox = spec.svgOffsetX * svgScale
+        const oy = -spec.svgOffsetY * svgScale
+
+        const haloAsset = createWallLogoLampHaloTexture(
+          THREE,
+          pathDs,
+          spec.color,
+          onScheduleRender,
+        )
+        const haloMat = new THREE.MeshBasicMaterial({
+          map: haloAsset.texture,
+          transparent: true,
+          opacity: 0.46,
+          depthWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        })
+        const haloMesh = new THREE.Mesh(haloGeo, haloMat)
+        haloMesh.position.set(ox, oy, spec.haloZ)
+        wallLogoGroup.add(haloMesh)
+
+        const lampMat = new THREE.MeshStandardMaterial({
+          color: spec.litColor,
+          emissive: spec.color,
+          emissiveIntensity: 2.15,
+          roughness: 0.18,
+          metalness: 0.0,
+        })
+        const lampMesh = new THREE.Mesh(lampGeo, lampMat)
+        lampMesh.position.set(ox, oy, spec.lampZ)
+        wallLogoGroup.add(lampMesh)
+
+        const lampLight = new THREE.PointLight(spec.color, 1.15, 14000, 0)
+        lampLight.position.set(spec.lightPos[0], spec.lightPos[1], spec.lightPos[2])
+        lampLight.castShadow = false
+        wallLogoGroup.add(lampLight)
+
+        wallLogoDisposables.push(
+          haloAsset.texture,
+          haloMat,
+          lampMat,
+          lampLight,
+          { dispose: () => haloAsset.cancel() },
+        )
+      }
+
+      // 3. First / front layer (#43d7aa) standing proud above the wall with 3D bevels & metallic sides
+      const frontStandoffZ = 270
+      const frontGeo = buildExtrudedLogoGeo(116, 16, 2)
+      const frontFaceMat = new THREE.MeshStandardMaterial({
+        color: '#2fc296',
+        emissive: '#189672',
+        emissiveIntensity: 0.14,
+        roughness: 0.34,
+        metalness: 0.08,
+      })
+      const frontSideMat = new THREE.MeshStandardMaterial({
+        color: '#162233',
+        roughness: 0.32,
+        metalness: 0.72,
+      })
+      const frontMesh = new THREE.Mesh(frontGeo, [frontFaceMat, frontSideMat])
+      frontMesh.position.set(0, 0, frontStandoffZ)
+      frontMesh.castShadow = true
+      frontMesh.receiveShadow = true
+      wallLogoGroup.add(frontMesh)
+      wallLogoDisposables.push(frontGeo, frontFaceMat, frontSideMat)
+
+      // 4. Cylindrical metallic standoff pins & wall flanges supporting the raised front layer
+      const pinGeo = new THREE.CylinderGeometry(44, 44, frontStandoffZ + 12, 16)
+      pinGeo.rotateX(Math.PI / 2)
+      const flangeGeo = new THREE.CylinderGeometry(74, 78, 22, 16)
+      flangeGeo.rotateX(Math.PI / 2)
+      const pinMat = new THREE.MeshStandardMaterial({
+        color: '#1f2937',
+        roughness: 0.3,
+        metalness: 0.8,
+      })
+      wallLogoDisposables.push(pinGeo, flangeGeo, pinMat)
+
+      const standoffSvgCoords: Array<[number, number]> = [
+        [121, 22],
+        [21, 122],
+        [222, 122],
+        [87, 130],
+        [202, 220],
+        [160, 123],
+      ]
+      for (const [sx, sy] of standoffSvgCoords) {
+        const px = (sx - 121) * svgScale
+        const py = -(sy - 122) * svgScale
+
+        const pin = new THREE.Mesh(pinGeo, pinMat)
+        pin.position.set(px, py, (frontStandoffZ + 12) / 2)
+        pin.castShadow = true
+        pin.receiveShadow = true
+        wallLogoGroup.add(pin)
+
+        const flange = new THREE.Mesh(flangeGeo, pinMat)
+        flange.position.set(px, py, 11)
+        flange.receiveShadow = true
+        wallLogoGroup.add(flange)
+      }
+
+      markFocusSharp(wallLogoGroup)
+      onScheduleRender?.()
+    })
+    .catch((err) => {
+      console.warn('[scene3d] Failed to build 3D wall logo:', err)
+    })
 
   // 2. Retail Shelving Units (steel uprights + wood shelf planks + under-shelf LED strips)
   const steelMat = new THREE.MeshStandardMaterial({
