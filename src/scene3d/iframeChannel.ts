@@ -19,6 +19,7 @@ export interface SceneChannelEnvelope<
   name: string
   data: T
   sender?: string
+  __sceneHostRelay?: boolean
 }
 
 export interface ScenePresenceState {
@@ -93,6 +94,8 @@ export interface SceneBroadcastChannel {
     getPresenceState: () => ScenePresenceState,
     onTabletLoaded?: (tabletId: string) => void,
   ) => void
+  /** Internal: mark a tablet as loaded once an embedded non-iframe app mounts */
+  notifyTabletLoaded: (tabletId: string) => void
   /** Internal: mark a tablet as unloading before resetting its src */
   notifyTabletReloading: (tabletId: string) => void
   /** Remove all listeners and registered callbacks */
@@ -117,10 +120,14 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
   let disposed = false
   let tablets: TabletInstance[] = []
   let getPresenceState: (() => ScenePresenceState) | null = null
+  let onTabletLoadedCallback: ((tabletId: string) => void) | null = null
   const loadedTablets = new Set<string>()
   const tabletCleanupFns: Array<() => void> = []
 
   const listeners = new Map<string, Set<SceneMessageCallback<any>>>()
+
+  const isSameWindowEmbed = (tablet: TabletInstance) =>
+    tablet.spec.kind === 'dashfront-embed'
 
   const postToTablet = (
     tablet: TabletInstance,
@@ -131,11 +138,29 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     if (
       disposed ||
       !tablet.poweredOn ||
-      !tablet.iframeEl ||
       !loadedTablets.has(tablet.spec.id)
     ) {
       return
     }
+
+    if (isSameWindowEmbed(tablet)) {
+      if (typeof window === 'undefined') return
+      const envelope: SceneChannelEnvelope = {
+        channel: SCENE_CHANNEL_ID,
+        name,
+        data,
+        sender,
+        __sceneHostRelay: true,
+      }
+      try {
+        window.postMessage(envelope, window.location.origin)
+      } catch {
+        // Ignore transient dispatch errors
+      }
+      return
+    }
+
+    if (!tablet.iframeEl) return
     const win = tablet.iframeEl.contentWindow
     const targetOrigin = resolveExpectedOrigin(tablet.spec.url)
     if (!win || !targetOrigin) return
@@ -219,15 +244,23 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     if (!isPlainObject(raw)) return
     if (raw.channel !== SCENE_CHANNEL_ID || typeof raw.name !== 'string') return
 
+    // Skip outbound host -> same-window embed messages echoed back on window
+    if (event.source === window && raw.__sceneHostRelay === true) return
+
     const name = raw.name.trim()
     if (!name) return
 
-    const senderTablet = tablets.find(
-      (t) => t.iframeEl !== null && t.iframeEl.contentWindow === event.source,
-    )
+    const senderTablet =
+      event.source === window
+        ? tablets.find((t) => isSameWindowEmbed(t) && t.poweredOn)
+        : tablets.find(
+            (t) => t.iframeEl !== null && t.iframeEl.contentWindow === event.source,
+          )
     if (!senderTablet || !senderTablet.poweredOn) return
 
-    const expectedOrigin = resolveExpectedOrigin(senderTablet.spec.url)
+    const expectedOrigin = isSameWindowEmbed(senderTablet)
+      ? window.location.origin
+      : resolveExpectedOrigin(senderTablet.spec.url)
     const hostOrigin = window.location.origin
     if (event.origin !== expectedOrigin && event.origin !== hostOrigin) {
       return
@@ -338,6 +371,7 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
 
     tablets = nextTablets
     getPresenceState = presenceStateGetter
+    onTabletLoadedCallback = onTabletLoaded ?? null
 
     for (const tablet of tablets) {
       const iframe = tablet.iframeEl
@@ -357,6 +391,15 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     }
   }
 
+  const notifyTabletLoaded = (tabletId: string) => {
+    if (disposed) return
+    const tablet = tablets.find((t) => t.spec.id === tabletId)
+    if (!tablet || !tablet.poweredOn) return
+    loadedTablets.add(tabletId)
+    sendPresenceToTablet(tablet)
+    onTabletLoadedCallback?.(tabletId)
+  }
+
   const notifyTabletReloading = (tabletId: string) => {
     loadedTablets.delete(tabletId)
   }
@@ -373,6 +416,7 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     listeners.clear()
     tablets = []
     getPresenceState = null
+    onTabletLoadedCallback = null
   }
 
   return {
@@ -381,6 +425,7 @@ export function createSceneBroadcastChannel(): SceneBroadcastChannel {
     on,
     off,
     attachTablets,
+    notifyTabletLoaded,
     notifyTabletReloading,
     dispose,
   }

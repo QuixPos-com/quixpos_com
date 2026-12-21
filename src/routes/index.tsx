@@ -102,7 +102,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                 />
                 uixPOS
               </p>
-              <h1 class="headline">Kasse. Klar. Schnell.</h1>
+              <h1 class="headline">Kasse.</h1>
               <p class="lede">
                 Das Kassensystem für den Alltag im Laden - verkaufen am Tresen,
                 Artikel pflegen, ohne Ballast.

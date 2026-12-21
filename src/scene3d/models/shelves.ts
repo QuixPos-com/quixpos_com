@@ -18,6 +18,7 @@ import { markFocusSharp } from '../focusBlurPass'
 import { drawBarcode1D } from '../printers/barcodes'
 import {
   createShelfLedWashTexture,
+  createShelfLightPoolTexture,
   createWallLogoLampHaloTexture,
   createWoodTexture,
 } from '../textures'
@@ -696,6 +697,19 @@ export function buildWallsAndShelves(
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1,
   })
+  // Fake under-shelf LED light pool on the plank below (replaces 12 PointLights, which
+  // made every lit surface in the whole scene evaluate a dozen extra lights per pixel)
+  const lightPoolTex = createShelfLightPoolTexture(THREE)
+  const lightPoolMat = new THREE.MeshBasicMaterial({
+    map: lightPoolTex,
+    transparent: true,
+    opacity: 0.2,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -2,
+    polygonOffsetUnits: -2,
+  })
   disposables.push(
     steelMat,
     shelfWoodTex,
@@ -704,6 +718,8 @@ export function buildWallsAndShelves(
     ledDiffuserMat,
     ledWashTex,
     ledWashMat,
+    lightPoolTex,
+    lightPoolMat,
   )
 
   const postSize = 80
@@ -726,7 +742,12 @@ export function buildWallsAndShelves(
   const ledChannelGeo = new THREE.BoxGeometry(ledChannelW, ledChannelH, ledChannelD)
   const ledStripGeo = new THREE.BoxGeometry(ledStripW, ledStripH, ledStripD)
   const ledWashGeo = new THREE.PlaneGeometry(plankW - 40, ledWashH)
+  const lightPoolGeo = new THREE.PlaneGeometry(plankW - 40, plankD - 30)
+  // Lay flat facing up, bright edge (texture top) toward the shelf front (+Z)
+  lightPoolGeo.rotateX(-Math.PI / 2)
+  lightPoolGeo.rotateY(Math.PI)
   disposables.push(
+    lightPoolGeo,
     postGeo,
     plankGeo,
     railGeo,
@@ -847,6 +868,14 @@ export function buildWallsAndShelves(
         ledWash.position.set(bayCenterX, ledY - ledWashH / 2, 12)
         unitGroup.add(ledWash)
 
+        // Warm light pool cast by the LED strip of the level above onto this plank
+        if (l + 1 < SHELF_LEVEL_YS.length) {
+          const lightPool = new THREE.Mesh(lightPoolGeo, lightPoolMat)
+          lightPool.position.set(bayCenterX, surfaceY + 1.5, SHELF_DEPTH / 2)
+          lightPool.renderOrder = 1
+          unitGroup.add(lightPool)
+        }
+
         const localZ = SHELF_DEPTH / 2
         shelfSlots.push({
           id: `${unit.wall}-bay${b}-lvl${l}`,
@@ -861,19 +890,6 @@ export function buildWallsAndShelves(
           clearanceHeight,
           facingYaw: unit.facingYaw,
         })
-      }
-    }
-
-    // Subtle warm under-shelf bounce lights for upper shelf levels
-    const lightXs = unit.bays >= 4 ? [-totalW / 4, totalW / 4] : [0]
-    for (let l = 1; l < SHELF_LEVEL_YS.length; l++) {
-      const lightY = SHELF_LEVEL_YS[l] - SHELF_BOARD_THICKNESS - 160
-      for (const lx of lightXs) {
-        const shelfLight = new THREE.PointLight('#ffe2b4', 0.28, 5200, 0)
-        shelfLight.position.set(lx, lightY, SHELF_DEPTH * 0.62)
-        shelfLight.castShadow = false
-        disposables.push(shelfLight)
-        unitGroup.add(shelfLight)
       }
     }
 

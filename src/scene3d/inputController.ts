@@ -698,8 +698,25 @@ export function attachInputController({
     onActivity?.()
   }
 
+  const isEditableEventTarget = (e: Event): boolean => {
+    const path =
+      typeof e.composedPath === 'function' ? e.composedPath() : [e.target]
+    for (const node of path) {
+      if (!(node instanceof HTMLElement)) continue
+      const tag = node.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+        return true
+      }
+      if (node.isContentEditable) return true
+      const role = node.getAttribute('role')
+      if (role === 'textbox' || role === 'combobox') return true
+    }
+    return false
+  }
+
   const onKeyDown = (e: KeyboardEvent) => {
     onActivity?.()
+    if (e.defaultPrevented || isEditableEventTarget(e)) return
     const code = e.code
     const held = getHeldMode()
     if (
@@ -758,7 +775,11 @@ export function attachInputController({
     window.setTimeout(() => {
       if (disposed || state.pointerLocked) return
       const activeEl = document.activeElement
-      const hit = tabletInstances.find((t) => t.iframeEl !== null && t.iframeEl === activeEl)
+      const hit = tabletInstances.find(
+        (t) =>
+          (t.iframeEl !== null && t.iframeEl === activeEl) ||
+          (activeEl !== null && t.contentEl.contains(activeEl)),
+      )
       if (!hit) return
       if (
         getHeldMode() !== 'none' ||
@@ -860,7 +881,7 @@ export function attachInputController({
     pointerOverHud = Boolean(
       moveTarget &&
         moveTarget.closest(
-          '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge',
+          '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge, .tablet-screen-embed',
         ),
     )
 
@@ -1151,6 +1172,15 @@ export function attachInputController({
     }
 
     if (e.button === 0) {
+      // Let embedded no-iframe screens (e.g. Dashfront Shadow DOM) handle left-click/drag/select natively
+      // while right-click drag and middle-click still drive 3D look-around and the barcode scanner.
+      if (
+        getHeldMode() === 'none' &&
+        target &&
+        target.closest('.tablet-screen-embed')
+      ) {
+        return
+      }
       mouseDownOnStage = true
       mouseDragged = false
       mouseDownStartX = e.clientX
@@ -1342,7 +1372,7 @@ export function attachInputController({
     if (
       target &&
       target.closest(
-        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge',
+        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-scanner-btn, .scene3d-office-login, .scene3d-office-login-hint, .scene3d-challenge, .tablet-screen-embed',
       )
     ) {
       return
@@ -1518,7 +1548,7 @@ export function attachInputController({
     if (
       target &&
       target.closest(
-        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-challenge',
+        '.scene3d-hud-top, .scene3d-hud-bottom, .scene3d-reel-modal, .scene3d-challenge, .tablet-screen-embed',
       )
     ) {
       return

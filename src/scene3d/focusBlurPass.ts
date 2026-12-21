@@ -18,6 +18,11 @@ export interface FocusBlurPass extends Disposable {
    * When `blurAmount <= 0.001`, renders directly with zero overhead.
    */
   render: (blurAmount: number) => void
+  /**
+   * Pre-compiles the tiny blur quad shaders so the first focus transition
+   * doesn't stall on shader compilation.
+   */
+  warmUp: () => void
 }
 
 const FULLSCREEN_VERT = /* glsl */ `
@@ -67,8 +72,8 @@ const BLUR_V_FRAG = /* glsl */ `
     sum += texture2D(tDiffuse, vUv - stepY * 3.0) * 0.054054;
     sum += texture2D(tDiffuse, vUv + stepY * 4.0) * 0.016216;
     sum += texture2D(tDiffuse, vUv - stepY * 4.0) * 0.016216;
+    // Source is the already sRGB-encoded drawing buffer -> no colorspace conversion here
     gl_FragColor = vec4(sum.rgb * uBrightness, sum.a);
-    #include <colorspace_fragment>
   }
 `
 
@@ -79,25 +84,42 @@ export function createFocusBlurPass(
   camera: InstanceType<ThreeModule['PerspectiveCamera']>,
   initialWidth: number,
   initialHeight: number,
-  initialPixelRatio: number,
+  _initialPixelRatio: number,
 ): FocusBlurPass {
-  const rtW = Math.max(1, Math.round(initialWidth * initialPixelRatio))
-  const rtH = Math.max(1, Math.round(initialHeight * initialPixelRatio))
+  // Performance design:
+  // The scene is rendered ONCE, straight into the (antialiased) drawing buffer with the
+  // exact same shader programs as the normal un-blurred path. The drawing buffer is then
+  // copied into a texture, blurred at half resolution and written back. Because the depth
+  // buffer of that first render is left intact, the crisp layer can be drawn on top with
+  // correct occlusion without an extra full-scene depth pre-pass.
+  //
+  // Previously the scene was rendered into an offscreen render target, which forces three.js
+  // to build a *second* shader variant for every material (linear vs sRGB output) on the
+  // first focus click -> multi-second freeze, plus an extra full-scene depth pass per frame.
+  const hasAlpha = renderer.getContext().getContextAttributes()?.alpha !== false
+  const bufferSize = new THREE.Vector2()
 
-  const rtOpts = {
-    minFilter: THREE.LinearFilter,
-    magFilter: THREE.LinearFilter,
-    format: THREE.RGBAFormat,
+  const createFramebufferTex = (w: number, h: number) => {
+    const tex = new THREE.FramebufferTexture(w, h)
+    tex.format = hasAlpha ? THREE.RGBAFormat : THREE.RGBFormat
+    tex.minFilter = THREE.LinearFilter
+    tex.magFilter = THREE.LinearFilter
+    tex.generateMipmaps = false
+    return tex
   }
-  const sceneRT = new THREE.WebGLRenderTarget(rtW, rtH, {
-    ...rtOpts,
-    depthBuffer: true,
-  })
+
+  renderer.getDrawingBufferSize(bufferSize)
+  let fbW = Math.max(1, bufferSize.x)
+  let fbH = Math.max(1, bufferSize.y)
+  let frameTex = createFramebufferTex(fbW, fbH)
+
   const blurRT = new THREE.WebGLRenderTarget(
-    Math.max(1, Math.round(rtW * 0.5)),
-    Math.max(1, Math.round(rtH * 0.5)),
+    Math.max(1, Math.round(fbW * 0.5)),
+    Math.max(1, Math.round(fbH * 0.5)),
     {
-      ...rtOpts,
+      minFilter: THREE.LinearFilter,
+      magFilter: THREE.LinearFilter,
+      format: THREE.RGBAFormat,
       depthBuffer: false,
     },
   )
@@ -105,13 +127,15 @@ export function createFocusBlurPass(
   const quadCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)
   const quadGeo = new THREE.PlaneGeometry(2, 2)
 
-  const texelSizeH = new THREE.Vector2(1 / Math.max(1, initialWidth), 1 / Math.max(1, initialHeight))
-  const texelSizeV = new THREE.Vector2(1 / Math.max(1, initialWidth), 1 / Math.max(1, initialHeight))
+  const texelSize = new THREE.Vector2(
+    1 / Math.max(1, initialWidth),
+    1 / Math.max(1, initialHeight),
+  )
 
   const blurMatH = new THREE.ShaderMaterial({
     uniforms: {
-      tDiffuse: { value: sceneRT.texture },
-      uTexelSize: { value: texelSizeH },
+      tDiffuse: { value: frameTex },
+      uTexelSize: { value: texelSize },
       uRadius: { value: 1.5 },
     },
     vertexShader: FULLSCREEN_VERT,
@@ -119,12 +143,13 @@ export function createFocusBlurPass(
     depthTest: false,
     depthWrite: false,
     transparent: false,
+    toneMapped: false,
   })
 
   const blurMatV = new THREE.ShaderMaterial({
     uniforms: {
       tDiffuse: { value: blurRT.texture },
-      uTexelSize: { value: texelSizeV },
+      uTexelSize: { value: texelSize },
       uRadius: { value: 1.5 },
       uBrightness: { value: 0.92 },
     },
@@ -133,75 +158,68 @@ export function createFocusBlurPass(
     depthTest: false,
     depthWrite: false,
     transparent: false,
+    toneMapped: false,
   })
 
   const quadMeshH = new THREE.Mesh(quadGeo, blurMatH)
+  quadMeshH.frustumCulled = false
   const quadSceneH = new THREE.Scene()
   quadSceneH.add(quadMeshH)
 
   const quadMeshV = new THREE.Mesh(quadGeo, blurMatV)
+  quadMeshV.frustumCulled = false
   const quadSceneV = new THREE.Scene()
   quadSceneV.add(quadMeshV)
 
-  const depthOnlyMat = new THREE.MeshBasicMaterial({
-    colorWrite: false,
-    depthWrite: true,
-    depthTest: true,
-  })
-
-  const setSize = (width: number, height: number, pixelRatio: number) => {
-    const w = Math.max(1, Math.round(width * pixelRatio))
-    const h = Math.max(1, Math.round(height * pixelRatio))
-    sceneRT.setSize(w, h)
-    blurRT.setSize(Math.max(1, Math.round(w * 0.5)), Math.max(1, Math.round(h * 0.5)))
-    texelSizeH.set(1 / Math.max(1, width), 1 / Math.max(1, height))
-    texelSizeV.set(1 / Math.max(1, width), 1 / Math.max(1, height))
+  const setSize = (width: number, height: number, _pixelRatio: number) => {
+    renderer.getDrawingBufferSize(bufferSize)
+    const w = Math.max(1, bufferSize.x)
+    const h = Math.max(1, bufferSize.y)
+    if (w !== fbW || h !== fbH) {
+      fbW = w
+      fbH = h
+      // FramebufferTexture storage is immutable -> recreate on resize
+      frameTex.dispose()
+      frameTex = createFramebufferTex(w, h)
+      blurMatH.uniforms.tDiffuse.value = frameTex
+      blurRT.setSize(Math.max(1, Math.round(w * 0.5)), Math.max(1, Math.round(h * 0.5)))
+    }
+    texelSize.set(1 / Math.max(1, width), 1 / Math.max(1, height))
   }
 
   const render = (blurAmount: number) => {
-    if (blurAmount <= 0.001) {
-      camera.layers.set(0)
-      renderer.setRenderTarget(null)
-      renderer.render(scene, camera)
-      return
-    }
+    camera.layers.set(0)
+    renderer.setRenderTarget(null)
+    renderer.render(scene, camera)
+    if (blurAmount <= 0.001) return
 
     const radius = 1.65 * blurAmount
-    const brightness = 1 - 0.08 * blurAmount
+    // Blur operates on sRGB-encoded pixels now: convert the old linear-space dimming factor
+    const brightness = Math.pow(1 - 0.08 * blurAmount, 1 / 2.2)
     blurMatH.uniforms.uRadius.value = radius
     blurMatV.uniforms.uRadius.value = radius
     blurMatV.uniforms.uBrightness.value = brightness
 
-    // 1. Render full scene (Layer 0) into offscreen target
-    camera.layers.set(0)
-    renderer.setRenderTarget(sceneRT)
-    renderer.render(scene, camera)
-
-    // 2. Horizontal blur -> blurRT
-    renderer.setRenderTarget(blurRT)
-    renderer.render(quadSceneH, quadCamera)
-
-    // 3. Vertical blur + brightness -> main screen buffer
-    renderer.setRenderTarget(null)
-    renderer.render(quadSceneV, quadCamera)
-
-    // 4. Crisp overlay pass for printers, monitor power buttons, table labels & iframe cutouts
     const prevBg = scene.background
     const prevAutoClear = renderer.autoClear
     const prevShadowAuto = renderer.shadowMap.autoUpdate
 
-    renderer.shadowMap.autoUpdate = false
+    // 1. Grab the freshly rendered (MSAA-resolved) frame
+    renderer.copyFramebufferToTexture(frameTex)
+
+    // 2. Horizontal blur at half resolution -> blurRT
+    renderer.setRenderTarget(blurRT)
+    renderer.render(quadSceneH, quadCamera)
+
+    // 3. Vertical blur + dimming back onto the screen, keeping the scene depth buffer
+    renderer.setRenderTarget(null)
     renderer.autoClear = false
+    renderer.render(quadSceneV, quadCamera)
+
+    // 4. Crisp overlay pass (printers, monitor buttons, labels, iframe cutouts) depth-tested
+    //    against the depth left over from step 0
+    renderer.shadowMap.autoUpdate = false
     scene.background = null
-    renderer.clearDepth()
-
-    // Depth pre-pass so sharp objects respect occlusion by monitor bezels/table
-    camera.layers.set(0)
-    scene.overrideMaterial = depthOnlyMat
-    renderer.render(scene, camera)
-    scene.overrideMaterial = null
-
-    // Render sharp layer on top of the blurred background
     camera.layers.set(FOCUS_SHARP_LAYER)
     renderer.render(scene, camera)
 
@@ -212,18 +230,27 @@ export function createFocusBlurPass(
     renderer.shadowMap.autoUpdate = prevShadowAuto
   }
 
+  const warmUp = () => {
+    const prevTarget = renderer.getRenderTarget()
+    renderer.setRenderTarget(blurRT)
+    renderer.compile(quadSceneH, quadCamera)
+    renderer.setRenderTarget(null)
+    renderer.compile(quadSceneV, quadCamera)
+    renderer.setRenderTarget(prevTarget)
+  }
+
   const dispose = () => {
-    sceneRT.dispose()
+    frameTex.dispose()
     blurRT.dispose()
     quadGeo.dispose()
     blurMatH.dispose()
     blurMatV.dispose()
-    depthOnlyMat.dispose()
   }
 
   return {
     setSize,
     render,
+    warmUp,
     dispose,
   }
 }

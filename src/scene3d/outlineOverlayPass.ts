@@ -24,6 +24,8 @@ export interface OutlineOverlayPass extends Disposable {
     targets: ReadonlyArray<InstanceType<ThreeModule['Object3D']>>,
     opacity: number,
   ) => void
+  /** Pre-compiles mask/outline shader variants so the first loupe hover doesn't stall */
+  warmUp: () => void
 }
 
 const SUBQUAD_VERT = /* glsl */ `
@@ -312,6 +314,51 @@ export function createOutlineOverlayPass(
     renderer.shadowMap.autoUpdate = prevShadowAuto
   }
 
+  const warmUp = () => {
+    const prevTarget = renderer.getRenderTarget()
+    const prevBg = scene.background
+    const prevOverride = scene.overrideMaterial
+    const prevAutoClear = renderer.autoClear
+    const prevShadowAuto = renderer.shadowMap.autoUpdate
+    const prevNeedsUpdate = renderer.shadowMap.needsUpdate
+    const prevLayerMask = camera.layers.mask
+
+    renderer.shadowMap.autoUpdate = false
+    renderer.shadowMap.needsUpdate = false
+    scene.background = null
+    renderer.setRenderTarget(maskRT)
+
+    // Override-material programs depend on per-object features, so a real (offscreen)
+    // render is the only reliable way to build every variant ahead of time.
+    camera.layers.set(OUTLINE_OCCLUDER_LAYER)
+    scene.overrideMaterial = depthOnlyMat
+    renderer.render(scene, camera)
+    // Mask pass runs on a light-less layer at runtime; mirror that so the light count
+    // (part of the program key) matches.
+    const tagged: Array<InstanceType<ThreeModule['Object3D']>> = []
+    scene.traverse((obj) => {
+      if ((obj as { isLight?: boolean }).isLight) return
+      if (!obj.layers.isEnabled(OUTLINE_MASK_LAYER)) {
+        obj.layers.enable(OUTLINE_MASK_LAYER)
+        tagged.push(obj)
+      }
+    })
+    camera.layers.set(OUTLINE_MASK_LAYER)
+    scene.overrideMaterial = maskWhiteMat
+    renderer.render(scene, camera)
+    for (const obj of tagged) obj.layers.disable(OUTLINE_MASK_LAYER)
+
+    scene.overrideMaterial = prevOverride
+    scene.background = prevBg
+    camera.layers.mask = prevLayerMask
+    renderer.setRenderTarget(null)
+    renderer.compile(quadScene, quadCamera)
+    renderer.setRenderTarget(prevTarget)
+    renderer.autoClear = prevAutoClear
+    renderer.shadowMap.autoUpdate = prevShadowAuto
+    renderer.shadowMap.needsUpdate = prevNeedsUpdate
+  }
+
   const dispose = () => {
     maskRT.dispose()
     quadGeo.dispose()
@@ -323,6 +370,7 @@ export function createOutlineOverlayPass(
   return {
     setSize,
     render,
+    warmUp,
     dispose,
   }
 }

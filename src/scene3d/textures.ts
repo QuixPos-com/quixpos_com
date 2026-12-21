@@ -701,6 +701,47 @@ export function createShelfLedWashTexture(THREE: ThreeModule) {
   return tex
 }
 
+/**
+ * Soft warm light pool baked onto the shelf plank below each under-shelf LED strip.
+ * Replaces per-shelf PointLights (which made every lit fragment in the scene loop over
+ * a dozen extra lights) with a single cheap additive quad.
+ * U runs along the bay width, V runs front (v=1) to back (v=0).
+ */
+export function createShelfLightPoolTexture(THREE: ThreeModule) {
+  const w = 256
+  const h = 64
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')!
+  ctx.clearRect(0, 0, w, h)
+
+  // Brightest toward the front edge (under the LED profile), fading toward the wall
+  const vGrad = ctx.createLinearGradient(0, 0, 0, h)
+  vGrad.addColorStop(0.0, 'rgba(255, 226, 180, 0.95)')
+  vGrad.addColorStop(0.35, 'rgba(255, 222, 172, 0.7)')
+  vGrad.addColorStop(0.75, 'rgba(255, 218, 164, 0.3)')
+  vGrad.addColorStop(1.0, 'rgba(255, 214, 156, 0.08)')
+  ctx.fillStyle = vGrad
+  ctx.fillRect(0, 0, w, h)
+
+  // Feather toward the bay posts
+  ctx.globalCompositeOperation = 'destination-in'
+  const hGrad = ctx.createLinearGradient(0, 0, w, 0)
+  hGrad.addColorStop(0.0, 'rgba(0, 0, 0, 0.0)')
+  hGrad.addColorStop(0.18, 'rgba(0, 0, 0, 0.85)')
+  hGrad.addColorStop(0.5, 'rgba(0, 0, 0, 1.0)')
+  hGrad.addColorStop(0.82, 'rgba(0, 0, 0, 0.85)')
+  hGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)')
+  ctx.fillStyle = hGrad
+  ctx.fillRect(0, 0, w, h)
+  ctx.globalCompositeOperation = 'source-over'
+
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  return tex
+}
+
 export function createWallLogoLampHaloTexture(
   THREE: ThreeModule,
   pathDs: string[],

@@ -180,12 +180,23 @@ export interface SoloEmulatorStatus {
   activePayment: SoloPaymentInfo | null
 }
 
+export interface DashfrontEmbedConfig {
+  scriptUrl: string
+  apiPath: string
+  assetBase?: string
+  routerMode?: 'browser' | 'memory' | 'hash'
+  initialPath?: string
+  shadowDom?: boolean
+  containerId?: string
+}
+
 export interface TabletSpec {
   id: string
   title: string
   subtitle: string
   url: string
-  kind?: 'iframe' | 'solo-emulator'
+  kind?: 'iframe' | 'solo-emulator' | 'dashfront-embed'
+  embed?: DashfrontEmbedConfig
   x: number
   cssW: number
   cssH: number

@@ -16,8 +16,10 @@ import {
   STICK_MAX_R,
   STICK_PITCH_SPEED,
   STICK_YAW_SPEED,
+  TABLETS,
   WALK_SPEED,
 } from './config'
+import { createDashfrontEmbedController } from './dashfrontEmbed'
 import {
   createFocusBlurPass,
   FOCUS_SHARP_LAYER,
@@ -257,6 +259,7 @@ export function mountSceneEngine({
     webglRenderer.outputColorSpace = THREE.SRGBColorSpace
 
     let shadowsDirty = true
+    let scheduleWarmUpImpl: ((delayMs?: number) => void) | null = null
     let tickFn: ((now: number) => void) | null = null
     let lastTime = performance.now()
     let smoothedDt = 1 / 60
@@ -359,7 +362,10 @@ export function mountSceneEngine({
       webglScene,
       disposables,
       broadcastShelvesUpdated,
-      () => requestRender(true),
+      () => {
+        requestRender(true)
+        scheduleWarmUpImpl?.()
+      },
     )
     const { wallAndShelfSurfaceMeshes } = shelvesController
 
@@ -395,6 +401,28 @@ export function mountSceneEngine({
     })
     disposables.push(soloEmulator)
 
+    const dashEmbedSpec = TABLETS.find(
+      (t) => t.kind === 'dashfront-embed' && Boolean(t.embed),
+    )
+    const dashfrontEmbed =
+      dashEmbedSpec?.embed
+        ? createDashfrontEmbedController(dashEmbedSpec.embed, {
+            onMounted: () => {
+              channel.notifyTabletLoaded(dashEmbedSpec.id)
+            },
+          })
+        : null
+    if (dashfrontEmbed) {
+      disposables.push(dashfrontEmbed)
+    }
+
+    const customContentById: Record<string, HTMLElement> = {
+      [SOLO_TABLET_ID]: soloEmulator.rootEl,
+    }
+    if (dashEmbedSpec && dashfrontEmbed) {
+      customContentById[dashEmbedSpec.id] = dashfrontEmbed.rootEl
+    }
+
     const {
       tabletInstances,
       cutoutTargets,
@@ -417,9 +445,7 @@ export function mountSceneEngine({
       cssScene,
       touchCapable,
       disposables,
-      {
-        [SOLO_TABLET_ID]: soloEmulator.rootEl,
-      },
+      customContentById,
     )
 
     getSoloStatusSnapshot = () => {
@@ -964,10 +990,16 @@ export function mountSceneEngine({
           target.camDot.material = camDotOnMat
           target.cssObject.visible = true
           target.wrapperEl.style.visibility = 'visible'
-          // Mount wrapperEl into CSS3DRenderer's DOM tree before navigating src
+          // Mount wrapperEl into CSS3DRenderer's DOM tree before navigating src / mounting embed
           cssRenderer.render(cssScene, camera)
           if (target.iframeEl) {
             target.iframeEl.src = target.spec.url
+          } else if (
+            dashEmbedSpec &&
+            target.spec.id === dashEmbedSpec.id &&
+            dashfrontEmbed
+          ) {
+            void dashfrontEmbed.mount()
           }
           if (target.spec.id === SOLO_TABLET_ID) {
             soloEmulator.handlePowerChange(true)
@@ -991,6 +1023,18 @@ export function mountSceneEngine({
               window.focus()
             }
             target.iframeEl.src = 'about:blank'
+          } else if (
+            dashEmbedSpec &&
+            target.spec.id === dashEmbedSpec.id &&
+            dashfrontEmbed
+          ) {
+            if (
+              document.activeElement &&
+              target.contentEl.contains(document.activeElement)
+            ) {
+              window.focus()
+            }
+            dashfrontEmbed.unmount()
           }
           if (target.spec.id === SOLO_TABLET_ID) {
             soloEmulator.handlePowerChange(false)
@@ -1064,6 +1108,15 @@ export function mountSceneEngine({
       if (target.spec.id === SOLO_TABLET_ID) {
         soloEmulator.reset()
         requestRender(false)
+        return
+      }
+      if (
+        dashEmbedSpec &&
+        target.spec.id === dashEmbedSpec.id &&
+        dashfrontEmbed
+      ) {
+        requestRender(false)
+        void dashfrontEmbed.reload()
         return
       }
       requestRender(false)
@@ -1330,11 +1383,18 @@ export function mountSceneEngine({
     )
 
     // Render CSS3D once first so CSS3DRenderer appends powered-on wrapper elements
-    // into the live DOM before assigning iframe.src (avoids aborted navigation on Mobile Chrome)
+    // into the live DOM before assigning iframe.src / mounting embeds
     cssRenderer.render(cssScene, camera)
     for (const t of tabletInstances) {
-      if (t.poweredOn && t.iframeEl) {
+      if (!t.poweredOn) continue
+      if (t.iframeEl) {
         t.iframeEl.src = t.spec.url
+      } else if (
+        dashEmbedSpec &&
+        t.spec.id === dashEmbedSpec.id &&
+        dashfrontEmbed
+      ) {
+        void dashfrontEmbed.mount()
       }
     }
 
@@ -2845,6 +2905,7 @@ export function mountSceneEngine({
       if (disposed || isDocumentHidden()) return
       updateBerlinTimeLighting(new Date())
       requestRender(true)
+      scheduleWarmUpImpl?.()
     }, 30000)
 
     cleanupFns.push(() => {
@@ -2912,6 +2973,11 @@ export function mountSceneEngine({
 
       let keepAnimating = false
 
+      // Read layout once per frame up front (before any DOM writes) to avoid forced reflows
+      const frameStageRect = stageEl.getBoundingClientRect()
+      const frameStageW = Math.max(1, stageEl.clientWidth)
+      const frameStageH = Math.max(1, stageEl.clientHeight)
+
       if (shelvesController.update(now)) {
         keepAnimating = true
         shadowsDirty = true
@@ -2977,7 +3043,7 @@ export function mountSceneEngine({
         )
 
         if (replayState.cameraFollow === 'recorded') {
-          const stageRect = stageEl.getBoundingClientRect()
+          const stageRect = frameStageRect
           if (
             (activeReplaySample.flags & FRAME_FLAG_HAS_CURSOR) !== 0 &&
             stageRect.width > 0 &&
@@ -3043,7 +3109,7 @@ export function mountSceneEngine({
             state,
             stageEl,
             camera,
-            tmpProjVec,
+            tmpProjVec, frameStageRect
           )
           if (p > zebraLatchProx) zebraLatchProx = p
         }
@@ -3061,7 +3127,7 @@ export function mountSceneEngine({
       // Barcode scanner & tabletop dock proximity hover
       const scannerProxTarget =
         heldMode === 'none'
-          ? getCursorProximity(scannerGroup, 135, state, stageEl, camera, tmpProjVec)
+          ? getCursorProximity(scannerGroup, 135, state, stageEl, camera, tmpProjVec, frameStageRect)
           : 0
       const [nextScannerHover] = stepSmooth(
         scannerHover,
@@ -3079,7 +3145,7 @@ export function mountSceneEngine({
             state,
             stageEl,
             camera,
-            tmpProjVec,
+            tmpProjVec, frameStageRect
           )
           : 0
       const [nextDockHover] = stepSmooth(
@@ -3107,7 +3173,7 @@ export function mountSceneEngine({
           state,
           stageEl,
           camera,
-          tmpProjVec,
+          tmpProjVec, frameStageRect
         )
       const [nextCashBtnHover] = stepSmooth(
         cashBtnHover,
@@ -3129,7 +3195,7 @@ export function mountSceneEngine({
             state,
             stageEl,
             camera,
-            tmpProjVec,
+            tmpProjVec, frameStageRect
           )
         const [nextPowerHover] = stepSmooth(
           t.powerHover,
@@ -3168,7 +3234,7 @@ export function mountSceneEngine({
             state,
             stageEl,
             camera,
-            tmpProjVec,
+            tmpProjVec, frameStageRect
           )
         const [nextFsHover] = stepSmooth(
           t.fullscreenHover,
@@ -3575,8 +3641,8 @@ export function mountSceneEngine({
       camera.updateMatrixWorld(true)
 
       // Compute active aim coordinates in stage pixels (cursor in desktop unlocked mode, center in FPS/touch)
-      const stageW = Math.max(1, stageEl.clientWidth)
-      const stageH = Math.max(1, stageEl.clientHeight)
+      const stageW = frameStageW
+      const stageH = frameStageH
       let aimStageX = stageW * 0.5
       let aimStageY = stageH * 0.5
       if (replayState && activeReplaySample) {
@@ -3593,7 +3659,7 @@ export function mountSceneEngine({
           state.lastMouseX >= 0 &&
           state.lastMouseY >= 0
         ) {
-          const stageRect = stageEl.getBoundingClientRect()
+          const stageRect = frameStageRect
           aimStageX = Math.max(
             0,
             Math.min(stageW, state.lastMouseX - stageRect.left),
@@ -3847,21 +3913,20 @@ export function mountSceneEngine({
 
           const isFrontFacing = tmpNormal.dot(tmpToCam) > 0
           t.cssObject.visible = t.poweredOn
-          if (!t.poweredOn) {
-            t.wrapperEl.style.visibility = 'hidden'
-            t.wrapperEl.style.pointerEvents = 'none'
-            t.contentEl.style.pointerEvents = 'none'
-          } else if (!isFrontFacing) {
-            t.wrapperEl.style.visibility = 'hidden'
-            t.wrapperEl.style.pointerEvents = 'none'
-            t.contentEl.style.pointerEvents = 'none'
-          } else {
-            t.wrapperEl.style.visibility = 'visible'
-            const interactive =
-              !state.pointerLocked && !state.dragTurning && heldMode === 'none'
-                ? 'auto'
-                : 'none'
-            t.wrapperEl.style.pointerEvents = interactive
+          const shown = t.poweredOn && isFrontFacing
+          const interactive =
+            shown &&
+            !state.pointerLocked &&
+            !state.dragTurning &&
+            heldMode === 'none'
+              ? 'auto'
+              : 'none'
+          // Only touch the DOM when something actually changed (avoids per-frame style invalidation of iframes)
+          const visibility = shown ? 'visible' : 'hidden'
+          const wrapperStyle = t.wrapperEl.style
+          if (wrapperStyle.visibility !== visibility) wrapperStyle.visibility = visibility
+          if (wrapperStyle.pointerEvents !== interactive) wrapperStyle.pointerEvents = interactive
+          if (t.contentEl.style.pointerEvents !== interactive) {
             t.contentEl.style.pointerEvents = interactive
           }
         }
@@ -4091,8 +4156,75 @@ export function mountSceneEngine({
       }
     }
 
+    // Shader warm-up: build every material's program (incl. currently hidden / off-screen
+    // objects and the crisp focus layer) in the background with KHR_parallel_shader_compile,
+    // so clicking a monitor/loupe never stalls the main thread on shader compilation.
+    // Light count is part of each program's key, so re-run whenever the light set changes
+    // (e.g. the async wall logo adds its lamp lights).
+    let warmLightSignature = ''
+    let warmTimer = 0
+    let warmRunning = false
+    const getLightSignature = () => {
+      const counts: Record<string, number> = {}
+      webglScene.traverseVisible((obj) => {
+        if ((obj as { isLight?: boolean }).isLight) {
+          const key = `${obj.type}${(obj as { castShadow?: boolean }).castShadow ? 's' : ''}`
+          counts[key] = (counts[key] ?? 0) + 1
+        }
+      })
+      return Object.keys(counts)
+        .sort()
+        .map((k) => `${k}:${counts[k]}`)
+        .join('|')
+    }
+    const runShaderWarmUp = async () => {
+      warmTimer = 0
+      if (disposed || warmRunning) return
+      const signature = getLightSignature()
+      if (signature === warmLightSignature) return
+      warmRunning = true
+      warmLightSignature = signature
+      try {
+        const prevMask = camera.layers.mask
+        camera.layers.set(0)
+        const mainReady = webglRenderer.compileAsync(webglScene, camera)
+        camera.layers.set(FOCUS_SHARP_LAYER)
+        const sharpReady = webglRenderer.compileAsync(webglScene, camera)
+        camera.layers.mask = prevMask
+        focusBlurPass.warmUp()
+        await Promise.all([mainReady, sharpReady])
+        if (!disposed) outlineOverlayPass.warmUp()
+      } catch (err) {
+        console.warn('[scene3d] shader warm-up failed', err)
+      } finally {
+        warmRunning = false
+      }
+      if (!disposed && getLightSignature() !== warmLightSignature) {
+        scheduleShaderWarmUp()
+      }
+    }
+    const scheduleShaderWarmUp = (delayMs = 500) => {
+      if (disposed || warmTimer) return
+      warmTimer = window.setTimeout(() => {
+        if (disposed) return
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => void runShaderWarmUp(), {
+            timeout: 1500,
+          })
+        } else {
+          void runShaderWarmUp()
+        }
+      }, delayMs)
+    }
+    scheduleWarmUpImpl = scheduleShaderWarmUp
+    cleanupFns.push(() => {
+      if (warmTimer) window.clearTimeout(warmTimer)
+      warmTimer = 0
+    })
+
     tickFn = tick
     requestRender(true)
+    scheduleShaderWarmUp(300)
   })
 
   return {

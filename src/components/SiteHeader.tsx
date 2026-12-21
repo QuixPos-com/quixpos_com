@@ -23,7 +23,7 @@ export function SiteHeader({ actions }: { actions?: ComponentChildren }) {
           Dokumentation
         </Link>
         <Link class="nav-link-docs" href="/3d">
-          3D
+          3D Showroom
         </Link>
         <Link class="nav-link-docs" href="/account">
           Konto

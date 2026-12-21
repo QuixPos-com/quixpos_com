@@ -296,11 +296,13 @@ export function getCursorProximity(
   stageEl: HTMLElement,
   camera: InstanceType<ThreeModule['PerspectiveCamera']>,
   tmpProjVec: InstanceType<ThreeModule['Vector3']>,
+  /** Optional per-frame cached stage rect (avoids repeated forced layouts) */
+  cachedRect?: DOMRect,
 ) {
   if (!state.pointerLocked && (state.lastMouseX < 0 || state.lastMouseY < 0)) {
     return 0
   }
-  const rect = stageEl.getBoundingClientRect()
+  const rect = cachedRect ?? stageEl.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return 0
   const mx = state.pointerLocked ? rect.width / 2 : state.lastMouseX - rect.left
   const my = state.pointerLocked ? rect.height / 2 : state.lastMouseY - rect.top
