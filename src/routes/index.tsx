@@ -1,9 +1,10 @@
-import { Component } from 'preact'
+import { Component, createRef } from 'preact'
 import {
   FALLBACK_ANDROID_APK_FILE,
   FALLBACK_ANDROID_APK_URL,
   resolveLatestAndroidApk,
 } from '../apkDownload'
+import { HERO_SLIDES, HeroCarousel } from '../components/HeroCarousel'
 import { Link } from '../components/Router'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
@@ -19,12 +20,22 @@ const INFOGRAPHICS = [
   },
 ]
 
+type ZoomGroup = 'hero' | 'infographics'
+
+interface ZoomState {
+  group: ZoomGroup
+  index: number
+}
+
 interface IndexRouteState {
-  zoom: number | null
+  zoom: ZoomState | null
   apkUrl: string
   apkFile: string
   apkResolved: boolean
 }
+
+const WHEEL_NAV_COOLDOWN_MS = 320
+const LIGHTBOX_SWIPE_THRESHOLD_PX = 48
 
 export class IndexRoute extends Component<object, IndexRouteState> {
   state: IndexRouteState = {
@@ -35,9 +46,131 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   }
 
   private isMountedFlag = false
+  private carouselRef = createRef<HeroCarousel>()
+  private lightboxRef = createRef<HTMLDivElement>()
+  private lastWheelNavAt = 0
+  private wheelAccum = 0
+  private wheelResetTimer: number | null = null
+  private lightboxPointerId: number | null = null
+  private lightboxStartX = 0
+  private lightboxStartY = 0
+  private lightboxSwiped = false
+
+  private getZoomItems(group: ZoomGroup) {
+    if (group === 'hero') {
+      return HERO_SLIDES.map((s) => ({
+        src: s.webp,
+        avif: s.avif,
+        alt: s.alt,
+        label: s.label,
+        transparent: true,
+      }))
+    }
+    return INFOGRAPHICS.map((img) => ({
+      src: img.src,
+      avif: undefined,
+      alt: img.alt,
+      label: img.alt,
+      transparent: false,
+    }))
+  }
+
+  private setZoomIndex = (nextIndex: number) => {
+    const { zoom } = this.state
+    if (!zoom) return
+    const items = this.getZoomItems(zoom.group)
+    const count = items.length
+    const wrapped = ((nextIndex % count) + count) % count
+    if (zoom.group === 'hero') {
+      this.carouselRef.current?.goTo(wrapped)
+    }
+    this.setState({ zoom: { group: zoom.group, index: wrapped } })
+  }
+
+  private stepZoom = (delta: number) => {
+    const { zoom } = this.state
+    if (!zoom) return
+    this.setZoomIndex(zoom.index + delta)
+  }
+
+  private closeZoom = () => {
+    this.setState({ zoom: null })
+  }
 
   private onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') this.setState({ zoom: null })
+    if (this.state.zoom === null) return
+    if (e.key === 'Escape') {
+      this.closeZoom()
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      this.stepZoom(1)
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      this.stepZoom(-1)
+    }
+  }
+
+  private onLightboxWheel = (e: WheelEvent) => {
+    if (this.state.zoom === null) return
+    e.preventDefault()
+    const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+    if (rawDelta === 0) return
+
+    const now = Date.now()
+    if (now - this.lastWheelNavAt < WHEEL_NAV_COOLDOWN_MS) {
+      return
+    }
+
+    // Accumulate small trackpad ticks so gentle scrolling triggers cleanly without accidental misfires
+    this.wheelAccum += rawDelta
+    if (this.wheelResetTimer !== null) {
+      window.clearTimeout(this.wheelResetTimer)
+    }
+    this.wheelResetTimer = window.setTimeout(() => {
+      this.wheelAccum = 0
+      this.wheelResetTimer = null
+    }, 180)
+
+    if (Math.abs(this.wheelAccum) >= 24) {
+      const dir = this.wheelAccum > 0 ? 1 : -1
+      this.wheelAccum = 0
+      this.lastWheelNavAt = now
+      this.stepZoom(dir)
+    }
+  }
+
+  private onLightboxPointerDown = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    this.lightboxPointerId = e.pointerId
+    this.lightboxStartX = e.clientX
+    this.lightboxStartY = e.clientY
+    this.lightboxSwiped = false
+  }
+
+  private onLightboxPointerUp = (e: PointerEvent) => {
+    if (this.lightboxPointerId !== e.pointerId) return
+    const dx = e.clientX - this.lightboxStartX
+    const dy = e.clientY - this.lightboxStartY
+    this.lightboxPointerId = null
+    if (Math.abs(dx) >= LIGHTBOX_SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy)) {
+      this.lightboxSwiped = true
+      this.stepZoom(dx < 0 ? 1 : -1)
+    }
+  }
+
+  private onLightboxPointerCancel = (e: PointerEvent) => {
+    if (this.lightboxPointerId === e.pointerId) {
+      this.lightboxPointerId = null
+    }
+  }
+
+  private attachLightboxWheel(attach: boolean) {
+    if (typeof window === 'undefined') return
+    if (attach) {
+      window.addEventListener('wheel', this.onLightboxWheel, { passive: false })
+    } else {
+      window.removeEventListener('wheel', this.onLightboxWheel)
+    }
   }
 
   componentDidUpdate(_: object, prev: IndexRouteState) {
@@ -51,9 +184,13 @@ export class IndexRoute extends Component<object, IndexRouteState> {
       const bar = window.innerWidth - document.documentElement.clientWidth
       body.paddingRight = bar > 0 ? `${bar}px` : ''
       document.documentElement.style.overflow = 'hidden'
+      this.attachLightboxWheel(true)
+      this.lightboxRef.current?.focus({ preventScroll: true })
     } else {
+      this.attachLightboxWheel(false)
       document.documentElement.style.overflow = ''
       body.paddingRight = ''
+      this.wheelAccum = 0
     }
   }
 
@@ -94,6 +231,11 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   componentWillUnmount() {
     this.isMountedFlag = false
     window.removeEventListener('keydown', this.onKeyDown)
+    this.attachLightboxWheel(false)
+    if (this.wheelResetTimer !== null) {
+      window.clearTimeout(this.wheelResetTimer)
+      this.wheelResetTimer = null
+    }
     document.documentElement.style.overflow = ''
     document.body.style.paddingRight = ''
     if (this.observer) {
@@ -202,46 +344,14 @@ export class IndexRoute extends Component<object, IndexRouteState> {
               </div>
             </div>
 
-            <div class="hero-visual" aria-hidden="true">
-              <div class="pos-stage">
-                <div class="pos-glow" />
-                <div class="pos-device">
-                  <div class="pos-bezel">
-                    <div class="pos-screen">
-                      <div class="pos-topbar">
-                        <span>Kasse 1</span>
-                        <span class="pos-time">14:32</span>
-                      </div>
-                      <div class="pos-ticket">
-                        <div class="pos-line">
-                          <span>Espresso</span><span>2,80 €</span>
-                        </div>
-                        <div class="pos-line">
-                          <span>Croissant</span><span>3,20 €</span>
-                        </div>
-                        <div class="pos-line">
-                          <span>Orangensaft</span><span>3,50 €</span>
-                        </div>
-                        <div class="pos-total">
-                          <span>Summe</span><span>9,50 €</span>
-                        </div>
-                      </div>
-                      <div class="pos-keys">
-                        <div class="pos-actions">
-                          <span class="pos-key">Beleg Parken</span>
-                          <span class="pos-key">Rabatt</span>
-                          <span class="pos-key pos-key-danger">Stornieren</span>
-                        </div>
-                        <div class="pos-pay">
-                          <span class="pos-key pos-key-pay">Bar</span>
-                          <span class="pos-key pos-key-pay">Karte</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="pos-stand" />
-                </div>
-              </div>
+            <div class="hero-visual">
+              <HeroCarousel
+                ref={this.carouselRef}
+                paused={this.state.zoom !== null}
+                onZoom={(index: number) =>
+                  this.setState({ zoom: { group: 'hero', index } })
+                }
+              />
             </div>
           </section>
 
@@ -276,7 +386,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                     type="button"
                     class="infographic-btn"
                     aria-label={`${img.alt} vergrößern`}
-                    onClick={() => this.setState({ zoom: i })}
+                    onClick={() => this.setState({ zoom: { group: 'infographics', index: i } })}
                   >
                     <img src={img.src} alt={img.alt} loading="lazy" />
                   </button>
@@ -318,27 +428,128 @@ export class IndexRoute extends Component<object, IndexRouteState> {
           </section>
         </main>
 
-        {this.state.zoom !== null && (
-          <div
-            class="lightbox"
-            role="dialog"
-            aria-modal="true"
-            onClick={() => this.setState({ zoom: null })}
-          >
-            <button
-              type="button"
-              class="lightbox-close"
-              aria-label="Schließen"
-              onClick={() => this.setState({ zoom: null })}
+        {this.state.zoom !== null && (() => {
+          const items = this.getZoomItems(this.state.zoom.group)
+          const current = items[this.state.zoom.index]
+          const hasMultiple = items.length > 1
+
+          return (
+            <div
+              ref={this.lightboxRef}
+              class="lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Bildansicht"
+              tabIndex={-1}
+              onClick={(e) => {
+                if (this.lightboxSwiped) {
+                  this.lightboxSwiped = false
+                  return
+                }
+                if (e.target === e.currentTarget) {
+                  this.closeZoom()
+                }
+              }}
+              onPointerDown={this.onLightboxPointerDown}
+              onPointerUp={this.onLightboxPointerUp}
+              onPointerCancel={this.onLightboxPointerCancel}
             >
-              ×
-            </button>
-            <img
-              src={INFOGRAPHICS[this.state.zoom].src}
-              alt={INFOGRAPHICS[this.state.zoom].alt}
-            />
-          </div>
-        )}
+              <button
+                type="button"
+                class="lightbox-close"
+                aria-label="Schließen"
+                onClick={this.closeZoom}
+              >
+                ×
+              </button>
+
+              {hasMultiple && (
+                <button
+                  type="button"
+                  class="lightbox-nav lightbox-nav-prev"
+                  aria-label="Vorheriges Bild"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    this.stepZoom(-1)
+                  }}
+                >
+                  <svg viewBox="0 0 20 20" width="22" height="22" fill="none" aria-hidden="true">
+                    <path
+                      d="M12.5 4.5L7 10l5.5 5.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              )}
+
+              <div
+                class="lightbox-stage"
+                key={`${this.state.zoom.group}-${this.state.zoom.index}`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {current.avif ? (
+                  <picture class="lightbox-picture">
+                    <source type="image/avif" srcSet={current.avif} />
+                    <img
+                      class={current.transparent ? 'lightbox-img-transparent' : undefined}
+                      src={current.src}
+                      alt={current.alt}
+                      draggable={false}
+                    />
+                  </picture>
+                ) : (
+                  <img src={current.src} alt={current.alt} draggable={false} />
+                )}
+              </div>
+
+              {hasMultiple && (
+                <button
+                  type="button"
+                  class="lightbox-nav lightbox-nav-next"
+                  aria-label="Nächstes Bild"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    this.stepZoom(1)
+                  }}
+                >
+                  <svg viewBox="0 0 20 20" width="22" height="22" fill="none" aria-hidden="true">
+                    <path
+                      d="M7.5 4.5L13 10l-5.5 5.5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              )}
+
+              {hasMultiple && (
+                <div
+                  class="lightbox-dots"
+                  role="tablist"
+                  aria-label="Bild auswählen"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {items.map((item, idx) => (
+                    <button
+                      key={item.src}
+                      type="button"
+                      role="tab"
+                      class={`lightbox-dot${idx === this.state.zoom!.index ? ' is-active' : ''}`}
+                      aria-selected={idx === this.state.zoom!.index}
+                      aria-label={`${item.label} (${idx + 1} von ${items.length})`}
+                      onClick={() => this.setZoomIndex(idx)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })()}
 
         <SiteFooter />
       </div>
