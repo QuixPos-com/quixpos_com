@@ -12,6 +12,8 @@ Hier findest du alle aktuellen Installationspakete, Release-Builds und Direktdow
 | Paket | Plattform | Beschreibung | Download-Link |
 | :--- | :--- | :--- | :--- |
 | **QuixPOS Android App** | Android (ab 11) | APK-Paket für POS-Tablets, Handhelds & Smartphones | [QuixPOS APK](https://pos.quixpos.com/candidate/QuixPOS-arm64-v8a-2612220216.apk) |
+| **QuixPOS Server Android App (Beta)** | Android | Beta Server-App (`.apk`, v0.1.0) | [QuixPOSSrvApp-0.1.0-release.apk](https://quixpos.com/QuixPOSSrvApp-0.1.0-release.apk) |
+| **QuixPOS Server Windows (Beta)** | Windows x64 | Beta Server-Installer (`.msi`, v0.1.0) | [quixPosServer-v0.1.0-x64.msi](https://quixpos.com/quixPosServer-v0.1.0-x64.msi) |
 | **QuixPOS2JTL Windows Setup** | Windows 10/11 / Server | Standalone Installer (`.exe`) mit Windows-Dienst & Tray-App | [QuixPOS2JTL Installer Download](https://github.com/sebseb7/quixpos2jtl/releases) |
 | **QuixPOS Web Kasse** | Jeder Browser | Sofort im Browser kassieren ohne Installation | [pos.quixpos.com](https://pos.quixpos.com) |
 | **CloudTSE** | Linux | Verbindet TSE SD Karte oder USB Stick | [CloudTSE GitHub](https://github.com/sebseb7/cloudtse/tree/main) |

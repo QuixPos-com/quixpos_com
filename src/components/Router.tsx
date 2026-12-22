@@ -1,5 +1,6 @@
 import { Component, toChildArray } from 'preact'
 import type { ComponentChildren, VNode } from 'preact'
+import { applyClientMeta } from '../seo'
 
 export interface RouteParams {
   [key: string]: string
@@ -143,6 +144,7 @@ export class Router extends Component<RouterProps, RouterState> {
   handlePathChange(path: string) {
     const cleanPath = path.split('?')[0].split('#')[0] || '/'
     this.setState({ currentPath: cleanPath }, () => {
+      applyClientMeta(cleanPath)
       if (this.props.onChange) {
         this.props.onChange(cleanPath)
       }

@@ -9,6 +9,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const API_TARGET = new URL(process.env.API_PROXY_TARGET || 'http://localhost:4300')
 
+const escapeHtmlText = (value) =>
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escapeHtmlAttr = (value) => escapeHtmlText(value).replace(/"/g, '&quot;')
+
 async function startServer() {
   const vite = await createServer({
     server: { middlewareMode: true },
@@ -114,12 +118,12 @@ async function startServer() {
 
         let pageHtml = template.replace('<!--ssr-outlet-->', () => html)
         if (title) {
-          pageHtml = pageHtml.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
+          pageHtml = pageHtml.replace(/<title>.*?<\/title>/, () => `<title>${escapeHtmlText(title)}</title>`)
         }
         if (description) {
           pageHtml = pageHtml.replace(
             /<meta\s+name=["']description["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
-            `<meta name="description" content="${description}" />`,
+            () => `<meta name="description" content="${escapeHtmlAttr(description)}" />`,
           )
         }
         if (headTags) {

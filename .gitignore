@@ -17,6 +17,10 @@ public/llms.txt
 public/llms-full.txt
 public/sitemap.xml
 
+# Release artefacts (deployed directly, not committed to git)
+public/*.apk
+public/*.msi
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

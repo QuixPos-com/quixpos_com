@@ -92,13 +92,22 @@ export function PreiseRoute() {
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <span class="pricing-cta-note">Verfügbar 1. Juni 2027</span>
-              <a
-                class="pricing-cta-link"
-                href="/quixPosServer-v0.1.0-x64.msi"
-                download="quixPosServer-v0.1.0-x64.msi"
-              >
-                Beta-Download (Windows x64)
-              </a>
+              <div class="pricing-cta-links">
+                <a
+                  class="pricing-cta-link"
+                  href="/quixPosServer-v0.1.0-x64.msi"
+                  download="quixPosServer-v0.1.0-x64.msi"
+                >
+                  Beta-Download (Windows x64)
+                </a>
+                <a
+                  class="pricing-cta-link"
+                  href="/QuixPOSSrvApp-0.1.0-release.apk"
+                  download="QuixPOSSrvApp-0.1.0-release.apk"
+                >
+                  Beta-Download (Android .apk)
+                </a>
+              </div>
             </div>
           </article>
         </section>

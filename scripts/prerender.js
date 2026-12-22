@@ -8,6 +8,17 @@ const distDir = path.join(rootDir, 'dist')
 const serverEntry = path.join(distDir, 'server', 'entry-server.js')
 const templatePath = path.join(distDir, 'index.html')
 
+function escapeHtmlText(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+}
+
+function escapeHtmlAttr(value) {
+  return escapeHtmlText(value).replace(/"/g, '&quot;')
+}
+
 async function prerender() {
   if (!fs.existsSync(serverEntry)) {
     console.error(`[prerender] Server entry not found at: ${serverEntry}`)
@@ -31,12 +42,12 @@ async function prerender() {
     let pageHtml = template.replace('<!--ssr-outlet-->', () => html)
 
     if (title) {
-      pageHtml = pageHtml.replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
+      pageHtml = pageHtml.replace(/<title>.*?<\/title>/, () => `<title>${escapeHtmlText(title)}</title>`)
     }
     if (description) {
       pageHtml = pageHtml.replace(
         /<meta\s+name=["']description["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
-        `<meta name="description" content="${description}" />`,
+        () => `<meta name="description" content="${escapeHtmlAttr(description)}" />`,
       )
     }
     if (headTags) {
