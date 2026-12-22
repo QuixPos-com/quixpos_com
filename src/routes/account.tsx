@@ -795,8 +795,9 @@ export function AccountRoute() {
                 ) : (
                   <form onSubmit={(e) => onStartPaidCheckout(e, 'onprem')}>
                     <p class="hint">
-                      Installation auf AWS t3.small, Raspberry oder Windows Service (Windows, Linux
-                      oder Mac). 99 € einmalig, beinhaltet 1 Jahr Updates und persönlichen Support.
+                      Optimiertes Pure-Rust-Backend für Windows, Android oder Linux (Intel/x86
+                      &amp; ARM, z. B. Raspberry Pi oder AWS EC2). Bis Mitte 2027 kostenlos in der
+                      Beta – danach 99 € einmalig inkl. 1 Jahr Updates und persönlichem Support.
                     </p>
                     {!sumupConfigured && (
                       <p class="acc-msg warning">

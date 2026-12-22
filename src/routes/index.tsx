@@ -359,25 +359,31 @@ export class IndexRoute extends Component<object, IndexRouteState> {
             <div class="section-inner">
               <h2>Was QuixPOS ist</h2>
               <p>
-                QuixPOS ist ein KassenSichV-konformes Kassensystem.
-                Erhältlich als Android-App oder im Browser als Web Anwendung.
-                Am POS kassierst du, in der Artikelverwaltung pflegst du dein
-                Sortiment. Unterstützt werden USB- und SD-TSE
-                sowie die Kartenterminals SumUp Air, Lite und Solo oder O.P.I.-kompatible Terminals.
+                QuixPOS ist ein KassenSichV-konformes Kassensystem für den Einzelhandel.
+                Die Kasse läuft im Browser als Web-App oder als Android-App.
+                Unterstützt werden USB- und SD-TSEs sowie Kartenterminals von SumUp
+                (Air, Lite, Solo) und O.P.I.-kompatible Terminals.
               </p>
               <ul class="basics-list">
                 <li>
-                  <strong>Verkauf am Tresen</strong>
-                  Bonieren, Summen, Belege - die Kasse bleibt übersichtlich.
+                  <strong>Kasse &amp; Artikelverwaltung aus einem Guss</strong>
+                  Am POS schnell bonieren, in der Artikelverwaltung Sortiment und Preise
+                  pflegen – in der Android-POS-App ist alles direkt über einen eigenen Tab
+                  erreichbar. Die Datenbank läuft wahlweise direkt auf dem POS-Gerät, auf
+                  einem lokalen Server oder als Cloud-Dienst.
                 </li>
                 <li>
-                  <strong>Artikelstamm</strong>
-                  Preise und Produkte zentral pflegen, auch für den Einstieg
-                  kostenlos.
+                  <strong>In Sekunden per Bonjour &amp; PIN verbunden</strong>
+                  Kasse und Backend finden sich im lokalen Netzwerk automatisch über Bonjour
+                  und werden sicher per PIN gekoppelt.
                 </li>
                 <li>
-                  <strong>Sofort startklar</strong>
-                  Demo ausprobieren oder direkt mit dem eigenen Shop beginnen.
+                  <strong>Optimiertes Backend – Cloud oder On-Premises</strong>
+                  Kostenlos in der geteilten Cloud starten, für 9,90 €/Monat auf einer eigenen
+                  Instanz betreiben oder On-Premises auf Windows, Android oder Linux (x86 &amp;
+                  ARM, z. B. Raspberry Pi) hosten – dank Pure-Rust-Backend läuft das System
+                  auch auf einfacher Hardware schnell. On-Premises ist bis Mitte 2027
+                  kostenlos nutzbar (danach 99 € einmalig).
                 </li>
               </ul>
               <div class="infographics">
@@ -408,7 +414,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                   <span class="path-kicker">posdemo.quixpos.com</span>
                   <span class="path-title">Demo POS</span>
                   <span class="path-text">
-                    Eine nutzbare Kassendemonstration im kleinen Maßstab - so
+                    Eine nutzbare Kassendemonstration im kleinen Maßstab – so
                     fühlt sich QuixPOS am Tresen an.
                   </span>
                   <span class="path-cta">Demo starten →</span>
@@ -418,8 +424,8 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                   <span class="path-kicker">dashdemo.quixpos.com</span>
                   <span class="path-title">Demo Artikelverwaltung</span>
                   <span class="path-text">
-                    Sortiment und Preise verwalten - für einfache Shops kostenlos
-                    nutzbar.
+                    Sortiment und Preise in der Web-App verwalten – für einfache
+                    Shops kostenlos nutzbar.
                   </span>
                   <span class="path-cta">Dashboard öffnen →</span>
                 </a>

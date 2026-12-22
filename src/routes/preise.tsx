@@ -74,7 +74,7 @@ export function PreiseRoute() {
             <span class="pricing-tier-tag">Selbst gehostet</span>
             <h2 class="pricing-tier-name">
               On-Premise{' '}
-              <span class="pricing-tier-os">Windows, Linux oder Mac</span>
+              <span class="pricing-tier-os">Windows, Android oder Linux</span>
             </h2>
             <div class="pricing-price-block">
               <span class="pricing-amount">99 €</span>
@@ -84,14 +84,18 @@ export function PreiseRoute() {
               </span>
             </div>
             <p class="pricing-desc">
-              Installation auf AWS t3.small, Raspberry oder Windows Service.
+              Optimiertes Pure-Rust-Backend ohne Laufzeit-Abhängigkeiten – läuft auf
+              Windows, Android und Linux (Intel/x86 &amp; ARM, z. B. Raspberry Pi oder
+              AWS EC2) und hostet die Artikelverwaltung direkt mit.
             </p>
             <div class="pricing-card-cta">
               <button type="button" class="btn btn-primary pricing-card-btn" disabled>
                 Kaufen für 99,-
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
-              <span class="pricing-cta-note">Verfügbar 1. Juni 2027</span>
+              <span class="pricing-cta-note">
+                Bis Mitte 2027 kostenlos nutzbar (Beta) · Lizenz ab 1. Juni 2027
+              </span>
               <div class="pricing-cta-links">
                 <a
                   class="pricing-cta-link"
@@ -212,6 +216,34 @@ export function PreiseRoute() {
                   </td>
                   <td>
                     <span class="matrix-value">Zuhause oder am anderen Ende der Welt</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="matrix-row-label">Anmeldung</span>
+                  </th>
+                  <td>
+                    <span class="matrix-value">Google Sign-In</span>
+                  </td>
+                  <td class="col-featured">
+                    <span class="matrix-value">Google Sign-In</span>
+                  </td>
+                  <td>
+                    <span class="matrix-value">Lokale Passwort-Anmeldung</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <span class="matrix-row-label">Artikelverwaltung (SPA/PWA)</span>
+                  </th>
+                  <td>
+                    <span class="matrix-value">Cloud-gehostet</span>
+                  </td>
+                  <td class="col-featured">
+                    <span class="matrix-value">Cloud-gehostet</span>
+                  </td>
+                  <td>
+                    <span class="matrix-value">Direkt vom lokalen Rust-Backend</span>
                   </td>
                 </tr>
                 <tr>

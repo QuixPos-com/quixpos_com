@@ -39,7 +39,7 @@ export const SHOWROOM_SOCIAL_IMAGE: SocialImageMeta = {
 
 const DEFAULT_TITLE = 'QuixPOS - Kassensystem für den Laden'
 const DEFAULT_DESCRIPTION =
-  'QuixPOS - das deutsche, KassenSichV-konforme Kassensystem für den Ladenalltag. Demo am POS testen oder Artikel kostenlos verwalten.'
+  'QuixPOS – KassenSichV-konformes Kassensystem für den Einzelhandel. Web-App (PWA) & Android-App, in der Cloud oder On-Premise auf Windows, Android & Linux.'
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
@@ -111,14 +111,14 @@ function softwareOffers(): Record<string, unknown>[] {
     },
     {
       '@type': 'Offer',
-      name: 'On-Premise (Windows, Linux oder Mac)',
+      name: 'On-Premise (Windows, Android oder Linux)',
       price: '99.00',
       priceCurrency: 'EUR',
       availability: 'https://schema.org/PreOrder',
       availabilityStarts: '2027-06-01',
       url: `${SITE_URL}/preise`,
       description:
-        'Einmalige Lizenz für den Betrieb auf eigener Hardware inkl. 1 Jahr Updates und persönlichem Support.',
+        'Optimiertes Pure-Rust-Backend für Windows, Android und Linux (x86 & ARM, z. B. Raspberry Pi oder AWS EC2). Bis Mitte 2027 kostenlos in der Beta; danach einmalig 99 € inkl. 1 Jahr Updates und persönlichem Support.',
     },
   ]
 }
@@ -130,7 +130,7 @@ function softwareApplicationNode(): Record<string, unknown> {
     name: SITE_NAME,
     applicationCategory: 'BusinessApplication',
     applicationSubCategory: 'Point of Sale',
-    operatingSystem: 'Android, Windows, Linux, macOS, Web',
+    operatingSystem: 'Android, Windows, Linux (x86_64, ARM64), Web (PWA)',
     inLanguage: 'de-DE',
     url: `${SITE_URL}/`,
     description: DEFAULT_DESCRIPTION,
@@ -198,7 +198,7 @@ export function getPageMeta(url: string): PageMeta {
   if (cleanUrl === '/preise' || cleanUrl === '/pricing') {
     const title = 'Preise – QuixPOS'
     const description =
-      'QuixPOS Preise und Versionen im Vergleich: Geteilte Cloud-Instanz (kostenlos), Eigene Cloud-Instanz (9,90 € / Monat) und On-Premise (99 € einmalig, beinhaltet 1 Jahr Updates und persönlichen Support).'
+      'QuixPOS Preise im Vergleich: Geteilte Cloud-Instanz (kostenlos), Eigene Cloud-Instanz (9,90 €/Monat) und On-Premise für Windows, Android & Linux (bis Mitte 2027 kostenlos, danach 99 € einmalig inkl. 1 Jahr Updates & Support).'
     const canonicalUrl = `${SITE_URL}/preise`
     return {
       title,
