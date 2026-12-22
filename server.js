@@ -18,10 +18,10 @@ async function startServer() {
   const server = http.createServer((req, res) => {
     const url = req.url || '/'
 
-    // Same-origin proxy for live POS Android APK manifest (avoids cross-origin CORS issues)
+    // Same-origin proxy for live POS Android APK candidate manifest (avoids cross-origin CORS issues)
     if (url === '/pos-apk-manifest.json' || url.startsWith('/pos-apk-manifest.json?')) {
-      const localManifest = path.resolve(__dirname, '../Pos420/web/public/android-apk.json')
-      const upstreamReq = https.get('https://pos.quixpos.com/android-apk.json', { timeout: 4000 }, (upRes) => {
+      const localManifest = path.resolve(__dirname, '../posdemo_quixpos_com/dist/candidate/android-apk.json')
+      const upstreamReq = https.get('https://pos.quixpos.com/candidate/android-apk.json', { timeout: 4000 }, (upRes) => {
         if (upRes.statusCode === 200) {
           res.writeHead(200, {
             'Content-Type': 'application/json; charset=utf-8',

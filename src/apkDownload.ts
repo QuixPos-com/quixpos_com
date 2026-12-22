@@ -5,8 +5,8 @@ export interface ResolvedAndroidApk {
   builtAt?: string
 }
 
-export const FALLBACK_ANDROID_APK_FILE = 'QuixPOS-arm64-v8a-2612140250.apk'
-export const FALLBACK_ANDROID_APK_URL = `https://pos.quixpos.com/${FALLBACK_ANDROID_APK_FILE}`
+export const FALLBACK_ANDROID_APK_FILE = 'QuixPOS-arm64-v8a-2612220216.apk'
+export const FALLBACK_ANDROID_APK_URL = `https://pos.quixpos.com/candidate/${FALLBACK_ANDROID_APK_FILE}`
 
 let cachedApkPromise: Promise<ResolvedAndroidApk> | null = null
 
@@ -16,11 +16,11 @@ const MANIFEST_ENDPOINTS = [
     baseOrigin: 'https://pos.quixpos.com',
   },
   {
-    manifestUrl: 'https://pos.quixpos.com/android-apk.json',
+    manifestUrl: 'https://pos.quixpos.com/candidate/android-apk.json',
     baseOrigin: 'https://pos.quixpos.com',
   },
   {
-    manifestUrl: 'https://posdemo.quixpos.com/android-apk.json',
+    manifestUrl: 'https://posdemo.quixpos.com/candidate/android-apk.json',
     baseOrigin: 'https://posdemo.quixpos.com',
   },
 ] as const
@@ -43,7 +43,7 @@ async function fetchManifestOnce(): Promise<ResolvedAndroidApk> {
         typeof data?.url === 'string' && data.url.trim()
           ? data.url.trim()
           : file
-            ? `/${file}`
+            ? `/candidate/${file}`
             : ''
       if (!file || !rawUrl || !file.toLowerCase().endsWith('.apk')) continue
 

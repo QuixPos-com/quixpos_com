@@ -234,7 +234,7 @@ export function renderMarkdown(markdown: string): RenderResult {
       const isExt = trimmedUrl.startsWith('http')
       const target = isExt ? ' target="_blank" rel="noopener noreferrer"' : ''
       const isPosApk =
-        /^https:\/\/pos(?:demo)?\.quixpos\.com\/(?:QuixPOS-[^/]+\.apk|quixpos-latest\.apk|android-apk\.json)$/i.test(
+        /^https:\/\/pos(?:demo)?\.quixpos\.com\/(?:(?:release|candidate|snapshot)\/)?(?:QuixPOS-[^/]+\.apk|quixpos-latest\.apk|android-apk\.json)$/i.test(
           trimmedUrl,
         )
       const apkAttr = isPosApk

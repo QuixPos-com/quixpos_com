@@ -14,22 +14,26 @@ const DOC_FILE = path.join(
 );
 const APK_HELPER_FILE = path.join(ROOT, 'src', 'apkDownload.ts');
 
-const LIVE_MANIFEST_URL = 'https://pos.quixpos.com/android-apk.json';
+const CHANNEL = 'candidate';
+const LIVE_MANIFEST_URL = `https://pos.quixpos.com/${CHANNEL}/android-apk.json`;
 
 const MANIFEST_CANDIDATES = [
-  path.resolve(ROOT, '../posdemo_quixpos_com/dist/android-apk.json'),
-  path.resolve(ROOT, '../Pos420/web/public/android-apk.json'),
-  path.resolve(ROOT, '../Pos420/dist-web/android-apk.json'),
-  'C:/src/Pos420/web/public/android-apk.json',
-  'C:/src/Pos420/dist-web/android-apk.json',
+  path.resolve(ROOT, `../posdemo_quixpos_com/dist/${CHANNEL}/android-apk.json`),
 ];
 
-function extractApkFile(manifest) {
+function extractApkInfo(manifest) {
   const file = typeof manifest?.file === 'string' ? manifest.file.trim() : '';
   if (!file || !/^QuixPOS-[A-Za-z0-9._-]+\.apk$/i.test(file)) {
     return null;
   }
-  return file;
+  const rawUrl =
+    typeof manifest?.url === 'string' && manifest.url.trim()
+      ? manifest.url.trim()
+      : `/${CHANNEL}/${file}`;
+  return {
+    file,
+    url: new URL(rawUrl, 'https://pos.quixpos.com').href,
+  };
 }
 
 async function resolveApkFile() {
@@ -39,21 +43,21 @@ async function resolveApkFile() {
       signal: AbortSignal.timeout(4000),
     });
     if (res.ok) {
-      const file = extractApkFile(await res.json());
-      if (file) {
-        return { file, source: LIVE_MANIFEST_URL };
+      const info = extractApkInfo(await res.json());
+      if (info) {
+        return { ...info, source: LIVE_MANIFEST_URL };
       }
     }
   } catch {
-    // Fall back to local manifests
+    // Fall back to local candidate manifest
   }
 
   for (const manifestPath of MANIFEST_CANDIDATES) {
     if (!fs.existsSync(manifestPath)) continue;
     try {
-      const file = extractApkFile(JSON.parse(fs.readFileSync(manifestPath, 'utf8')));
-      if (file) {
-        return { file, source: manifestPath };
+      const info = extractApkInfo(JSON.parse(fs.readFileSync(manifestPath, 'utf8')));
+      if (info) {
+        return { ...info, source: manifestPath };
       }
     } catch {
       // Try next candidate
@@ -75,11 +79,10 @@ async function syncApkLink() {
       return;
     }
 
-    const { file, source } = resolved;
-    const targetUrl = `https://pos.quixpos.com/${file}`;
+    const { file, url: targetUrl, source } = resolved;
     const rawDoc = fs.readFileSync(DOC_FILE, 'utf8');
     const updatedDoc = rawDoc.replace(
-      /https:\/\/pos\.quixpos\.com\/(?:quixpos-latest\.apk|QuixPOS-[A-Za-z0-9._-]+\.apk)/g,
+      /https:\/\/pos\.quixpos\.com\/(?:(?:release|candidate|snapshot)\/)?(?:quixpos-latest\.apk|QuixPOS-[A-Za-z0-9._-]+\.apk)/g,
       targetUrl,
     );
 
