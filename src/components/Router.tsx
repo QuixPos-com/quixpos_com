@@ -117,8 +117,9 @@ export class Router extends Component<RouterProps, RouterState> {
     const href = target.getAttribute('href')
     if (!href) return
 
-    // External or anchor-only link
+    // Download, external, or anchor-only link
     if (
+      target.hasAttribute('download') ||
       href.startsWith('http://') ||
       href.startsWith('https://') ||
       href.startsWith('//') ||

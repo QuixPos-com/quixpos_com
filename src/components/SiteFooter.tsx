@@ -41,6 +41,24 @@ export function SiteFooter() {
       <p class="footer-links">
         <a
           class="footer-apk-link"
+          href="/quixPosServer-v0.1.0-x64.msi"
+          download="quixPosServer-v0.1.0-x64.msi"
+          aria-label="QuixPOS Server Beta für Windows herunterladen (quixPosServer-v0.1.0-x64.msi)"
+          title="QuixPOS Server Beta für Windows herunterladen (quixPosServer-v0.1.0-x64.msi)"
+        >
+          <svg
+            class="footer-android-icon"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M3 5.5L10.2 4.5v6.9H3V5.5zm8.4-1.2L21 3v8.4h-9.6V4.3zM3 12.6h7.2v6.9L3 18.5v-5.9zm8.4 0H21V21l-9.6-1.3v-7.1z" />
+          </svg>
+        </a>
+        <a
+          class="footer-apk-link"
           href={apkUrl}
           target="_blank"
           rel="noopener noreferrer"

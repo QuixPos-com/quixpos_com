@@ -243,6 +243,21 @@
   color: var(--ink-soft);
 }
 
+.pricing-cta-link {
+  font-size: 0.84rem;
+  line-height: 1.3rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s var(--ease);
+}
+
+.pricing-cta-link:hover {
+  color: var(--teal);
+}
+
 .pricing-card-featured .pricing-cta-note {
   color: rgba(238, 243, 247, 0.72);
 }
@@ -377,8 +392,8 @@
 
   .pricing-card-cta {
     display: grid;
-    grid-template-rows: auto 1.3rem;
-    row-gap: 0.45rem;
+    grid-template-rows: auto 1.3rem minmax(1.3rem, auto);
+    row-gap: 0.4rem;
   }
 }
 

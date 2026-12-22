@@ -5,7 +5,7 @@ export interface ResolvedAndroidApk {
   builtAt?: string
 }
 
-export const FALLBACK_ANDROID_APK_FILE = 'QuixPOS-arm64-v8a-2611271304.apk'
+export const FALLBACK_ANDROID_APK_FILE = 'QuixPOS-arm64-v8a-2612140250.apk'
 export const FALLBACK_ANDROID_APK_URL = `https://pos.quixpos.com/${FALLBACK_ANDROID_APK_FILE}`
 
 let cachedApkPromise: Promise<ResolvedAndroidApk> | null = null
