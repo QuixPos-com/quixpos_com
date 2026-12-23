@@ -341,8 +341,9 @@ function build() {
 
   indexLines.push('## Video Walkthroughs');
   indexLines.push('');
-  indexLines.push(`- [Server Installation Walkthrough (1:13)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
-  indexLines.push(`- [POS Pairing & TSE Setup (1:51)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
+  indexLines.push(`- [Server Installation Walkthrough (1:19)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
+  indexLines.push(`- [POS Pairing & TSE Setup (1:54)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
+  indexLines.push(`- [AI Assistant & Live Sale (1:46)](${SITE_URL}/infographics/clip03-ai-assistant-sale.mp4): Video walkthrough showing the backend AI assistant creating categories/articles (including barcode, image, and price lookup) and completing a POS sale.`);
   indexLines.push('');
 
   indexLines.push('## Direct Downloads');
@@ -400,8 +401,9 @@ function build() {
   fullLines.push('');
   fullLines.push('## Video Walkthroughs');
   fullLines.push('');
-  fullLines.push(`- [Server Installation Walkthrough (1:13)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
-  fullLines.push(`- [POS Pairing & TSE Setup (1:51)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
+  fullLines.push(`- [Server Installation Walkthrough (1:19)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
+  fullLines.push(`- [POS Pairing & TSE Setup (1:54)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
+  fullLines.push(`- [AI Assistant & Live Sale (1:46)](${SITE_URL}/infographics/clip03-ai-assistant-sale.mp4): Video walkthrough showing the backend AI assistant creating categories/articles (including barcode, image, and price lookup) and completing a POS sale.`);
   fullLines.push('');
   fullLines.push('---');
   fullLines.push('');

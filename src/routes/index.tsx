@@ -24,14 +24,20 @@ const HERO_VIDEOS = [
   {
     src: '/infographics/clip01-installation.mp4',
     title: 'Installation',
-    duration: '1:13',
+    duration: '1:19',
     alt: 'Video: QuixPOS Server-Installation',
   },
   {
     src: '/infographics/clip02-pairing-tse.mp4',
     title: 'Pairing & TSE',
-    duration: '1:51',
+    duration: '1:54',
     alt: 'Video: QuixPOS Kassen-Pairing & TSE einrichten',
+  },
+  {
+    src: '/infographics/clip03-ai-assistant-sale.mp4',
+    title: 'KI & Verkauf',
+    duration: '1:46',
+    alt: 'Video: QuixPOS KI-Assistent & Verkauf',
   },
 ] as const
 
