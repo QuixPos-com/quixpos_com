@@ -339,6 +339,12 @@ function build() {
   indexLines.push(`- [Backoffice & Zebra Label Printer](${SITE_URL}/infographics/backoffice_hero.webp): Desktop workstation running the QuixPOS Article Management SPA/PWA with built-in AI assistant alongside a Zebra ZD420 printing price and barcode labels (also available as [AVIF](${SITE_URL}/infographics/backoffice_hero.avif)).`);
   indexLines.push('');
 
+  indexLines.push('## Video Walkthroughs');
+  indexLines.push('');
+  indexLines.push(`- [Server Installation Walkthrough (1:13)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
+  indexLines.push(`- [POS Pairing & TSE Setup (1:51)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
+  indexLines.push('');
+
   indexLines.push('## Direct Downloads');
   indexLines.push('');
   indexLines.push(`- [Windows Server Beta (.msi, x64)](${SITE_URL}/quixPosServer-v0.1.0-x64.msi): On-premise pure-Rust backend installer for Windows (v0.1.0, free during beta until mid-2027).`);
@@ -391,6 +397,11 @@ function build() {
   fullLines.push(`- [Main POS Tablet on VESA Arm](${SITE_URL}/infographics/s9plus_vesa_hero.webp): Large POS tablet (Galaxy Tab S9+) in a protective frame on an articulated VESA mount with receipt printer behind it (AVIF: ${SITE_URL}/infographics/s9plus_vesa_hero.avif).`);
   fullLines.push(`- [Customer Display & SumUp Terminal](${SITE_URL}/infographics/a11_sumup_hero.webp): Compact customer display (Galaxy Tab A11) combined with a SumUp card reader in a custom desk housing showing contactless payment and tipping options (AVIF: ${SITE_URL}/infographics/a11_sumup_hero.avif).`);
   fullLines.push(`- [Backoffice & Zebra Label Printer](${SITE_URL}/infographics/backoffice_hero.webp): Desktop workstation running the QuixPOS Article Management SPA/PWA with built-in AI assistant alongside a Zebra ZD420 printing price and barcode labels (AVIF: ${SITE_URL}/infographics/backoffice_hero.avif).`);
+  fullLines.push('');
+  fullLines.push('## Video Walkthroughs');
+  fullLines.push('');
+  fullLines.push(`- [Server Installation Walkthrough (1:13)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
+  fullLines.push(`- [POS Pairing & TSE Setup (1:51)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
   fullLines.push('');
   fullLines.push('---');
   fullLines.push('');

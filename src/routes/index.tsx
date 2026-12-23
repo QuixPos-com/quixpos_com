@@ -20,7 +20,22 @@ const INFOGRAPHICS = [
   },
 ]
 
-type ZoomGroup = 'hero' | 'infographics'
+const HERO_VIDEOS = [
+  {
+    src: '/infographics/clip01-installation.mp4',
+    title: 'Installation',
+    duration: '1:13',
+    alt: 'Video: QuixPOS Server-Installation',
+  },
+  {
+    src: '/infographics/clip02-pairing-tse.mp4',
+    title: 'Pairing & TSE',
+    duration: '1:51',
+    alt: 'Video: QuixPOS Kassen-Pairing & TSE einrichten',
+  },
+] as const
+
+type ZoomGroup = 'hero' | 'infographics' | 'videos'
 
 interface ZoomState {
   group: ZoomGroup
@@ -59,6 +74,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   private getZoomItems(group: ZoomGroup) {
     if (group === 'hero') {
       return HERO_SLIDES.map((s) => ({
+        kind: 'image' as const,
         src: s.webp,
         avif: s.avif,
         alt: s.alt,
@@ -66,7 +82,18 @@ export class IndexRoute extends Component<object, IndexRouteState> {
         transparent: true,
       }))
     }
+    if (group === 'videos') {
+      return HERO_VIDEOS.map((v) => ({
+        kind: 'video' as const,
+        src: v.src,
+        avif: undefined,
+        alt: v.alt,
+        label: v.title,
+        transparent: false,
+      }))
+    }
     return INFOGRAPHICS.map((img) => ({
+      kind: 'image' as const,
       src: img.src,
       avif: undefined,
       alt: img.alt,
@@ -101,7 +128,10 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     if (this.state.zoom === null) return
     if (e.key === 'Escape') {
       this.closeZoom()
-    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      return
+    }
+    if (this.state.zoom.group === 'videos') return
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault()
       this.stepZoom(1)
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
@@ -113,6 +143,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   private onLightboxWheel = (e: WheelEvent) => {
     if (this.state.zoom === null) return
     e.preventDefault()
+    if (this.state.zoom.group === 'videos') return
     const rawDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
     if (rawDelta === 0) return
 
@@ -140,6 +171,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   }
 
   private onLightboxPointerDown = (e: PointerEvent) => {
+    if (this.state.zoom?.group === 'videos') return
     if (e.pointerType === 'mouse' && e.button !== 0) return
     this.lightboxPointerId = e.pointerId
     this.lightboxStartX = e.clientX
@@ -342,6 +374,42 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                   <span class="hero-download-meta">.apk · arm64</span>
                 </a>
               </div>
+              <div class="hero-videos" aria-label="Einführungsvideos">
+                {HERO_VIDEOS.map((video, index) => (
+                  <button
+                    key={video.src}
+                    type="button"
+                    class="hero-video-btn"
+                    aria-label={`${video.alt} abspielen (${video.duration})`}
+                    onClick={() => this.setState({ zoom: { group: 'videos', index } })}
+                  >
+                    <svg
+                      class="hero-video-icon"
+                      viewBox="0 0 24 20"
+                      width="22"
+                      height="18"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="1.25"
+                        y="1.25"
+                        width="21.5"
+                        height="17.5"
+                        rx="3.75"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="M9.75 6.4L15.75 10l-6 3.6V6.4z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                    <span>{video.title}</span>
+                    <span class="hero-video-duration">{video.duration}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div class="hero-visual">
@@ -443,6 +511,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
           const items = this.getZoomItems(this.state.zoom.group)
           const current = items[this.state.zoom.index]
           const hasMultiple = items.length > 1
+          const isVideo = current.kind === 'video'
 
           return (
             <div
@@ -450,7 +519,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
               class="lightbox"
               role="dialog"
               aria-modal="true"
-              aria-label="Bildansicht"
+              aria-label={isVideo ? current.alt : 'Bildansicht'}
               tabIndex={-1}
               onClick={(e) => {
                 if (this.lightboxSwiped) {
@@ -478,7 +547,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                 <button
                   type="button"
                   class="lightbox-nav lightbox-nav-prev"
-                  aria-label="Vorheriges Bild"
+                  aria-label={isVideo ? 'Vorheriges Video' : 'Vorheriges Bild'}
                   onClick={(e) => {
                     e.stopPropagation()
                     this.stepZoom(-1)
@@ -501,7 +570,18 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                 key={`${this.state.zoom.group}-${this.state.zoom.index}`}
                 onClick={(e) => e.stopPropagation()}
               >
-                {current.avif ? (
+                {isVideo ? (
+                  <video
+                    key={current.src}
+                    class="lightbox-video"
+                    src={current.src}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    aria-label={current.alt}
+                  />
+                ) : current.avif ? (
                   <picture class="lightbox-picture">
                     <source type="image/avif" srcSet={current.avif} />
                     <img
@@ -520,7 +600,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                 <button
                   type="button"
                   class="lightbox-nav lightbox-nav-next"
-                  aria-label="Nächstes Bild"
+                  aria-label={isVideo ? 'Nächstes Video' : 'Nächstes Bild'}
                   onClick={(e) => {
                     e.stopPropagation()
                     this.stepZoom(1)
@@ -540,22 +620,35 @@ export class IndexRoute extends Component<object, IndexRouteState> {
 
               {hasMultiple && (
                 <div
-                  class="lightbox-dots"
+                  class={`lightbox-dots${isVideo ? ' lightbox-video-tabs' : ''}`}
                   role="tablist"
-                  aria-label="Bild auswählen"
+                  aria-label={isVideo ? 'Video auswählen' : 'Bild auswählen'}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  {items.map((item, idx) => (
-                    <button
-                      key={item.src}
-                      type="button"
-                      role="tab"
-                      class={`lightbox-dot${idx === this.state.zoom!.index ? ' is-active' : ''}`}
-                      aria-selected={idx === this.state.zoom!.index}
-                      aria-label={`${item.label} (${idx + 1} von ${items.length})`}
-                      onClick={() => this.setZoomIndex(idx)}
-                    />
-                  ))}
+                  {items.map((item, idx) =>
+                    isVideo ? (
+                      <button
+                        key={item.src}
+                        type="button"
+                        role="tab"
+                        class={`lightbox-video-tab${idx === this.state.zoom!.index ? ' is-active' : ''}`}
+                        aria-selected={idx === this.state.zoom!.index}
+                        onClick={() => this.setZoomIndex(idx)}
+                      >
+                        {item.label}
+                      </button>
+                    ) : (
+                      <button
+                        key={item.src}
+                        type="button"
+                        role="tab"
+                        class={`lightbox-dot${idx === this.state.zoom!.index ? ' is-active' : ''}`}
+                        aria-selected={idx === this.state.zoom!.index}
+                        aria-label={`${item.label} (${idx + 1} von ${items.length})`}
+                        onClick={() => this.setZoomIndex(idx)}
+                      />
+                    ),
+                  )}
                 </div>
               )}
             </div>
