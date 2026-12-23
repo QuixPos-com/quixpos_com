@@ -385,6 +385,11 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                   auch auf einfacher Hardware schnell. On-Premises ist bis Mitte 2027
                   kostenlos nutzbar (danach 99 € einmalig).
                 </li>
+                <li>
+                  <strong>Optionale tiefe KI-Integration</strong>
+                  Das Backend bietet eine optionale, tiefe KI-Integration, die typische
+                  Aufgaben um das 1.000-Fache beschleunigt – bei Kosten im Sub-Cent-Bereich.
+                </li>
               </ul>
               <div class="infographics">
                 {INFOGRAPHICS.map((img, i) => (

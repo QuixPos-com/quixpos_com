@@ -39,7 +39,7 @@ export const SHOWROOM_SOCIAL_IMAGE: SocialImageMeta = {
 
 const DEFAULT_TITLE = 'QuixPOS - Kassensystem für den Laden'
 const DEFAULT_DESCRIPTION =
-  'QuixPOS – KassenSichV-konformes Kassensystem für den Einzelhandel. Web-App (PWA) & Android-App, in der Cloud oder On-Premise auf Windows, Android & Linux.'
+  'QuixPOS – KassenSichV-konformes Kassensystem (Web & Android) für Cloud oder On-Premises, mit Pure-Rust-Backend und optionaler tiefer KI-Integration (1.000× schneller bei Sub-Cent-Kosten).'
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
@@ -134,6 +134,14 @@ function softwareApplicationNode(): Record<string, unknown> {
     inLanguage: 'de-DE',
     url: `${SITE_URL}/`,
     description: DEFAULT_DESCRIPTION,
+    featureList: [
+      'KassenSichV-konforme Fiskalisierung (USB-TSE, SD-TSE, CloudTSE)',
+      'POS als Web-App (SPA/PWA) und native Android-App mit integriertem Artikelverwaltungs-Tab',
+      'Optimiertes Pure-Rust-Backend ohne Laufzeit-Abhängigkeiten für Cloud & On-Premises (Windows, Android, Linux x86/ARM)',
+      'Optionale tiefe KI-Integration im Backend: typische Aufgaben 1.000× schneller bei Kosten im Sub-Cent-Bereich',
+      'Automatische Kassen-Kopplung im lokalen Netzwerk per Bonjour & PIN',
+      'SumUp (Air, Lite, Solo) und O.P.I.-kompatible Kartenterminals',
+    ],
     image: DEFAULT_SOCIAL_IMAGE.url,
     publisher: { '@id': ORGANIZATION_ID },
     offers: softwareOffers(),

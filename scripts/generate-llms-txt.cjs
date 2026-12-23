@@ -26,8 +26,9 @@ const SITE_TITLE = 'QuixPOS';
 const SITE_SUMMARY =
   'QuixPOS is a German KassenSichV-compliant point-of-sale (POS) and article management system for retail. ' +
   'Powered by an optimized pure-Rust backend with zero external runtime dependencies beyond standard system libraries ' +
-  '(libc / glibc / libcpp), it runs either in the cloud (free shared tier or €9.90/month dedicated instance) or ' +
-  'self-hosted on-premise on Windows, Android, or Linux (x86_64/Intel and ARM64 such as Raspberry Pi or AWS EC2).';
+  '(libc / glibc / libcpp) and optional deep AI integration that speeds up typical tasks by 1,000× at sub-cent cost, ' +
+  'it runs either in the cloud (free shared tier or €9.90/month dedicated instance) or self-hosted on-premise on ' +
+  'Windows, Android, or Linux (x86_64/Intel and ARM64 such as Raspberry Pi or AWS EC2).';
 const SITE_URL = 'https://quixpos.com';
 
 const CATEGORY_EN = {
@@ -223,6 +224,7 @@ function buildTechnicalOverview(introLine) {
     '**Architecture & Tech Stack**',
     '',
     '- **Pure-Rust Backend**: Highly optimized, natively compiled **Rust** backend with **zero external runtime dependencies** beyond standard OS libraries (`libc` / `glibc` / `libcpp`). Runs fast even on modest hardware with no JVM, Node.js, Python runtime, or separate web server required. The database/backend can run directly on the POS device itself (Android server app), on a local server, or as a cloud service.',
+    '- **Optional Deep AI Integration**: The backend features optional deep AI integration directly wired into article management and backend tools, accelerating typical administrative and catalog tasks (such as bulk price updates or category-wide edits) by **1,000× at sub-cent cost**.',
     '- **Article Management Frontend (Backoffice)**: Built as a modern **SPA / PWA** for catalog, pricing, inventory, and label printing. On cloud plans it is cloud-hosted; on on-premise installations it is served directly by the local Rust backend.',
     '- **POS Client (SPA/PWA + Native Android App)**: Available both as a browser **SPA / PWA** (`pos.quixpos.com`) and as a **native Android app** (`.apk`, arm64, Android 11+). The Android POS app also includes an embedded tab for the **Article Management PWA**, allowing staff to manage articles right from the POS tablet. Works offline and syncs automatically when connectivity returns.',
     '- **Authentication**:',

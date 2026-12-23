@@ -10,7 +10,7 @@
       "displayName": "QuixPOS Overview & Documentation",
       "type": "text/plain",
       "url": "https://quixpos.com/llms.txt",
-      "description": "English technical overview, architecture, pricing (free shared cloud, €9.90/month dedicated cloud, €99 on-premise free during beta until mid-2027), pure-Rust backend, SPA/PWA & Android POS, Bonjour + PIN pairing, and documentation index for QuixPOS.",
+      "description": "English technical overview, architecture, pricing (free shared cloud, €9.90/month dedicated cloud, €99 on-premise free during beta until mid-2027), pure-Rust backend with optional deep AI integration (1,000x faster typical tasks at sub-cent cost), SPA/PWA & Android POS, Bonjour + PIN pairing, and documentation index for QuixPOS.",
       "representativeQueries": [
         "QuixPOS architecture, pricing, and on-premise Rust backend",
         "QuixPOS POS app, PWA, Bonjour PIN pairing, and KassenSichV TSE setup",
