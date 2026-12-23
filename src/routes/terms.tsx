@@ -6,15 +6,7 @@ export function TermsRoute() {
     <div class="legal-page">
       <header class="legal-header">
         <Link class="logo" href="/">
-          <img
-            class="logo-mark"
-            src="/quixpos-logo-chromatic.svg"
-            alt=""
-            width="28"
-            height="28"
-            aria-hidden="true"
-          />
-          QuixPOS
+          QuixPOS.com
         </Link>
       </header>
 
