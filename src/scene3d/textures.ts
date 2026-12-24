@@ -819,3 +819,224 @@ export function createWallLogoLampHaloTexture(
     },
   }
 }
+
+function makePixelTexture(
+  THREE: ThreeModule,
+  canvas: HTMLCanvasElement,
+) {
+  const tex = new THREE.CanvasTexture(canvas)
+  tex.colorSpace = THREE.SRGBColorSpace
+  tex.magFilter = THREE.NearestFilter
+  tex.minFilter = THREE.NearestFilter
+  tex.generateMipmaps = false
+  return tex
+}
+
+function pixelHash(x: number, y: number, seed: number): number {
+  let n = (x * 374761393 + y * 668265263 + seed * 1442695041) | 0
+  n = ((n ^ (n >>> 13)) * 1274126177) | 0
+  return ((n ^ (n >>> 16)) >>> 0) % 100
+}
+
+const XMAS_REDS = ['#b21017', '#c2151d', '#ce1a22', '#a80d14'] as const
+const XMAS_GREENS = ['#179f47', '#1fb454', '#148d3f', '#24bf5c'] as const
+const XMAS_GOLDS = ['#e7c027', '#f0cf3f', '#d5a91a'] as const
+
+function fillRedPixelBase(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  seed: number,
+) {
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const h = pixelHash(x, y, seed)
+      let color: string
+      if (x === 0 || x === size - 1 || y === 0 || y === size - 1) {
+        color = h < 50 ? '#85090f' : '#940c12'
+      } else if (x === 1 || x === size - 2 || y === 1 || y === size - 2) {
+        color = h < 50 ? '#9f0d14' : '#ab1017'
+      } else {
+        color = XMAS_REDS[h % XMAS_REDS.length]
+      }
+      ctx.fillStyle = color
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+}
+
+/**
+ * 16×16 Minecraft-style red Christmas chest side texture with horizontal lid seam,
+ * gold corner studs, and centered green ribbon with gold trim.
+ */
+export function createMinecraftXmasChestSideTexture(
+  THREE: ThreeModule,
+  seed = 1,
+) {
+  const size = 16
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')!
+
+  fillRedPixelBase(ctx, size, seed)
+
+  // Lid lower edge shadow & classic Minecraft chest horizontal seam (row 4)
+  for (let x = 0; x < size; x++) {
+    ctx.fillStyle = x === 0 || x === size - 1 ? '#64060a' : '#7b080e'
+    ctx.fillRect(x, 3, 1, 1)
+    ctx.fillStyle = '#470408'
+    ctx.fillRect(x, 4, 1, 1)
+    if (x > 0 && x < size - 1) {
+      ctx.fillStyle = '#d31f27'
+      ctx.fillRect(x, 5, 1, 1)
+    }
+  }
+
+  // Centered vertical green ribbon (x=7..8) with bright gold trim (x=6, x=9)
+  for (let y = 0; y < size; y++) {
+    const isSeam = y === 4
+    const isEdge = y === 0 || y === size - 1 || y === 3
+    for (let x = 6; x <= 9; x++) {
+      const isTrim = x === 6 || x === 9
+      const h = pixelHash(x, y, seed + 17)
+      if (isSeam) {
+        ctx.fillStyle = isTrim ? '#87670d' : '#0b4f23'
+      } else if (isEdge) {
+        ctx.fillStyle = isTrim ? '#c49915' : '#117d38'
+      } else {
+        ctx.fillStyle = isTrim
+          ? XMAS_GOLDS[h % XMAS_GOLDS.length]
+          : XMAS_GREENS[h % XMAS_GREENS.length]
+      }
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+
+  // Gold corner studs on lid and base corners
+  const studs: Array<[number, number]> = [
+    [1, 2],
+    [14, 2],
+    [1, 14],
+    [14, 14],
+  ]
+  for (const [sx, sy] of studs) {
+    ctx.fillStyle = '#f2d344'
+    ctx.fillRect(sx, sy, 1, 1)
+  }
+
+  return makePixelTexture(THREE, canvas)
+}
+
+/**
+ * 16×16 Minecraft-style Christmas chest top/bottom texture with crossed green/gold ribbon.
+ */
+export function createMinecraftXmasChestTopTexture(THREE: ThreeModule) {
+  const size = 16
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')!
+
+  fillRedPixelBase(ctx, size, 99)
+
+  // Gold trim bands (cols 6..9 and rows 6..9), then green inner cross (cols 7..8 and rows 7..8)
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const inVertBand = x >= 6 && x <= 9
+      const inHorizBand = y >= 6 && y <= 9
+      if (!inVertBand && !inHorizBand) continue
+      const inVertInner = x === 7 || x === 8
+      const inHorizInner = y === 7 || y === 8
+      const isGreen = inVertInner || inHorizInner
+      const isEdge = x === 0 || x === size - 1 || y === 0 || y === size - 1
+      const h = pixelHash(x, y, 131)
+      if (isEdge) {
+        ctx.fillStyle = isGreen ? '#117d38' : '#c49915'
+      } else {
+        ctx.fillStyle = isGreen
+          ? XMAS_GREENS[h % XMAS_GREENS.length]
+          : XMAS_GOLDS[h % XMAS_GOLDS.length]
+      }
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+
+  // Gold corner studs
+  const studs: Array<[number, number]> = [
+    [1, 1],
+    [14, 1],
+    [1, 14],
+    [14, 14],
+  ]
+  for (const [sx, sy] of studs) {
+    ctx.fillStyle = '#f2d344'
+    ctx.fillRect(sx, sy, 1, 1)
+  }
+
+  return makePixelTexture(THREE, canvas)
+}
+
+/**
+ * Pixel-art green ribbon texture with gold outer trim for the 3D Minecraft gift bow.
+ * - 'vertical': gold trim runs along U edges (x=0, x=7) for vertical ribbon segments.
+ * - 'horizontal': gold trim runs along V edges (y=0, y=7) for horizontal ribbon segments.
+ */
+export function createMinecraftXmasRibbonTexture(
+  THREE: ThreeModule,
+  orientation: 'vertical' | 'horizontal' = 'vertical',
+) {
+  const w = 8
+  const h = 8
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')!
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const isTrim =
+        orientation === 'horizontal'
+          ? y === 0 || y === h - 1
+          : x === 0 || x === w - 1
+      const hash = pixelHash(x, y, orientation === 'horizontal' ? 223 : 211)
+      ctx.fillStyle = isTrim
+        ? XMAS_GOLDS[hash % XMAS_GOLDS.length]
+        : XMAS_GREENS[hash % XMAS_GREENS.length]
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+
+  return makePixelTexture(THREE, canvas)
+}
+
+/**
+ * Pixel-art golden Minecraft chest latch texture (6×8 texels).
+ */
+export function createMinecraftXmasLatchTexture(THREE: ThreeModule) {
+  const w = 6
+  const h = 8
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')!
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let color = '#ddb220'
+      if (y === 0 || x === 0) {
+        color = '#f6dc56'
+      } else if (y === h - 1 || x === w - 1) {
+        color = '#946a0c'
+      } else if (y >= 4 && x >= 2 && x <= 3 && y <= 5) {
+        // Subtle dark bronze clasp groove
+        color = '#7b5509'
+      } else if ((x + y) % 2 === 0) {
+        color = '#eac533'
+      }
+      ctx.fillStyle = color
+      ctx.fillRect(x, y, 1, 1)
+    }
+  }
+
+  return makePixelTexture(THREE, canvas)
+}

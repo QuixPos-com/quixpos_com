@@ -17,6 +17,10 @@ public/llms.txt
 public/llms-full.txt
 public/sitemap.xml
 
+# Synced Android changelog cache & indexed output (pulled by scripts/sync-android-changelog.cjs)
+.cache/
+public/android_changelog/
+
 # Release artefacts (deployed directly, not committed to git)
 public/*.apk
 public/*.msi

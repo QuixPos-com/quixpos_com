@@ -61,6 +61,71 @@ async function startServer() {
       return
     }
 
+    // Serve synced Android POS changelog with CORS + no-cache (mirrors production nginx)
+    const reqUrl = new URL(url, 'http://localhost')
+    if (reqUrl.pathname === '/android_changelog') {
+      res.writeHead(301, { Location: `/android_changelog/${reqUrl.search}` })
+      res.end()
+      return
+    }
+    if (reqUrl.pathname.startsWith('/android_changelog/')) {
+      const corsHeaders = {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+        'Access-Control-Allow-Headers': 'Origin, Content-Type, Accept, Cache-Control, Pragma',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+      }
+      if (req.method === 'OPTIONS') {
+        res.writeHead(204, { ...corsHeaders, 'Access-Control-Max-Age': '86400' })
+        res.end()
+        return
+      }
+      let rel
+      try {
+        rel = decodeURIComponent(reqUrl.pathname.slice('/android_changelog/'.length)) || 'index.html'
+      } catch {
+        res.writeHead(400, { ...corsHeaders, 'Content-Type': 'text/plain; charset=utf-8' })
+        res.end('Bad Request')
+        return
+      }
+      const roots = [
+        path.resolve(__dirname, 'public/android_changelog'),
+        path.resolve(__dirname, 'dist/android_changelog'),
+      ]
+      let servedPath = null
+      for (const baseDir of roots) {
+        const candidate = path.resolve(baseDir, rel.endsWith('/') ? `${rel}index.html` : rel)
+        if (!candidate.startsWith(`${baseDir}${path.sep}`) && candidate !== baseDir) {
+          continue
+        }
+        if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+          servedPath = candidate
+          break
+        }
+      }
+      if (!servedPath) {
+        res.writeHead(404, { ...corsHeaders, 'Content-Type': 'text/plain; charset=utf-8' })
+        res.end('Not Found')
+        return
+      }
+      const ext = path.extname(servedPath).toLowerCase()
+      const contentType =
+        ext === '.json'
+          ? 'application/json; charset=utf-8'
+          : ext === '.html'
+            ? 'text/html; charset=utf-8'
+            : ext === '.md'
+              ? 'text/markdown; charset=utf-8'
+              : 'application/octet-stream'
+      res.writeHead(200, { ...corsHeaders, 'Content-Type': contentType })
+      if (req.method === 'HEAD') {
+        res.end()
+      } else {
+        fs.createReadStream(servedPath).pipe(res)
+      }
+      return
+    }
+
     // Proxy /api and /.well-known to the backend
     if (url === '/api' || url.startsWith('/api/') || url.startsWith('/.well-known')) {
       const proxyReq = http.request(

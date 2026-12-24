@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "node server.js",
     "dev:spa": "vite",
-    "build": "node ./scripts/sync-apk-link.cjs && tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node ./scripts/prerender.js && node ./scripts/generate-llms-txt.cjs && node ./scripts/generate-sitemap.cjs",
-    "dist": "rsync -avzP -e \"ssh -p 2234\" dist/ ubuntu@a3.sebgreen.net:/home/ubuntu/src/webtest.quixpos.com/dist/",
+    "build": "node ./scripts/sync-apk-link.cjs && node ./scripts/sync-android-changelog.cjs --public-only && tsc && vite build && vite build --ssr src/entry-server.tsx --outDir dist/server && node ./scripts/prerender.js && node ./scripts/generate-llms-txt.cjs && node ./scripts/generate-sitemap.cjs",
+    "dist": "node ./scripts/sync-android-changelog.cjs && rsync -avzP -e \"ssh -p 2234\" dist/ ubuntu@a3.sebgreen.net:/home/ubuntu/src/webtest.quixpos.com/dist/",
+    "sync-changelog": "node ./scripts/sync-android-changelog.cjs",
+    "test:changelog": "node --test ./scripts/sync-android-changelog.test.cjs",
     "preview": "vite preview",
     "copy-assets": "node ./scripts/copy-screenshots.cjs && node ./scripts/sync-apk-link.cjs"
   },

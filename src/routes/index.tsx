@@ -4,7 +4,11 @@ import {
   FALLBACK_ANDROID_APK_URL,
   resolveLatestAndroidApk,
 } from '../apkDownload'
-import { HERO_SLIDES, HeroCarousel } from '../components/HeroCarousel'
+import {
+  HeroCarousel,
+  getHeroSlides,
+  isChristmasChestSeason,
+} from '../components/HeroCarousel'
 import { Link } from '../components/Router'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
@@ -50,6 +54,7 @@ interface ZoomState {
 
 interface IndexRouteState {
   zoom: ZoomState | null
+  christmas: boolean
   apkUrl: string
   apkFile: string
   apkResolved: boolean
@@ -61,6 +66,7 @@ const LIGHTBOX_SWIPE_THRESHOLD_PX = 48
 export class IndexRoute extends Component<object, IndexRouteState> {
   state: IndexRouteState = {
     zoom: null,
+    christmas: false,
     apkUrl: FALLBACK_ANDROID_APK_URL,
     apkFile: FALLBACK_ANDROID_APK_FILE,
     apkResolved: false,
@@ -69,6 +75,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   private isMountedFlag = false
   private carouselRef = createRef<HeroCarousel>()
   private lightboxRef = createRef<HTMLDivElement>()
+  private videoRef = createRef<HTMLVideoElement>()
   private lastWheelNavAt = 0
   private wheelAccum = 0
   private wheelResetTimer: number | null = null
@@ -79,7 +86,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
 
   private getZoomItems(group: ZoomGroup) {
     if (group === 'hero') {
-      return HERO_SLIDES.map((s) => ({
+      return getHeroSlides(this.state.christmas).map((s) => ({
         kind: 'image' as const,
         src: s.webp,
         avif: s.avif,
@@ -211,8 +218,26 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     }
   }
 
+  private onVideoEnded = () => {
+    const { zoom } = this.state
+    if (zoom?.group === 'videos' && zoom.index < HERO_VIDEOS.length - 1) {
+      this.setZoomIndex(zoom.index + 1)
+    }
+  }
+
   componentDidUpdate(_: object, prev: IndexRouteState) {
     if (typeof document === 'undefined' || prev.zoom === this.state.zoom) return
+    if (
+      prev.zoom?.group === 'videos' &&
+      this.state.zoom?.group === 'videos' &&
+      prev.zoom.index !== this.state.zoom.index
+    ) {
+      const video = this.videoRef.current
+      if (video) {
+        video.load()
+        void video.play().catch(() => {})
+      }
+    }
     const open = this.state.zoom !== null
     const wasOpen = prev.zoom !== null
     if (open === wasOpen) return
@@ -236,6 +261,9 @@ export class IndexRoute extends Component<object, IndexRouteState> {
 
   componentDidMount() {
     this.isMountedFlag = true
+    if (isChristmasChestSeason()) {
+      this.setState({ christmas: true })
+    }
     window.addEventListener('keydown', this.onKeyDown)
     void resolveLatestAndroidApk().then((apk) => {
       if (this.isMountedFlag) {
@@ -422,6 +450,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
               <HeroCarousel
                 ref={this.carouselRef}
                 paused={this.state.zoom !== null}
+                christmas={this.state.christmas}
                 onZoom={(index: number) =>
                   this.setState({ zoom: { group: 'hero', index } })
                 }
@@ -573,12 +602,12 @@ export class IndexRoute extends Component<object, IndexRouteState> {
 
               <div
                 class="lightbox-stage"
-                key={`${this.state.zoom.group}-${this.state.zoom.index}`}
+                key={isVideo ? 'videos' : `${this.state.zoom.group}-${this.state.zoom.index}`}
                 onClick={(e) => e.stopPropagation()}
               >
                 {isVideo ? (
                   <video
-                    key={current.src}
+                    ref={this.videoRef}
                     class="lightbox-video"
                     src={current.src}
                     controls
@@ -586,6 +615,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                     playsInline
                     preload="metadata"
                     aria-label={current.alt}
+                    onEnded={this.onVideoEnded}
                   />
                 ) : current.avif ? (
                   <picture class="lightbox-picture">

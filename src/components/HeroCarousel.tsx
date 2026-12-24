@@ -59,11 +59,44 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
   },
 ]
 
+const XMAS_SLIDE_OVERRIDES: Partial<Record<string, HeroSlide>> = {
+  'full-pos': {
+    id: 'full-pos',
+    label: 'Kompletter Kassenplatz',
+    alt: 'QuixPOS Kompletter Kassenplatz mit Tablet am VESA-Arm, weihnachtlich verpacktem Bondrucker, Kundendisplay und SumUp-Terminal',
+    avif: '/infographics/full_pos_hero_xmas.avif',
+    avifSm: '/infographics/full_pos_hero_xmas-720.avif',
+    webp: '/infographics/full_pos_hero_xmas.webp',
+    webpSm: '/infographics/full_pos_hero_xmas-720.webp',
+    width: 1280,
+    height: 940,
+  },
+  's9plus-vesa': {
+    id: 's9plus-vesa',
+    label: 'Hauptkasse am VESA-Arm',
+    alt: 'QuixPOS Hauptkasse auf großem Tablet an einer VESA-Halterung mit weihnachtlich verpacktem Bondrucker',
+    avif: '/infographics/s9plus_vesa_hero_xmas.avif',
+    avifSm: '/infographics/s9plus_vesa_hero_xmas-720.avif',
+    webp: '/infographics/s9plus_vesa_hero_xmas.webp',
+    webpSm: '/infographics/s9plus_vesa_hero_xmas-720.webp',
+    width: 1280,
+    height: 1023,
+  },
+}
+
+export { isChristmasChestSeason } from '../seasonal'
+
+export function getHeroSlides(christmas: boolean): readonly HeroSlide[] {
+  if (!christmas) return HERO_SLIDES
+  return HERO_SLIDES.map((slide) => XMAS_SLIDE_OVERRIDES[slide.id] ?? slide)
+}
+
 const AUTOPLAY_MS = 5500
 const SWIPE_THRESHOLD_PX = 48
 
 interface HeroCarouselProps {
   paused?: boolean
+  christmas?: boolean
   onZoom?: (index: number) => void
 }
 
@@ -291,7 +324,8 @@ export class HeroCarousel extends Component<HeroCarouselProps, HeroCarouselState
   render() {
     const { active, cycleKey, dragOffsetX, isDragging, reducedMotion } = this.state
     const paused = this.isPaused()
-    const currentSlide = HERO_SLIDES[active]
+    const slides = getHeroSlides(Boolean(this.props.christmas))
+    const currentSlide = slides[active]
 
     return (
       <div
@@ -331,7 +365,7 @@ export class HeroCarousel extends Component<HeroCarouselProps, HeroCarouselState
             }
           }}
         >
-          {HERO_SLIDES.map((slide, index) => {
+          {slides.map((slide, index) => {
             const isActive = index === active
             const dragStyle =
               isActive && dragOffsetX !== 0
@@ -345,7 +379,7 @@ export class HeroCarousel extends Component<HeroCarouselProps, HeroCarouselState
                 aria-hidden={!isActive}
                 style={dragStyle}
               >
-                <picture class="hero-carousel-picture">
+                <picture key={slide.avif} class="hero-carousel-picture">
                   <source
                     type="image/avif"
                     srcSet={`${slide.avifSm} 720w, ${slide.avif} ${slide.width}w`}
@@ -392,7 +426,7 @@ export class HeroCarousel extends Component<HeroCarouselProps, HeroCarouselState
           </button>
 
           <div class="hero-carousel-dots" role="tablist" aria-label="Ansicht auswählen">
-            {HERO_SLIDES.map((slide, index) => {
+            {slides.map((slide, index) => {
               const isActive = index === active
               return (
                 <button
@@ -401,7 +435,7 @@ export class HeroCarousel extends Component<HeroCarouselProps, HeroCarouselState
                   role="tab"
                   class={`hero-carousel-dot${isActive ? ' is-active' : ''}`}
                   aria-selected={isActive}
-                  aria-label={`${slide.label} (${index + 1} von ${HERO_SLIDES.length})`}
+                  aria-label={`${slide.label} (${index + 1} von ${slides.length})`}
                   onClick={() => this.goTo(index)}
                 >
                   {isActive && (
