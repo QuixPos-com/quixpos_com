@@ -27,16 +27,37 @@ Die Seite **Artikel → Merkmale** trennt technische und beschreibende Eigenscha
 - **Zweck:** Frei befüllbare strukturierte Textfelder pro Artikel (z. B. *Material*, *Abmessungen*, *Inhaltsstoffe*, *Herkunftsland* oder *Pflegehinweis*).
 - **Verwendung:** Die globalen Feldnamen legen Sie einmal unter **Text-Merkmale** an und ordnen sie in ihrer gewünschten Reihenfolge. Im Artikel-Tab **Attribute und Merkmale** (sowie auf Kategorieebene) tragen Sie anschließend den konkreten Textwert pro Artikel ein.
 
+![Artikel → Merkmale: Tab „Auswahl-Merkmale“ mit Attributen, Werten und Nutzungszählern](/docs/images/kb/mgmt/03-master-data/merkmale-auswahl.avif)
+
+![Artikel → Merkmale: Tab „Text-Merkmale“ für frei befüllbare Produkteigenschaften](/docs/images/kb/mgmt/03-master-data/merkmale-text.avif)
+
+### Merkmale direkt am Artikel zuweisen
+
+In der Artikel-Detailansicht kombinieren Sie in der Registerkarte **Attribute und Merkmale** sowohl feste **Auswahl-Merkmale** als auch individuelle **Text-Merkmale** direkt für das jeweilige Produkt.
+
+![Artikel-Tab „Attribute und Merkmale“ zum Zuweisen von Auswahl- und Text-Merkmalen am Artikel](/docs/images/kb/mgmt/06-article-detail/article-tab-attributes.avif)
+
 ## 2. Hersteller und Marken (`Artikel → Marken`)
 
 Unter **Artikel → Marken** verwalten Sie den gesamten Katalog Ihrer Hersteller und Marken:
 
 - **Marke anlegen & bearbeiten:** Geben Sie den Markennamen ein und pflegen Sie optional die **GPSR-Herstellerinformationen** (`gsprpinfo`, z. B. Name, Postanschrift und Kontaktadresse des verantwortlichen Herstellers gemäß Produktsicherheitsverordnung).
-- **Markenlogo verwalten:**
-  - Klicken Sie auf den Logo-Bereich einer Marke, um ein Logo hochzuladen, aus der Zwischenablage einzufügen, über **Logo-Suche** direkt im Web zu finden (mit automatischer Zuschnitt- und AVIF-Optimierung), den Hintergrund zu entfernen oder das Logo zu löschen.
 - **Marken-Etiketten drucken:** Über das Etiketten-Symbol neben einer Marke drucken Sie direkt Etiketten auf Basis von Vorlagen mit Ziel **Marke** — inklusive der Platzhalter `{{name}}` und `{{gpsr}}` / `{{gsprpinfo}}` für GPSR-Aufkleber (siehe [Etikettenvorlagen und Druck](/docs/etikettenvorlagen-und-druck)).
-- **Aufräumen:** Mit der Schaltfläche **Ungenutzte Marken löschen** entfernen Sie nach Sicherheitsabfrage alle Marken, denen aktuell kein Artikel (`0 Artikel`) zugeordnet ist.
 - **Direkte Anlage am Artikel:** Auch direkt in der Marken-Kachel der Artikel-Detailansicht können Sie eine bestehende Marke auswählen oder durch Eintippen neu anlegen.
+
+![Übersicht unter Artikel → Marken mit Markenliste, Suchfeld, GPSR-Pflege und Etikettendruck](/docs/images/kb/mgmt/03-master-data/brands-list.avif)
+
+### Markenlogo hochladen, einfügen oder suchen
+
+Klicken Sie auf den Logo-Bereich einer Marke, um ein Logo hochzuladen, aus der Zwischenablage einzufügen, über **Logo-Suche** direkt im Web zu finden (mit automatischer Zuschnitt- und AVIF-Optimierung), den Hintergrund zu entfernen oder das Logo zu löschen.
+
+![Dialog zur Markenlogo-Verwaltung (Hochladen, Zwischenablage, Web-Logo-Suche und Hintergrund entfernen)](/docs/images/kb/mgmt/03-master-data/dialog-brand-logo.avif)
+
+### Marken einzeln löschen oder ungenutzte Marken bereinigen
+
+Einzelne Marken löschen Sie nach Sicherheitsabfrage direkt am jeweiligen Eintrag. Mit der Schaltfläche **Ungenutzte Marken löschen** entfernen Sie darüber hinaus in einem Schritt alle Marken, denen aktuell kein Artikel (`0 Artikel`) zugeordnet ist.
+
+![Sicherheitsabfrage beim Löschen einer Marke unter Artikel → Marken](/docs/images/kb/mgmt/03-master-data/dialog-confirm-delete-brand.avif)
 
 ## 3. Mengeneinheiten und Basiseinheiten
 
@@ -52,18 +73,6 @@ Mengeneinheiten pflegen Sie direkt über den **Einheiten-Editor** in der Preis-K
 
 - Der Editor bietet gängige **Vorlagen (Presets)** für schnelle Auswahl (z. B. Stück, Gramm, Kilogramm, Milliliter, Liter, Meter).
 - Die Standard-Einheit `pc` (Stück) steht immer als Grundlage bereit; geänderte oder neu angelegte Einheiten stehen sofort allen Artikeln des Unternehmens zur Verfügung.
-
-## Ansichten aus der Oberfläche
-
-![Artikel → Merkmale: Tab „Auswahl-Merkmale“](/docs/images/kb/mgmt/03-master-data/merkmale-auswahl.avif)
-
-![Artikel → Merkmale: Tab „Text-Merkmale“](/docs/images/kb/mgmt/03-master-data/merkmale-text.avif)
-
-![Artikel → Marken Übersicht](/docs/images/kb/mgmt/03-master-data/brands-list.avif)
-
-![Markenlogo hochladen, einfügen oder suchen](/docs/images/kb/mgmt/03-master-data/dialog-brand-logo.avif)
-
-![Artikel-Tab „Attribute und Merkmale“](/docs/images/kb/mgmt/06-article-detail/article-tab-attributes.avif)
 
 ## Verwandte Themen
 

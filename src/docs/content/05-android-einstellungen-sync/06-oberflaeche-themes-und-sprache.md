@@ -28,6 +28,10 @@ Unter **Einstellungen → Oberfläche → Design** stehen vier Modi zur Auswahl:
 | **Hell** *(Standard)* | Helles, klares Design für helle Verkaufsräume und Tageslicht. |
 | **Eigen** | Vollständig anpassbare eigene Farbpalette (über In-App-Farbeditor oder JSON-Datei). |
 
+![Kassenoberfläche im Standard-Farbdesign „Hell“ für helle Verkaufsräume](/docs/images/kb/android/theme-light-pos-idle.avif)
+
+![Kassenoberfläche im dunklen Farbdesign „Gruvbox“ mit warmer Farbpalette](/docs/images/kb/android/theme-gruvbox-pos-idle.avif)
+
 **Eigenes Design schnell aus einer Vorlage erstellen:**
 
 1. **Aus einem integrierten Design heraus:** Wählen Sie z. B. **Dunkel**, **Gruvbox** oder **Hell** und tippen Sie darunter auf **In Eigen laden**. QuixPOS kopiert die gesamte Farbpalette in **Eigen** und aktiviert sie sofort (*„<Name> in Eigen geladen“*).
@@ -40,6 +44,8 @@ Unter **Einstellungen → Oberfläche → Design** stehen vier Modi zur Auswahl:
    - Bei einem integrierten Design lädt der Download-Button eine Startvorlage (z. B. `pos420-theme-light.json`) herunter.
    - Im Modus **Eigen** sichern Sie Ihre Palette über **Herunterladen** (`pos420-theme-custom.json`) oder spielen eine vorbereitete JSON-Datei über **Design hochladen** ein. Eine hochgeladene JSON-Palette muss mindestens die vier Grundfarben `primary`, `background`, `surface` und `onSurface` enthalten; fehlende Schlüssel fallen automatisch auf das helle Standard-Design zurück.
    - Außerdem lässt sich das eigene Design über [Einstellungen-QR](/docs/einstellungen-import-export-qr) (Gruppe **Eigenes Design**) auf andere Kassen übertragen.
+
+![Einstellungen → Oberfläche im Design-Modus „Eigen“ mit Vorlagenauswahl sowie Schaltflächen für JSON-Download, Upload und den Farbeditor („Bearbeiten“)](/docs/images/kb/android/settings-custom-theme-editor.avif)
 
 **Automatische Hell-/Dunkel-Erkennung:** Bei einem eigenen Design berechnet QuixPOS automatisch die Helligkeit der Hintergrundfarbe (`background` bzw. `surface`). Daraus leitet die App automatisch helle oder dunkle Rahmen, System-Navigationsleisten, Statusleisten-Symbole sowie den passenden Hintergrund des Standard-QuixPOS-Logos ab.
 
@@ -55,6 +61,8 @@ Unter **Einstellungen → Oberfläche → Kachelgröße** stellen Sie ein, wie v
 | **XL** | 4 Spalten | 2 Spalten | Extra große Kacheln — ideal für kleine Sortimente oder schnellen Touch-Betrieb. |
 
 Artikel- und Kategoriebilder werden innerhalb der Kacheln vollständig und unbeschnitten dargestellt; bei Artikeln oder Kategorien mit mehreren Bildern überblendet QuixPOS passende Bilder sanft nacheinander.
+
+![Einstellungen → Oberfläche mit Auswahl für Farbdesign und Katalog-Kachelgröße (S, M, L, XL)](/docs/images/kb/android/settings-ui.avif)
 
 ## Eigenes Logo in der Artikelansicht
 
@@ -78,6 +86,8 @@ Unter **Einstellungen → Basisdaten → Sprache** wechseln Sie jederzeit zwisch
   - Mit **Löschen** entfernen Sie eine einzelne Überschreibung wieder.
 - Auch Ihre eigene Sprache kann per [Einstellungen-QR](/docs/einstellungen-import-export-qr) (Gruppe **Eigene Sprache**) auf weitere Geräte kopiert werden.
 
+![Einstellungen → Basisdaten im Sprachmodus „Eigen“ (hier englische Oberfläche „Custom“) mit Schaltflächen zum Herunterladen, Hochladen und Bearbeiten eigener Texte](/docs/images/kb/android/settings-custom-language-editor.avif)
+
 ## Kassentöne und Lautsprecher-Routing (Android)
 
 QuixPOS gibt im Kassenbetrieb akustische Hinweise aus – etwa ein Warnsignal, wenn per Barcodescanner ein nicht im Katalog hinterlegter Artikel ohne Preis als offene Position hinzugefügt wird.
@@ -94,18 +104,6 @@ Auf Android nutzt QuixPOS dafür eine spezielle Audio-Ausgabe:
 - **Farbe wird im Farbeditor abgelehnt (*„Gültige Farbe eingeben (z. B. #RRGGBB)“*):** Geben Sie Hex-Farbwerte immer mit führendem `#` und 6 Hex-Zeichen ein (z. B. `#00A070`).
 - **Kassentöne sind nicht zu hören:** Prüfen Sie in den Android-Systemeinstellungen die **Wecker-Lautstärke** (und falls diese auf 0 steht, die **Medien-Lautstärke**) des Tablets.
 - **Eigenes Logo fehlt nach QR-Übertragung:** Das eigene Katalog-Logo wird wegen der Datengröße nicht im [Einstellungen-QR](/docs/einstellungen-import-export-qr) mitübertragen; wählen Sie das Bild am Zielgerät erneut unter **Einstellungen → Basisdaten** aus oder nutzen Sie ein vollständiges Datenbank-Backup.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Oberfläche (Kachelgröße, Theme, Sprache)](/docs/images/kb/android/settings-ui.avif)
-
-![Custom-Theme-Farbeditor in Einstellungen → Oberfläche](/docs/images/kb/android/settings-custom-theme-editor.avif)
-
-![Custom-Sprachschlüssel-Editor in Einstellungen → Basisdaten](/docs/images/kb/android/settings-custom-language-editor.avif)
-
-![Kassenoberfläche im hellen Theme](/docs/images/kb/android/theme-light-pos-idle.avif)
-
-![Kassenoberfläche im Gruvbox-Theme](/docs/images/kb/android/theme-gruvbox-pos-idle.avif)
 
 ## Verwandte Themen
 

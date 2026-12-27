@@ -130,6 +130,14 @@ Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'quixPo
   Format-Table TimeCreated, Id, LevelDisplayName, Message -Wrap
 ```
 
+## Server-Gesundheit und Latenzverlauf in QuixPOS Mgmt
+
+Neben der lokalen CLI-Prüfung (`--healthcheck` / `/api/health`) bietet **QuixPOS Mgmt → Einstellungen → Gesundheit** bei aktiviertem Latenz-Monitor (`HEALTH_MONITOR_ENABLED=true` in `dashrust.env`) eine grafische Auswertung der Server-Antwortzeiten — sowohl als minütliche Ansicht (**LETZTE 3 STD.**) als auch als rollierender Durchschnitt und Maximum im **VERLAUF (30 TAGE)** (siehe [Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit](/docs/backups-import-export-und-vfs)).
+
+![QuixPOS Mgmt → Einstellungen → Gesundheit: minütliche Server-Latenz der letzten 3 Stunden (Ansicht „LETZTE 3 STD.“)](/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif)
+
+![QuixPOS Mgmt → Einstellungen → Gesundheit: rollierender Durchschnitt und Maximum im 30-Tage-Verlauf (Ansicht „VERLAUF (30 TAGE)“)](/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit-30d.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **Immer `--work-dir` und `--env-file` bei CLI-Aufrufen angeben:** Wenn Sie `quixPosServer.exe` manuell in einer Konsole mit `--check-config`, `--list-users` oder `--set-user-password` starten, kennt die `.exe` ohne diese beiden Parameter nicht automatisch `C:\ProgramData\quixPosServer\` und sucht sonst im aktuellen Konsolenordner.

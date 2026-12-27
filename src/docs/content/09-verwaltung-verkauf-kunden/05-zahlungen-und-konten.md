@@ -16,6 +16,8 @@ description: Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahl
 - **Zentrales Zahlungsjournal:** Öffnen Sie **Auftrag → Zahlungen**, um sämtliche gebuchten Zahlungen und Erstattungen des Unternehmens chronologisch einzusehen, nach Belegart (**Alle Belegarten**, **Aufträge**, **Retouren**), Kunde, Zahlungsart oder Zeitraum zu filtern und per Klick direkt zum zugehörigen Auftrag oder zur Retoure zu springen.
 - **Direkt am Beleg buchen:** Öffnen Sie einen Auftrag (**Auftrag → Auftrag**) oder eine Kundenretoure (**Auftrag → Retoure**), um neue Zahlungseingänge oder Rückzahlungen direkt am Beleg zu erfassen.
 
+![Auftrag → Zahlungen: Zentrales Zahlungsjournal mit Filterleiste für Belegart, Kunde, Zahlungsart und Zeitraum](/docs/images/kb/mgmt/11-fulfillment-returns/payments-list.avif)
+
 ## Unterstützte Zahlungsarten
 
 QuixPOS unterscheidet sieben standardisierte Zahlungsarten:
@@ -29,6 +31,8 @@ QuixPOS unterscheidet sieben standardisierte Zahlungsarten:
 
 Bei synchronisierten **Kassenbons** aus der Android-App zeigt der Zahlungsdetail-Dialog unter **Auftrag → Zahlungen** zusätzlich — sofern vorhanden — das zugehörige POS-Terminal, Kartenzahlungs-Zusammenfassungen (z. B. SumUp-Details), Gegeben-/Wechselgeld-Angaben bei Barzahlung sowie die fiskalischen **TSE-Daten** an (inkl. Kopier-Schaltflächen).
 
+![Zahlungsdetail-Dialog mit Zahlungsart, Konto, Belegverknüpfung und optionalen Terminal- bzw. TSE-Metadaten](/docs/images/kb/mgmt/11-fulfillment-returns/dialog-payment-detail.avif)
+
 ## Zahlung oder Erstattung erfassen
 
 Für jede Zahlung auf einem Auftrag oder einer Retoure sind folgende Angaben erforderlich:
@@ -40,26 +44,20 @@ Für jede Zahlung auf einem Auftrag oder einer Retoure sind folgende Angaben erf
 
 Beim Speichern trägt QuixPOS die Zahlung im Beleg ein, schreibt sofort einen **`PAYMENT`**-Eintrag in das unveränderliche [Buchungsjournal](/docs/buchungsjournal-und-historie) und aktualisiert automatisch den bezahlten/offenen Saldo der Auftrags- und Retouren-Übersicht.
 
+![Dialog zum Erfassen einer Zahlung oder Erstattung direkt am Auftrag](/docs/images/kb/mgmt/10-quotes-orders/dialog-order-payment-create.avif)
+
 ## Zahlung entfernen / stornieren (`PAYMENT_STORNO`)
 
 Wenn eine Zahlung versehentlich falsch erfasst wurde, klicken Sie am Zahlungseintrag (in der Auftragsansicht oder unter **Auftrag → Zahlungen**) auf das Papierkorb-Symbol und bestätigen Sie die Sicherheitsabfrage:
 - Die Zahlungszeile wird vom Auftrag gelöst und der offene Saldo neu berechnet.
 - Im unveränderlichen **Buchungsjournal** bleibt die ursprüngliche `PAYMENT`-Buchung erhalten; QuixPOS ergänzt automatisch eine **`PAYMENT_STORNO`**-Gegenbuchung, sodass der Zahlungsverlauf jederzeit prüfbar bleibt.
 
+![Bestätigungsdialog beim Löschen bzw. Stornieren einer Zahlung (erzeugt PAYMENT_STORNO im Journal)](/docs/images/kb/mgmt/11-fulfillment-returns/dialog-payment-delete-confirm.avif)
+
 ## Zahlungskonten und Löschschutz (`409`)
 
 - Konten (z. B. Bankkonto, Barkasse, Zahlungsdienstleister) ordnen jede Zahlung eindeutig einem Finanzkonto zu.
 - **Löschschutz:** Ein Konto kann **nicht gelöscht** werden (**HTTP `409`**), solange noch mindestens eine Zahlung auf dieses Konto verweist.
-
-## Ansichten aus der Oberfläche
-
-![Auftrag → Zahlungen: Zentrales Zahlungsjournal mit Filterleiste](/docs/images/kb/mgmt/11-fulfillment-returns/payments-list.avif)
-
-![Dialog zum Erfassen einer Zahlung am Auftrag](/docs/images/kb/mgmt/10-quotes-orders/dialog-order-payment-create.avif)
-
-![Zahlungsdetail-Dialog mit Zahlungsart, Konto, Beleg und Metadaten](/docs/images/kb/mgmt/11-fulfillment-returns/dialog-payment-detail.avif)
-
-![Bestätigungsdialog beim Löschen/Stornieren einer Zahlung (PAYMENT_STORNO)](/docs/images/kb/mgmt/11-fulfillment-returns/dialog-payment-delete-confirm.avif)
 
 ## Verwandte Themen
 

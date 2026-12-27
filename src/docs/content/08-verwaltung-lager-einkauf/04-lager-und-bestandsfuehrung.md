@@ -21,6 +21,10 @@ description: Dieses Dokument zeigt, wie Administratoren unter Artikel → Lager 
   1. bereits Buchungszeilen im [Buchungsjournal](/docs/buchungsjournal-und-historie) auf dieses Lager verweisen, **oder**
   2. es das **letzte verbleibende Lager** des Unternehmens ist, während noch mindestens ein Artikel mit aktivierter Bestandsverfolgung existiert.
 
+![Artikel → Lager: Lagerorte anlegen und per Drag-and-Drop sortieren](/docs/images/kb/mgmt/03-master-data/warehouses-list.avif)
+
+![Löschschutz (409): Hinweis „Warehouse in use in ledger“ beim Versuch, ein im Journal bebuchtes Lager zu löschen](/docs/images/kb/mgmt/11-fulfillment-returns/error-delete-warehouse-with-ledger.avif)
+
 ## Bestandsverfolgung pro Artikel ein- und ausschalten
 
 In der **Lager-Kachel** jeder Artikel-Detailansicht (oder direkt während [Wareneingang](/docs/wareneingang-buchen-und-retouren) und [Inventur](/docs/inventur)) aktivieren oder deaktivieren Sie die Bestandsverfolgung für diesen Artikel:
@@ -43,6 +47,8 @@ Wenn Sie den Bestand eines einzelnen Artikels korrigieren möchten (z. B. Bruch,
 2. Wählen Sie das **Lager**, geben Sie die **Bestandsänderung** (ungleich `0`) bzw. den neuen Bestand ein und ergänzen Sie einen **Buchungstext** (Grund der Korrektur).
 3. Beim Speichern erstellt QuixPOS im Hintergrund einen Korrekturbeleg (`adjustment`), schreibt die `WAREHOUSE`-Buchung ins Journal und protokolliert die Änderung in der Artikel-Historie. Alle verbundenen Browser-Oberflächen aktualisieren Bestand, Journal und Artikelliste sofort in Echtzeit.
 
+![Dialog zur manuellen Bestandskorrektur am Artikel mit Lagerauswahl, Bestandsänderung und Buchungstext](/docs/images/kb/mgmt/06-article-detail/dialog-stock-adjust-filled.avif)
+
 ## Typische Fehlermeldungen & Grenzen bei Bestandskorrekturen
 
 | Fehlermeldung / Code | Ursache | Lösung |
@@ -51,12 +57,6 @@ Wenn Sie den Bestand eines einzelnen Artikels korrigieren möchten (z. B. Bruch,
 | `409` — *Insufficient stock* | Ausbuchung würde den Bestand unter das zulässige Minimum bzw. verfügbaren Bestand drücken | Aktuellen Bestand je Lager prüfen und realistische Menge buchen |
 | `400` — *A parent article cannot have stock* | Versuch, Bestand auf einem Vaterartikel zu buchen | Konkrete verkaufbare Variante (Kindartikel) auswählen |
 | `400` — *A Stückliste cannot have manual stock adjustments* | Versuch, Bestand direkt auf einer Stückliste zu korrigieren | Stattdessen Bestände der einzelnen physischen Komponenten korrigieren |
-
-## Ansichten aus der Oberfläche
-
-![Artikel → Lager: Lagerorte anlegen und sortieren](/docs/images/kb/mgmt/03-master-data/warehouses-list.avif)
-
-![Dialog zur manuellen Bestandskorrektur am Artikel](/docs/images/kb/mgmt/06-article-detail/dialog-stock-adjust-filled.avif)
 
 ## Verwandte Themen
 

@@ -30,6 +30,10 @@ Sie können einen Verkauf auf zwei Wegen beginnen:
 - **Summenblock:** Zeigt **Summe**, ggf. die Gesamtersparnis (**Gespart … (−…%)**) und die enthaltene **MwSt** getrennt nach Steuersätzen (`0%`, `7%`, `19%`). Ein Tipp auf den Summenblock öffnet [Summe glätten](/docs/barzahlung-und-wechselgeld).
 - **Untere Aktionsleiste:** Enthält von links nach rechts **Storno** (Halten-zum-Scharfschalten), **Parken**, **SumUp** (Kartenzahlung) und **Bar** (Barzahlung).
 
+![Offener Kassenbon mit Kopfzeile, Positionen, MwSt.-Aufschlüsselung und unterer Aktionsleiste (Storno, Parken, SumUp, Bar)](/docs/images/kb/android/pos-open-receipt.avif)
+
+![Dialog „Summe glätten“ nach Antippen des Summenblocks zum Abrunden oder Eingeben einer runden Endsumme](/docs/images/kb/android/dialog-smooth-total.avif)
+
 ## Freie Artikel erfassen (**+ Position**)
 
 Für individuelle Leistungen oder Artikel, die nicht im Produktkatalog stehen, nutzen Sie die Kachel **+ Position** am Ende der Katalog-Startebene:
@@ -40,6 +44,8 @@ Für individuelle Leistungen oder Artikel, die nicht im Produktkatalog stehen, n
 4. Wählen Sie den **Steuersatz**: **`0%`**, **`7%`** oder **`19%`**. Vorausgewählt ist der Wert aus **Einstellungen → Basisdaten → Standard-Steuersatz (+ Position)** (Werkseinstellung: `19%`).
 5. Stellen Sie bei Bedarf **Menge** (`Weniger` / `Mehr`; überspringt `0`, sodass auch negative Mengen möglich sind) und **Rabatt** (`0%` bis `100%` in 1-%-Schritten) ein. Die Vorschaukarte zeigt live **Brutto**, **Rabatt** und **Zeilensumme**.
 6. Bestätigen Sie mit **Hinzufügen** (oder verwerfen Sie über **Schließen**).
+
+![Vollbild-Dialog „Position hinzufügen“ (+ Position) mit Cent-Shift-Ziffernblock, Steuersatzwahl, Menge, Rabatt und Live-Vorschau](/docs/images/kb/android/dialog-custom-line.avif)
 
 ## Belegposition bearbeiten (Entwurfsmodus)
 
@@ -52,6 +58,8 @@ Tippen Sie im offenen Beleg eine beliebige Zeile an, öffnet sich **Belegpositio
   - **Entfernen:** Löscht die Position sofort vom Beleg (bei Stücklisten- oder Hauptartikeln mit Pflicht-Optionen werden die abhängigen Zeilen automatisch mit angepasst bzw. entfernt).
 - **Manuelle Preis-/Rabatt-Sperre:** Sobald Sie Preis oder Rabatt einer Katalogposition manuell ändern und übernehmen, bleiben diese Werte für diese Zeile fixiert — spätere Mengen- oder Kundenwechsel überschreiben Ihre manuelle Eingabe nicht.
 - **Artikeldetails statt Bearbeiten:** Halten Sie eine Belegposition **1,5 Sekunden** lang gedrückt, öffnet sich statt des Editors der schreibgeschützte Dialog **Artikelinformationen** mit dem zusätzlichen Abschnitt **Belegposition** (Menge, Einzelpreis, Rabatt, Positionsbetrag, Quelle).
+
+![Dialog „Belegposition bearbeiten“ im Entwurfsmodus mit SKU/Barcode-Kurzinfo sowie „Entfernen“, „Schließen“ und „Übernehmen“](/docs/images/kb/android/dialog-receipt-line-edit.avif)
 
 ## Beleg parken und später fortsetzen
 
@@ -68,16 +76,6 @@ Wenn ein Kunde noch etwas holt oder Sie zwischenzeitlich jemand anderen abkassie
 - **Button „Hinzufügen“ / „Übernehmen“ ist deaktiviert:** Das Feld **Name auf dem Beleg** darf nicht leer sein (**Namen eingeben.**).
 - **Geparkter Beleg blockiert Tagesabschluss:** Offene, geparkte und zahlungsausstehende Belege verhindern den [Tagesabschluss](/docs/kassensturz-und-tagesabschluss). Öffnen Sie alle geparkten Belege vor Feierabend und schließen Sie sie per Zahlung oder [Storno](/docs/storno-retoure-und-gutschrift) ab.
 - **„Beleg kann im aktuellen Status nicht geändert werden“:** Sobald ein Beleg für eine SumUp-Zahlung gesperrt (**Ausstehend**), bezahlt oder storniert ist, sind keine Positionsänderungen mehr erlaubt.
-
-## Ansichten aus der Oberfläche
-
-![Offener Kassenbon mit erfassten Positionen, Summen und Aktionsleiste](/docs/images/kb/android/pos-open-receipt.avif)
-
-![Dialog „Belegposition bearbeiten“ für Menge, Preis, Rabatt und Steuersatz](/docs/images/kb/android/dialog-receipt-line-edit.avif)
-
-![Dialog „+ Position“ zum Erfassen freier Artikelpositionen](/docs/images/kb/android/dialog-custom-line.avif)
-
-![Dialog „Summe glätten“ zum Abrunden oder Eingeben einer runden Endsumme](/docs/images/kb/android/dialog-smooth-total.avif)
 
 ## Verwandte Themen
 

@@ -20,6 +20,10 @@ Auf der Anmeldeseite **QuixPOS — Management Interface Login** unterstützt `qu
 | **E-Mail & Passwort (Standard)** | `PASSWORD_AUTH_ENABLED=true` + nicht-leerer `PASSWORD_PEPPER` | Standardmäßig nach jeder MSI-Installation aktiv; funktioniert komplett offline im LAN ohne Internetzugang |
 | **Google-Anmeldung (Google SSO)** | `GOOGLE_CLIENT_ID=<Ihre-Google-OAuth-Client-ID>` | Optional zusätzlich oder alternativ, wenn Mitarbeiter sich mit Google-Konten anmelden sollen (Schaltfläche **Mit Google anmelden**) |
 
+![Anmeldeseite „QuixPOS — Management Interface Login“ mit E-Mail-/Passwort-Formular und optionaler Google-Anmeldung](/docs/images/kb/mgmt/01-auth-shell/login-empty.avif)
+
+![Fehlermeldung „E-Mail oder Passwort ist ungültig.“ bei fehlerhaften Anmeldedaten](/docs/images/kb/mgmt/01-auth-shell/login-validation-error.avif)
+
 > [!NOTE]
 > **Hinweis zu `LOCAL_NO_AUTH`:** Die Variable `LOCAL_NO_AUTH=true` (Standardkonto `local@pos.quixpos`) ist für den eingebetteten Android-Server bzw. lokale Testumgebungen vorgesehen. Auf einem produktiven Windows-Server im Netzwerk bleibt sie deaktiviert, damit alle Benutzer sauber per Passwort oder Google SSO authentifiziert werden.
 
@@ -64,6 +68,10 @@ Beim jedem Dienststart prüft `quixPosServer`, ob sowohl `PASSWORD_AUTH_INITIAL_
 ### Eigenes Passwort ändern
 
 Jeder angemeldete Passwort-Benutzer kann sein Passwort selbst ändern — entweder über das **Benutzermenü (oben rechts) → Passwort ändern** oder über **Einstellungen → Sicherheit → Passwort ändern**. Geben Sie dort **Aktuelles Passwort**, **Neues Passwort** und **Neues Passwort bestätigen** ein.
+
+![Dialog „Passwort ändern“ mit den drei Pflichtfeldern und dem Hinweis zur Passwortlänge (8–1024 Zeichen)](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password.avif)
+
+![Ausgefüllter Dialog „Passwort ändern“ mit aktivierter Bestätigungsschaltfläche](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif)
 
 ## Benutzerverwaltung und Passwort-Reset über die Befehlszeile (Notfallhilfe)
 
@@ -118,14 +126,6 @@ Wenn sich Benutzer zusätzlich mit einem Google-Konto anmelden sollen:
 - **Dienst startet nicht wegen fehlendem `PASSWORD_PEPPER`:** Wenn `PASSWORD_AUTH_ENABLED=true` manuell gesetzt wurde, `PASSWORD_PEPPER` aber leer ist, bricht der Server den Start aus Sicherheitsgründen ab. Öffnen Sie **`Password Auth Settings...`** und klicken Sie auf **`Save`** — der Tray-Monitor generiert automatisch einen neuen 64-Zeichen-`PASSWORD_PEPPER`.
 - **Passwort über `Password Auth Settings...` geändert, aber Login funktioniert noch immer mit dem alten Passwort:** Erwartetes Sicherheitsverhalten — ein bereits existierendes Passwort eines Benutzers wird durch `PASSWORD_AUTH_INITIAL_PASSWORD` nicht überschrieben. Nutzen Sie zum Zurücksetzen entweder **Passwort ändern** in QuixPOS Mgmt oder den oben beschriebenen CLI-Befehl `--set-user-password`.
 - **„Passwort-Anmeldung ist auf dem Server deaktiviert.“:** `PASSWORD_AUTH_ENABLED` steht in `dashrust.env` nicht auf `true` (oder der Dienst wurde nach der Änderung noch nicht neu gestartet).
-
-## Ansichten aus der Oberfläche
-
-![Anmeldebildschirm von QuixPOS Mgmt mit Passwort-Authentifizierung](/docs/images/kb/mgmt/01-auth-shell/login-empty.avif)
-
-![Fehlermeldung bei ungültigen Anmeldedaten](/docs/images/kb/mgmt/01-auth-shell/login-validation-error.avif)
-
-![Dialog zum Ändern des eigenen Passworts](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password.avif)
 
 ## Verwandte Themen
 

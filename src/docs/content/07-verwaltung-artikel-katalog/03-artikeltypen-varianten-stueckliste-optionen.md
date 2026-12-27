@@ -35,24 +35,36 @@ Ein eigenständiger physischer oder nicht bestandsgeführter Artikel mit eigenen
 
 Varianten bilden in QuixPOS eine **Baumstruktur**, sodass auch mehrdimensionale Ausprägungen abbildbar sind (z. B. *T-Shirt Classic* → Farbe *Rot* / *Blau* → Größe *S* / *M* / *L*):
 
-- **Variations-Vater (Wurzelknoten):**
-  - Benötigt zwingend ein zugewiesenes **Auswahl-Merkmal** (z. B. *Farbe* oder *Größe*) aus [Artikel → Merkmale](/docs/merkmale-attribute-und-marken).
-  - Trägt gemeinsame Basisdaten wie **Marke**, **Kategorie**, **Beschreibung** und ein **Familienfoto**, die nach unten vererbt werden.
-  - Darf **keine eigenen Preise, kein Gewicht, keine Versandklassen, keine Lieferanten und keine Bestandsverfolgung** besitzen und kann **nicht** direkt auf einem Kassenbon oder Auftrag gebucht werden.
-  - Der Vater-Status lässt sich erst dann wieder abschalten, wenn **keine Kindartikel mehr** darunter hängen.
-- **Zwischenknoten (Kind und Vater zugleich):**
-  - Gruppiert weitere Untervarianten (z. B. *T-Shirt Rot* mit darunterliegenden Größen). Da ein Zwischenknoten noch kein vollständig spezifiziertes Endprodukt ist, verhält er sich wie ein Vaterartikel (kein eigener Preis, kein Bestand, nicht direkt verkaufbar), kann aber eigene Farbfotos für seine Kinder tragen.
+### Variations-Vater (Wurzelknoten) anlegen und pflegen
+
+- Benötigt zwingend ein zugewiesenes **Auswahl-Merkmal** (z. B. *Farbe* oder *Größe*) aus [Artikel → Merkmale](/docs/merkmale-attribute-und-marken).
+- Trägt gemeinsame Basisdaten wie **Marke**, **Kategorie**, **Beschreibung** und ein **Familienfoto**, die nach unten vererbt werden.
+- Darf **keine eigenen Preise, kein Gewicht, keine Versandklassen, keine Lieferanten und keine Bestandsverfolgung** besitzen und kann **nicht** direkt auf einem Kassenbon oder Auftrag gebucht werden.
+- Der Vater-Status lässt sich erst dann wieder abschalten, wenn **keine Kindartikel mehr** darunter hängen.
+
+![Artikel als Variations-Vater aktivieren und das Auswahl-Merkmal festlegen](/docs/images/kb/mgmt/06-article-detail/article-lists-parent-creator.avif)
+
+### Zwischenknoten und Variations-Kind (Blattknoten / Endprodukt)
+
+- **Zwischenknoten (Kind und Vater zugleich):** Gruppiert weitere Untervarianten (z. B. *T-Shirt Rot* mit darunterliegenden Größen). Da ein Zwischenknoten noch kein vollständig spezifiziertes Endprodukt ist, verhält er sich wie ein Vaterartikel (kein eigener Preis, kein Bestand, nicht direkt verkaufbar), kann aber eigene Farbfotos für seine Kinder tragen.
 - **Variations-Kind (Blattknoten / Endprodukt):**
   - Ist der eigentliche Verkaufs- und Einkaufsartikel mit eigenem Preis, eigener EAN, eigenem Bestand und eigenen Lieferanten.
   - Jedes Kind unter demselben Vater benötigt einen **eindeutigen Attributwert** (zwei Kinder desselben Vaters können nicht denselben Merkmalswert tragen).
   - Marke und lange Produktbeschreibung werden vom Vaterartikel geerbt (die Registerkarte **Beschreibung** ist beim Kindartikel deaktiviert).
   - **Darstellung in der Android-Kasse:** Beim Tippen auf einen Vaterartikel öffnet die Kasse automatisch die Varianten-Auswahl bzw. zeigt alle Varianten im [Kundendisplay in der Kategorie-Matrix](/docs/kundendisplay-showroom-und-matrix) tabellarisch an.
 
+![Fertiger Variations-Vaterartikel mit angelegten Kindvarianten (Farbe) ohne eigenen Preis und Bestand](/docs/images/kb/mgmt/06-article-detail/article-parent-populated.avif)
+
+![Geöffnetes Variations-Kind als verkaufbares Endprodukt (Tab „Beschreibung“ am Kindartikel gesperrt)](/docs/images/kb/mgmt/06-article-detail/article-child-populated.avif)
+
 ## 3. Stückliste (Set / Bundle / Baugruppe)
 
-Eine **Stückliste** fasst mehrere Einzelartikel (mit fester Stückzahl pro Komponente) zu einem neuen Verkaufsartikel zusammen — z. B. ein Starter-Set oder einen Geschenkkorb:
+Eine **Stückliste** fasst mehrere Einzelartikel (mit fester Stückzahl pro Komponente) zu einem neuen Verkaufsartikel zusammen — z. B. ein Starter-Set oder einen Geschenkkorb. Über **Als Stückliste anlegen** wählen Sie die enthaltenen Komponenten sowie deren Mengen aus; mehrstufige Schachtelungen (eine Komponente ist selbst eine Stückliste) sind erlaubt, Zirkelbezüge (Artikel verweist direkt oder indirekt auf sich selbst) werden jedoch blockiert.
 
-- **Mehrstufig schachtelbar:** Eine Komponente darf selbst wieder eine Stückliste sein; Zirkelbezüge (Artikel verweist direkt oder indirekt auf sich selbst) werden blockiert.
+![Stückliste (Set/Bundle) aus Einzelkomponenten mit Stückzahl zusammenstellen](/docs/images/kb/mgmt/06-article-detail/article-lists-stueckliste-creator.avif)
+
+Für gespeicherte Stücklisten gelten folgende Bestands- und Sperrregeln:
+
 - **Virtueller Bestand:** Der verfügbare Bestand einer Stückliste ergibt sich automatisch aus dem kleinsten verfügbaren Komponenten-Verhältnis (`abgerundet(Bestand der Komponente ÷ benötigte Menge)`).
 - **Wichtige Sperren:**
   - Eine Stückliste kann **kein Vaterartikel** sein (*„Ein Stücklisten-Artikel kann kein Vaterartikel sein.“*).
@@ -60,31 +72,22 @@ Eine **Stückliste** fasst mehrere Einzelartikel (mit fester Stückzahl pro Komp
   - Beim Verkauf über Kasse oder Auftrag werden die Einzelkomponenten aus dem Lager abgebucht.
   - Eine Stückliste hat einen eigenen festen Set-Verkaufspreis und darf zusätzlich eigene Lieferanten haben (wenn das fertige Set unter einer SKU eingekauft wird).
 
+![Gespeicherte Stückliste mit hinterlegten Komponenten und automatisch berechnetem virtuellem Bestand](/docs/images/kb/mgmt/06-article-detail/article-stueckliste-populated.avif)
+
 ## 4. Optionsliste (Zusatz- und Pflichtoptionen)
 
-Über den Bereich **Optionen** können Sie einem Einzelartikel, einer Stückliste oder einem verkaufbaren Variations-Kind zusätzliche Options-Artikel zuordnen (nicht jedoch einem Vaterartikel):
+Über den Bereich **Optionen** (**Optionen hinzufügen**) ordnen Sie einem Einzelartikel, einer Stückliste oder einem verkaufbaren Variations-Kind zusätzliche Options-Artikel zu (nicht jedoch einem Vaterartikel). Für jede Option legen Sie den **Options-Artikel**, die **Menge** und fest, ob die Option **verpflichtend (Pflichtoption / `mandated`)** ist (typisch z. B. Pfand, Zubehör oder Pflicht-Aufschlag).
 
-- Für jede Option legen Sie den **Options-Artikel**, die **Menge** und fest, ob die Option **verpflichtend (Pflichtoption / `mandated`)** ist (typisch z. B. Pfand, Zubehör oder Pflicht-Aufschlag).
+![Zusatz- oder Pflichtoptionen (Optionsliste) am Artikel anlegen](/docs/images/kb/mgmt/06-article-detail/article-lists-options-creator.avif)
+
+Die gespeicherte Optionsliste wirkt sich direkt auf Kasse, Etikettendruck und Kombinierbarkeit aus:
+
 - **Wirkung auf Kasse und Etiketten:**
   - In der Android-Kasse erscheint beim Auswählen des Artikels ein Optionsdialog bzw. Pflichtoptionen werden automatisch mitberücksichtigt — siehe [Katalog, Artikelsuche, Barcode-Scan und Varianten](/docs/katalog-suche-und-varianten).
   - Beim Drucken von [Etiketten](/docs/etikettenvorlagen-und-druck) rechnet QuixPOS den Bruttopreis aller **Pflichtoptionen** (`Preis × Menge`) automatisch in den Platzhalter `{{price}}` mit ein.
 - **Kombination:** Stückliste und Optionsliste lassen sich gemeinsam am selben Artikel nutzen.
 
-## Ansichten aus der Oberfläche
-
-![Artikel als Variations-Vater aktivieren (Auswahl-Merkmal festlegen)](/docs/images/kb/mgmt/06-article-detail/article-lists-parent-creator.avif)
-
-![Fertiger Variations-Vaterartikel mit angelegten Kindvarianten (Farbe)](/docs/images/kb/mgmt/06-article-detail/article-parent-populated.avif)
-
-![Geöffnetes Variations-Kind (Tab „Beschreibung“ am Kindartikel gesperrt)](/docs/images/kb/mgmt/06-article-detail/article-child-populated.avif)
-
-![Stückliste (Set/Bundle) aus Komponenten zusammenstellen](/docs/images/kb/mgmt/06-article-detail/article-lists-stueckliste-creator.avif)
-
-![Gespeicherte Stückliste mit Komponenten und berechnetem Bestand](/docs/images/kb/mgmt/06-article-detail/article-stueckliste-populated.avif)
-
-![Zusatz- oder Pflichtoptionen (Optionsliste) am Artikel anlegen](/docs/images/kb/mgmt/06-article-detail/article-lists-options-creator.avif)
-
-![Gespeicherte Optionsliste mit Pflicht- und Wahloptionen am Artikel](/docs/images/kb/mgmt/06-article-detail/article-options-populated.avif)
+![Gespeicherte Optionsliste mit Pflicht- und Wahloptionen in der Artikel-Detailansicht](/docs/images/kb/mgmt/06-article-detail/article-options-populated.avif)
 
 ## Verwandte Themen
 

@@ -33,6 +33,8 @@ Unter **Konfigurierte Drucker** können Sie beliebig viele Bondrucker hinterlege
 
 Beim Hinzufügen oder Bearbeiten eines Druckers unter **Drucker hinzufügen** wählen Sie optional einen **Druckername** (z. B. `Theke TM-m30II` oder `Büro TSE`) sowie eine der drei Verbindungsarten:
 
+![Einstellungen → Drucker: Lokale Druckerfreigabe, konfigurierte Drucker und Formular „Drucker hinzufügen“](/docs/images/kb/android/settings-printer.avif)
+
 ### 1. Netzwerk (IP)
 1. Wählen Sie **Netzwerk (IP)** und tragen Sie unter **Drucker-IP** die statische IPv4-Adresse des Druckers ein (z. B. `192.168.1.50`).
 2. Tippen Sie auf **Drucker hinzufügen** (bzw. **Drucker aktualisieren**).
@@ -66,7 +68,9 @@ Direkt an jedem konfigurierten Drucker (und bereits beim Anlegen) können Sie Dr
 | **Druckgeschwindigkeit** | **Standard**, **Langsam**, **Mittel**, **Schnell** | **Standard** | Langsamere Geschwindigkeiten liefern dunklere, schärfere Belege und besser lesbare TSE-QR-Codes. |
 | **Druckintensität** | **Niedrig** (80 %), **Normal** (100 %), **Hoch** (115 %), **Max** (130 %) | **Normal** | Passt die Thermodruck-Schwärzung an das verwendete Thermopapier an. |
 
-Änderungen an einem bereits angelegten Drucker werden sofort übernommen. Das Zurückstellen auf **Standard** bzw. **Normal** wirkt beim nächsten Bon direkt ohne Aus- und Einschalten des Druckers.
+Änderungen an einem bereits angelegten Drucker werden sofort übernommen. Das Zurückstellen auf **Standard** bzw. **Normal** wirkt beim nächsten Bon direkt ohne Aus- und Einschalten des Druckers. Direkt unterhalb des Bondrucker-Formulars befindet sich auf derselben Einstellungsseite der Abschnitt für [ZPL-Etikettendrucker (Proxy)](/docs/etikettendruck-zpl).
+
+![Einstellungen → Drucker: Feineinstellung von Druckgeschwindigkeit und Druckintensität sowie darunter der Abschnitt für ZPL-Etikettendrucker](/docs/images/kb/android/settings-zpl-printers.avif)
 
 ## Druckerstatus-Dialog und Symbolfarben in der App-Leiste
 
@@ -89,6 +93,8 @@ Tippen Sie auf das **Drucker**-Symbol, öffnet sich der **Drucker**-Statusdialog
   - **Schnitt:** Löst einen Papierschnitt mit Vorschub aus.
   - **Kassenlade:** Sendet den Öffnungsimpuls an die angeschlossene Kassenschublade.
   - **Aktualisieren:** Fragt Drucker- und ZPL-Status sofort neu ab bzw. startet bei Verbindungsverlust einen Neuaufbau.
+
+![Drucker-Statusdialog in der App-Leiste mit Abdeckung, Papier, Kassenschublade sowie den Direktaktionen Schnitt, Kassenlade und Aktualisieren](/docs/images/kb/android/dialog-printer.avif)
 
 ## Kassenlade und automatisches Schließen der Belegansicht
 
@@ -115,14 +121,6 @@ Zur Sicherheit bleibt die Belegansicht **geöffnet**, wenn:
 - **`Aktuell kein Epson-USB-Drucker angeschlossen.` / `USB-Berechtigung verweigert`:** Prüfen Sie USB-OTG-Adapter und Stromversorgung des Druckers, tippen Sie auf **USB-Epson-Drucker suchen** und bestätigen Sie den Android-Berechtigungsdialog.
 - **`Drucken fehlgeschlagen: Printer error: CODE_ERR_COVER_OPEN` / `CODE_ERR_EMPTY` / `CODE_ERR_CUTTER`:** Papierdeckel schließen, neue 80-mm-Bonrolle einlegen bzw. Papierstau am Messer lösen.
 - **`CODE_ERR_IN_USE` / `CODE_ERR_DEVICE_BUSY` / `ERR_CONNECT`:** Der Netzwerkdrucker ist nicht im selben WLAN/LAN erreichbar oder seine Raw-TCP-Verbindung (Port `9100`) wird von einem anderen Gerät blockiert. Aktivieren Sie am Epson-Drucker ePOS-Device (Port `8009`) für gleichzeitigen Mehrgerätebetrieb. Ausführliche Diagnoseschritte finden Sie in der [Fehlerbehebung für Bondrucker und Kassenlade](/docs/android-druck-und-kassenlade).
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Drucker: Bondrucker, Druckgeschwindigkeit und Druckintensität](/docs/images/kb/android/settings-printer.avif)
-
-![Einstellungen → Drucker: ZPL-Etikettendrucker-Abschnitt (TCP/BLE/USB)](/docs/images/kb/android/settings-zpl-printers.avif)
-
-![Drucker-Statusdialog in der App-Leiste (Papier, Deckel, Kassenlade)](/docs/images/kb/android/dialog-printer.avif)
 
 ## Verwandte Themen
 

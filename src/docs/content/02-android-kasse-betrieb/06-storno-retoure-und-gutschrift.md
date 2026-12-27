@@ -43,12 +43,16 @@ Ein bereits bezahlter Beleg wird niemals nachträglich geändert oder gelöscht 
    - Bei einer teilweisen Stückzahl (z. B. 1 von 3 zurück) tippen Sie die Position an und verringern die Rückgabemenge über **Mehr** (z. B. von `-3` auf `-1`), anschließend **Übernehmen**.
 6. **Auszahlen und abschließen:** Tippen Sie auf **Bar** (**Kassieren Bar**). Bei negativem Gesamtbetrag ist **Gegeben** mit `0,00 €` vorbelegt und **Zurück** zeigt exakt den auszuzahlenden Betrag. Tippen Sie auf **Abschließen** — bei konfiguriertem Drucker öffnet sich die Kassenschublade, die TSE signiert die Retoure und der Retourenbeleg steht zur Vorschau und zum Ausdruck bereit (es gilt die unter **Einstellungen → Drucker** hinterlegte **Retourenvorlage**).
 
+![Abgeschlossener Retourenbeleg (R-00006) mit Referenz „Retoure zu #R-00002“, negativer Menge und Retourenbon-Vorschau samt TSE-QR-Code](/docs/images/kb/android/receipt-detail-return.avif)
+
 **Tracking und Schutz vor Doppelretouren:**
 
 - QuixPOS zählt für jede einzelne Position des Originalbelegs mit, wie viele Stück bereits über aktive Retouren (Status **Offen**, **Geparkt**, **Ausstehend** oder **Bezahlt**) zurückgenommen wurden.
 - **Stornierte Retouren** geben die ursprünglichen Mengen automatisch wieder für eine neue Retoure frei.
 - Am Originalbeleg werden vollständig zurückgegebene Positionen durchgestrichen mit **Retourniert** markiert, teilweise zurückgegebene mit **`Retourniert X/Y`**. Im Belegkopf erscheint zusätzlich **`Bereits retourniert: …`** mit den Nummern der Retourenbelege.
 - Ist nichts mehr zu retournieren, bleibt die Kachel **Retoure** am Originalbeleg dauerhaft deaktiviert.
+
+![Originalbeleg (R-00002) mit dem Kopfvermerk „Bereits retourniert: R-00006“ zum Schutz vor versehentlichen Doppelretouren](/docs/images/kb/android/receipt-detail-customer.avif)
 
 ## Einzelne Gutschrift- oder Korrekturzeile auf einem offenen Bon
 
@@ -60,12 +64,6 @@ Möchten Sie innerhalb eines regulären Verkaufs (ohne Bezug auf einen alten Bon
 - **„Nichts mehr zu retournieren.“ / Kachel „Retoure“ ist ausgegraut:** Entweder wurden bereits alle Positionen dieses Belegs vollständig retourniert, oder es handelt sich bereits um einen Retourenbeleg (auf eine Retoure kann keine weitere Retoure gebucht werden) bzw. keinen bezahlten Beleg.
 - **Kartenzahlung (SumUp) bei Retoure nicht wählbar:** SumUp unterstützt ausschließlich positive Zahlungen ab `1,00 €` (**Ab 1 €**). Negative Retourenbelege werden an der Kasse über **Bar** (oder bei Kundenbindung über **Ausliefern auf Rechnung**) abgeschlossen.
 - **Auswirkung auf Kassenbestand und Z-Bon:** Bezahlte Retouren erscheinen im [Tagesabschluss](/docs/kassensturz-und-tagesabschluss) in der eigenen Zeile **Retouren**, reduzieren **Nettogesamt**, **Steuern** sowie **Bruttogesamt** und ziehen den ausgezahlten Barbetrag vom **Kassenbestand** ab.
-
-## Ansichten aus der Oberfläche
-
-![Retouren-Modus an der Android-Kasse](/docs/images/kb/android/pos-return-overlay.avif)
-
-![Belegdetail einer abgeschlossenen Kassenretoure](/docs/images/kb/android/receipt-detail-return.avif)
 
 ## Verwandte Themen
 

@@ -30,6 +30,8 @@ Ist der [eingebettete Android-Server](/docs/eingebetteter-android-server) aktivi
 - **Nach oben / Nach unten** (Pfeile): Ändert die Reihenfolge der Favicon-Symbole in der POS-App-Leiste (wird sofort gespeichert).
 - **Löschen** (Papierkorb-Symbol): Entfernt das Lesezeichen aus der App-Leiste und schließt zugehörige offene Tabs.
 
+![Einstellungen → Website-Lesezeichen mit gespeicherten URL-Karten, Aktionssymbolen und dem Bereich für ein lokales HTTPS-Zertifikat](/docs/images/kb/android/settings-websitebookmarks.avif)
+
 ## Den integrierten Multi-Tab-Browser bedienen
 
 Tippen Sie in der POS-App-Leiste auf ein Favicon, blendet QuixPOS die Vollbild-Lesezeichenansicht mit eigener Titelleiste ein. Ein kleiner farbiger Punkt unten rechts am Favicon in der POS-App-Leiste zeigt an, dass für dieses Lesezeichen bereits ein geladener Tab im Speicher aktiv ist.
@@ -52,6 +54,8 @@ Wenn Sie unter **Einstellungen → Synchronisation** den Schalter **Internen Ser
 
 - QuixPOS blendet automatisch ein **QuixPOS Mgmt**-Symbol in der App-Leiste ein und meldet Sie beim Öffnen automatisch über ein geschütztes Sitzungs-Cookie als lokalen Administrator (`local@pos.quixpos`) an. Läuft die kurzlebige Sitzung ab (`401`), erneuert QuixPOS das Token nahtlos im Hintergrund.
 - **Keine doppelten Symbole:** Hatten Sie zuvor bereits manuell ein Lesezeichen für QuixPOS Mgmt, den konfigurierten Sync-Host oder den lokalen Loopback-Server gespeichert, ersetzt QuixPOS dieses Lesezeichen für die Dauer des internen Servers an Ort und Stelle durch das eingebettete **QuixPOS Mgmt**-Symbol (inklusive gespeichertem Favicon). Schalten Sie den internen Server später wieder aus, erscheinen Ihre gespeicherten Lesezeichen automatisch wieder.
+
+![Integriertes QuixPOS Mgmt nach dem Öffnen über das Lesezeichen-Symbol mit Hauptnavigation und Artikelliste](/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif)
 
 ## Lokale HTTPS-Zertifikate und automatisches Vertrauen
 
@@ -79,10 +83,6 @@ Die eingebetteten Lesezeichen-WebViews bieten auf Android spezielle Integratione
 - **Zertifikat lässt sich nicht speichern (*„Zertifikat konnte nicht geladen werden.“*):** Die Datei, der QR-Code oder der eingefügte Text muss ein gültiges X.509-Zertifikat (PEM-Block mit `BEGIN/END CERTIFICATE`, DER oder eine erreichbare URL zu einem solchen Zertifikat) enthalten.
 - **Google-Anmeldung scheitert:** Stellen Sie sicher, dass auf dem Android-Gerät aktuelle **Google Play Services** installiert sind und der Server eine gültige Web-OAuth-Client-ID ausliefert. Auf Geräten ohne Google Play Services nutzen Sie alternativ die E-Mail-/Passwort-Anmeldung (siehe [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth)).
 - **Lesezeichen werden nicht über den Einstellungen-QR übertragen:** Website-Lesezeichen und das lokale Lesezeichen-Zertifikat sind gerätespezifisch und nicht Bestandteil des [Einstellungen-QR](/docs/einstellungen-import-export-qr); sie werden jedoch bei einem vollständigen [lokalen SQLite-Datenbank-Export](/docs/datenbank-pruefung-backup-und-reset) mitgesichert.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Website-Lesezeichen mit URL-Karten und Zertifikatsimport](/docs/images/kb/android/settings-websitebookmarks.avif)
 
 ## Verwandte Themen
 

@@ -868,6 +868,42 @@
   align-items: stretch;
 }
 
+.docs-figure.is-kb-shot {
+  margin: 1.45rem 0 1.9rem 0;
+  background: var(--docs-surface);
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-radius-md);
+  padding: 0.65rem;
+  box-shadow: var(--docs-shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.docs-figure.is-kb-shot:hover {
+  border-color: var(--docs-border-glow);
+  box-shadow: var(--docs-shadow-md);
+}
+
+.docs-figure.is-kb-shot .docs-img-wrapper {
+  box-shadow: none;
+  border-radius: var(--docs-radius-sm);
+}
+
+.docs-figure.is-kb-shot .docs-img-wrapper:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.docs-figure.is-kb-shot .docs-figcaption {
+  margin-top: 0.65rem;
+  padding: 0 0.25rem 0.15rem 0.25rem;
+  font-style: normal;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--docs-text-secondary);
+  text-align: left;
+  line-height: 1.45;
+}
+
 .docs-figure.is-standalone .docs-img-wrapper {
   max-width: 760px;
   width: 100%;

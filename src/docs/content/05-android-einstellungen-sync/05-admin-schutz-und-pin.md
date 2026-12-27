@@ -40,6 +40,8 @@ Im Abschnitt **Admin-Rechte erforderlich für** schalten Sie für jede Aktion ei
 | **Ausliefern auf Rechnung** | Aus | Das Abschließen eines Belegs über **Ausliefern auf Rechnung** ist gesperrt bzw. erfordert Admin-Rechte. |
 | **Einstellungen** | Aus | Beim Tippen auf das **Zahnrad-Symbol** in der App-Leiste oder auf einen Einstellungs-Link in einem Statusdialog öffnet sich zuerst die Admin-PIN-Abfrage. Erst nach korrekter PIN werden die **Einstellungen** geöffnet. |
 
+![Einstellungen → Admin mit Eingabefeld für die Administrator-PIN sowie den drei Schutzschaltern für geschützte Kassenaktionen](/docs/images/kb/android/settings-admin.avif)
+
 **Unabhängig von den drei Schaltern:** Der passive [Kundendisplay-Modus](/docs/kundendisplay-showroom-und-matrix) verlangt zwingend eine eingerichtete **Admin-PIN**. Sie wird sowohl beim Aktivieren als auch beim Öffnen des **Kundendisplay-Menüs** (über den Sync-Statuspunkt) und beim Verlassen des Kundendisplays benötigt.
 
 ## Bedienung im Kassenalltag: Benutzer-Modus vs. Admin-Modus
@@ -57,6 +59,8 @@ Sobald eine **Admin-PIN** gesetzt ist, unterscheidet QuixPOS klar zwischen zwei 
 1. Tippen Sie auf das **Benutzer-Symbol** in der App-Leiste (oder lösen Sie eine geschützte Aktion wie **Einstellungen** aus).
 2. Geben Sie im Dialog **Administrator** die PIN über den eingebauten **virtuellen Ziffernblock** ein und bestätigen Sie mit der Bestätigungstaste (✓).
 3. Bei korrekter PIN wechselt die Sitzung sofort in den **Admin-Modus** (und führt eine zuvor ausgelöste Aktion wie das Öffnen der Einstellungen direkt aus).
+
+![Dialog „Administrator“ mit virtuellem Ziffernblock zur Freigabe geschützter Aktionen per Admin-PIN](/docs/images/kb/android/dialog-admin-pin-prompt.avif)
 
 **Wichtig zur Sitzungsdauer (kein automatisches Timeout):**
 
@@ -85,10 +89,6 @@ Auf Android enthält **Einstellungen → Admin** zusätzlich den Abschnitt **App
 - **Admin-PIN wird nicht per Einstellungen-QR übertragen:** Aus Sicherheitsgründen sind weder die **Admin-PIN** noch die drei Schutzschalter Teil des [Einstellungen-QR](/docs/einstellungen-import-export-qr). Richten Sie den Admin-Schutz daher auf jedem Kassen-Tablet einzeln ein.
 - **Fehlermeldung *„Falsche Admin-PIN“* oder PIN vergessen:** Prüfen Sie die Eingabe über das **Auge-Symbol** im Dialog **Administrator**. Haben Sie die PIN vollständig vergessen und ist **Einstellungen** geschützt, lässt sich der Zugang nur durch ein vollständiges Zurücksetzen der App-Daten (Android-Systemeinstellungen) bzw. Einspielen einer früheren Datenbank-Sicherung wiederherstellen – sichern Sie wichtige Daten deshalb regelmäßig per [E-Mail- und S3-Backup](/docs/email-und-s3-backups).
 - **APK-Update bricht mit Berechtigungshinweis ab:** Bei der direkten Update-Installation über den **Info**-Dialog zeigt Android ggf. *„Bitte in den Android-Einstellungen ‚Unbekannte Apps installieren‘ erlauben.“* Aktivieren Sie diese Berechtigung einmalig für QuixPOS in den Android-App-Einstellungen und starten Sie den Update-Download erneut.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Admin (Admin-PIN einrichten und verwalten)](/docs/images/kb/android/settings-admin.avif)
 
 ## Verwandte Themen
 

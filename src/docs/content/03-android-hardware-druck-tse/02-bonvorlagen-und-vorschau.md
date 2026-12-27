@@ -27,12 +27,20 @@ description: In QuixPOS passen Sie das Layout für bezahlte Verkaufsbelege (Bele
 
 ## Vorlagen bearbeiten, testen und zurücksetzen
 
+### Vorlage im Editor anpassen, speichern und zurücksetzen
+
 1. Öffnen Sie **Einstellungen → Drucker → Belegvorlagen**.
 2. Bearbeiten Sie das Textfeld der gewünschten Vorlage. Sobald der Inhalt vom gespeicherten Stand abweicht, erscheint direkt unter dem Textfeld die Schaltfläche **Speichern** (Inline-Speichern).
-3. Tippen Sie vor oder nach dem Speichern auf **Vorschau**, um das aktuelle Layout im Vorschaudialog zu prüfen:
-   - Die Vorschau nutzt feste Beispieldaten (Hinweis **Beispieldaten — nicht zum Drucken**), darunter Beispiel-Firma `Test GmbH`, Standort `Laden Mitte`, Beispielpositionen und einen Demo-TSE-QR-Code. Es werden keine echten TSE-Signaturen ausgelöst und keine Datenbankwerte verändert.
-4. Tippen Sie auf **Speichern**, um die geänderte Vorlage zu übernehmen.
-5. Mit **Auf Standard zurücksetzen** stellen Sie die werkseitige Vorlage sofort wieder her. Die Schaltfläche ist deaktiviert, solange der Text bereits dem Standard entspricht.
+3. Tippen Sie auf **Speichern**, um die geänderte Vorlage zu übernehmen.
+4. Mit **Auf Standard zurücksetzen** stellen Sie die werkseitige Vorlage sofort wieder her. Die Schaltfläche ist deaktiviert, solange der Text bereits dem Standard entspricht.
+
+![Einstellungen → Drucker → Belegvorlagen: ESC/POS-Editor für Beleg-, Retouren- und Tagesabschlussvorlage mit Vorschau- und Zurücksetzen-Schaltflächen](/docs/images/kb/android/settings-receipt-templates.avif)
+
+### Live-Vorschau mit Beispieldaten prüfen
+
+Tippen Sie vor oder nach dem Speichern auf **Vorschau**, um das aktuelle Layout im Vorschaudialog zu prüfen. Die Vorschau nutzt feste Beispieldaten (Hinweis **Beispieldaten — nicht zum Drucken**), darunter Beispiel-Firma `Test GmbH`, Standort `Laden Mitte`, Beispielpositionen und einen Demo-TSE-QR-Code. Es werden keine echten TSE-Signaturen ausgelöst und keine Datenbankwerte verändert.
+
+![Live-Vorschau der 80-mm-Belegvorlage mit Beispieldaten, Steuertabelle und KassenSichV-TSE-QR-Code](/docs/images/kb/android/dialog-receipt-template-preview.avif)
 
 ## Unterstützte Formatierungs-Tags (ESC/POS-Markup)
 
@@ -81,6 +89,10 @@ Die Tagesabschlussvorlage arbeitet überwiegend mit fertig formatierten 48-Zeich
 - **Bezahlter Beleg:** Unmittelbar nach dem Abschluss einer Bar-, Karten- oder Rechnungszahlung blendet QuixPOS die fertige Bonvorschau über dem Milchglas-Hintergrund ein. Tippen auf die Bonfläche startet direkt den Ausdruck auf dem Belegdrucker; Tippen auf den Rand daneben schließt die Ansicht. Während des Renderns verhindert ein transparenter Platzhalter in Bonbreite ein weißes Aufblitzen.
 - **Tagesabschluss (Z-Bericht):** Nach dem Ausführen eines Tagesabschlusses (oder beim Öffnen früherer Berichte) erscheint die Z-Bericht-Vorschau mit direktem **Drucken**-Button sowie optional **E-Mail senden** ([Kassensturz und Tagesabschluss](/docs/kassensturz-und-tagesabschluss)).
 
+![Fertige 80-mm-Bonvorschau eines bezahlten Belegs mit TSE-QR-Code im Kassenbetrieb](/docs/images/kb/android/pos-paid-overlay.avif)
+
+![Vorschau des Tagesabschlussberichts (Z-Bon) mit Umsatz-, Kassen- und Steueraufstellung sowie direkter Drucken-Schaltfläche](/docs/images/kb/android/dialog-reconciliation-report.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **Pflicht-Tag `<TSEQR/>` nicht löschen:** Fehlt `<TSEQR/>` in einer Beleg- oder Retourenvorlage, erscheint unter der Vorschau der rote Hinweis **`TSE-QR: Vorlage ohne <TSEQR/>-Platzhalter`**, und der gedruckte Bon enthält keinen KassenSichV-QR-Code.
@@ -89,10 +101,6 @@ Die Tagesabschlussvorlage arbeitet überwiegend mit fertig formatierten 48-Zeich
   - `TSE-QR: kein öffentlicher Schlüssel` / `TSE-QR: Kassen-ID fehlt` — TSE-Verbindung bzw. Kassen-Seriennummer unter **Einstellungen → TSE** prüfen.
   - `TSE-QR: Erstellung fehlgeschlagen — …` / `TSE-QR: Rendern fehlgeschlagen — …` / `Belegwiedergabe fehlgeschlagen: …` — prüfen Sie die Vorlagensyntax (z. B. sauber geschlossene Tags wie `<B>…</B>`) und testen Sie bei Bedarf mit **Auf Standard zurücksetzen**.
 - **Zeilenumbrüche nicht vergessen:** Da echte Zeilenumbrüche aus dem Editor beim Rendern entfernt werden, benötigt jede neue Zeile zwingend ein `<BR>` am Ende (Ausnahme: mehrzeilige Platzhalter wie `$receipt_from_line$`, `$cancelled_rows$` oder `$tax_rows$` bringen ihre `<BR>` bereits mit).
-
-## Ansichten aus der Oberfläche
-
-![Live-Vorschau einer 80-mm-Bonvorlage mit Beispieldaten](/docs/images/kb/android/dialog-receipt-template-preview.avif)
 
 ## Verwandte Themen
 

@@ -32,6 +32,10 @@ QuixPOS prüft Ihre Angaben sofort live gegen die SumUp-Cloud-API. Erst wenn Hä
 
 Im verbundenen Zustand zeigt die Zusammenfassung den **Händlercode**, den maskierten **API-Schlüssel** (erste 8 Zeichen, Punkte und letzte 4 Zeichen), die konfigurierte **Webhook**-URL sowie die wichtigsten IoT-Werte.
 
+![Einstellungen → SumUp vor dem Verbinden: Eingabefelder für Händlercode, API-Schlüssel, Webhook und AWS-IoT-Zugangsdaten](/docs/images/kb/android/settings-sumup.avif)
+
+![Einstellungen → SumUp nach erfolgreicher Solo-Verbindung: Zusammenfassung mit Händlercode, maskiertem API-Schlüssel und Bereich „IoT-Webhooks“](/docs/images/kb/android/settings-sumup-solo-connected.avif)
+
 > **Zugangsdaten später ändern:** Um Händlercode oder API-Schlüssel zu ändern, tippen Sie unten auf **Konto trennen**. Dadurch wird nur die aktive Verbindung aufgehoben und das ausgewählte Primärterminal geleert — die zuvor eingetragenen Felder (Händlercode, API-Schlüssel, Webhook und IoT-Werte) bleiben vorbefüllt erhalten, sodass Sie gezielt einzelne Werte anpassen und erneut auf **Speichern** tippen können.
 
 ## Optionale Echtzeit-Webhooks (HTTPS-Webhook & AWS IoT Core MQTT)
@@ -44,6 +48,8 @@ Im Solo-Modus fragt QuixPOS laufende Kartenzahlungen standardmäßig alle **2 Se
 2. Tippen Sie in QuixPOS unter **Einstellungen → SumUp → IoT-Webhooks** auf **Aus AWS Manager scannen**.
 3. Richten Sie die Kamera auf den QR-Code (im Web oder falls kein direkter Kamerascan genutzt wird, öffnet sich der Dialog **AWS Manager IoT-Webhook-QR scannen**, der auch den Datei-Import unterstützt).
 4. QuixPOS übernimmt automatisch **Webhook**, **IoT-Endpunkt**, **AWS-Region**, **MQTT-Topic**, **Client-ID-Präfix**, **IAM Access Key ID** und **IAM Secret Access Key**, speichert sofort und startet den SumUp-Dienst neu (Meldung: „IoT-Webhook-Einstellungen aus AWS Manager übernommen“).
+
+![Dialog „AWS Manager IoT-Webhook-QR scannen“ mit Kamerascanner und optionalem Datei-Import („Oder Datei“)](/docs/images/kb/android/dialog-sumup-aws-qr-scan.avif)
 
 ### Manuelle Eingabe und Inline-Speichern
 
@@ -74,6 +80,8 @@ Alle Webhook- und IoT-Felder lassen sich auch einzeln von Hand eintragen und —
 5. Nach erfolgreicher Anmeldung aktiviert QuixPOS automatisch den Modus **Lite/Air** („SDK angemeldet“), zeigt den erkannten **Händlercode** an und blendet **Kartenterminal-Einstellungen** sowie **Vom SumUp-SDK abmelden** ein.
 6. Koppeln Sie anschließend Ihr Bluetooth-Lesegerät über **Kartenterminal-Einstellungen** (Details unter [SumUp-Lesegeräte koppeln, auswählen und verwalten](/docs/sumup-lesegeraete-verwalten)).
 
+![Einstellungen → SumUp im Modus „Lite/Air“ mit SDK-Statuszeile, Anmeldung über „Bei SumUp-SDK anmelden“ und „Konto trennen“](/docs/images/kb/android/settings-sumup-lite.avif)
+
 War das SumUp-SDK auf dem Gerät bereits angemeldet, **Lite/Air** aber noch nicht als aktive Variante gespeichert, genügt ein Tipp auf **Lite/Air aktivieren** („SumUp Lite/Air aktiviert“). Mit **Vom SumUp-SDK abmelden** melden Sie das Händlerkonto wieder vom Gerät ab; **Konto trennen** deaktiviert die SumUp-Anbindung in QuixPOS.
 
 ## SumUp-Einstellungen auf weitere Kassen übertragen (Einstellungen-QR)
@@ -95,12 +103,6 @@ War das SumUp-SDK auf dem Gerät bereits angemeldet, **Lite/Air** aber noch nich
 | **Das ist kein gültiger AWS-Manager-QR-Code…** | Gescannt wurde ein falscher QR-Code (z. B. normaler Einstellungs-QR oder S3-QR). | Im AWS Manager gezielt den QR-Code unter `IoT Webhooks -> POS Keys & QR` erzeugen. |
 | **Lite/Air-Checkout ist nur auf Android verfügbar…** | Variante **Lite/Air** wurde im Webbrowser gewählt. | Im Browser die Variante **Solo** nutzen oder die QuixPOS Android-App verwenden. |
 | **Partnerschlüssel ist für Lite/Air erforderlich** | Die verwendete App-Installation enthält keinen hinterlegten SumUp-Partnerschlüssel. | Offizielle QuixPOS-Android-APK installieren oder den Modus **Solo** verwenden. |
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → SumUp (Modus, Händlercode, API-Schlüssel und Webhooks)](/docs/images/kb/android/settings-sumup.avif)
-
-![Dialog „AWS-Manager-QR-Code scannen“ für SumUp-Webhooks](/docs/images/kb/android/dialog-sumup-aws-qr-scan.avif)
 
 ## Verwandte Themen
 

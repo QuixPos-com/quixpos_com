@@ -23,6 +23,8 @@ Sie öffnen die Einstellungen jederzeit über das **Zahnrad-Symbol** (**Einstell
 - **Querformat und breite Tablets:** Links steht die feste Navigationsleiste mit allen zwölf Bereichen, rechts das zugehörige Einstellungsformular.
 - **Schmales Hochformat (Smartphone):** Zuerst erscheint die Liste aller zwölf Bereiche. Nach dem Antippen eines Bereichs öffnet sich das jeweilige Formular; der **Zurück**-Pfeil oben links führt wieder zur Bereichsliste zurück und ein weiteres Antippen zurück zur Kassenoberfläche.
 
+![Kassenoberfläche mit Zahnrad-Symbol und Standortname („Demo Shop“) in der oberen App-Leiste sowie geöffnetem Info-Dialog](/docs/images/kb/android/dialog-status-info.avif)
+
 ## Alle 12 Einstellungsbereiche im Überblick
 
 Die Navigationsleiste unter **Einstellungen** enthält in dieser Reihenfolge folgende zwölf Bereiche:
@@ -42,6 +44,10 @@ Die Navigationsleiste unter **Einstellungen** enthält in dieser Reihenfolge fol
 | 11 | **Website-Lesezeichen** | Dauerhafte Web-App-Tabs in der POS-App-Leiste sowie optionales lokales HTTPS-Zertifikat für Lesezeichen-Ansichten | [Website-Lesezeichen und integriertes QuixPOS Mgmt](/docs/website-lesezeichen-und-quixpos-mgmt) |
 | 12 | **Import / Export** | Datenbankversion, SQLite-Export/-Import, Datenbank per E-Mail, JTL-POS-Import, Datenbank zurücksetzen, S3-Sicherung und Einstellungen-QR | [Einstellungen per QR-Code oder Datei](/docs/einstellungen-import-export-qr) & [Datenbank-Prüfung, Backup und Reset](/docs/datenbank-pruefung-backup-und-reset) |
 
+![Einstellungen → Barcodes mit linker Navigationsleiste aller zwölf Bereiche, UI-Steuerbarcodes (X8844–X8846) und Kundennummern-Regeln](/docs/images/kb/android/settings-barcodes.avif)
+
+![Einstellungen → Website-Lesezeichen mit URL-Karten, Aktionssymbolen und lokalem HTTPS-Zertifikat](/docs/images/kb/android/settings-websitebookmarks.avif)
+
 ## Funktionsweise des Inline-Speicherns
 
 QuixPOS verzichtet in den Einstellungsformularen bewusst auf eine zentrale „Speichern“-Schaltfläche am unteren Seitenende. Stattdessen greift ein direktes, feldbezogenes Speicherprinzip:
@@ -58,6 +64,8 @@ QuixPOS verzichtet in den Einstellungsformularen bewusst auf eine zentrale „Sp
 ## Stammdaten unter „Basisdaten“ pflegen
 
 Der Bereich **Einstellungen → Basisdaten** fasst alle grundlegenden Unternehmens-, Sprach- und Nummernkreisdaten der Kasse zusammen:
+
+![Einstellungen → Basisdaten mit Sprachauswahl, Firmen- und Standortdaten sowie Katalog-Logo](/docs/images/kb/android/settings-baseinfo.avif)
 
 ### 1. Sprache
 Über die Auswahl **Englisch**, **Deutsch** (Standard) oder **Eigen** legen Sie die Sprache der Kassenoberfläche fest. Über **Eigen** können Sie eine angepasste Sprachdatei hochladen, herunterladen oder einzelne Texte direkt in der App bearbeiten (Details siehe [Oberfläche, Themes und Sprache](/docs/oberflaeche-themes-und-sprache)).
@@ -101,16 +109,6 @@ QuixPOS vergibt Belegnummern automatisch beim Öffnen eines neuen Belegs und Ber
 - **Änderung wird nach Verlassen nicht übernommen:** Prüfen Sie vor dem Zurückwechseln zur Kasse, dass neben geänderten Textfeldern kein aktiver **Speichern**-Button mehr steht.
 - **Bild wird beim Logo-Upload abgelehnt:** Erscheint *„Bitte eine gültige Bilddatei auswählen.“*, wählen Sie eine reguläre Rasterbilddatei (z. B. PNG, JPEG oder WebP) aus dem Gerätespeicher statt einer beschädigten oder nicht unterstützten Datei.
 - **Kundennummern-Regeln gesucht:** Regeln zur Zuordnung gescannter Kundenkarten (Code-128-Muster) zu Kundengruppen befinden sich nicht unter **Basisdaten**, sondern im eigenen Einstellungsbereich **Einstellungen → Barcodes** (siehe [Kunden zuordnen und Kundengruppen-Regeln](/docs/kasse-kunden-und-kundengruppen)).
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Basisdaten mit linkem Navigationsmenü aller 12 Bereiche](/docs/images/kb/android/settings-baseinfo.avif)
-
-![Einstellungen → Barcodes: Steuerbarcodes (X8844–X8846) und Kundennummern-Regeln](/docs/images/kb/android/settings-barcodes.avif)
-
-![Einstellungen → Website-Lesezeichen mit URL-Karten und Zertifikatsimport](/docs/images/kb/android/settings-websitebookmarks.avif)
-
-![Status- und Änderungsprotokoll-Dialog in der Android-Kasse](/docs/images/kb/android/dialog-status-info.avif)
 
 ## Verwandte Themen
 

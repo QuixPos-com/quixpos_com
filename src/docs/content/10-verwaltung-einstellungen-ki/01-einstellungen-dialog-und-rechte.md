@@ -32,11 +32,17 @@ Den zentralen **Einstellungen**-Dialog öffnen Sie in QuixPOS Mgmt über das Ben
 | 13 | **Mitglieder** | Unternehmensmitglieder, Passwort-Benutzer, Einladungen & Telegram Chat-IDs | **Nur für Administratoren** sichtbar |
 | 14 | **Sicherheit & MCP** | Eigenes Passwort ändern, MCP-Server-URL kopieren & OAuth-Clients widerrufen | Für jeden angemeldeten Benutzer verfügbar |
 
+![Einstellungen-Dialog im dunklen Shell-Design mit allen 14 Registerkarten für Administratoren](/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif)
+
 ## Welcher Tab standardmäßig geöffnet wird
 
 - Auf einem regulären **Windows-Server** öffnet der Dialog standardmäßig auf **Gesundheit**.
 - Bei einem **eingebetteten Android-Server** (oder im VHost-Betrieb) ist **Gesundheit** ausgeblendet — der Dialog startet daher automatisch auf **Unternehmen**.
 - Fehlt Ihnen der Tab **Backups** oder **Mitglieder**, besitzt Ihr Benutzerkonto im aktuell gewählten Unternehmen die Rolle **Benutzer** statt **Administrator** (siehe [Fehlerbehebung: Anmeldung, Passwort-Login und fehlende Einstellungs-Tabs](/docs/verwaltung-login-und-sichtbarkeit)).
+
+![Eingebetteter Android-Server: Der Tab „Gesundheit“ ist ausgeblendet, der Dialog startet auf „Unternehmen“](/docs/images/kb/mgmt/kb-extra/settings-embedded-mode.avif)
+
+![Rolle „Benutzer“ ohne Admin-Rechte: Die Tabs „Backups“ und „Mitglieder“ sind ausgeblendet](/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-settings.avif)
 
 ## Alle Konfigurationsschlüssel im Tab `Einstellungen`
 
@@ -55,17 +61,13 @@ Im Tab **Einstellungen** pflegen Administratoren die zehn unternehmensbezogenen 
 | `systemprompt-prefix` | **Prä Prompt** | Mehrzeiliger Zusatztext, der dem KI-Systemprompt vorangestellt wird |
 | `systemprompt-suffix` | **Post Prompt** | Mehrzeiliger Zusatztext, der am Ende des KI-Systemprompts angehängt wird |
 
+![Einstellungen → Einstellungen: Alle 10 Konfigurationsschlüssel für Theme, API-Keys, Bildmodelle und Prompts](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif)
+
 Darüber hinaus stehen im Tab **Einstellungen** (nur für Administratoren) die beiden Schaltflächen **Standard-Skills wiederherstellen** und **Beispiel-Applets wiederherstellen** bereit, um die mitgelieferten VFS-Vorlagen auf den Werkstand zurückzusetzen.
 
+![Unterer Bereich von Einstellungen → Einstellungen mit Schaltflächen zum Wiederherstellen von Standard-Skills und Beispiel-Applets](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-bottom.avif)
+
 *(Hinweis: Die Standard-Hintergrundfarbe `matrixmodebackgroundcolor` für Bild-Mosaike wird direkt im [Matrix-Dialog](/docs/artikelbilder-und-hintergrundgenerierung) gepflegt; Standard ist `#ffffff`.)*
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Einstellungen: API-Schlüssel, Bildmodelle und Prompts](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif)
-
-![Schaltflächen zum Wiederherstellen von Standard-Skills und Beispiel-Applets](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-bottom.avif)
-
-![Einstellungen-Dialog im dunklen Design](/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif)
 
 ## Verwandte Themen
 

@@ -20,6 +20,8 @@ description: Mit der Funktion „Lokale Drucker für Sync-Server freigeben“ te
   2. Mindestens ein Bondrucker (Belegdrucker) oder mindestens ein aktivierter [ZPL-Etikettendrucker](/docs/etikettendruck-zpl) ist in **Einstellungen → Drucker** konfiguriert.
   3. Das Gerät läuft im regulären Kassenbetrieb (nicht im passiven [Kundendisplay-Modus](/docs/kundendisplay-showroom-und-matrix)).
 
+![Schalter „Lokale Drucker für Sync-Server freigeben“ ganz oben unter Einstellungen → Drucker in der Android-App](/docs/images/kb/android/settings-printer.avif)
+
 ## Besonderheit bei aktiviertem internem Server
 
 Wenn Sie unter **Einstellungen → Synchronisation** die Option **Internen Server verwenden** aktiviert haben ([Eingebetteter Android-Server](/docs/eingebetteter-android-server)), gilt eine feste Regel:
@@ -36,6 +38,8 @@ Die Android-Kasse meldet alle freigegebenen Drucker automatisch über die besteh
 - **Aktivierte ZPL-Etikettendrucker (`zpl`):** Jeder nicht deaktivierte ZPL-Drucker (BLE, TCP oder USB) wird mit Modellname, Seriennummer, Online-Status, Druckkopf-offen-, Pause- und Fehlerstatus sowie der erkannten Etikettenlänge (in Dots) gemeldet.
 - **Stabile Drucker-Identität:** Einmal erkannte Hardware-Daten (Modell und Seriennummer) speichert QuixPOS lokal zwischen. Startet die App neu, während ein Drucker kurz offline ist, bleibt seine Identität in QuixPOS Mgmt dennoch stabil und wird nicht als doppelter Drucker angelegt.
 - **Echtzeit-Statusabgleich:** Statusänderungen der Drucker werden gebündelt (200 ms Entprellung) an den Server gemeldet. Wird die Druckerfreigabe ausgeschaltet, meldet die App eine leere Druckerliste, sodass keine neuen Aufträge mehr zugewiesen werden.
+
+![QuixPOS Mgmt → Einstellungen → POS Terminal: automatisch freigegebene lokale Drucker (ESC/POS-Bondrucker und ZPL-Etikettendrucker) mit Bereit-Status und Testdruck](/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-printers.avif)
 
 ## Ablauf von Fern-Druckaufträgen
 
@@ -61,10 +65,6 @@ Damit Ferndruck auch zuverlässig funktioniert, wenn Mitarbeiter auf dem Tablet 
 - **Vollständiges Beenden der App:** Der Druckerfreigabe-Dienst läuft weiter, solange die App im Hintergrund liegt oder der Bildschirm aus ist. Wird die App komplett aus dem Speicher geschlossen oder das Tablet neu gestartet, starten Sie QuixPOS einmal, damit die Druckerfreigabe wieder aktiv wird (beim eingebetteten Android-Server startet der interne Serverdienst nach einem Neustart separat automatisch).
 - **Android 12+ Startverzögerung:** Konnte der Vordergrunddienst nicht aus dem Hintergrund heraus gestartet werden, holt QuixPOS den Start automatisch nach, sobald die App das nächste Mal in den Vordergrund geholt wird.
 - **Aufträge schlagen fehl (`failed`):** Prüfen Sie im **Drucker**-Statusdialog der App-Leiste, ob der Zieldrucker online ist, ob Papier/Etiketten eingelegt sind und ob Abdeckung bzw. Druckkopf geschlossen sind. Weitere Hilfe finden Sie in der [Fehlerbehebung für Bondrucker und Druckerfreigabe](/docs/android-druck-und-kassenlade).
-
-## Ansichten aus der Oberfläche
-
-![Schalter „Lokale Drucker für Sync-Server freigeben“ unter Einstellungen → Drucker](/docs/images/kb/android/settings-printer.avif)
 
 ## Verwandte Themen
 

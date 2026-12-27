@@ -21,6 +21,8 @@ Beide Betriebsarten verwenden dieselbe QuixPOS-Server-Engine und stellen dieselb
 > [!NOTE]
 > **Hinweis:** Alternativ kann die Android-App auch an einen bereits vorhandenen externen Sync-Server (z. B. einen unter Linux betriebenen `quixPosServer` oder einen JTL-POS-kompatiblen Sync-Server) gekoppelt werden.
 
+![Android-Kassenoberfläche mit Cloud-Symbol in der oberen App-Leiste zur Statusanzeige des aktiven Server-Modus](/docs/images/kb/android/pos-idle.avif)
+
 ## Direkter Vergleich der Betriebsmodi
 
 | Merkmal | Eingebetteter Android-Server (Lokal / Loopback) | Eingebetteter Android-Server (**Voller Netzwerk-Modus**) | Separater Windows-Server (`quixPosServer`) |
@@ -36,6 +38,10 @@ Beide Betriebsarten verwenden dieselbe QuixPOS-Server-Engine und stellen dieselb
 | **Hintergrund-Stabilität** | Hochpriorisierter Android-Vordergrunddienst mit aktivem CPU-/WLAN-Haltebetrieb, Autostart nach Neustart/App-Update | Wie links — dauerhafte Stromversorgung und **Akku-Optimierung deaktivieren** dringend empfohlen | Echter Windows-Systemdienst (`quixPosServer`) mit automatischem Neustart nach 5 s bei Fehler |
 | **Druckerfreigabe für QuixPOS Mgmt** | Automatisch dauerhaft aktiv | Automatisch dauerhaft aktiv | Über Android-Hintergrund-Druckerfreigabe oder Drucker-Agent konfigurierbar |
 | **Automatische Server-Backups & Gesundheit-Tab** | Automatische Server-Backups aus; Tab **Gesundheit** in QuixPOS Mgmt ausgeblendet | Automatische Server-Backups aus; Tab **Gesundheit** in QuixPOS Mgmt ausgeblendet | Automatische Backups standardmäßig aktiv (`BACKUP_ENABLED=true`), Vorab-Backup vor MSI-Updates, Tab **Gesundheit** sichtbar |
+
+![QuixPOS Mgmt im eingebetteten Android-Server: Einstellungen ohne den Tab „Gesundheit“](/docs/images/kb/mgmt/kb-extra/settings-embedded-mode.avif)
+
+![QuixPOS Mgmt auf einem separaten Windows-Server: voller Funktionsumfang inklusive Tab „Gesundheit“](/docs/images/kb/mgmt/02-settings-dialog/settings-unternehmen.avif)
 
 ## Entscheidungshilfe: Welcher Modus passt zu Ihrem Betrieb?
 

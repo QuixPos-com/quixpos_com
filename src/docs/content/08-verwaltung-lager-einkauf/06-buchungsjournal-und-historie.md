@@ -28,6 +28,8 @@ Das Buchungsjournal ist das revisionssichere Herzstück der Bestands- und Zahlun
 - **Storno statt Löschen:** Wird beispielsweise eine Zahlung oder eine gebuchte Auslieferung storniert, bleibt der ursprüngliche Eintrag erhalten und das System fügt eine Gegenbuchung (`PAYMENT_STORNO` bzw. `STORNO`) hinzu.
 - **Angezeigte Spalten:** Zeitstempel, Buchungstyp, Artikelnummer (SKU — per Klick springen Sie direkt zum Artikel), Vorzeichen-Menge (`+` / `-`) und Buchungstext.
 
+![Infos → Journal: Unveränderliches Buchungsjournal (Audit-Ledger) mit Zeitfilter und Buchungstypen](/docs/images/kb/mgmt/12-infos-stats/infos-ledgerhistory.avif)
+
 ### Übersicht der Buchungstypen im Journal
 
 | Anzeige in `Infos → Journal` / Interner Typ | Bedeutung |
@@ -47,20 +49,16 @@ Das Buchungsjournal ist das revisionssichere Herzstück der Bestands- und Zahlun
 - Ein Klick auf eine Zeile öffnet direkt die entsprechende Artikel-Detailansicht.
 - Möchten Sie nur die Historie eines einzelnen Artikels prüfen, öffnen Sie direkt im Artikel die Registerkarte **History**.
 
+![Infos → Artikel-Historie: Unternehmensweiter Verlauf aller Artikeländerungen](/docs/images/kb/mgmt/12-infos-stats/infos-articlehistory.avif)
+
+![Artikel-Tab „History“: Chronologische Änderungen gezielt für einen einzelnen Artikel](/docs/images/kb/mgmt/06-article-detail/article-tab-history-populated.avif)
+
 ## 3. Globales Logbuch (`Infos → Logbuch`)
 
 - Protokolliert unternehmensweite Ereignisse und administrative Änderungen mit Datum/Uhrzeit, ausführender Benutzer-ID (`User #<ID>`) und Ereignistext.
 - Eignet sich ideal, um im Team nachzuvollziehen, wann größere Konfigurations- oder Statusänderungen erfolgt sind.
 
-## Ansichten aus der Oberfläche
-
-![Infos → Journal: Unveränderliches Buchungsjournal (Audit-Ledger)](/docs/images/kb/mgmt/12-infos-stats/infos-ledgerhistory.avif)
-
-![Infos → Artikel-Historie](/docs/images/kb/mgmt/12-infos-stats/infos-articlehistory.avif)
-
-![Infos → Logbuch (globale Änderungshistorie)](/docs/images/kb/mgmt/12-infos-stats/infos-globalhistory.avif)
-
-![Artikelbezogene Historie im Tab „History“](/docs/images/kb/mgmt/06-article-detail/article-tab-history-populated.avif)
+![Infos → Logbuch: Globale Ereignis- und Änderungshistorie des Unternehmens](/docs/images/kb/mgmt/12-infos-stats/infos-globalhistory.avif)
 
 ## Verwandte Themen
 

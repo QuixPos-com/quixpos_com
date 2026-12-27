@@ -224,7 +224,7 @@
         "Offline-Fähigkeit und Datentrennung",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 795,
+      "wordCount": 824,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -233,13 +233,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/pos-idle.avif",
-          "caption": "QuixPOS Android-App: Kassenoberfläche im Tablet-Querformat",
+          "caption": "Android-Kassenoberfläche (QuixPOS) mit Belegbereich links und Produktkatalog rechts",
           "width": 2800,
           "height": 1752
         },
         {
+          "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif",
+          "caption": "Weboberfläche QuixPOS Mgmt mit Hauptnavigation für Artikel, Lieferung, Auftrag, Kunde und Infos",
+          "width": 1920,
+          "height": 1200
+        },
+        {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-detail-populated.avif",
-          "caption": "QuixPOS Mgmt: Artikel-Detailansicht im Browser",
+          "caption": "Artikel-Detailansicht in QuixPOS Mgmt mit Bestand, EAN, Preis, Tabs und Artikeltypen",
           "width": 1920,
           "height": 1200
         }
@@ -293,13 +299,32 @@
         "Entscheidungshilfe: Welcher Modus passt zu Ihrem Betrieb?",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 952,
+      "wordCount": 985,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/betriebsmodi-lokal-vs-windows.jpg",
       "ogImageAlt": "Betriebsmodi: Eingebetteter Android-Server vs. separater Windows-Server – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/android/pos-idle.avif",
+          "caption": "Android-Kassenoberfläche mit Cloud-Symbol in der oberen App-Leiste zur Statusanzeige des aktiven Server-Modus",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-embedded-mode.avif",
+          "caption": "QuixPOS Mgmt im eingebetteten Android-Server: Einstellungen ohne den Tab „Gesundheit“",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-unternehmen.avif",
+          "caption": "QuixPOS Mgmt auf einem separaten Windows-Server: voller Funktionsumfang inklusive Tab „Gesundheit“",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "erstinbetriebnahme-android",
         "erstinbetriebnahme-windows",
@@ -348,7 +373,7 @@
         "Schritt 4: Ersten Funktionscheck durchführen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1249,
+      "wordCount": 1275,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -357,19 +382,31 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-baseinfo.avif",
-          "caption": "Android-App: Einstellungen → Basisdaten (Firmenname, Belegnummern, Steuersatz)",
+          "caption": "Einstellungen → Basisdaten mit Sprache, Firma, Standortname, Adresse, Währung und Steuernummer",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-sync-pair.avif",
+          "caption": "Dialog „Mit Sync-Server koppeln“ zur Eingabe des 6-stelligen Kopplungscodes",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-sync.avif",
-          "caption": "Android-App: Einstellungen → Synchronisation für Kopplung mit dem Server",
+          "caption": "Einstellungen → Synchronisation nach erfolgreicher Kopplung mit Host, Port, Zertifikat und Auth-Token",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-printer.avif",
-          "caption": "Android-App: Einstellungen → Drucker und Druckerfreigabe",
+          "caption": "Einstellungen → Drucker zum Einrichten von Bondruckern, ZPL-Etikettendruckern und Druckerfreigabe",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-tse.avif",
+          "caption": "Einstellungen → TSE zur Anbindung einer Epson-Drucker-TSE oder Cloud-TSE samt Statusprüfung",
           "width": 2800,
           "height": 1752
         }
@@ -442,7 +479,7 @@
         "Schritt 4: Sortiment anlegen und erstes POS-Terminal für Android vorbereiten",
         "Schritt 5: Netzwerk, Firewall und Windows-Defender-Ausnahmen prüfen"
       ],
-      "wordCount": 1159,
+      "wordCount": 1162,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -451,19 +488,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/login-filled-ready.avif",
-          "caption": "QuixPOS Mgmt: Erster Login mit dem initialen Admin-Konto",
+          "caption": "Anmeldeseite „QuixPOS — Management Interface Login“ mit E-Mail und Passwort",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-ready.avif",
-          "caption": "QuixPOS Mgmt: Einrichtungsassistent für das erste Unternehmen samt Nummernkreisen",
+          "caption": "Einrichtungsdialog für das erste Unternehmen mit Sprache, Steuersätzen und Nummernkreis-Vorlagen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif",
-          "caption": "QuixPOS Mgmt: Erstes POS-Terminal mit 6-stelliger Kopplungs-PIN",
+          "caption": "Einstellungen → POS Terminal in QuixPOS Mgmt mit angelegten Kassen und 6-stelliger Kopplungs-PIN",
           "width": 1920,
           "height": 1200
         }
@@ -544,13 +581,26 @@
         "Serverseitiges Beispiel-Sortiment und Standard-Vorlagen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 881,
+      "wordCount": 910,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/demomodus-und-beispieldaten.jpg",
       "ogImageAlt": "Demomodus und Beispieldaten – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/android/pos-idle.avif",
+          "caption": "Kassenoberfläche mit der QuixPOS-Logo-Kachel oben links im Produktkatalog zum Öffnen von „Demo-Modus“ bzw. „Über QuixPOS“",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-demo-mode.avif",
+          "caption": "Dialog „Demo-Modus“ mit Hinweis auf Sandbox-Dienste, Link zum virtuellen SumUp-Kartenleser, Changelog, Android-APK sowie Reset-Aktionen",
+          "width": 2800,
+          "height": 1752
+        }
+      ],
       "relatedIds": [
         "uebersicht-quixpos",
         "erstinbetriebnahme-android",
@@ -758,7 +808,7 @@
         "Einheitliche Bedien- und Sicherheitsgesten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1235,
+      "wordCount": 1251,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -767,19 +817,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/pos-idle.avif",
-          "caption": "Kassen-Startansicht mit App-Leiste, Belegaktionen und Katalogkacheln",
+          "caption": "Zweispaltige Kassenoberfläche im Tablet-Querformat mit App-Leiste oben, Belegaktionen links und Produktkatalog rechts",
           "width": 2800,
           "height": 1752
         },
         {
-          "url": "/docs/images/kb/android/pos-tiles-large.avif",
-          "caption": "Katalogansicht mit großer Kachelgröße",
+          "url": "/docs/images/kb/android/dialog-status-info.avif",
+          "caption": "Dialog „Info“ mit Live-Kennzahlen der aktuellen offenen Periode (Bruttogesamt, BAR, KARTE, Einlagen, Entnahmen, Kassenbestand)",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/panel-parked-receipts.avif",
-          "caption": "Liste geparkter Belege auf der linken Belegseite",
+          "caption": "Ansicht „Geparkte Belege“ links mit weichgezeichnetem Milchglas-Overlay über dem Produktkatalog rechts",
           "width": 2800,
           "height": 1752
         }
@@ -834,7 +884,7 @@
         "Varianten, Optionslisten und Stücklisten",
         "Artikel- und Kategorieinformationen per langem Drücken (1,5 Sekunden)"
       ],
-      "wordCount": 1289,
+      "wordCount": 1305,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -843,31 +893,31 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/pos-catalog-search.avif",
-          "caption": "Katalogsuche ab 3 Zeichen direkt über der Kachelfläche",
+          "caption": "Geöffnete Katalogsuche („Name, SKU, Barcode suchen…“) direkt über dem Artikelraster",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-variant-picker.avif",
-          "caption": "Varianten-Auswahldialog beim Tippen auf einen Vaterartikel",
+          "caption": "Varianten-Auswahldialog nach Antippen eines Vaterartikels mit Einzelpreisen je Ausprägung",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-product-options.avif",
-          "caption": "Optionen-Dialog beim Hinzufügen eines Artikels mit Zusatzoptionen",
+          "caption": "Dialog „Optionen wählen“ beim Hinzufügen eines Artikels mit optionalen Zusätzen",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-article-info.avif",
-          "caption": "Artikel-Info-Dialog nach 1,5-Sekunden-Langdruck auf eine Artikelkachel",
+          "caption": "Schreibgeschützte Artikelinformationen (Preise, SKU, EAN, Bestand, Varianten und Bildquelle) nach 1,5 s Halten",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-category-info.avif",
-          "caption": "Kategorie-Info-Dialog nach 1,5-Sekunden-Langdruck auf eine Kategoriekachel",
+          "caption": "Schreibgeschützte Kategorieinformationen mit Hierarchie, Artikelzählern und Bild-Sync-Details nach 1,5 s Halten",
           "width": 2800,
           "height": 1752
         }
@@ -920,7 +970,7 @@
         "Beleg parken und später fortsetzen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1077,
+      "wordCount": 1090,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -929,25 +979,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/pos-open-receipt.avif",
-          "caption": "Offener Kassenbon mit erfassten Positionen, Summen und Aktionsleiste",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/dialog-receipt-line-edit.avif",
-          "caption": "Dialog „Belegposition bearbeiten“ für Menge, Preis, Rabatt und Steuersatz",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/dialog-custom-line.avif",
-          "caption": "Dialog „+ Position“ zum Erfassen freier Artikelpositionen",
+          "caption": "Offener Kassenbon mit Kopfzeile, Positionen, MwSt.-Aufschlüsselung und unterer Aktionsleiste (Storno, Parken, SumUp, Bar)",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-smooth-total.avif",
-          "caption": "Dialog „Summe glätten“ zum Abrunden oder Eingeben einer runden Endsumme",
+          "caption": "Dialog „Summe glätten“ nach Antippen des Summenblocks zum Abrunden oder Eingeben einer runden Endsumme",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-custom-line.avif",
+          "caption": "Vollbild-Dialog „Position hinzufügen“ (+ Position) mit Cent-Shift-Ziffernblock, Steuersatzwahl, Menge, Rabatt und Live-Vorschau",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-receipt-line-edit.avif",
+          "caption": "Dialog „Belegposition bearbeiten“ im Entwurfsmodus mit SKU/Barcode-Kurzinfo sowie „Entfernen“, „Schließen“ und „Übernehmen“",
           "width": 2800,
           "height": 1752
         }
@@ -999,7 +1049,7 @@
         "Glatter Betrag (Summe glätten)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1076,
+      "wordCount": 1096,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1008,19 +1058,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-cash-checkout.avif",
-          "caption": "Dialog „Kassieren Bar“ mit Cent-Shift-Ziffernblock und Euro-Stückelungen",
+          "caption": "Dialog „Kassieren Bar“ mit Cent-Shift-Ziffernblock, Betragszeilen, Kassenladen-Symbol und Euro-Schein-/Münzleiste",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/pos-paid-overlay.avif",
-          "caption": "Bezahlt-Ansicht nach abgeschlossenem Kassiervorgang",
+          "caption": "Abgeschlossener Barbeleg (passend bezahlt) mit Bonvorschau und TSE-QR-Code über dem Milchglas-Overlay",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/receipt-detail-cash-change-breakdown.avif",
-          "caption": "Abgeschlossener Barbeleg mit visueller Euro-Wechselgeld-Stückelung (Scheine & Münzen)",
+          "caption": "Abgeschlossener Barbeleg mit Wechselgeld und automatischer Euro-Rückgeld-Stückelung (Scheine und Münzen)",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-smooth-total.avif",
+          "caption": "Dialog „Summe glätten“ mit Schnellabrundung (x,x0 / x,00) und Cent-Shift-Eingabe einer runden Endsumme",
           "width": 2800,
           "height": 1752
         }
@@ -1076,7 +1132,7 @@
         "Wie Kundengruppen- und Staffelpreise berechnet werden",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1133,
+      "wordCount": 1142,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1085,13 +1141,13 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-assign-customer.avif",
-          "caption": "Dialog „Kunde zuordnen“ mit Suche und Kundengruppen-Erkennung",
+          "caption": "Dialog „Kunde zuweisen“ mit Suchfeld, freier Zuweisung, „Ausliefern auf Rechnung“ und „Entfernen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/receipt-detail-customer.avif",
-          "caption": "Belegdetail mit zugeordnetem Kunden",
+          "caption": "Belegdetailansicht mit im Belegkopf und auf dem Kassenbon ausgewiesener Kundennummer (Kd-Nr. K-1005)",
           "width": 2800,
           "height": 1752
         }
@@ -1143,22 +1199,22 @@
         "Einzelne Gutschrift- oder Korrekturzeile auf einem offenen Bon",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 933,
-      "readingMinutes": 4,
+      "wordCount": 948,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/storno-retoure-und-gutschrift.jpg",
       "ogImageAlt": "Bon abbrechen, Storno und Retoure an der Kasse – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/android/pos-return-overlay.avif",
-          "caption": "Retouren-Modus an der Android-Kasse",
+          "url": "/docs/images/kb/android/receipt-detail-return.avif",
+          "caption": "Abgeschlossener Retourenbeleg (R-00006) mit Referenz „Retoure zu #R-00002“, negativer Menge und Retourenbon-Vorschau samt TSE-QR-Code",
           "width": 2800,
           "height": 1752
         },
         {
-          "url": "/docs/images/kb/android/receipt-detail-return.avif",
-          "caption": "Belegdetail einer abgeschlossenen Kassenretoure",
+          "url": "/docs/images/kb/android/receipt-detail-customer.avif",
+          "caption": "Originalbeleg (R-00002) mit dem Kopfvermerk „Bereits retourniert: R-00006“ zum Schutz vor versehentlichen Doppelretouren",
           "width": 2800,
           "height": 1752
         }
@@ -1209,7 +1265,7 @@
         "Auswirkungen auf Umsatz, Steuern, Sync und Kassenbestand",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 688,
+      "wordCount": 711,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1217,14 +1273,20 @@
       "ogImageAlt": "Bareinlagen und Barentnahmen (Kassenbewegungen) – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/android/dialog-reconciliation.avif",
+          "caption": "Dialog „Tagesabschluss“ mit den Schaltflächen „Entnahme“ und „Einlage“ zum Starten einer Kassenbewegung",
+          "width": 2800,
+          "height": 1752
+        },
+        {
           "url": "/docs/images/kb/android/dialog-cash-deposit.avif",
-          "caption": "Dialog „Bareinlage“ zur Erfassung einer Bareinlage in die Kasse",
+          "caption": "Offener Beleg für eine Bareinlage: Kopfvermerk „Einlage“, Position mit Menge +1 und deaktivierter SumUp-Kachel",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-cash-withdrawal.avif",
-          "caption": "Dialog „Barentnahme“ zur Erfassung einer Barentnahme aus der Kasse",
+          "caption": "Offener Beleg für eine Barentnahme: Kopfvermerk „Entnahme“, Position mit Menge −1 und deaktivierter SumUp-Kachel",
           "width": 2800,
           "height": 1752
         }
@@ -1236,7 +1298,23 @@
         "storno-retoure-und-gutschrift",
         "zahlungen-und-konten"
       ],
-      "howToSteps": [],
+      "howToSteps": [
+        {
+          "name": "Schritt 1: Kassenbewegung starten",
+          "anchor": "schritt-1-kassenbewegung-starten",
+          "text": "Starten Sie Einlage oder Entnahme über den Dialog Tagesabschluss (oder direkt aus dem Kassensturz). Es öffnet sich ein neuer Beleg mit eigener Belegnummer, gestarteter TSE-Transaktion und dem Kopfvermerk Einlage bzw. Entnahme."
+        },
+        {
+          "name": "Schritt 2: Betrag und optionalen Verwendungszweck festlegen",
+          "anchor": "schritt-2-betrag-und-optionalen-verwendungszweck-festlegen",
+          "text": "Tippen Sie die Position an, um Belegposition bearbeiten zu öffnen. Geben Sie den Betrag am Ziffernblock (Cent-Shift-Modus) ein — bei einer Entnahme geben Sie den positiven Betrag ein, da die Menge bereits -1 beträgt. Optional können Sie unter Name auf dem Beleg einen sprechenden Hinweis eintragen (z. B. Wechselgeld Start oder Abschöpfung Bank). Bestätigen Sie mit Übernehmen."
+        },
+        {
+          "name": "Schritt 3: Buchung bar abschließen",
+          "anchor": "schritt-3-buchung-bar-abschliessen",
+          "text": "Tippen Sie unten rechts auf Bar (Kassieren Bar). Bei einer Einlage (positive Summe) ist Gegeben mit dem Einlagebetrag vorbelegt; bei einer Entnahme (negative Summe) ist Gegeben 0,00 € und Zurück zeigt den entnommenen Betrag. Tippen Sie auf Abschließen."
+        }
+      ],
       "faqItems": [],
       "prevId": "storno-retoure-und-gutschrift",
       "nextId": "auftragssuche-und-bonhistorie",
@@ -1278,28 +1356,40 @@
         "Interne Belegdetails und Dashback-Sync erneut auslösen (1,5 s Halten)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1119,
-      "readingMinutes": 5,
+      "wordCount": 1170,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/auftragssuche-und-bonhistorie.jpg",
       "ogImageAlt": "Auftragssuche, Bonhistorie und Nachdruck – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/android/panel-order-search.avif",
+          "caption": "Geöffnete Auftragssuche mit den Eingabefeldern „Auftrag / Artikel“ und „Kundennr.“",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/panel-order-search-results.avif",
+          "caption": "Trefferliste in „Auftrag suchen“ nach Suche nach „AU-2026“ mit Kundennummer, Empfänger und Betrag",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-order-info.avif",
+          "caption": "Dialog „Auftragsdetails“ nach 1,5 s Halten auf einen Suchtreffer mit Auftragsdaten und allen Auftragspositionen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
           "url": "/docs/images/kb/android/pos-last-receipt.avif",
-          "caption": "Ansicht „Letzter Beleg“ mit Nachdruck- und Aktionsoptionen",
+          "caption": "Ansicht „Letzter Beleg“ mit Belegdetails links und druckfertiger Bonvorschau rechts",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/pos-all-receipts.avif",
-          "caption": "Bonhistorie unter „Alle Belege“",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/panel-order-search.avif",
-          "caption": "Auftragssuche zum Auffinden von Server-Aufträgen direkt an der Kasse",
+          "caption": "Ansicht „Aktuelle Belege“ unter „Alle Belege“ mit Statusübersicht sowie „Suchen“ und „Vorherige“",
           "width": 2800,
           "height": 1752
         }
@@ -1312,7 +1402,18 @@
         "tse-transaktionen-und-neustart",
         "angebote-und-auftraege"
       ],
-      "howToSteps": [],
+      "howToSteps": [
+        {
+          "name": "Schritt 1: Aufträge suchen und Trefferliste prüfen",
+          "anchor": "schritt-1-auftraege-suchen-und-trefferliste-pruefen",
+          "text": "Tippen Sie auf Auftrag suchen. Geben Sie in mindestens eines der beiden Felder einen Suchbegriff ein: Auftrag / Artikel: Sucht nach Auftragsnummer, externer Auftragsnummer oder enthaltenen Artikeln. Kundennr.: Filtert nach der Kundennummer. Tippen Sie auf Suchen (mit Zurücksetzen leeren Sie das Suchergebnis)."
+        },
+        {
+          "name": "Schritt 2: Auftrag als neuen Beleg übernehmen oder Details prüfen",
+          "anchor": "schritt-2-auftrag-als-neuen-beleg-uebernehmen-oder-details-pruefen",
+          "text": "Treffer auswählen: Lokaler Beleg existiert bereits: Erkennt QuixPOS anhand der (externen) Auftragsnummer, dass der Auftrag auf dieser Kasse bereits als Beleg angelegt wurde, zeigt die Zeile direkt Belegnummer, Kundennummer, Status und Summe an. Ein Tipp öffnet diesen bestehenden Beleg (offen → aktiv, geparkt → fortsetzen, bezahlt/storniert → Detailansicht)."
+        }
+      ],
       "faqItems": [],
       "prevId": "bareinlage-und-barentnahme",
       "nextId": "kassensturz-und-tagesabschluss",
@@ -1351,7 +1452,7 @@
         "Frühere Tagesabschlüsse ansehen, nachdrucken und per E-Mail senden",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1238,
+      "wordCount": 1271,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1360,37 +1461,37 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-reconciliation.avif",
-          "caption": "Dialog „Tagesabschluss“ mit Einlage/Entnahme, Summenübersicht und Hinweis auf offene Belege",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/dialog-cash-deposit.avif",
-          "caption": "Dialog „Bareinlage“ zur Erfassung einer Kassenbewegung",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/dialog-cash-withdrawal.avif",
-          "caption": "Dialog „Barentnahme“ zur Erfassung einer Kassenbewegung",
+          "caption": "Dialog „Tagesabschluss“ mit Live-Kennzahlen, Einlage/Entnahme und Sperrhinweis bei offenen oder geparkten Belegen",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/armed-hold-tile-reconcile.avif",
-          "caption": "Halten-zum-Scharfschalten am Tagesabschluss-Button",
+          "caption": "Scharfgeschaltete Sicherheitskachel („Nochmal tippen“) nach 1 Sekunde gedrückt Halten auf „Tagesabschluss ausführen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-cash-count.avif",
-          "caption": "Kassensturz-Zählprotokoll („Kassenbestand bestätigen“) mit 3-Spalten-Stückelung und Soll/Ist-Differenz",
+          "caption": "Kassensturz-Dialog „Kassenbestand bestätigen“ im 3-Spalten-Layout (Scheine, Münzen, Ziffernblock) mit Soll/Ist-Differenz und Ausgleichs-Button",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-cash-deposit.avif",
+          "caption": "Vorausgefüllter Einlage-Beleg zum Ausgleich eines Bargeld-Überschusses beim Kassensturz",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-cash-withdrawal.avif",
+          "caption": "Vorausgefüllter Entnahme-Beleg zum Ausgleich eines Bargeld-Fehlbetrags beim Kassensturz",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-reconciliation-report.avif",
-          "caption": "Vorschau des Tagesabschlussberichts (Z-Bon)",
+          "caption": "Druckfertige Vorschau des Tagesabschlussberichts (Z-Bon) mit Umsatz-, Steuer-, Bargeldbestands- und Unterschriftsbereich",
           "width": 2800,
           "height": 1752
         }
@@ -1403,7 +1504,18 @@
         "einstellungen-uebersicht-und-stammdaten",
         "tse-einrichtung-und-betrieb"
       ],
-      "howToSteps": [],
+      "howToSteps": [
+        {
+          "name": "Schritt 1: Kassenlade öffnen und Euro-Stückelungen zählen",
+          "anchor": "schritt-1-kassenlade-oeffnen-und-euro-stueckelungen-zaehlen",
+          "text": "Kassenlade öffnen: Tippen Sie in der oberen Zusammenfassungsleiste bei Bedarf auf Kassenlade öffnen (aktiv bei konfiguriertem Drucker). Daneben stehen live Soll-Bestand, Gezählt, Differenz sowie Zurücksetzen. Euro-Scheine und -Münzen erfassen: Scheine: 500 €, 200 €, 100 €, 50 €, 20 €, 10 €, 5 €. Münzen: 2 €, 1 €, 50 ct, 20 ct, 10 ct, 5 ct, 2 ct, 1 ct."
+        },
+        {
+          "name": "Schritt 2: Abgleich mit dem Soll-Bestand und Differenzbuchung",
+          "anchor": "schritt-2-abgleich-mit-dem-soll-bestand-und-differenzbuchung",
+          "text": "Übereinstimmung (Differenz = 0,00 €): Es erscheint das Bestätigungsbanner Kassenbestand stimmt überein und die Schaltfläche Tagesabschluss ausführen wird aktiv. Tippen Sie darauf, um den Z-Bon verbindlich zu erstellen. Überschuss (Gezählt > Soll-Bestand): Die untere Aktionsschaltfläche zeigt rot Einlage (<Differenz>)."
+        }
+      ],
       "faqItems": [],
       "prevId": "auftragssuche-und-bonhistorie",
       "nextId": "android-hardware-druck-tse",
@@ -1538,8 +1650,8 @@
         "Druckerstatus-Dialog und Symbolfarben in der App-Leiste",
         "Kassenlade und automatisches Schließen der Belegansicht"
       ],
-      "wordCount": 1358,
-      "readingMinutes": 6,
+      "wordCount": 1389,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/bondrucker-escpos-und-ble.jpg",
@@ -1547,19 +1659,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-printer.avif",
-          "caption": "Einstellungen → Drucker: Bondrucker, Druckgeschwindigkeit und Druckintensität",
+          "caption": "Einstellungen → Drucker: Lokale Druckerfreigabe, konfigurierte Drucker und Formular „Drucker hinzufügen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-zpl-printers.avif",
-          "caption": "Einstellungen → Drucker: ZPL-Etikettendrucker-Abschnitt (TCP/BLE/USB)",
+          "caption": "Einstellungen → Drucker: Feineinstellung von Druckgeschwindigkeit und Druckintensität sowie darunter der Abschnitt für ZPL-Etikettendrucker",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-printer.avif",
-          "caption": "Drucker-Statusdialog in der App-Leiste (Papier, Deckel, Kassenlade)",
+          "caption": "Drucker-Statusdialog in der App-Leiste mit Abdeckung, Papier, Kassenschublade sowie den Direktaktionen Schnitt, Kassenlade und Aktualisieren",
           "width": 2800,
           "height": 1752
         }
@@ -1611,7 +1723,7 @@
         "Platzhalter für Beleg- und Retourenvorlage",
         "Platzhalter für die Tagesabschlussvorlage (Z-Bon)"
       ],
-      "wordCount": 1057,
+      "wordCount": 1100,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1619,8 +1731,26 @@
       "ogImageAlt": "Bon-, Retouren- und Z-Bon-Vorlagen sowie Vorschau – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/android/settings-receipt-templates.avif",
+          "caption": "Einstellungen → Drucker → Belegvorlagen: ESC/POS-Editor für Beleg-, Retouren- und Tagesabschlussvorlage mit Vorschau- und Zurücksetzen-Schaltflächen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
           "url": "/docs/images/kb/android/dialog-receipt-template-preview.avif",
-          "caption": "Live-Vorschau einer 80-mm-Bonvorlage mit Beispieldaten",
+          "caption": "Live-Vorschau der 80-mm-Belegvorlage mit Beispieldaten, Steuertabelle und KassenSichV-TSE-QR-Code",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/pos-paid-overlay.avif",
+          "caption": "Fertige 80-mm-Bonvorschau eines bezahlten Belegs mit TSE-QR-Code im Kassenbetrieb",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-reconciliation-report.avif",
+          "caption": "Vorschau des Tagesabschlussberichts (Z-Bon) mit Umsatz-, Kassen- und Steueraufstellung sowie direkter Drucken-Schaltfläche",
           "width": 2800,
           "height": 1752
         }
@@ -1673,7 +1803,7 @@
         "Live-Überwachung und Statusmeldungen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 903,
+      "wordCount": 919,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1681,8 +1811,14 @@
       "ogImageAlt": "Etikettendruck (ZPL) in der Android-App – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/mgmt/06-article-detail/article-tab-label-preview.avif",
+          "caption": "QuixPOS Mgmt (Artikeldetail → Etiketten): Vorschau von ZPL-Etikettenvorlagen, die über den Android-ZPL-Proxy gedruckt werden",
+          "width": 1920,
+          "height": 1200
+        },
+        {
           "url": "/docs/images/kb/android/settings-zpl-printers.avif",
-          "caption": "Einstellungen → Drucker: Konfigurierte ZPL-Etikettendrucker (BLE, TCP, USB) und Status",
+          "caption": "Einstellungen → Drucker: Abschnitt „ZPL-Etikettendrucker (Proxy)“ für Zebra-Etikettendrucker über BLE, TCP und USB",
           "width": 2800,
           "height": 1752
         }
@@ -1737,7 +1873,7 @@
         "Der Android-Vordergrunddienst im Hintergrundbetrieb",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1003,
+      "wordCount": 1020,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1746,9 +1882,15 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-printer.avif",
-          "caption": "Schalter „Lokale Drucker für Sync-Server freigeben“ unter Einstellungen → Drucker",
+          "caption": "Schalter „Lokale Drucker für Sync-Server freigeben“ ganz oben unter Einstellungen → Drucker in der Android-App",
           "width": 2800,
           "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-printers.avif",
+          "caption": "QuixPOS Mgmt → Einstellungen → POS Terminal: automatisch freigegebene lokale Drucker (ESC/POS-Bondrucker und ZPL-Etikettendrucker) mit Bereit-Status und Testdruck",
+          "width": 1920,
+          "height": 1200
         }
       ],
       "relatedIds": [
@@ -1799,28 +1941,28 @@
         "Zertifikatsdetails anzeigen und prüfen",
         "Finanzamt-Kassenmeldung (§ 146a Abs. 4 AO) erstellen"
       ],
-      "wordCount": 1361,
-      "readingMinutes": 6,
+      "wordCount": 1396,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/tse-einrichtung-und-betrieb.jpg",
       "ogImageAlt": "TSE-Einrichtung (Epson TSE), Zertifikat und Finanzamtsmeldung – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/android/settings-tse.avif",
-          "caption": "Einstellungen → TSE (Epson-Drucker-TSE und Cloud-TSE)",
+          "url": "/docs/images/kb/android/dialog-tse-status.avif",
+          "caption": "TSE-Statusdialog in der App-Leiste mit Verbindung, Kassen- und TSE-Seriennummer sowie Kapazität (Clients und offene Transaktionen)",
           "width": 2800,
           "height": 1752
         },
         {
-          "url": "/docs/images/kb/android/dialog-tse-status.avif",
-          "caption": "TSE-Statusdialog mit Verbindung, Seriennummer und Kapazität",
+          "url": "/docs/images/kb/android/settings-tse.avif",
+          "caption": "Einstellungen → TSE: Umschalter zwischen Drucker-TSE (Epson) und Cloud-TSE sowie verbundene Cloud-TSE mit Status aktualisieren und Trennen",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-tse-tax-registration.avif",
-          "caption": "TSE-Finanzamts-Datenblatt für Mein ELSTER (§ 146a Abs. 4 AO)",
+          "caption": "Dialog „Finanzamt-Kassenmeldung (§ 146a AO)“ mit Eingabeformular links und 80-mm-Live-Vorschau des Datenblatts für Mein ELSTER rechts",
           "width": 2800,
           "height": 1752
         }
@@ -1873,7 +2015,7 @@
         "Benutzerdefinierte digitale Signatur („SonstigerVorgang“)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1042,
+      "wordCount": 1063,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1882,13 +2024,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-tse-status.avif",
-          "caption": "TSE-Statusdialog mit Übersicht über offene TSE-Transaktionen",
+          "caption": "TSE-Statusdialog in der App-Leiste mit Kapazitätsanzeige für registrierte Clients und offene TSE-Transaktionen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-tse-open-transactions.avif",
+          "caption": "Einstellungen → TSE: Abschnitt „Offene Transaktionen“ mit aufgelisteten Transaktionen und Schaltfläche „Mit 0 abschließen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-tse-custom-signature.avif",
-          "caption": "Benutzerdefinierte digitale TSE-Signatur (SonstigerVorgang) in den TSE-Einstellungen",
+          "caption": "Einstellungen → TSE: Karte „Benutzerdefinierte digitale Signatur (Sonstiger Vorgang)“ mit Eingabefeld für Vorgangsdaten (processData)",
           "width": 2800,
           "height": 1752
         }
@@ -1950,7 +2098,7 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-barcodes.avif",
-          "caption": "Einstellungen → Barcodes: UI-Steuerbarcodes (X8844, X8845, X8846), Bonstreifen-Druck und Kundennummern-Regeln",
+          "caption": "Einstellungen → Barcodes: UI-Steuerbarcodes (X8844, X8845, X8846) mit Drucken-Schaltfläche für 80-mm-Bonstreifen sowie Abschnitt „Kundennummern-Regeln“",
           "width": 2800,
           "height": 1752
         }
@@ -2001,11 +2149,11 @@
         "Wo Sie die Funktion finden / Voraussetzungen",
         "Kundendisplay aktivieren (Kundengerät)",
         "Kundendisplay von der Hauptkasse steuern",
-        "Anzeigemodus 1: Uhr & Produktlaufband (Interaktive Kundenansicht)",
-        "Anzeigemodus 2: Kategorie-Matrix (Preistafel)",
-        "Modus wechseln oder Kundendisplay lokal verlassen (Admin-PIN-Menü)"
+        "Die beiden Anzeigemodi: Uhr & Produktlaufband vs. Kategorie-Matrix",
+        "Modus wechseln oder Kundendisplay lokal verlassen (Admin-PIN-Menü)",
+        "3D-Showroom-Modus (/3d)"
       ],
-      "wordCount": 1253,
+      "wordCount": 1336,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2014,13 +2162,37 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-customerdisplay.avif",
-          "caption": "Einstellungen → Kundendisplay: Modusauswahl (Uhr & Produktlaufband vs. Kategorie-Matrix)",
+          "caption": "Einstellungen → Kundendisplay bei noch fehlender Admin-PIN: rote Voraussetzungsprüfung mit Direktlink zu den Admin-Einstellungen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-customerdisplay-ready.avif",
+          "caption": "Einstellungen → Kundendisplay im bereiten Zustand: Sync- und Admin-PIN-Voraussetzung grün, Modusauswahl und aktive Schaltfläche „In Kundendisplay-Modus wechseln“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-customer-display.avif",
-          "caption": "Kundendisplay-Statusdialog in der App-Leiste",
+          "caption": "Kundendisplay-Dialog auf der Hauptkasse mit Hauptschalter „Beleg auf Kundendisplay anzeigen“, Uplink-Status, Ziel-Display-Auswahl und Fernsteuerung",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/customer-display-clock.avif",
+          "caption": "Anzeigemodus „Uhr & Produktlaufband“ im Ruhemodus mit Uhrzeit, Datum und laufender Produktgalerie",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/customer-display-matrix.avif",
+          "caption": "Anzeigemodus „Kategorie-Matrix“ als übersichtliche Varianten-Preistafel nach Kategorie",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/customer-display-exit-prompt.avif",
+          "caption": "Admin-PIN-Abfrage über den virtuellen Ziffernblock nach Tipp auf den Sync-Statuspunkt im Vollbild-Kundendisplay",
           "width": 2800,
           "height": 1752
         }
@@ -2146,13 +2318,26 @@
         "Zusammenspiel mit TSE, Kassenbon, S3-Backup und Server-Synchronisation",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1067,
+      "wordCount": 1111,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/sumup-ueberblick-und-modi.jpg",
       "ogImageAlt": "SumUp-Überblick: App/SDK, Solo Cloud/IoT und manuelle Zahlung – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/android/settings-sumup-solo-connected.avif",
+          "caption": "Modus „Solo“ unter Einstellungen → SumUp: verbundenes Konto über die Cloud-API mit Händlercode, maskiertem API-Schlüssel und optionalen IoT-Webhooks",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-sumup-lite.avif",
+          "caption": "Modus „Lite/Air“ unter Einstellungen → SumUp: Anmeldung direkt über das Android-Merchant-SDK ohne Händlercode oder API-Schlüssel",
+          "width": 2800,
+          "height": 1752
+        }
+      ],
       "relatedIds": [
         "sumup-einrichtung-und-zugangsdaten",
         "sumup-lesegeraete-verwalten",
@@ -2200,7 +2385,7 @@
         "SumUp-Einstellungen auf weitere Kassen übertragen (Einstellungen-QR)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1368,
+      "wordCount": 1404,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2209,13 +2394,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-sumup.avif",
-          "caption": "Einstellungen → SumUp (Modus, Händlercode, API-Schlüssel und Webhooks)",
+          "caption": "Einstellungen → SumUp vor dem Verbinden: Eingabefelder für Händlercode, API-Schlüssel, Webhook und AWS-IoT-Zugangsdaten",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-sumup-solo-connected.avif",
+          "caption": "Einstellungen → SumUp nach erfolgreicher Solo-Verbindung: Zusammenfassung mit Händlercode, maskiertem API-Schlüssel und Bereich „IoT-Webhooks“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-sumup-aws-qr-scan.avif",
-          "caption": "Dialog „AWS-Manager-QR-Code scannen“ für SumUp-Webhooks",
+          "caption": "Dialog „AWS Manager IoT-Webhook-QR scannen“ mit Kamerascanner und optionalem Datei-Import („Oder Datei“)",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-sumup-lite.avif",
+          "caption": "Einstellungen → SumUp im Modus „Lite/Air“ mit SDK-Statuszeile, Anmeldung über „Bei SumUp-SDK anmelden“ und „Konto trennen“",
           "width": 2800,
           "height": 1752
         }
@@ -2265,13 +2462,26 @@
         "SumUp Lite/Air-Lesegeräte koppeln (Bluetooth / Android)",
         "Live-Status in der Kassen-App-Leiste überwachen"
       ],
-      "wordCount": 1162,
+      "wordCount": 1189,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/sumup-lesegeraete-verwalten.jpg",
       "ogImageAlt": "SumUp-Lesegeräte koppeln, auswählen und verwalten – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/android/settings-sumup-solo-readers.avif",
+          "caption": "Einstellungen → SumUp → Kartenterminals: gekoppelte SumUp-Solo-Geräte („Ausgewählt“ / „Auswählen“, Entfernen-Symbol) sowie Formular zum Koppeln neuer Terminals",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-payment-terminal.avif",
+          "caption": "SumUp-Statusdialog in der App-Leiste mit Händlerstatus, gekoppelten Terminals, Terminalstatus und Bereich „MQTT / IoT“",
+          "width": 2800,
+          "height": 1752
+        }
+      ],
       "relatedIds": [
         "sumup-einrichtung-und-zugangsdaten",
         "sumup-kartenzahlung-ablauf",
@@ -2316,7 +2526,7 @@
         "Live-Betragsänderung während laufender Solo-Zahlung („Summe glätten“)",
         "Laufende Kartenzahlung abbrechen oder pausieren"
       ],
-      "wordCount": 1389,
+      "wordCount": 1503,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2325,19 +2535,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-payment-terminal.avif",
-          "caption": "Zahlungsterminal-Statusdialog in der App-Leiste",
+          "caption": "SumUp-Statusdialog in der App-Leiste zur schnellen Prüfung von Kontoverbindung, Terminalstatus und MQTT-/IoT-Anbindung vor dem Zahlungsstart",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-smooth-total.avif",
+          "caption": "Dialog „Summe glätten“ zum Aufrunden oder Anpassen der Endsumme — während eines Solo-Checkouts überträgt QuixPOS den neuen Betrag automatisch ans Terminal",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-manual-sumup.avif",
-          "caption": "Dialog „Manuelles SumUp“ (geöffnet per 3-Sekunden-Langdruck auf die SumUp-Taste)",
+          "caption": "Dialog „SumUp-Transaktion“ (geöffnet per 3-Sekunden-Langdruck auf die SumUp-Taste) mit „Bei SumUp prüfen“ und „Unbestätigt schließen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif",
-          "caption": "Belegdetail mit roter Warnung „SumUp unbestätigt“ und Schaltfläche „SumUp verknüpfen“",
+          "caption": "Belegdetail nach „Unbestätigt schließen“ mit roter Warnung „SumUp unbestätigt“ und Aktionskachel „SumUp verknüpfen“",
           "width": 2800,
           "height": 1752
         }
@@ -2389,22 +2605,28 @@
         "Manueller SumUp-Rückfall (3-Sekunden-Langdruck)",
         "Schnelle Diagnose-Tabelle für häufige Fehlermeldungen"
       ],
-      "wordCount": 1551,
-      "readingMinutes": 7,
+      "wordCount": 1592,
+      "readingMinutes": 8,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/sumup-stoerungen-und-offene-transaktionen.jpg",
       "ogImageAlt": "SumUp-Störungen, verwaiste Transaktionen und manueller Rückfall – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/android/dialog-payment-terminal.avif",
+          "caption": "SumUp-Statusdialog in der App-Leiste zur Diagnose von Terminal-Online-Status, gekoppelten Geräten und MQTT-/IoT-Verbindung",
+          "width": 2800,
+          "height": 1752
+        },
+        {
           "url": "/docs/images/kb/android/dialog-manual-sumup.avif",
-          "caption": "Manueller SumUp-Rückfall (3-Sekunden-Langdruck): Bei SumUp prüfen oder Unbestätigt schließen",
+          "caption": "Dialog „SumUp-Transaktion“ nach 3-Sekunden-Langdruck mit Feld für die SumUp-Transaktions-ID sowie den Optionen „Bei SumUp prüfen“ und „Unbestätigt schließen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif",
-          "caption": "Rot markierter Beleg „SumUp unbestätigt“ mit Schaltfläche „SumUp verknüpfen“",
+          "caption": "Rot markierter Beleg „SumUp unbestätigt“ mit Warnhinweis und Aktionskachel „SumUp verknüpfen“ in der unteren Aktionsleiste",
           "width": 2800,
           "height": 1752
         }
@@ -2556,7 +2778,7 @@
         "Stammdaten unter „Basisdaten“ pflegen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1310,
+      "wordCount": 1323,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2564,26 +2786,26 @@
       "ogImageAlt": "Einstellungen-Übersicht, Inline-Speichern und Stammdaten – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/android/settings-baseinfo.avif",
-          "caption": "Einstellungen → Basisdaten mit linkem Navigationsmenü aller 12 Bereiche",
+          "url": "/docs/images/kb/android/dialog-status-info.avif",
+          "caption": "Kassenoberfläche mit Zahnrad-Symbol und Standortname („Demo Shop“) in der oberen App-Leiste sowie geöffnetem Info-Dialog",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-barcodes.avif",
-          "caption": "Einstellungen → Barcodes: Steuerbarcodes (X8844–X8846) und Kundennummern-Regeln",
+          "caption": "Einstellungen → Barcodes mit linker Navigationsleiste aller zwölf Bereiche, UI-Steuerbarcodes (X8844–X8846) und Kundennummern-Regeln",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-websitebookmarks.avif",
-          "caption": "Einstellungen → Website-Lesezeichen mit URL-Karten und Zertifikatsimport",
+          "caption": "Einstellungen → Website-Lesezeichen mit URL-Karten, Aktionssymbolen und lokalem HTTPS-Zertifikat",
           "width": 2800,
           "height": 1752
         },
         {
-          "url": "/docs/images/kb/android/dialog-status-info.avif",
-          "caption": "Status- und Änderungsprotokoll-Dialog in der Android-Kasse",
+          "url": "/docs/images/kb/android/settings-baseinfo.avif",
+          "caption": "Einstellungen → Basisdaten mit Sprachauswahl, Firmen- und Standortdaten sowie Katalog-Logo",
           "width": 2800,
           "height": 1752
         }
@@ -2638,7 +2860,7 @@
         "Status-Symbol und Sync-Status-Dialog bedienen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1398,
+      "wordCount": 1441,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2646,14 +2868,26 @@
       "ogImageAlt": "Synchronisation mit dem Server, PIN-Kopplung und mDNS – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif",
+          "caption": "QuixPOS Mgmt → Einstellungen → POS Terminal: angelegte Kassen-Terminals mit erzeugtem 6-stelligen Kopplungscode (PIN)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-sync-pair.avif",
+          "caption": "Dialog „Mit Sync-Server koppeln“ zur Eingabe des 6-stelligen Kopplungscodes aus QuixPOS Mgmt",
+          "width": 2800,
+          "height": 1752
+        },
+        {
           "url": "/docs/images/kb/android/settings-sync.avif",
-          "caption": "Einstellungen → Synchronisation (Server, Port, PIN-Kopplung)",
+          "caption": "Einstellungen → Synchronisation im gekoppelten Zustand mit schreibgeschützten Verbindungsdaten, gekürztem Auth-Token und Schaltfläche „Trennen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-sync-status.avif",
-          "caption": "Sync-Statusdialog in der App-Leiste",
+          "caption": "Statusdialog „Synchronisation“ aus der oberen App-Leiste mit Zählern, allen acht Sync-Workern, Live-Stream-Status und den Aktionen „Leeren“ sowie „Jetzt synchronisieren“",
           "width": 2800,
           "height": 1752
         }
@@ -2708,13 +2942,26 @@
         "Live-Statuskarte „Interner Server – Infos“ und Bedienung",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1160,
+      "wordCount": 1229,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/eingebetteter-android-server.jpg",
       "ogImageAlt": "Eingebetteter Android-Server (internes quixPosServer-Backend) – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/android/settings-sync.avif",
+          "caption": "Einstellungen → Synchronisation: Bei ausgeschaltetem internem Server werden die externen Sync-Server-Verbindungsdaten angezeigt; auf Android steht darüber der Abschnitt „Internen Server verwenden“",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-embedded-mode.avif",
+          "caption": "QuixPOS Mgmt im eingebetteten Modus: vollständige Einstellungsverwaltung ohne den rein serverseitigen Tab „Gesundheit“",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "betriebsmodi-lokal-vs-windows",
         "synchronisation-und-kopplung",
@@ -2765,7 +3012,7 @@
         "Lokale HTTPS-Zertifikate und automatisches Vertrauen",
         "Google-Anmeldung, Medien, Kamera und Bilder teilen"
       ],
-      "wordCount": 1164,
+      "wordCount": 1180,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2774,9 +3021,15 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-websitebookmarks.avif",
-          "caption": "Einstellungen → Website-Lesezeichen mit URL-Karten und Zertifikatsimport",
+          "caption": "Einstellungen → Website-Lesezeichen mit gespeicherten URL-Karten, Aktionssymbolen und dem Bereich für ein lokales HTTPS-Zertifikat",
           "width": 2800,
           "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif",
+          "caption": "Integriertes QuixPOS Mgmt nach dem Öffnen über das Lesezeichen-Symbol mit Hauptnavigation und Artikelliste",
+          "width": 1920,
+          "height": 1200
         }
       ],
       "relatedIds": [
@@ -2825,7 +3078,7 @@
         "App-Updates und Update-Kanäle (nur Android)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 914,
+      "wordCount": 929,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2834,7 +3087,13 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-admin.avif",
-          "caption": "Einstellungen → Admin (Admin-PIN einrichten und verwalten)",
+          "caption": "Einstellungen → Admin mit Eingabefeld für die Administrator-PIN sowie den drei Schutzschaltern für geschützte Kassenaktionen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-admin-pin-prompt.avif",
+          "caption": "Dialog „Administrator“ mit virtuellem Ziffernblock zur Freigabe geschützter Aktionen per Admin-PIN",
           "width": 2800,
           "height": 1752
         }
@@ -2886,40 +3145,40 @@
         "Sprache und eigene Übersetzungen",
         "Kassentöne und Lautsprecher-Routing (Android)"
       ],
-      "wordCount": 1140,
-      "readingMinutes": 5,
+      "wordCount": 1177,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/oberflaeche-themes-und-sprache.jpg",
       "ogImageAlt": "Oberfläche, Kachelgröße, eigenes Logo, Themes, Sprache und Töne – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/android/settings-ui.avif",
-          "caption": "Einstellungen → Oberfläche (Kachelgröße, Theme, Sprache)",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/settings-custom-theme-editor.avif",
-          "caption": "Custom-Theme-Farbeditor in Einstellungen → Oberfläche",
-          "width": 2800,
-          "height": 1752
-        },
-        {
-          "url": "/docs/images/kb/android/settings-custom-language-editor.avif",
-          "caption": "Custom-Sprachschlüssel-Editor in Einstellungen → Basisdaten",
-          "width": 2800,
-          "height": 1752
-        },
-        {
           "url": "/docs/images/kb/android/theme-light-pos-idle.avif",
-          "caption": "Kassenoberfläche im hellen Theme",
+          "caption": "Kassenoberfläche im Standard-Farbdesign „Hell“ für helle Verkaufsräume",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/theme-gruvbox-pos-idle.avif",
-          "caption": "Kassenoberfläche im Gruvbox-Theme",
+          "caption": "Kassenoberfläche im dunklen Farbdesign „Gruvbox“ mit warmer Farbpalette",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-custom-theme-editor.avif",
+          "caption": "Einstellungen → Oberfläche im Design-Modus „Eigen“ mit Vorlagenauswahl sowie Schaltflächen für JSON-Download, Upload und den Farbeditor („Bearbeiten“)",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-ui.avif",
+          "caption": "Einstellungen → Oberfläche mit Auswahl für Farbdesign und Katalog-Kachelgröße (S, M, L, XL)",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-custom-language-editor.avif",
+          "caption": "Einstellungen → Basisdaten im Sprachmodus „Eigen“ (hier englische Oberfläche „Custom“) mit Schaltflächen zum Herunterladen, Hochladen und Bearbeiten eigener Texte",
           "width": 2800,
           "height": 1752
         }
@@ -2969,8 +3228,8 @@
         "Offline-Warteschlange und App-Leisten-Dialog „Sicherungen“",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1152,
-      "readingMinutes": 5,
+      "wordCount": 1178,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/email-und-s3-backups.jpg",
@@ -2978,13 +3237,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-email.avif",
-          "caption": "Einstellungen → E-Mail (SMTP-Zugangsdaten und Sicherungsempfänger)",
+          "caption": "Einstellungen → E-Mail mit Gmail-Hilfesymbol (?), allen SMTP- und Empfängerfeldern sowie den beiden Test-E-Mail-Schaltflächen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-s3-backups.avif",
+          "caption": "Einstellungen → Import / Export → S3-Sicherung mit „Aus AWS Manager scannen“-Button sowie Feldern für Bucket, Region und IAM-Zugangsdaten",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-backups.avif",
-          "caption": "Backup-Statusdialog in der App-Leiste",
+          "caption": "App-Leisten-Dialog „Sicherungen“ mit S3-Statusübersicht, offener Upload-Warteschlange und Schaltfläche „Warteschlange erneut senden“",
           "width": 2800,
           "height": 1752
         }
@@ -3035,8 +3300,8 @@
         "Einzel-Export/-Import für Sprache und Design als JSON-Datei",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1143,
-      "readingMinutes": 5,
+      "wordCount": 1161,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/einstellungen-import-export-qr.jpg",
@@ -3044,25 +3309,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-importexport.avif",
-          "caption": "Einstellungen → Import / Export",
+          "caption": "Einstellungen → Import / Export mit Datenbank-Werkzeugen, S3-Sicherung und den darunterliegenden Einstellungen-QR-Aktionen",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-settings-qr-export.avif",
-          "caption": "Dialog „Einstellungen als QR-Code exportieren“ mit Gruppenauswahl",
+          "caption": "Dialog „Einstellungen-QR“ beim Export mit Gruppen-Kontrollkästchen, Feldvorschau, Live-QR-Code und „QR teilen“-Schaltfläche",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-settings-qr-import.avif",
-          "caption": "Dialog „Einstellungen per QR-Code importieren“",
+          "caption": "Dialog „Einstellungen-QR importieren“ vor dem Einlesen mit Kamera-Scanner und Dateiauswahl („Oder Datei“)",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-settings-qr-import-loaded.avif",
-          "caption": "Vorschau eingelesener QR-Einstellungen vor dem Übernehmen",
+          "caption": "Eingelesener Einstellungen-QR mit auswählbaren Gruppen, Feldvorschau und Schaltfläche „Einstellungen übernehmen“",
           "width": 2800,
           "height": 1752
         }
@@ -3114,7 +3379,7 @@
         "Automatische Datenbank-Prüfung beim App-Start & „Datenbank gesperrt“",
         "Über QuixPOS, 3-Kanal-Changelog und Fehlerberichte"
       ],
-      "wordCount": 1244,
+      "wordCount": 1275,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3123,13 +3388,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/settings-importexport.avif",
-          "caption": "Einstellungen → Import / Export: Datenbanksicherung, Import und Zurücksetzen",
+          "caption": "Einstellungen → Import / Export mit Anzeige der Datenbankversion (11) sowie den Schaltflächen für Export, E-Mail-Backup, Import und Zurücksetzen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-reset-database-confirm.avif",
+          "caption": "Sicherheitsabfrage „Datenbank zurücksetzen?“ vor dem unwiderruflichen Löschen aller lokalen Kassendaten",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-status-info.avif",
-          "caption": "Status- und Änderungsprotokoll-Dialog der Android-App",
+          "caption": "Dialog „Info“ auf der Kassenoberfläche — bei einem verfügbaren App-Update erscheint hier zusätzlich die Vorschau der Neuigkeiten mit Direktzugang zum 3-Kanal-Changelog",
           "width": 2800,
           "height": 1752
         }
@@ -3276,13 +3547,20 @@
         "Was der Installer automatisch einrichtet",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1167,
+      "wordCount": 1199,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/systemvoraussetzungen-und-installation.jpg",
       "ogImageAlt": "Systemvoraussetzungen und grafische MSI-Installation unter Windows – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/mgmt/01-auth-shell/login-empty.avif",
+          "caption": "Erster Browser-Aufruf von QuixPOS Mgmt nach der Windows-Installation: Anmeldebildschirm mit E-Mail-/Passwort-Login",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "erstinbetriebnahme-windows",
         "unbeaufsichtigte-installation-msiexec",
@@ -3496,7 +3774,7 @@
         "Benutzerverwaltung und Passwort-Reset über die Befehlszeile (Notfallhilfe)",
         "Google SSO zusätzlich einrichten"
       ],
-      "wordCount": 1129,
+      "wordCount": 1149,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3505,19 +3783,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/login-empty.avif",
-          "caption": "Anmeldebildschirm von QuixPOS Mgmt mit Passwort-Authentifizierung",
+          "caption": "Anmeldeseite „QuixPOS — Management Interface Login“ mit E-Mail-/Passwort-Formular und optionaler Google-Anmeldung",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/login-validation-error.avif",
-          "caption": "Fehlermeldung bei ungültigen Anmeldedaten",
+          "caption": "Fehlermeldung „E-Mail oder Passwort ist ungültig.“ bei fehlerhaften Anmeldedaten",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password.avif",
-          "caption": "Dialog zum Ändern des eigenen Passworts",
+          "caption": "Dialog „Passwort ändern“ mit den drei Pflichtfeldern und dem Hinweis zur Passwortlänge (8–1024 Zeichen)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif",
+          "caption": "Ausgefüllter Dialog „Passwort ändern“ mit aktivierter Bestätigungsschaltfläche",
           "width": 1920,
           "height": 1200
         }
@@ -3699,13 +3983,26 @@
         "Datenübernahme und Serverumzug (Windows ↔ Windows und Linux/Docker ↔ Windows)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1080,
+      "wordCount": 1136,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/updates-backups-und-rollback.jpg",
       "ogImageAlt": "Updates, Vorab-Backups, Deinstallation, Rollback und Datenübernahme – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-backups-active.avif",
+          "caption": "QuixPOS Mgmt → Einstellungen → Backups: aktiver SQLite-Backup-Dienst mit stündlichen, täglichen und monatlichen Snapshots inklusive VFS-Dateigröße",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-import-export.avif",
+          "caption": "QuixPOS Mgmt → Einstellungen → Import/Export: mandantenbezogener Katalog-Export und -Import als ZIP-Archiv",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "systemvoraussetzungen-und-installation",
         "unbeaufsichtigte-installation-msiexec",
@@ -3752,15 +4049,28 @@
         "Diagnose-, Prüf- und Verwaltungs-Optionen",
         "Protokolldateien und automatische Log-Rotation",
         "Windows-Ereignisanzeige (Event Viewer)",
-        "Wichtige Regeln und typische Fehler"
+        "Server-Gesundheit und Latenzverlauf in QuixPOS Mgmt"
       ],
-      "wordCount": 1004,
+      "wordCount": 1084,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/windows-dienst-cli-und-diagnose.jpg",
       "ogImageAlt": "Windows-Dienst, Befehlszeile (CLI), Protokolle und Ereignisanzeige – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif",
+          "caption": "QuixPOS Mgmt → Einstellungen → Gesundheit: minütliche Server-Latenz der letzten 3 Stunden (Ansicht „LETZTE 3 STD.“)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit-30d.avif",
+          "caption": "QuixPOS Mgmt → Einstellungen → Gesundheit: rollierender Durchschnitt und Maximum im 30-Tage-Verlauf (Ansicht „VERLAUF (30 TAGE)“)",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "windows-tray-app",
         "konfiguration-dashrust-env",
@@ -3910,8 +4220,8 @@
         "Aufbau der Artikel-Detailansicht",
         "Wichtige Hinweise"
       ],
-      "wordCount": 636,
-      "readingMinutes": 3,
+      "wordCount": 774,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/navigation-und-artikeluebersicht.jpg",
@@ -3919,31 +4229,49 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/shell-help-enabled.avif",
-          "caption": "Hauptnavigation in QuixPOS Mgmt mit aktivierten Hilfehinweisen",
+          "caption": "Hauptnavigation in QuixPOS Mgmt mit linker Hauptleiste, Untermenü und aktivierten Hilfehinweisen an den Menüpunkten",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/01-auth-shell/user-menu-open.avif",
+          "caption": "Benutzermenü in der linken Navigationsleiste für Mandantenwechsel, Einstellungen, Passwortänderung und Abmelden",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif",
-          "caption": "Artikel → Liste mit Sofortsuche und Kategorie-Facetten",
+          "caption": "Artikel → Liste mit Sofortsuche, Filterleiste und kompakter Trefferliste",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-search-by-ean.avif",
+          "caption": "Sofortsuche in der Artikelliste nach einem EAN-Barcode",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-search-by-sku.avif",
+          "caption": "Sofortsuche in der Artikelliste nach einer Artikelnummer (SKU)",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-filter-popover.avif",
-          "caption": "Filter-Auswahl in der Artikelliste",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-table.avif",
-          "caption": "Artikel → Tabelle für tabellarischen Vergleich",
+          "caption": "Filter-Auswahl in der Artikelliste zum Eingrenzen nach Kategorien und weiteren Kriterien",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-articles.avif",
-          "caption": "Artikelliste im dunklen Design",
+          "caption": "Artikelliste im dunklen Design (Dark Mode)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/05-articles-list-table/articles-table.avif",
+          "caption": "Artikel → Tabelle für den strukturierten Spaltenvergleich vieler Artikel",
           "width": 1920,
           "height": 1200
         }
@@ -3994,8 +4322,8 @@
         "Zwei Artikel zusammenführen (Vereinen)",
         "Artikel löschen und Löschschutz-Regeln"
       ],
-      "wordCount": 745,
-      "readingMinutes": 4,
+      "wordCount": 979,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/artikel-anlegen-und-stammdaten.jpg",
@@ -4003,13 +4331,13 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/05-articles-list-table/dialog-new-article-filled.avif",
-          "caption": "Dialog „Neuer Artikel“ in einer Kategorie",
+          "caption": "Dialog „Neuer Artikel“ für die Einzelanlage in einer Zielkategorie",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/05-articles-list-table/dialog-new-article-bulk.avif",
-          "caption": "Mehrere Artikel gleichzeitig anlegen (Massenanlage)",
+          "caption": "Massenanlage im Dialog „Neuer Artikel“ zum gleichzeitigen Erstellen mehrerer Artikel",
           "width": 1920,
           "height": 1200
         },
@@ -4021,25 +4349,43 @@
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-box-name-editing.avif",
-          "caption": "Artikelname und Kategoriezuordnung bearbeiten",
+          "caption": "Artikelname und Kategoriezuordnung im Bearbeitungsmodus",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/06-article-detail/article-box-brand-editing.avif",
+          "caption": "Bearbeitungsmodus der Kachel für Marke, Versandklassen und Gewicht in kg",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-box-eans-editing.avif",
-          "caption": "EAN-Barcodes am Artikel verwalten",
+          "caption": "EAN-Barcodes am Artikel im Bearbeitungsmodus verwalten",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/06-article-detail/article-tab-desc-populated.avif",
+          "caption": "Registerkarte „Beschreibung“ mit gepflegtem Produkttext in der Artikel-Detailansicht",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/06-article-detail/article-tab-settings.avif",
+          "caption": "Registerkarte „Einstellungen“ mit den Aktionen „Artikel löschen“, „Artikel vereinen“ und „Google“",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/dialog-article-unify-compare.avif",
-          "caption": "Zwei doppelte Artikel vergleichen und vereinen",
+          "caption": "Zwei doppelte Artikel nebeneinander vergleichen und gezielt vereinen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/dialog-article-delete-confirm.avif",
-          "caption": "Sicherheitsabfrage beim Löschen eines Artikels",
+          "caption": "Sicherheitsabfrage beim endgültigen Löschen eines Artikels",
           "width": 1920,
           "height": 1200
         }
@@ -4093,7 +4439,7 @@
         "3. Stückliste (Set / Bundle / Baugruppe)",
         "4. Optionsliste (Zusatz- und Pflichtoptionen)"
       ],
-      "wordCount": 831,
+      "wordCount": 887,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4102,31 +4448,31 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-lists-parent-creator.avif",
-          "caption": "Artikel als Variations-Vater aktivieren (Auswahl-Merkmal festlegen)",
+          "caption": "Artikel als Variations-Vater aktivieren und das Auswahl-Merkmal festlegen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-parent-populated.avif",
-          "caption": "Fertiger Variations-Vaterartikel mit angelegten Kindvarianten (Farbe)",
+          "caption": "Fertiger Variations-Vaterartikel mit angelegten Kindvarianten (Farbe) ohne eigenen Preis und Bestand",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-child-populated.avif",
-          "caption": "Geöffnetes Variations-Kind (Tab „Beschreibung“ am Kindartikel gesperrt)",
+          "caption": "Geöffnetes Variations-Kind als verkaufbares Endprodukt (Tab „Beschreibung“ am Kindartikel gesperrt)",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-lists-stueckliste-creator.avif",
-          "caption": "Stückliste (Set/Bundle) aus Komponenten zusammenstellen",
+          "caption": "Stückliste (Set/Bundle) aus Einzelkomponenten mit Stückzahl zusammenstellen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-stueckliste-populated.avif",
-          "caption": "Gespeicherte Stückliste mit Komponenten und berechnetem Bestand",
+          "caption": "Gespeicherte Stückliste mit hinterlegten Komponenten und automatisch berechnetem virtuellem Bestand",
           "width": 1920,
           "height": 1200
         },
@@ -4138,7 +4484,7 @@
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-options-populated.avif",
-          "caption": "Gespeicherte Optionsliste mit Pflicht- und Wahloptionen am Artikel",
+          "caption": "Gespeicherte Optionsliste mit Pflicht- und Wahloptionen in der Artikel-Detailansicht",
           "width": 1920,
           "height": 1200
         }
@@ -4193,7 +4539,7 @@
         "Kategorien löschen und Sicherheitsregeln",
         "Zusammenspiel mit der Android-Kasse"
       ],
-      "wordCount": 557,
+      "wordCount": 720,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4202,43 +4548,67 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/04-categories/categories-root.avif",
-          "caption": "Artikel → Kategorieen: Wurzelansicht des Sortimentsbaums",
+          "caption": "Artikel → Kategorieen: Wurzelansicht des Sortimentsbaums mit Hauptkategorien",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/04-categories/categories-nested.avif",
-          "caption": "Verschachtelte Unterkategorien und enthaltene Artikel",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/04-categories/popper-category-settings.avif",
-          "caption": "Kategorie-Einstellungen inklusive POS-Terminal-Freigaben",
+          "caption": "Verschachtelte Unterkategorien und enthaltene Artikel innerhalb einer Kategorie",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/04-categories/dialog-category-name.avif",
-          "caption": "Neue Kategorie anlegen",
+          "caption": "Dialog „Neue Kategorie“ für die Einzelanlage einer Kategorie",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/04-categories/dialog-category-name-bulk.avif",
+          "caption": "Massenanlage im Dialog „Neue Kategorie“ (ein Kategoriename pro Zeile)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/04-categories/popper-category-settings.avif",
+          "caption": "Kategorie-Einstellungen über das Zahnrad-Menü inklusive POS-Terminal-Freigaben",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/04-categories/dialog-category-rename.avif",
+          "caption": "Dialog „Kategorie bearbeiten“ zum Umbenennen einer bestehenden Kategorie",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/04-categories/dialog-category-description.avif",
+          "caption": "Dialog „Beschreibung & SEO“ zur Pflege von SEO-Kurztext und ausführlicher Kategoriebeschreibung",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/04-categories/dialog-category-attributes.avif",
+          "caption": "Dialog „Attribute und Merkmale“ zum Zuweisen kategoriebezogener Merkmale",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/04-categories/dialog-category-move.avif",
-          "caption": "Kategorie in eine andere Oberkategorie verschieben",
+          "caption": "Kategorie samt Unterstruktur in eine andere Oberkategorie verschieben",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/04-categories/dialog-category-inventory.avif",
-          "caption": "Inventurliste für eine Kategorie drucken",
+          "caption": "Dialog zum Drucken einer Inventur- bzw. Bestandsliste für eine Kategorie",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/04-categories/dialog-category-delete-recursive-confirm.avif",
-          "caption": "Sicherheitsabfrage „Kategorie rekursiv löschen“",
+          "caption": "Sicherheitsabfrage „Kategorie rekursiv löschen“ bei nicht-leeren Kategorien",
           "width": 1920,
           "height": 1200
         }
@@ -4291,7 +4661,7 @@
         "Staffelpreise und Kundengruppen-Preise",
         "Preis-Auswertung an der Android-Kasse"
       ],
-      "wordCount": 651,
+      "wordCount": 650,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4300,19 +4670,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-box-price-editing.avif",
-          "caption": "Preis-Kachel im Bearbeitungsmodus (Brutto/Netto, Steuer, Einheit)",
+          "caption": "Preis-Kachel im Bearbeitungsmodus mit Brutto-/Netto-Umrechnung, Steuersatz und Einheit",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/06-article-detail/dialog-unit-editor.avif",
+          "caption": "Einheiten-Editor für Verkaufseinheiten, Basiseinheiten und Umrechnungsfaktoren",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/09-customers-groups/dialog-price-tiers-populated.avif",
           "caption": "Dialog „Staffelpreise“ befüllt mit Festpreis-Staffel, Rabatt-Staffel, Kundengruppe und Rundungsregel („Endung ,99 €“)",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/06-article-detail/dialog-unit-editor.avif",
-          "caption": "Einheiten-Editor für Verkaufseinheiten und Grundpreise",
           "width": 1920,
           "height": 1200
         }
@@ -4363,7 +4733,7 @@
         "2. Hersteller und Marken (Artikel → Marken)",
         "3. Mengeneinheiten und Basiseinheiten"
       ],
-      "wordCount": 590,
+      "wordCount": 672,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4372,31 +4742,37 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/03-master-data/merkmale-auswahl.avif",
-          "caption": "Artikel → Merkmale: Tab „Auswahl-Merkmale“",
+          "caption": "Artikel → Merkmale: Tab „Auswahl-Merkmale“ mit Attributen, Werten und Nutzungszählern",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/03-master-data/merkmale-text.avif",
-          "caption": "Artikel → Merkmale: Tab „Text-Merkmale“",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/03-master-data/brands-list.avif",
-          "caption": "Artikel → Marken Übersicht",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/03-master-data/dialog-brand-logo.avif",
-          "caption": "Markenlogo hochladen, einfügen oder suchen",
+          "caption": "Artikel → Merkmale: Tab „Text-Merkmale“ für frei befüllbare Produkteigenschaften",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-tab-attributes.avif",
-          "caption": "Artikel-Tab „Attribute und Merkmale“",
+          "caption": "Artikel-Tab „Attribute und Merkmale“ zum Zuweisen von Auswahl- und Text-Merkmalen am Artikel",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/03-master-data/brands-list.avif",
+          "caption": "Übersicht unter Artikel → Marken mit Markenliste, Suchfeld, GPSR-Pflege und Etikettendruck",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/03-master-data/dialog-brand-logo.avif",
+          "caption": "Dialog zur Markenlogo-Verwaltung (Hochladen, Zwischenablage, Web-Logo-Suche und Hintergrund entfernen)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/03-master-data/dialog-confirm-delete-brand.avif",
+          "caption": "Sicherheitsabfrage beim Löschen einer Marke unter Artikel → Marken",
           "width": 1920,
           "height": 1200
         }
@@ -4448,7 +4824,7 @@
         "Hintergrund entfernen und im KI-Chat bearbeiten",
         "Matrix-Mosaik & KI-Hintergrundgenerierung (Matrix)"
       ],
-      "wordCount": 625,
+      "wordCount": 640,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4463,19 +4839,19 @@
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/dialog-article-image-search.avif",
-          "caption": "Integrierte Online-Bildsuche direkt am Artikel",
+          "caption": "Integrierte Online-Bildsuche direkt aus dem Bilder-Dialog eines Artikels",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/04-categories/dialog-category-photos.avif",
-          "caption": "Kategoriebilder-Dialog mit Matrix-Mosaik-Schaltfläche",
+          "caption": "Kategoriebilder-Dialog mit Matrix-Mosaik-Schaltfläche zum Erzeugen eines Übersichtsbilds",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/dialog-category-matrix.avif",
-          "caption": "Matrix-Dialog für Kachelmosaike mit Bildquellen, Seitenverhältnis und Hintergrundfarbe",
+          "caption": "Matrix-Dialog für Kachelmosaike mit Bildquellen, Kachelanzahl, Seitenverhältnis und Hintergrundfarbe",
           "width": 1920,
           "height": 1200
         }
@@ -4523,10 +4899,10 @@
       "h2Headings": [
         "Wo Sie Versandklassen verwalten",
         "Neue Versandklasse anlegen",
-        "Versandklassen bearbeiten, bereinigen und löschen",
+        "Versandklassen filtern, bearbeiten, bereinigen und löschen",
         "Versandklassen einem Artikel zuordnen"
       ],
-      "wordCount": 398,
+      "wordCount": 436,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4535,13 +4911,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/03-master-data/shipping-classes.avif",
-          "caption": "Artikel → Versandklassen Übersicht",
+          "caption": "Artikel → Versandklassen: Übersicht der angelegten Versandklassen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/03-master-data/shipping-classes-form-filled.avif",
-          "caption": "Neue Versandklasse mit Netto-/Bruttopreis, Steuersatz und Dropshipper-Option anlegen",
+          "caption": "Ausgefülltes Formular für eine neue Versandklasse mit Netto-/Bruttopreis, Steuersatz und Dropshipper-Option",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/03-master-data/shipping-classes-filtered.avif",
+          "caption": "Gefilterte Versandklassen-Liste bei aktiver Suche inklusive Nutzungszähler und Schaltfläche „Alle ungenutzten löschen“",
           "width": 1920,
           "height": 1200
         }
@@ -4594,7 +4976,7 @@
         "Alle verfügbaren Platzhalter nach Zieltyp",
         "Etiketten drucken"
       ],
-      "wordCount": 638,
+      "wordCount": 650,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4603,25 +4985,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/03-master-data/label-templates-populated.avif",
-          "caption": "Artikel → Vorlagen: Übersicht der Etikettenvorlagen",
+          "caption": "Artikel → Vorlagen: Übersicht der mitgelieferten Standardvorlagen und eigenen Etikettenvorlagen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/03-master-data/dialog-label-template-editor.avif",
-          "caption": "Etiketten-Editor (2 Zoll · 203 DPI) mit dynamischen Platzhaltern",
+          "caption": "Etiketten-Editor im Format 2 Zoll bei 203 DPI mit dynamischen Platzhaltern und Barcode",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/03-master-data/dialog-label-template-editor-4in-300dpi.avif",
-          "caption": "Etiketten-Editor umgestellt auf 4 Zoll und 300 DPI",
+          "caption": "Etiketten-Editor umgestellt auf 4 Zoll Breite und 300 DPI Druckauflösung",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-tab-label-preview.avif",
-          "caption": "Artikel-Tab „Label“ mit ZPL-Etikettenvorschau und Direktdruck",
+          "caption": "Artikel-Tab „Label“ mit gerenderter ZPL-Etikettenvorschau und Direktdruck",
           "width": 1920,
           "height": 1200
         }
@@ -4760,7 +5142,7 @@
         "Die VPE-Logik (pu) richtig anwenden",
         "Automatische Aktualisierung beim Wareneingang"
       ],
-      "wordCount": 476,
+      "wordCount": 521,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4769,19 +5151,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/suppliers-list.avif",
-          "caption": "Lieferung → Lieferanten: Lieferantenverzeichnis",
+          "caption": "Lieferung → Lieferanten: Übersicht aller angelegten Lieferanten",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-confirm-delete-supplier.avif",
+          "caption": "Bestätigungsdialog „Lieferant löschen“ vor dem Entfernen eines Lieferanten ohne Belegreferenzen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/article-tab-supplier-populated.avif",
-          "caption": "Artikel-Tab „Supplier“ mit verknüpften Lieferantenkonditionen",
+          "caption": "Artikel-Tab „Supplier“ mit verknüpften Lieferantenkonditionen, Lieferanten-Artikelnummern, VPE und EK netto",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-article-supplier.avif",
-          "caption": "Dialog zur Pflege von Lieferanten-SKU, VPE und EK netto",
+          "caption": "Dialog zur Pflege von Lieferant, Lieferanten-Artikelnummer, VPE und EK netto",
           "width": 1920,
           "height": 1200
         }
@@ -4833,7 +5221,7 @@
         "Umgang mit Entwürfen",
         "Wichtig: Speichern ≠ Bestand einbuchen"
       ],
-      "wordCount": 533,
+      "wordCount": 569,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4848,13 +5236,19 @@
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-new-draft.avif",
-          "caption": "Lieferung → Neu: Wareneingangs-Entwurf mit Positionen, VPE und PDF-Hinweisen",
+          "caption": "Lieferung → Neu: Wareneingangs-Entwurf mit Belegkopf, Positionen, VPE und PDF-Analyse-Hinweisen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/delivery-pdf-viewer.avif",
+          "caption": "Integrierte PDF- und OCR-Textvorschau direkt in „Neue Lieferung“ zum Prüfen ausgelesener Rechnungspositionen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-delivery-article-search.avif",
-          "caption": "Artikelsuche zur Zuordnung innerhalb des Wareneingangs",
+          "caption": "Artikelsuche zur Zuordnung bestehender Artikel innerhalb des Wareneingangs",
           "width": 1920,
           "height": 1200
         }
@@ -4904,8 +5298,8 @@
         "Schutz gegen Doppelbuchung und Löschschutz (409)",
         "Lieferantenretouren (Rücksendung an Lieferanten)"
       ],
-      "wordCount": 509,
-      "readingMinutes": 2,
+      "wordCount": 565,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/wareneingang-buchen-und-retouren.jpg",
@@ -4913,25 +5307,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-detail-unbooked.avif",
-          "caption": "Gespeicherter, noch ungebuchter Wareneingang",
+          "caption": "Gespeicherter, noch ungebuchter Wareneingang mit der Schaltfläche „Lieferung verbuchen“",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-book-delivery-ready.avif",
-          "caption": "Dialog „Lieferung verbuchen“ im buchungsbereiten Zustand mit ausgewähltem Ziellager",
+          "caption": "Dialog „Lieferung verbuchen“ im buchungsbereiten Zustand mit ausgewähltem Ziellager und Buchungsmengen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-detail.avif",
-          "caption": "Vollständig eingebuchter Wareneingang",
+          "caption": "Vollständig eingebuchter Wareneingang mit Statusanzeige und protokollierten Lagerzugängen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-pdf-preview.avif",
-          "caption": "Erzeugtes Wareneingangs-PDF direkt am Beleg",
+          "caption": "Erzeugtes Wareneingangs-PDF direkt als Vorschau am Beleg",
           "width": 1920,
           "height": 1200
         }
@@ -4984,7 +5378,7 @@
         "Manuelle Bestandskorrekturen",
         "Typische Fehlermeldungen & Grenzen bei Bestandskorrekturen"
       ],
-      "wordCount": 596,
+      "wordCount": 616,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4993,13 +5387,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/03-master-data/warehouses-list.avif",
-          "caption": "Artikel → Lager: Lagerorte anlegen und sortieren",
+          "caption": "Artikel → Lager: Lagerorte anlegen und per Drag-and-Drop sortieren",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/11-fulfillment-returns/error-delete-warehouse-with-ledger.avif",
+          "caption": "Löschschutz (409): Hinweis „Warehouse in use in ledger“ beim Versuch, ein im Journal bebuchtes Lager zu löschen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/dialog-stock-adjust-filled.avif",
-          "caption": "Dialog zur manuellen Bestandskorrektur am Artikel",
+          "caption": "Dialog zur manuellen Bestandskorrektur am Artikel mit Lagerauswahl, Bestandsänderung und Buchungstext",
           "width": 1920,
           "height": 1200
         }
@@ -5048,7 +5448,7 @@
         "Schritt-für-Schritt-Ablauf einer Scanner-Inventur",
         "Wichtige Regeln und Hinweise"
       ],
-      "wordCount": 556,
+      "wordCount": 601,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5057,13 +5457,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/07-inventur/inventur-idle.avif",
-          "caption": "Inventur-Startansicht mit Barcodescanner-Eingabefeld, Lager und Buchungstext",
+          "caption": "Inventur-Startansicht mit Barcodescanner-Eingabefeld, Lagerauswahl und Buchungstext",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/07-inventur/inventur-scanned-ean.avif",
+          "caption": "Mehrere per EAN und Artikelnummer gescannte Artikel in der Inventurliste mit aktuellem Soll-Bestand",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/07-inventur/inventur-counted.avif",
-          "caption": "Gescannte Position mit neuem Ist-Bestand, Differenz-Badge und „Inventur buchen“",
+          "caption": "Gescannte Position mit eingetragenem Ist-Bestand, Differenz-Badge und „Inventur buchen“",
           "width": 1920,
           "height": 1200
         },
@@ -5121,7 +5527,7 @@
         "2. Artikel-Historie (Infos → Artikel-Historie & Artikel-Tab History)",
         "3. Globales Logbuch (Infos → Logbuch)"
       ],
-      "wordCount": 465,
+      "wordCount": 477,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5130,25 +5536,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/12-infos-stats/infos-ledgerhistory.avif",
-          "caption": "Infos → Journal: Unveränderliches Buchungsjournal (Audit-Ledger)",
+          "caption": "Infos → Journal: Unveränderliches Buchungsjournal (Audit-Ledger) mit Zeitfilter und Buchungstypen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/12-infos-stats/infos-articlehistory.avif",
-          "caption": "Infos → Artikel-Historie",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/12-infos-stats/infos-globalhistory.avif",
-          "caption": "Infos → Logbuch (globale Änderungshistorie)",
+          "caption": "Infos → Artikel-Historie: Unternehmensweiter Verlauf aller Artikeländerungen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/article-tab-history-populated.avif",
-          "caption": "Artikelbezogene Historie im Tab „History“",
+          "caption": "Artikel-Tab „History“: Chronologische Änderungen gezielt für einen einzelnen Artikel",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/12-infos-stats/infos-globalhistory.avif",
+          "caption": "Infos → Logbuch: Globale Ereignis- und Änderungshistorie des Unternehmens",
           "width": 1920,
           "height": 1200
         }
@@ -5197,9 +5603,10 @@
         "Wo Sie die Statistiken finden",
         "Filterleiste: Zeitraum verschieben und nach POS-Terminal filtern",
         "Enthaltene Auswertungs-Kacheln unter Infos → Statistik",
-        "Ablesen der Werte in den Diagrammen"
+        "Ablesen der Werte in den Diagrammen",
+        "Einzelartikel-Auswertung im Artikel-Tab Stats"
       ],
-      "wordCount": 457,
+      "wordCount": 503,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5208,13 +5615,13 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/12-infos-stats/infos-statistics.avif",
-          "caption": "Infos → Statistik: Top-Artikel, Top-Kategorien und Umsatzdiagramme mit Terminal-Filter",
+          "caption": "Infos → Statistik: Top-Artikel, Top-Kategorien und Umsatzdiagramme mit Zeitraum- und POS-Terminal-Filter",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/12-infos-stats/article-tab-stats-populated.avif",
-          "caption": "Einzelartikel-Statistik im Artikel-Tab „Stats“",
+          "caption": "Einzelartikel-Statistik im Artikel-Tab „Stats“ mit Netto-Umsatz, Verkaufsmenge und Bestandsverlauf",
           "width": 1920,
           "height": 1200
         }
@@ -5355,7 +5762,7 @@
         "Aufträge verwalten, PDFs erzeugen und Kassen-Aufträge erkennen",
         "Löschschutz bei Angeboten und Aufträgen (409)"
       ],
-      "wordCount": 543,
+      "wordCount": 648,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5364,31 +5771,49 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/10-quotes-orders/quotes-list.avif",
-          "caption": "Auftrag → Angebot: Übersicht aller Angebote",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/10-quotes-orders/quote-detail.avif",
-          "caption": "Detailansicht eines Kundenangebots",
+          "caption": "Auftrag → Angebot: Übersicht aller erstellten Kundenangebote",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/10-quotes-orders/orders-list.avif",
-          "caption": "Auftrag → Auftrag: Übersicht aller Bestellungen",
+          "caption": "Auftrag → Auftrag: Übersicht aller Bestellungen und synchronisierten Kassenaufträge",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/10-quotes-orders/quote-new.avif",
+          "caption": "Formular „Neues Angebot“ mit Gültigkeitsdatum, Kundenauswahl und automatischer Angebotsnummer",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/10-quotes-orders/dialog-quote-article-search.avif",
+          "caption": "Dialog „Artikel auswählen“ zum Hinzufügen von Artikeln zu einem Angebot oder Auftrag",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/10-quotes-orders/quote-detail.avif",
+          "caption": "Detailansicht eines Kundenangebots mit Margenübersicht und der Aktion „Bestellung erstellen“",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/10-quotes-orders/order-new.avif",
+          "caption": "Formular „Neuer Auftrag“ zur direkten Anlage einer Bestellung ohne vorheriges Angebot",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/10-quotes-orders/order-pdf-preview.avif",
-          "caption": "Auftrag mit erzeugtem Auftrags-PDF und Margenübersicht",
+          "caption": "Auftrag mit erzeugtem Auftrags-PDF, Margenübersicht sowie offenen Bereichen für Lieferscheine und Zahlungen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/order-detail-paid-and-shipped.avif",
-          "caption": "Auftrag mit gebuchten Zahlungen und Auslieferungen",
+          "caption": "Auftrag nach gebuchtem Versand („Geliefert“), erfasster Zahlung und protokollierten Bestandsbuchungen im Journal",
           "width": 1920,
           "height": 1200
         }
@@ -5441,7 +5866,7 @@
         "Statusübergänge und Lagerbestandsbuchung",
         "Auslieferung löschen oder stornieren — die drei Fälle"
       ],
-      "wordCount": 573,
+      "wordCount": 590,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5450,19 +5875,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/fulfillment-queue.avif",
-          "caption": "Auftrag → Ausliefern: Übersicht aller Auslieferungen",
+          "caption": "Auftrag → Ausliefern: Zentrale Übersicht aller Auslieferungen und Lieferscheine",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/10-quotes-orders/dialog-order-shipment.avif",
-          "caption": "Dialog „Lieferschein erstellen“ mit gewählter Versandart und offenen Liefermengen",
+          "caption": "Dialog „Lieferschein erstellen“ mit gewählter Versandart, Lager und offenen Liefermengen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/10-quotes-orders/dialog-shipment-detail.avif",
-          "caption": "Detailansicht einer Auslieferung",
+          "caption": "Detailansicht einer Auslieferung mit Versandart, Sendungsstatus und Trackingdaten",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/10-quotes-orders/order-detail-shipped.avif",
+          "caption": "Bestellung im Status „Geliefert“ mit erzeugtem Lieferschein und abgebuchten Lagermengen im Journal",
           "width": 1920,
           "height": 1200
         },
@@ -5519,7 +5950,7 @@
         "2. DHL Paket DE anbinden (Einstellungen → Versand)",
         "Typische Fehler bei der DHL-Anbindung"
       ],
-      "wordCount": 591,
+      "wordCount": 598,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5528,25 +5959,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/shipping-methods.avif",
-          "caption": "Auftrag → Versandarten (Carriers)",
+          "caption": "Auftrag → Versandarten: Versanddienstleister (Carriers) anlegen, sortieren und Optionen festlegen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-versand-filled.avif",
-          "caption": "Einstellungen → Versand: DHL Paket DE Zugangsdaten eingeben",
+          "caption": "Einstellungen → Versand: DHL-Paket-DE-Zugangsdaten eingeben und live prüfen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-versand-connected.avif",
-          "caption": "Einstellungen → Versand: Verbundenes DHL Paket DE Konto mit Testen, Bearbeiten und Trennen",
+          "caption": "Einstellungen → Versand: Verbundenes DHL-Paket-DE-Konto mit Statusanzeige sowie Testen, Bearbeiten und Trennen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/dialog-dhl-disconnect-confirm.avif",
-          "caption": "Bestätigungsdialog „DHL-Konto trennen?“",
+          "caption": "Bestätigungsdialog „DHL-Konto trennen?“ vor dem Entfernen der hinterlegten Zugangsdaten",
           "width": 1920,
           "height": 1200
         }
@@ -5596,7 +6027,7 @@
         "Schritt-für-Schritt: Kundenretoure abwickeln",
         "Schutzregeln bei Kundenretouren (409)"
       ],
-      "wordCount": 439,
+      "wordCount": 459,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5605,13 +6036,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/retouren-list.avif",
-          "caption": "Auftrag → Retoure: Liste aller Kundenretouren",
+          "caption": "Auftrag → Retoure: Übersicht aller Kundenretouren",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/11-fulfillment-returns/retoure-new.avif",
+          "caption": "Formular zum Anlegen einer neuen Kundenretoure mit Retourendatum, Kunde, RET-Nummer und Positionen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/retoure-detail.avif",
-          "caption": "Detailansicht einer Kundenretoure",
+          "caption": "Detailansicht einer Kundenretoure mit Positionen sowie den Bereichen „Lieferscheine“ und „Erstattungen / Zahlungen“",
           "width": 1920,
           "height": 1200
         }
@@ -5664,7 +6101,7 @@
         "Zahlung entfernen / stornieren (PAYMENT_STORNO)",
         "Zahlungskonten und Löschschutz (409)"
       ],
-      "wordCount": 450,
+      "wordCount": 463,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5673,25 +6110,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/payments-list.avif",
-          "caption": "Auftrag → Zahlungen: Zentrales Zahlungsjournal mit Filterleiste",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/10-quotes-orders/dialog-order-payment-create.avif",
-          "caption": "Dialog zum Erfassen einer Zahlung am Auftrag",
+          "caption": "Auftrag → Zahlungen: Zentrales Zahlungsjournal mit Filterleiste für Belegart, Kunde, Zahlungsart und Zeitraum",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/dialog-payment-detail.avif",
-          "caption": "Zahlungsdetail-Dialog mit Zahlungsart, Konto, Beleg und Metadaten",
+          "caption": "Zahlungsdetail-Dialog mit Zahlungsart, Konto, Belegverknüpfung und optionalen Terminal- bzw. TSE-Metadaten",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/10-quotes-orders/dialog-order-payment-create.avif",
+          "caption": "Dialog zum Erfassen einer Zahlung oder Erstattung direkt am Auftrag",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/dialog-payment-delete-confirm.avif",
-          "caption": "Bestätigungsdialog beim Löschen/Stornieren einer Zahlung (PAYMENT_STORNO)",
+          "caption": "Bestätigungsdialog beim Löschen bzw. Stornieren einer Zahlung (erzeugt PAYMENT_STORNO im Journal)",
           "width": 1920,
           "height": 1200
         }
@@ -5743,8 +6180,8 @@
         "2. Kundengruppen verwalten (Kunde → Gruppen)",
         "3. Zusammenspiel mit der Android-Kasse"
       ],
-      "wordCount": 494,
-      "readingMinutes": 2,
+      "wordCount": 535,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/verwaltung-kunden-und-kundengruppen.jpg",
@@ -5752,25 +6189,31 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/09-customers-groups/customers-list.avif",
-          "caption": "Kunde → Liste: Kundenkartei",
+          "caption": "Kunde → Liste: Vollständige Kundenkartei mit Kundennummer und Kundengruppe",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/09-customers-groups/customers-list-filtered.avif",
+          "caption": "Gefilterte Kundenliste bei aktiver Suche nach Name oder Firma",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/09-customers-groups/customer-new.avif",
-          "caption": "Kunde → neu: Neuen Kundenstamm anlegen",
+          "caption": "Kunde → neu: Formular zum Erfassen eines neuen Kundenstamms",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/09-customers-groups/customer-detail-b2b.avif",
-          "caption": "Kunden-Detailansicht mit Adressen und Ansprechpartnern",
+          "caption": "Kunden-Detailansicht eines Geschäftskunden mit Stammdaten, Anschriften und Ansprechpartnern",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/09-customers-groups/customer-groups.avif",
-          "caption": "Kunde → Gruppen mit geschützter Systemgruppe POS",
+          "caption": "Kunde → Gruppen: Kundengruppen verwalten und geschützte Systemgruppe „POS“ erkennen",
           "width": 1920,
           "height": 1200
         }
@@ -5821,10 +6264,11 @@
         "Aufbau und Grenzwerte jedes Nummernkreises",
         "Alle Nummernkreis-Typen in QuixPOS",
         "Abgrenzung zu den Kassen-Bonnummern in der Android-App",
+        "Nummernkreis-Vorlagen bei der Unternehmensanlage",
         "Tipps für den Praxisbetrieb"
       ],
-      "wordCount": 518,
-      "readingMinutes": 2,
+      "wordCount": 598,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/nummernkreise.jpg",
@@ -5832,19 +6276,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-nummernkreise.avif",
-          "caption": "Einstellungen → Nummernkreise Übersicht",
+          "caption": "Einstellungen → Nummernkreise: Übersicht aller konfigurierten Nummernkreise",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-nummernkreise-editing.avif",
-          "caption": "Präfix, Stellenzahl und nächste Nummer bearbeiten",
+          "caption": "Zeilenweises Bearbeiten von Präfix, Stellenzahl und nächster Nummer in Einstellungen → Nummernkreise",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-preset-intl.avif",
-          "caption": "Nummernkreis-Vorlagen beim Anlegen eines neuen Unternehmens",
+          "caption": "Nummernkreis-Vorlage „International“ bei der Unternehmensanlage (SKU-, C-, Q-, ORD-, DEL-)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-preset-short.avif",
+          "caption": "Nummernkreis-Vorlage „Kurzkürzel“ bei der Unternehmensanlage (A-, K-, AG-, AU-, L-)",
           "width": 1920,
           "height": 1200
         }
@@ -5994,7 +6444,7 @@
         "Welcher Tab standardmäßig geöffnet wird",
         "Alle Konfigurationsschlüssel im Tab Einstellungen"
       ],
-      "wordCount": 590,
+      "wordCount": 626,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6002,20 +6452,32 @@
       "ogImageAlt": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif",
+          "caption": "Einstellungen-Dialog im dunklen Shell-Design mit allen 14 Registerkarten für Administratoren",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-embedded-mode.avif",
+          "caption": "Eingebetteter Android-Server: Der Tab „Gesundheit“ ist ausgeblendet, der Dialog startet auf „Unternehmen“",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-settings.avif",
+          "caption": "Rolle „Benutzer“ ohne Admin-Rechte: Die Tabs „Backups“ und „Mitglieder“ sind ausgeblendet",
+          "width": 1920,
+          "height": 1200
+        },
+        {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif",
-          "caption": "Einstellungen → Einstellungen: API-Schlüssel, Bildmodelle und Prompts",
+          "caption": "Einstellungen → Einstellungen: Alle 10 Konfigurationsschlüssel für Theme, API-Keys, Bildmodelle und Prompts",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-bottom.avif",
-          "caption": "Schaltflächen zum Wiederherstellen von Standard-Skills und Beispiel-Applets",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif",
-          "caption": "Einstellungen-Dialog im dunklen Design",
+          "caption": "Unterer Bereich von Einstellungen → Einstellungen mit Schaltflächen zum Wiederherstellen von Standard-Skills und Beispiel-Applets",
           "width": 1920,
           "height": 1200
         }
@@ -6066,7 +6528,7 @@
         "2. Mehrere Unternehmen (Mandantenwechsel)",
         "3. Mitglieder, Passwort-Benutzer & Einladungen (Einstellungen → Mitglieder)"
       ],
-      "wordCount": 548,
+      "wordCount": 556,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6075,19 +6537,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-unternehmen.avif",
-          "caption": "Einstellungen → Unternehmen (Name, Sprache, Steuersätze)",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-mitglieder-populated.avif",
-          "caption": "Einstellungen → Mitglieder (Mitglieder, Passwort-Benutzer, Einladungen, Telegram)",
+          "caption": "Einstellungen → Unternehmen: Firmenname, Standardsprache sowie Regel- und ermäßigter Steuersatz",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/user-menu-open.avif",
-          "caption": "Benutzermenü für Mandantenwechsel und Einstellungen",
+          "caption": "Benutzermenü in der Kopfleiste für Mandantenwechsel, neues Unternehmen und Einstellungen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-mitglieder-populated.avif",
+          "caption": "Einstellungen → Mitglieder mit bestehenden Mitgliedern, Passwort-Benutzer-Formular, Einladungen und Telegram-Chats",
           "width": 1920,
           "height": 1200
         }
@@ -6141,7 +6603,7 @@
         "Die 5 Artikel-Filter für den Kassen-Sync",
         "Terminal entkoppeln oder löschen"
       ],
-      "wordCount": 573,
+      "wordCount": 589,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6150,13 +6612,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif",
-          "caption": "Einstellungen → POS Terminal mit Kopplungs-PINs und Optionen",
+          "caption": "Einstellungen → POS Terminal: Angelegte Terminals mit 6-stelliger Kopplungs-PIN, Kundengruppe und Optionen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-printers.avif",
+          "caption": "POS-Terminal-Karte mit angeschlossenen, über die Android-Druckerfreigabe gemeldeten Bondruckern und ZPL-Druckern samt Testdruck",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-filter-on.avif",
-          "caption": "Aktivierte Artikel-Sync-Filter an einem POS-Terminal",
+          "caption": "Aktivierte Artikel-Sync-Filter an einem POS-Terminal unter Einstellungen → POS Terminal",
           "width": 1920,
           "height": 1200
         }
@@ -6209,8 +6677,8 @@
         "2. Eigenständige Drucker-Agenten (Einstellungen → Drucker-Agent)",
         "Drucker verwalten, testen und Reihenfolge festlegen"
       ],
-      "wordCount": 510,
-      "readingMinutes": 2,
+      "wordCount": 525,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/drucker-und-drucker-agent.jpg",
@@ -6218,19 +6686,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-drucker-populated.avif",
-          "caption": "Einstellungen → Drucker (direkte Netzwerkdrucker)",
+          "caption": "Einstellungen → Drucker: Direkt vom Server erreichbare Netzwerkdrucker (ESC/POS und ZPL)",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/dialog-add-printer-filled.avif",
-          "caption": "Dialog zum Hinzufügen eines Druckers",
+          "caption": "Dialog zum Hinzufügen eines direkten Netzwerkdruckers unter Einstellungen → Drucker",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-drucker-agent-populated.avif",
-          "caption": "Einstellungen → Drucker-Agent mit Kopplungs-QR-Code",
+          "caption": "Einstellungen → Drucker-Agent mit Kopplungs-QR-Code, Status und Sortierung",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/dialog-confirm-delete-agent.avif",
+          "caption": "Sicherheitsabfrage vor dem Löschen eines Drucker-Agenten",
           "width": 1920,
           "height": 1200
         }
@@ -6281,7 +6755,7 @@
         "2. Mandanten-Import, Mandanten-Export und Unternehmen löschen (Einstellungen → Import/Export)",
         "3. Systemgesundheit (Einstellungen → Gesundheit)"
       ],
-      "wordCount": 465,
+      "wordCount": 487,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6289,20 +6763,26 @@
       "ogImageAlt": "Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-backups.avif",
-          "caption": "Einstellungen → Backups (stündliche, tägliche und monatliche Sicherungen)",
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-backups-active.avif",
+          "caption": "Einstellungen → Backups: Aktiver Sicherungsdienst (SQLite) mit stündlichen, täglichen und monatlichen Snapshots sowie VFS-Archiven",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-import-export.avif",
-          "caption": "Einstellungen → Import/Export für Mandanten-ZIP-Archive",
+          "caption": "Einstellungen → Import/Export für Mandanten-ZIP-Export, fortsetzbaren Chunk-Upload und Unternehmen löschen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif",
-          "caption": "Einstellungen → Gesundheit mit Server-Latenzverlauf",
+          "caption": "Einstellungen → Gesundheit: Aktuelle Server-Latenz pro Minute (letzte 3 Stunden)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit-30d.avif",
+          "caption": "Einstellungen → Gesundheit: Langzeitverlauf (30 Tage) mit rollierendem Durchschnitt und Maximum",
           "width": 1920,
           "height": 1200
         }
@@ -6354,7 +6834,7 @@
         "Datei-Arbeitsbereich (VFS — Virtual Filesystem)",
         "API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 562,
+      "wordCount": 634,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6368,8 +6848,26 @@
           "height": 1200
         },
         {
+          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-opened-from-article-desc.avif",
+          "caption": "Direktstart des Chat-Drawers aus einer Artikel-Detailseite (Tab „Beschreibung“) mit vorausgefüllter SKU-Referenz",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-mention-autocomplete.avif",
+          "caption": "Kontext-Auswahl über @-Erwähnungen für Dateien und Werkzeuge im Chat-Eingabefeld",
+          "width": 1920,
+          "height": 1200
+        },
+        {
           "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-attachment-tray.avif",
-          "caption": "Webchat mit Anhänge-Tray (hochgeladenes Bild im Eingabefeld)",
+          "caption": "Webchat mit Anhänge-Tray für vorgemerkte Bilder oder Dokumente im Eingabefeld",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-model-settings.avif",
+          "caption": "Modellauswahl und Konversationseinstellungen im oberen Bereich des Chat-Drawers",
           "width": 1920,
           "height": 1200
         },
@@ -6380,26 +6878,20 @@
           "height": 1200
         },
         {
-          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-mention-autocomplete.avif",
-          "caption": "Kontext-Auswahl über @-Erwähnungen im Chat",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-model-settings.avif",
-          "caption": "Modellauswahl im Chat-Drawer",
-          "width": 1920,
-          "height": 1200
-        },
-        {
           "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-explorer.avif",
-          "caption": "Datei-Arbeitsbereich (VFS Explorer)",
+          "caption": "Datei-Arbeitsbereich (VFS Explorer) mit mandantenspezifischen Ordnern und Dateien",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-text-editor-md.avif",
+          "caption": "Integrierter VFS-Text- und Markdown-Editor zum direkten Bearbeiten und Speichern neben dem KI-Chat",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-api-guthaben.avif",
-          "caption": "Einstellungen → API-Guthaben",
+          "caption": "Einstellungen → API-Guthaben mit aktuellem Credit-Kontostand und filterbarem Transaktionsverlauf",
           "width": 1920,
           "height": 1200
         }
@@ -6450,7 +6942,7 @@
         "2. Skills (skills/<name>/SKILL.md)",
         "3. Geplante Assistenten-Timer (Einstellungen → Assistent Timer)"
       ],
-      "wordCount": 566,
+      "wordCount": 589,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6459,7 +6951,7 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applets-expanded.avif",
-          "caption": "Standard-Applets im VFS-Ordner applets/",
+          "caption": "Die 6 mitgelieferten Standard-Applets im VFS-Ordner applets/",
           "width": 1920,
           "height": 1200
         },
@@ -6470,14 +6962,26 @@
           "height": 1200
         },
         {
+          "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/dialog-pinned-applet.avif",
+          "caption": "An eine Artikel-Detailseite angepinntes Applet (ArticleEAN.applet.js) mit direkter Ausführungs- und Code-Ansicht",
+          "width": 1920,
+          "height": 1200
+        },
+        {
           "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-skills-expanded.avif",
-          "caption": "Standard-Skills im VFS-Ordner skills/",
+          "caption": "Die 7 mitgelieferten Standard-Skills im VFS-Ordner skills/",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/dialog-confirm-restore-applets.avif",
+          "caption": "Bestätigungsdialog „Beispiel-Applets wiederherstellen?“ unter Einstellungen → Einstellungen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-assistent-timer-populated.avif",
-          "caption": "Einstellungen → Assistent Timer mit geplantem Cron-Job",
+          "caption": "Einstellungen → Assistent Timer mit geplantem Cron-Job, Schrittlimit, Skills und Prompt",
           "width": 1920,
           "height": 1200
         }
@@ -6528,7 +7032,7 @@
         "Steuerung per Befehle und Inline-Schaltflächen",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 540,
+      "wordCount": 549,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6536,8 +7040,14 @@
       "ogImageAlt": "Telegram-Bot einrichten und im Alltag nutzen – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-mitglieder-populated.avif",
-          "caption": "Freigegebene Telegram Chat-IDs und verbundener Bot-Status unter Einstellungen → Mitglieder",
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif",
+          "caption": "Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram) und OpenRouter API-Key (keys.openrouter)",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif",
+          "caption": "Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder mit @BotFather-Anleitung und freigegebenen Chat-IDs",
           "width": 1920,
           "height": 1200
         }
@@ -6608,26 +7118,26 @@
       "ogImageAlt": "Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif",
+          "caption": "Dialog „Passwort ändern“ für das eigene Benutzerkonto",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-consent.avif",
+          "caption": "OAuth-2.1-Bestätigungsseite beim Autorisieren eines externen MCP-Clients",
+          "width": 1920,
+          "height": 1200
+        },
+        {
           "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/settings-sicherheit-mcp-active.avif",
-          "caption": "Einstellungen → Sicherheit & MCP mit aktivem verbundenem MCP-Client und Token-Anzeige",
+          "caption": "Einstellungen → Sicherheit & MCP mit MCP-Server-URL und aktivem verbundenem MCP-Client",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/dialog-mcp-revoke-confirm.avif",
           "caption": "Widerrufen-Bestätigungsdialog für einen aktiven MCP-Client",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-consent.avif",
-          "caption": "OAuth-Bestätigungsseite beim Verbinden eines externen MCP-Clients",
-          "width": 1920,
-          "height": 1200
-        },
-        {
-          "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif",
-          "caption": "Dialog „Passwort ändern“",
           "width": 1920,
           "height": 1200
         }
@@ -6770,7 +7280,7 @@
         "Symptom-Tabelle: Ursache und schnelle Lösung",
         "Diagnose-Checkliste in 3 Schritten"
       ],
-      "wordCount": 562,
+      "wordCount": 596,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6779,13 +7289,25 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-sync-status.avif",
-          "caption": "Sync-Statusdialog zur Diagnose von Verbindung, Event-Stream und Backend-Version",
+          "caption": "Sync-Statusdialog im gekoppelten Betrieb mit Verbindungsstatus, Event-Stream und Backend-Version",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-sync-status-unpaired.avif",
+          "caption": "Sync-Statusdialog im ungekoppelten Zustand („Server: Nicht konfiguriert“, „Live-Stream: getrennt“)",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-sync.avif",
-          "caption": "Synchronisations-Einstellungen für Host, Port und PIN-Kopplung",
+          "caption": "Synchronisations-Einstellungen in der Android-App für Host, Port und Serverzertifikat",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-sync-pair.avif",
+          "caption": "Dialog „Mit Sync-Server koppeln“ zur Eingabe des 6-stelligen Kopplungscodes",
           "width": 2800,
           "height": 1752
         }
@@ -6797,7 +7319,23 @@
         "windows-server-start-und-netzwerk",
         "android-datenbank-und-app-probleme"
       ],
-      "howToSteps": [],
+      "howToSteps": [
+        {
+          "name": "Schritt 1: Sync-Status in der Android-App prüfen",
+          "anchor": "schritt-1-sync-status-in-der-android-app-pruefen",
+          "text": "Tippen Sie oben in der App-Leiste auf das Cloud-/Sync-Symbol (Sync-Status). Dort sehen Sie direkt den Verbindungszustand, Event-Stream-Status (verbunden / getrennt / Polling-Fallback), die erkannte Backend-Version und konkrete Fehler pro Sync-Bereich."
+        },
+        {
+          "name": "Schritt 2: Erreichbarkeit des Windows-Servers prüfen",
+          "anchor": "schritt-2-erreichbarkeit-des-windows-servers-pruefen",
+          "text": "Öffnen Sie http://<Server-IP>:4208/api/health im Browser des Tablets. Antwortet der Server dort nicht mit ok, liegt ein Netzwerk- oder Firewall-Problem vor — siehe Fehlerbehebung: Windows-Dienst startet nicht, Ports, Firewall und MSSQL."
+        },
+        {
+          "name": "Schritt 3: Nach Terminal-Entkopplung neu koppeln",
+          "anchor": "schritt-3-nach-terminal-entkopplung-neu-koppeln",
+          "text": "Wurde das Terminal in QuixPOS Mgmt entkoppelt oder deaktiviert, trennt der Server die Kasse sofort. Tragen Sie Server-Host und Port unter Einstellungen → Synchronisation ein und koppeln Sie die Kasse mit der neuen 6-stelligen PIN erneut."
+        }
+      ],
       "faqItems": [
         {
           "question": "Wie behebe ich: PIN-Kopplung schlägt fehl (401 / ungültige PIN)?",
@@ -6870,7 +7408,7 @@
         "2. Kassenschublade (Kassenlade)",
         "3. ZPL-Etikettendrucker & Hintergrund-Druckerfreigabe"
       ],
-      "wordCount": 568,
+      "wordCount": 575,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6878,20 +7416,20 @@
       "ogImageAlt": "Fehlerbehebung: Bondrucker, Epson BLE, Kassenlade und Druckerfreigabe – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/android/dialog-printer.avif",
-          "caption": "Drucker-Statusdialog mit Papier-, Deckel- und Kassenladen-Test",
+          "url": "/docs/images/kb/android/settings-printer.avif",
+          "caption": "Einstellungen → Drucker in der Android-App: Bondrucker-Verbindung, Druckqualität und Schalter für die Hintergrund-Druckerfreigabe",
           "width": 2800,
           "height": 1752
         },
         {
-          "url": "/docs/images/kb/android/settings-printer.avif",
-          "caption": "Bondrucker-Einstellungen und Schalter für die Hintergrund-Druckerfreigabe",
+          "url": "/docs/images/kb/android/dialog-printer.avif",
+          "caption": "Drucker-Statusdialog der App-Leiste mit Papier-, Deckel- und Kassenladen-Test",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/settings-zpl-printers.avif",
-          "caption": "ZPL-Etikettendrucker-Status unter Einstellungen → Drucker",
+          "caption": "ZPL-Etikettendrucker-Status unter Einstellungen → Drucker in der Android-App",
           "width": 2800,
           "height": 1752
         }
@@ -6980,7 +7518,7 @@
         "Teil 1: TSE-Probleme lösen",
         "Teil 2: SumUp-Zahlungsprobleme lösen"
       ],
-      "wordCount": 675,
+      "wordCount": 689,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6989,13 +7527,19 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/android/dialog-tse-status.avif",
-          "caption": "TSE-Statusdialog mit Verbindungsstatus und offenen Transaktionen",
+          "caption": "TSE-Statusdialog mit Verbindungsstatus, Neustart-Option und offenen Transaktionen",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/settings-tse-open-transactions.avif",
+          "caption": "Einstellungen → TSE mit offenen Transaktionen und direkter Aktion „Mit 0 abschließen“",
           "width": 2800,
           "height": 1752
         },
         {
           "url": "/docs/images/kb/android/dialog-manual-sumup.avif",
-          "caption": "Manueller SumUp-Rückfalldialog (3-Sekunden-Langdruck)",
+          "caption": "Manueller SumUp-Rückfalldialog (3-Sekunden-Langdruck) zur Nachprüfung oder zum unbestätigten Schließen",
           "width": 2800,
           "height": 1752
         },
@@ -7100,13 +7644,38 @@
         "2. Eingebetteter Android-Server (internes Backend)",
         "3. Bedienung, Admin-PIN, Scanner und Fehler melden"
       ],
-      "wordCount": 521,
-      "readingMinutes": 2,
+      "wordCount": 602,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/android-datenbank-und-app-probleme.jpg",
       "ogImageAlt": "Fehlerbehebung: Datenbank gesperrt, interner Server und App-Probleme – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/android/settings-importexport.avif",
+          "caption": "Einstellungen → Import / Export zum Exportieren, E-Mail-Versand, Importieren und Zurücksetzen der lokalen Datenbank",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-reset-database-confirm.avif",
+          "caption": "Sicherheitsabfrage „Datenbank zurücksetzen?“ vor dem unwiderruflichen Neuerzeugen einer leeren pos420.db",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-status-info.avif",
+          "caption": "Info-Dialog auf dem Startbildschirm zur schnellen Prüfung von Tagesumsatz und aktuellem Kassenbestand vor einem Reset",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/dialog-admin-pin-prompt.avif",
+          "caption": "Admin-PIN-Abfrage in der Android-App zum Entsperren geschützter Einstellungen und Aktionen",
+          "width": 2800,
+          "height": 1752
+        }
+      ],
       "relatedIds": [
         "datenbank-pruefung-backup-und-reset",
         "eingebetteter-android-server",
@@ -7180,13 +7749,20 @@
         "2. Häufige Windows-Fehlerbilder und Lösungen",
         "Wichtig beim Kopieren von dash.db"
       ],
-      "wordCount": 537,
+      "wordCount": 570,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/windows-server-start-und-netzwerk.jpg",
       "ogImageAlt": "Fehlerbehebung: Windows-Dienst startet nicht, Ports, Firewall und MSSQL – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif",
+          "caption": "Einstellungen → Gesundheit in QuixPOS Mgmt zur Kontrolle der Server-Erreichbarkeit und Antwortzeiten",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "windows-dienst-cli-und-diagnose",
         "windows-tray-app",
@@ -7270,7 +7846,7 @@
         "2. Lager, Wareneingang & Inventur",
         "3. Verkauf, Versand, Kunden, Konten & Terminals"
       ],
-      "wordCount": 658,
+      "wordCount": 680,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -7278,32 +7854,32 @@
       "ogImageAlt": "Fehlerbehebung: Löschen, Bestandsbuchung und Versand blockiert (400/409) – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-tax-error.avif",
-          "caption": "Validierungsfehler bei ungültigem Steuersatz (> 100 %)",
-          "width": 1920,
-          "height": 1200
-        },
-        {
           "url": "/docs/images/kb/mgmt/06-article-detail/error-delete-parent-with-children.avif",
-          "caption": "Löschschutz-Fehlermeldung beim Versuch, einen Vaterartikel mit Kindvarianten zu löschen",
+          "caption": "Löschschutz-Fehlermeldung (400) beim Versuch, einen Vaterartikel mit Kindvarianten zu löschen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/06-article-detail/error-delete-article-with-stock.avif",
-          "caption": "Löschschutz-Fehlermeldung beim Versuch, einen Artikel mit aktivem Lagerbestand zu löschen",
+          "caption": "Löschschutz-Fehlermeldung (409) beim Versuch, einen Artikel mit aktivem Lagerbestand zu löschen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/error-delete-warehouse-with-ledger.avif",
-          "caption": "Löschschutz-Fehlermeldung beim Versuch, ein Lager mit vorhandenen Buchungen zu löschen",
+          "caption": "Löschschutz-Fehlermeldung (409) beim Versuch, ein Lager mit vorhandenen Buchungen zu löschen",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-book-delivery.avif",
           "caption": "Warnhinweis im Dialog „Lieferung verbuchen“, solange kein Ziellager ausgewählt ist",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-tax-error.avif",
+          "caption": "Validierungsfehler (400) bei ungültigem Steuersatz über 100 % in der Unternehmens-Einrichtung",
           "width": 1920,
           "height": 1200
         }
@@ -7402,7 +7978,7 @@
         "1. Warum fehlen bestimmte Tabs im Einstellungen-Dialog?",
         "2. Anmelde- und Passwort-Probleme lösen"
       ],
-      "wordCount": 566,
+      "wordCount": 609,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -7411,31 +7987,31 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-settings.avif",
-          "caption": "Einstellungen-Dialog für normale Benutzer: Tabs „Backups“ und „Mitglieder“ sind ausgeblendet",
+          "caption": "Einstellungen-Dialog für normale Benutzer: Die Admin-Tabs „Backups“ und „Mitglieder“ sind ausgeblendet",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-lager-disabled.avif",
-          "caption": "Lageransicht ohne Admin-Rechte (Hinzufügen/Sortieren gesperrt)",
+          "caption": "Lageransicht ohne Admin-Rechte: Schaltflächen zum Hinzufügen und Umsortieren sind gesperrt",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/login-validation-error.avif",
-          "caption": "Anmeldefehler bei ungültigen Zugangsdaten",
+          "caption": "Anmeldefehler bei fehlenden oder ungültigen Zugangsdaten auf der Login-Seite",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-wrong-current.avif",
-          "caption": "Fehlermeldung bei falschem aktuellem Passwort",
+          "caption": "Fehlermeldung im Dialog „Passwort ändern“ bei falschem aktuellem Passwort",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-error.avif",
-          "caption": "Fehlerseite bei ungültiger OAuth-/MCP-Autorisierungsanfrage",
+          "caption": "Fehlerseite bei ungültiger oder abgelaufener OAuth-/MCP-Autorisierungsanfrage",
           "width": 1920,
           "height": 1200
         }
@@ -7535,13 +8111,32 @@
         "2. KI-Bildbearbeitung & Matrix-Mosaik-Generierung",
         "3. Telegram-Bot-Probleme"
       ],
-      "wordCount": 551,
+      "wordCount": 585,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/ki-bildgenerierung-und-telegram-fehler.jpg",
       "ogImageAlt": "Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-api-guthaben.avif",
+          "caption": "Einstellungen → API-Guthaben: Aktuellen Credit-Stand und Verbrauchshistorie prüfen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/06-article-detail/dialog-category-matrix.avif",
+          "caption": "Matrix-Dialog: Bei HTTP-422-Ablehnungen „transparent“ als Hintergrundfarbe wählen, um das Mosaik lokal ohne KI-Bildmodell zu erzeugen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif",
+          "caption": "Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder: BotFather-Einrichtungshinweis prüfen und autorisierte Chat-IDs freischalten",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
       "relatedIds": [
         "ki-assistent-webchat-und-vfs",
         "telegram-bot",

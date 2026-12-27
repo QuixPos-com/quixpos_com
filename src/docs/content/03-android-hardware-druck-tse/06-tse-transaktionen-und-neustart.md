@@ -32,10 +32,14 @@ Im normalen Kassenbetrieb verwaltet QuixPOS jede Transaktion vollautomatisch:
 
 Hardware- und Cloud-TSEs haben ein festes Limit an gleichzeitig offenen Transaktionen (einsehbar im **TSE**-Statusdialog unter **Offene TSE-Transaktionen**). Nach Stromausfällen, App-Abstürzen oder abgebrochenen Tests können verwaiste Transaktionen auf der TSE offen bleiben.
 
+![TSE-Statusdialog in der App-Leiste mit Kapazitätsanzeige für registrierte Clients und offene TSE-Transaktionen](/docs/images/kb/android/dialog-tse-status.avif)
+
 1. Öffnen Sie **Einstellungen → TSE** und scrollen Sie im Bereich Ihrer aktiven TSE zu **Offene Transaktionen** (bei vorhandenen Einträgen steht dort **Offene Transaktionen (<Anzahl>)**).
 2. **Details einsehen (Langes Drücken):** Halten Sie eine Zeile **1,5 Sekunden gedrückt** (Fortschrittsbalken läuft am oberen Rand durch), um den schreibgeschützten Detaildialog **TSE-Transaktion #<Nr>** mit allen technischen Feldern der Transaktion anzuzeigen.
 3. **Verwaiste Transaktion bereinigen:** Tippen Sie rechts neben der verwaisten Transaktion auf **Mit 0 abschließen**.
    - QuixPOS schließt genau diese Transaktionsnummer auf der TSE mit einem Null-Beleg (`Beleg^0.00_0.00_0.00_0.00_0.00^0.00:Bar`) ab und aktualisiert den TSE-Status.
+
+![Einstellungen → TSE: Abschnitt „Offene Transaktionen“ mit aufgelisteten Transaktionen und Schaltfläche „Mit 0 abschließen“](/docs/images/kb/android/settings-tse-open-transactions.avif)
 
 > [!IMPORTANT]
 > **Wichtig:** Schließen Sie **keine** offene Transaktion mit 0 ab, die noch zu einem aktuell offenen oder geparkten Beleg an der Kasse gehört. Andernfalls existiert diese Transaktionsnummer beim späteren Kassieren nicht mehr auf der TSE und der Beleg erhält den Fehler **Nicht offen**.
@@ -73,18 +77,14 @@ Für Vorgänge außerhalb normaler Kassenbelege oder Bestellungen, die dennoch r
 
 Ein aktuell im Kassenbildschirm offener Warenkorb wird durch eine fehlgeschlagene benutzerdefinierte Signatur nicht unterbrochen oder geleert.
 
+![Einstellungen → TSE: Karte „Benutzerdefinierte digitale Signatur (Sonstiger Vorgang)“ mit Eingabefeld für Vorgangsdaten (processData)](/docs/images/kb/android/settings-tse-custom-signature.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **`Keine TSE verbunden`:** Stellen Sie sicher, dass unter **Einstellungen → TSE** entweder die Epson-Drucker-TSE aktiv oder eine Cloud-TSE verbunden ist.
 - **`Bitte einen Text für processData eingeben.`:** Das Feld **Vorgangsdaten (processData)** darf für `SonstigerVorgang` nicht leer sein.
 - **`TSE-Abschluss fehlgeschlagen` / `TSE-Transaktionsstart fehlgeschlagen`:** Prüfen Sie im **TSE**-Statusdialog, ob die maximale Anzahl offener Transaktionen erreicht ist (dann verwaiste Einträge unter **Offene Transaktionen** mit **Mit 0 abschließen** freigeben) oder ob eine Zeitsynchronisation bzw. ein Selbsttest aussteht.
 - **`Die TSE-Antwort enthielt keine Signatur.` / `TSE-Startantwort enthält keine transactionNumber.`:** Unerwartete Antwort der TSE — prüfen Sie Verbindung, Drucker-Stromversorgung und TSE-Status (siehe [Fehlerbehebung: TSE-Fehler und SumUp-Zahlungsprobleme](/docs/android-tse-und-sumup-probleme)).
-
-## Ansichten aus der Oberfläche
-
-![TSE-Statusdialog mit Übersicht über offene TSE-Transaktionen](/docs/images/kb/android/dialog-tse-status.avif)
-
-![Benutzerdefinierte digitale TSE-Signatur (SonstigerVorgang) in den TSE-Einstellungen](/docs/images/kb/android/settings-tse-custom-signature.avif)
 
 ## Verwandte Themen
 

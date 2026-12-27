@@ -25,14 +25,25 @@ QuixPOS trennt den schnellen Verkauf an der Kasse sauber von der Sortiments-, La
 > [!NOTE]
 > **Hinweis zu Web-App und Plattformen:** Neben der nativen Android-App steht die Kassenoberfläche auch als Web-App im Browser zur Verfügung (z. B. unter `https://pos.quixpos.com/` oder auf einem eigenen `quixPosServer` unter `/POS/`). Für den produktiven Kassenbetrieb mit lokaler Hardware (Bluetooth-/USB-Drucker, SumUp Lite/Air, Hintergrund-Druckerfreigabe, eingebetteter Server) ist die **Android-App** das primäre Zielsystem; iOS wird nicht produktiv unterstützt.
 
+![Android-Kassenoberfläche (QuixPOS) mit Belegbereich links und Produktkatalog rechts](/docs/images/kb/android/pos-idle.avif)
+
+![Weboberfläche QuixPOS Mgmt mit Hauptnavigation für Artikel, Lieferung, Auftrag, Kunde und Infos](/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif)
+
 ## Funktionsbereiche im Überblick
+
+### Verkauf, Hardware & Zahlungen an der Kasse
 
 - **Tagesbetrieb & Verkauf an der Kasse:** Hierarchischer Produktkatalog mit Bildern und Mehrfachkategorien, schnelle Artikelsuche per Tastatur oder Hardware-Barcodescanner, Variantenauswahl, freie Positionen (**+ Position**), Parken und Zurückholen von Belegen, Storno und Retouren, Bareinlagen und Barentnahmen, Kunden- und Kundengruppen-Zuordnung, Zählprotokoll (**Kassenbestand bestätigen**) und **Tagesabschluss** (Z-Bon). Details finden Sie in [Kassenoberfläche, App-Leiste und Navigation](/docs/kassenoberflaeche-und-navigation).
 - **Hardware, Druck & Fiskalisierung (TSE):** Anbindung von ESC/POS-Netzwerkdruckern sowie Epson-Bluetooth-/BLE- und USB-Bondruckern inkl. Kassenladen-Ansteuerung, individuelle Bon-, Retouren- und Z-Bon-Vorlagen, ZPL-Etikettendruck, **Hintergrund-Druckerfreigabe** für QuixPOS Mgmt, rechtskonforme Fiskalisierung per **Epson-Drucker-TSE** oder **Cloud-TSE** sowie ein dedizierter **Kundendisplay**-Modus (inkl. Preistafel als **Kategorie-Matrix**).
 - **Kartenzahlungen mit SumUp:** Direkte Integration für **SumUp Solo** (Cloud-API) sowie **SumUp Lite/Air** (Bluetooth über das Android-SDK) einschließlich Statusprüfung, Abbruch und manuellem Rückfall bei Verbindungsstörungen. Siehe [SumUp-Überblick](/docs/sumup-ueberblick-und-modi).
+- **Integrierte Website-Lesezeichen in der Kasse:** In der oberen App-Leiste der Android-Kasse lassen sich dauerhafte Web-Tabs (z. B. **QuixPOS Mgmt** oder interne Werkzeuge) öffnen, ohne die Kassenoberfläche zu verlassen oder offene Web-Tabs beim Zurückwechseln neu zu laden.
+
+### Warenwirtschaft, KI-Assistent & Verwaltung in QuixPOS Mgmt
+
 - **Warenwirtschaft & Verwaltung in QuixPOS Mgmt:** Zentrale Pflege von Einzelartikeln, mehrstufigen Varianten (Vater/Kind), Stücklisten (Sets/Bundles) und Optionslisten, Lieferanten und Wareneingängen (inkl. PDF-/Rechnungs-Belegscan mit OCR), Lagerorten, Inventur, Buchungsjournal, Angeboten, Aufträgen, Auslieferungen (inkl. DHL), Kundenretouren, Zahlungen, Statistiken und Mandantenverwaltung.
 - **KI-Assistent, Applets & Automatisierung:** Integrierter Webchat-Assistent mit eigenem Datei-Arbeitsbereich (VFS), anpassbaren **Skills**, interaktiven **Applets**, zeitgesteuerten **Assistenten-Timern**, optionaler **Telegram-Bot**-Anbindung und KI-gestützter Artikelbild-Bearbeitung.
-- **Integrierte Website-Lesezeichen in der Kasse:** In der oberen App-Leiste der Android-Kasse lassen sich dauerhafte Web-Tabs (z. B. **QuixPOS Mgmt** oder interne Werkzeuge) öffnen, ohne die Kassenoberfläche zu verlassen oder offene Web-Tabs beim Zurückwechseln neu zu laden.
+
+![Artikel-Detailansicht in QuixPOS Mgmt mit Bestand, EAN, Preis, Tabs und Artikeltypen](/docs/images/kb/mgmt/06-article-detail/article-detail-populated.avif)
 
 ## Offline-Fähigkeit und Datentrennung
 
@@ -49,12 +60,6 @@ QuixPOS arbeitet nach dem Prinzip **Offline-first**:
 - **Meldung „Bereits in einem anderen Tab geöffnet“ (nur Web-App):** Im Browser greift QuixPOS exklusiv auf den lokalen Webspeicher zu. Öffnen Sie die Web-Kasse daher immer nur in genau einem Browser-Tab gleichzeitig.
 - **Fiskalisierungspflicht beachten:** Für den produktiven Einsatz in Deutschland richten Sie vor dem ersten echten Verkauf eine zertifizierte TSE (Epson-Drucker-TSE oder Cloud-TSE) unter **Einstellungen → TSE** ein.
 - **Kompatibilität mit JTL-POS-Sync-Protokoll:** Neben `quixPosServer` spricht die QuixPOS Android-App das HTTPS-Sync-Protokoll im JTL-POS-Format, sodass auch bestehende kompatible Sync-Server angebunden werden können.
-
-## Ansichten aus der Oberfläche
-
-![QuixPOS Android-App: Kassenoberfläche im Tablet-Querformat](/docs/images/kb/android/pos-idle.avif)
-
-![QuixPOS Mgmt: Artikel-Detailansicht im Browser](/docs/images/kb/mgmt/06-article-detail/article-detail-populated.avif)
 
 ## Verwandte Themen
 

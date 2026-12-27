@@ -18,6 +18,8 @@ Nach dem Start der QuixPOS-App landen Sie direkt auf dem Kassenbildschirm (sofer
 - **Querformat (Tablets und breite Displays):** Zweispaltige Ansicht mit dem Beleg- und Aktionsbereich links (ca. ein Drittel der Breite) und dem Katalogbereich rechts (ca. zwei Drittel der Breite).
 - **Schmales Hochformat (Smartphones und schmale Tablets ≤ 750 dp Breite):** Einspaltige, durchgängig scrollbare Ansicht mit kompakter Navigationsleiste bzw. Beleg oben und dem Katalog oder der Belegvorschau darunter.
 
+![Zweispaltige Kassenoberfläche im Tablet-Querformat mit App-Leiste oben, Belegaktionen links und Produktkatalog rechts](/docs/images/kb/android/pos-idle.avif)
+
 ## Die obere App-Leiste (Status- und Funktionssymbole)
 
 Die App-Leiste bleibt am oberen Bildschirmrand dauerhaft sichtbar, solange kein Website-Lesezeichen-Overlay geöffnet ist.
@@ -53,12 +55,16 @@ Wenn aktuell kein Beleg geöffnet ist, zeigt die linke Spalte die Überschrift *
    - **Update verfügbar** (hervorgehoben, nur Android) → öffnet den Dialog **Info** mit direktem APK-Download, Fortschrittsbalken und Änderungsübersicht (Changelog).
    - **Info** (Häkchen-Symbol, Normalzustand) → öffnet den Dialog **Info** mit den Live-Kennzahlen der aktuellen offenen Periode (**Bruttogesamt**, **BAR**, **KARTE**, **Einlagen**, **Entnahmen**, **Kassenbestand**).
 
+![Dialog „Info“ mit Live-Kennzahlen der aktuellen offenen Periode (Bruttogesamt, BAR, KARTE, Einlagen, Entnahmen, Kassenbestand)](/docs/images/kb/android/dialog-status-info.avif)
+
 ## Milchglas-Overlay über dem Katalog
 
 Sobald Sie links eine Liste oder Historie öffnen (**Alle Belege**, **Geparkten öffnen**, **Letzter Beleg**, **Auftrag suchen**, **Vorherige Berichte**), legt sich ein weichgezeichneter Milchglas-Hintergrund über die rechte Katalogspalte. Bei bezahlten oder stornierten Belegen sowie bei Z-Berichten erscheint darüber die druckfertige Vorschau:
 
 - **Tippen auf die Bon- oder Z-Bon-Vorschau:** Löst direkt den Ausdruck auf dem konfigurierten Bondrucker aus (die Schaltfläche **Drucken** links leuchtet dabei als Rückmeldung mit auf).
 - **Tippen in die leere abgedunkelte Fläche:** Geht eine Ebene zurück bzw. schließt die Ansicht (identisch zur roten Schaltfläche **Schließen** links).
+
+![Ansicht „Geparkte Belege“ links mit weichgezeichnetem Milchglas-Overlay über dem Produktkatalog rechts](/docs/images/kb/android/panel-parked-receipts.avif)
 
 ## Einheitliche Bedien- und Sicherheitsgesten
 
@@ -83,14 +89,6 @@ QuixPOS nutzt konsistente Touch-Gesten über alle Kassenansichten hinweg:
 - **Kachel „Auftrag suchen“ ist ausgegraut:** Die Auftragssuche benötigt einen gekoppelten Sync-Server oder aktiven eingebetteten Android-Server. Prüfen Sie das Wolken-Symbol in der App-Leiste oder **Einstellungen → Synchronisation**.
 - **Rote Kachel „TSE-Fehler“ oder rotes Waage-Symbol:** Ein roter TSE-Status verhindert das Öffnen neuer Belege; ein rotes Waage-Symbol erinnert daran, dass der letzte Tagesabschluss überfällig ist (≥ 24 Stunden seit dem ältesten offenen Beleg). Tippen Sie direkt auf die jeweilige Kachel oder das App-Leisten-Symbol, um die Ursache zu prüfen.
 - **Kassentöne trotz Bluetooth-Musik:** Auf Android gibt QuixPOS POS- und Barcode-Signaltöne direkt über den Gerätelautsprecher aus, ohne Bluetooth-Hintergrundmusik zu unterbrechen.
-
-## Ansichten aus der Oberfläche
-
-![Kassen-Startansicht mit App-Leiste, Belegaktionen und Katalogkacheln](/docs/images/kb/android/pos-idle.avif)
-
-![Katalogansicht mit großer Kachelgröße](/docs/images/kb/android/pos-tiles-large.avif)
-
-![Liste geparkter Belege auf der linken Belegseite](/docs/images/kb/android/panel-parked-receipts.avif)
 
 ## Verwandte Themen
 

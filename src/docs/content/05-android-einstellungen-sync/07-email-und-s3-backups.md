@@ -31,6 +31,8 @@ Unter **Einstellungen → E-Mail** tragen Sie die Zugangsdaten Ihres Postfachs e
 | **Empfänger für Sicherungen** | Ziel-Adresse für die kompakte SQLite-Datenbanksicherung (`pos420-backup-slim.db`) und den automatischen TSE-TAR-Export. |
 | **Empfänger für Kassenabstimmung** | Ziel-Adresse für den Tagesabschlussbericht (Z-Bericht). |
 
+![Einstellungen → E-Mail mit Gmail-Hilfesymbol (?), allen SMTP- und Empfängerfeldern sowie den beiden Test-E-Mail-Schaltflächen](/docs/images/kb/android/settings-email.avif)
+
 ### Eingebaute Gmail-Einrichtungshilfe
 Tippen Sie rechts neben der Überschrift **E-Mail** auf das **Fragezeichen-Symbol** (**Gmail-Einrichtungshilfe**), um die 3-Schritte-Anleitung **Gmail per SMTP nutzen** einzublenden:
 1. **2-Schritt-Bestätigung aktivieren:** Im Google-Konto unter *Sicherheit* einschalten (ohne 2-Schritt-Bestätigung bietet Google keine App-Passwörter an).
@@ -71,6 +73,8 @@ Alternativ pflegen Sie die vier Felder manuell per Inline-**Speichern**:
 | **S3 Access Key** | IAM Access Key ID (empfohlen: eingeschränkter IAM-Benutzer mit ausschließlicher `PutObject`-Berechtigung, sodass Daten nicht überschrieben/gelöscht werden können). Pflichtfeld. |
 | **S3 Secret Key** | Zugehöriger IAM Secret Access Key (maskiertes Feld). Pflichtfeld. |
 
+![Einstellungen → Import / Export → S3-Sicherung mit „Aus AWS Manager scannen“-Button sowie Feldern für Bucket, Region und IAM-Zugangsdaten](/docs/images/kb/android/settings-s3-backups.avif)
+
 ### Vorhandene Belege und Z-Berichte nachsichern
 Wenn Sie die S3-Sicherung erstmals aktivieren oder auf einen **neuen S3-Bucket** wechseln (bei einem Bucket-Wechsel werden die lokalen S3-Sync-Markierungen zurückgesetzt), zählt QuixPOS automatisch alle noch ungesicherten Belege und Z-Berichte und zeigt den Dialog **Vorhandene Daten mit S3 synchronisieren?**:
 
@@ -89,6 +93,8 @@ Alle S3-Uploads laufen über eine ausfallsichere lokale Warteschlange in der SQL
   - **Grau / gedimmt:** S3-Sicherung ist nicht konfiguriert oder gestoppt (bei leerer Warteschlange).
 - **Detailansicht per langem Drücken:** Öffnen Sie den Dialog **Sicherungen** über das App-Leisten-Symbol und halten Sie einen Eintrag in der **Offenen Warteschlange** für **1,5 Sekunden** gedrückt, um **Sicherungsdetails** (Warteschlangen-ID, Status, Ereignistyp, Entitäts-ID, Versuche, Zeitstempel, Nutzdatengröße, vollständiger Objektschlüssel und exakte Fehlermeldung) anzuzeigen und zu kopieren.
 
+![App-Leisten-Dialog „Sicherungen“ mit S3-Statusübersicht, offener Upload-Warteschlange und Schaltfläche „Warteschlange erneut senden“](/docs/images/kb/android/dialog-backups.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **Test-E-Mail für Kassenabschluss scheitert mit *„Noch kein Tagesabschluss vorhanden“*:** Führen Sie zuerst mindestens einen [Tagesabschluss](/docs/kassensturz-und-tagesabschluss) aus, bevor Sie **Test-E-Mail: Letzter Abschluss** testen.
@@ -96,12 +102,6 @@ Alle S3-Uploads laufen über eine ausfallsichere lokale Warteschlange in der SQL
 - **E-Mail-Button ist ausgegraut:** Für **Test-E-Mail: Sicherung** bzw. **Datenbank per E-Mail senden** müssen alle fünf SMTP-Felder (**Absender**, **SMTP-Host**, **SMTP-Port**, **SMTP-Benutzer**, **SMTP-Passwort**) sowie **Empfänger für Sicherungen** befüllt und der Port gültig (`1–65535`) sein. Analog erfordert **Test-E-Mail: Letzter Abschluss** den **Empfänger für Kassenabstimmung**.
 - **S3-Upload meldet Zugriffs- oder Signaturfehler:** Prüfen Sie in **Sicherungsdetails** die genaue Fehlermeldung. Häufige Ursachen sind falsche Geräteuhrzeit (AWS SigV4 verlangt korrekte Uhrzeit), falsche **S3 Region**, fehlende `s3:PutObject`-Berechtigung des IAM-Schlüssels oder ein Tippfehler im Bucket-Namen.
 - **S3-Zugangsdaten auf weitere Kassen übernehmen:** Sowohl die **E-Mail**- als auch die **S3-Sicherung**-Einstellungen können bequem über [Einstellungen-QR](/docs/einstellungen-import-export-qr) auf weitere Tablets kopiert werden.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → E-Mail (SMTP-Zugangsdaten und Sicherungsempfänger)](/docs/images/kb/android/settings-email.avif)
-
-![Backup-Statusdialog in der App-Leiste](/docs/images/kb/android/dialog-backups.avif)
 
 ## Verwandte Themen
 

@@ -33,6 +33,8 @@ Ganz oben unter **Einstellungen → Import / Export** zeigt das schreibgeschütz
 | **Datenbank importieren** | Öffnet die Android-Dateiauswahl, ersetzt die laufende lokale SQLite-Datenbank vollständig durch die gewählte Datei und lädt Katalog, Einstellungen und Oberfläche sofort neu (*„Datenbank importiert — Katalog neu geladen“*). |
 | **Aus JTL-POS importieren** | Übernimmt Einstellungen, Belege, Kartenzahlungen und Z-Berichte aus einem verschlüsselten JTL-POS-Sicherungsarchiv (ZIP mit `POS_DATABASE_` und `POS_R_DATABASE_`), zeigt einen schrittweisen Fortschrittsdialog an, reiht optional S3-Sicherungen ein und verbindet die Cloud-TSE. **Wichtig:** Diese Schaltfläche erscheint **nur**, solange in QuixPOS noch **keine Belege und keine Z-Berichte** vorhanden sind. |
 
+![Einstellungen → Import / Export mit Anzeige der Datenbankversion (11) sowie den Schaltflächen für Export, E-Mail-Backup, Import und Zurücksetzen](/docs/images/kb/android/settings-importexport.avif)
+
 > [!IMPORTANT]
 > **Wichtiger Hinweis zur Trennung bei eingebettetem Server:** Alle Datenbank-Aktionen unter **Einstellungen → Import / Export** betreffen **ausschließlich die lokale Kassen-Datenbank (`pos420.db`)**. Wenn Sie den [eingebetteten Android-Server](/docs/eingebetteter-android-server) verwenden, liegt dessen Backend-Datenbank (`dash.db`) vollständig getrennt davon und wird über **QuixPOS Mgmt → Einstellungen → Backups** gesichert (siehe [Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit](/docs/backups-import-export-und-vfs)).
 
@@ -43,6 +45,8 @@ Wenn Sie ein Kassen-Tablet komplett neu aufsetzen oder Testdaten entfernen möch
 1. Öffnen Sie **Einstellungen → Import / Export** und tippen Sie auf **Datenbank zurücksetzen**.
 2. Lesen Sie die Warnung im Dialog **Datenbank zurücksetzen?**: *„Löscht alle lokalen Daten (Einstellungen, Katalog, Belege, Abschlüsse) und erzeugt eine leere Datenbank. Das kann nicht rückgängig gemacht werden.“*
 3. Bestätigen Sie erneut mit **Datenbank zurücksetzen**.
+
+![Sicherheitsabfrage „Datenbank zurücksetzen?“ vor dem unwiderruflichen Löschen aller lokalen Kassendaten](/docs/images/kb/android/dialog-reset-database-confirm.avif)
 
 QuixPOS stoppt alle Hintergrunddienste (Sync, SumUp, TSE, S3-Sicherung), entfernt alle lokalen Tabellen vollständig, legt eine frische leere Datenbank an (im Demo-Modus werden Beispieldaten neu eingespielt) und startet die Oberfläche neu (*„Datenbank zurückgesetzt“*). Die separate Datenbank des eingebetteten Android-Servers bleibt dabei unberührt.
 
@@ -77,6 +81,8 @@ Das In-App-**Changelog** erreichen Sie unter **Einstellungen → Admin → Chang
 - **Änderungszähler & Status:** QuixPOS vergleicht Ihre **installierte Build-ID** mit dem jeweiligen Kanal und zeigt **+N** (neue verfügbare Änderungen), **−N** (Ihr Build ist dem Kanal voraus) oder **Aktuell** (`✓`) an.
 - **Details & Browser-Ansicht:** Jeder Änderungs-Eintrag zeigt Datum, Kurz-Commit und Kurzzusammenfassung (auf Deutsch oder Englisch je nach App-Sprache) und lässt sich per Antippen für die ausführliche Beschreibung aufklappen. Über **Im Browser öffnen** rufen Sie denselben Versionsvergleich im Webbrowser auf.
 
+![Dialog „Info“ auf der Kassenoberfläche — bei einem verfügbaren App-Update erscheint hier zusätzlich die Vorschau der Neuigkeiten mit Direktzugang zum 3-Kanal-Changelog](/docs/images/kb/android/dialog-status-info.avif)
+
 ### Fehler melden (`quixpos.com/bugs`)
 Wenn Sie einen Fehler in QuixPOS finden, melden Sie ihn unter **`https://quixpos.com/bugs`** (direkt verlinkt im **Demo-Modus**-Dialog unter **Für Bug-Reports:**). Geben Sie dabei idealerweise die **Build-ID** (aus **Über QuixPOS**), die **Datenbankversion** (aus **Einstellungen → Import / Export**) und kopierte Fehlermeldungen (z. B. aus dem Sync- oder Sicherungen-Statusdialog) mit an.
 
@@ -86,12 +92,6 @@ Wenn Sie einen Fehler in QuixPOS finden, melden Sie ihn unter **`https://quixpos
 - **Import bricht mit *„Ungültiges SQLite-Backup (leer)“* oder *„Import fehlgeschlagen“* ab:** Stellen Sie sicher, dass die gewählte Datei tatsächlich eine unbeschädigte QuixPOS-SQLite-Datei (`pos420-backup.db` oder `pos420-backup-slim.db`) ist und nicht versehentlich eine JSON-Einstellungsdatei oder ein ZIP-Archiv.
 - **Nach Slim-Import fehlen Artikel und Bilder:** Da `pos420-backup-slim.db` bewusst ohne Produktkatalog und Bilder erzeugt wird, sind Artikel und Produktbilder nach dem Einspielen eines Slim-Backups zunächst leer. Sobald die [Synchronisation](/docs/synchronisation-und-kopplung) wieder läuft, lädt QuixPOS Katalog und Bilder automatisch vollständig vom Server nach.
 - **Changelog lässt sich nicht laden (*„Changelog konnte nicht geladen werden“*):** Für das Laden der Kanalstände und Änderungsliste benötigt das Tablet eine aktive Internetverbindung. Tippen Sie bei wiederhergestellter Verbindung auf **Erneut versuchen**.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Import / Export: Datenbanksicherung, Import und Zurücksetzen](/docs/images/kb/android/settings-importexport.avif)
-
-![Status- und Änderungsprotokoll-Dialog der Android-App](/docs/images/kb/android/dialog-status-info.avif)
 
 ## Verwandte Themen
 

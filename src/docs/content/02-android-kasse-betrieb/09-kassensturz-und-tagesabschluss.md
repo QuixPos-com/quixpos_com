@@ -28,9 +28,15 @@ Der Dialog zeigt Ihnen alle Live-Daten der offenen Periode auf einen Blick:
   - **Entnahme** / **Einlage:** Startet eine [Kassenbewegung](/docs/bareinlage-und-barentnahme) außerhalb des Kassensturzes.
   - **Tagesabschluss ausführen (Sicherheitskachel):** Halten Sie die Kachel **1 Sekunde** gedrückt (**Halten…**) und tippen Sie innerhalb von 5 Sekunden erneut (**Nochmal tippen**), um zum Kassensturz weiterzugehen.
 
+![Dialog „Tagesabschluss“ mit Live-Kennzahlen, Einlage/Entnahme und Sperrhinweis bei offenen oder geparkten Belegen](/docs/images/kb/android/dialog-reconciliation.avif)
+
+![Scharfgeschaltete Sicherheitskachel („Nochmal tippen“) nach 1 Sekunde gedrückt Halten auf „Tagesabschluss ausführen“](/docs/images/kb/android/armed-hold-tile-reconcile.avif)
+
 ## Kassensturz durchführen (**Kassenbestand bestätigen**)
 
 Vor der eigentlichen Ausführung des Z-Bons öffnet sich immer der Dialog **Kassenbestand bestätigen**. Auf Tablets im Querformat und breiten Bildschirmen (ab 820 dp Breite; ab 960 × 600 dp ohne jedes Scrollen) erscheinen übersichtlich **drei Spalten**: **Scheine** | **Münzen** | **Ziffernblock & Status** (auf kleinen Smartphones wechselt der Dialog automatisch in den Vollbildmodus).
+
+### Schritt 1: Kassenlade öffnen und Euro-Stückelungen zählen
 
 1. **Kassenlade öffnen:** Tippen Sie in der oberen Zusammenfassungsleiste bei Bedarf auf **Kassenlade öffnen** (aktiv bei konfiguriertem Drucker). Daneben stehen live **Soll-Bestand**, **Gezählt**, **Differenz** sowie **Zurücksetzen**.
 2. **Euro-Scheine und -Münzen erfassen:**
@@ -39,15 +45,25 @@ Vor der eigentlichen Ausführung des Z-Bons öffnet sich immer der Dialog **Kass
    - Jede Zeile besitzt zwei automatisch synchronisierte Felder: **Anzahl** (`×`) und **Wert** (`€`). Tippen Sie entweder direkt den Schein-/Münz-Badge an (zählt sofort `+1` hoch) oder wählen Sie ein Feld aus und tippen über den **virtuellen Ziffernblock** rechts ein.
    - Über den Umschalter oberhalb des Ziffernblocks wechseln Sie zwischen **Anzahl** und **Wert** (im Wert-Modus stehen zusätzlich Dezimalkomma und `00` bereit). Mit der Taste **`↓`** springen Sie direkt zur nächsten Stückelung.
    - **Validierung:** Tragen Sie unter **Wert** einen Betrag ein, der kein glattes Vielfaches des Nennwerts ist (z. B. `15,00 €` bei `10 €`-Scheinen), meldet QuixPOS **Betrag muss ein Vielfaches des jeweiligen Nennwerts sein.** und blockiert den Abschluss bis zur Korrektur.
-3. **Abgleich mit dem Soll-Bestand:**
-   - **Übereinstimmung (`Differenz = 0,00 €`):** Es erscheint das Bestätigungsbanner **Kassenbestand stimmt überein** und die Schaltfläche **Tagesabschluss ausführen** wird aktiv. Tippen Sie darauf, um den Z-Bon verbindlich zu erstellen.
-   - **Überschuss (`Gezählt > Soll-Bestand`):** Die untere Aktionsschaltfläche zeigt rot **`Einlage (<Differenz>)`**. Ein Tipp darauf schließt den Dialog vorübergehend (Ihre erfassten Zählwerte bleiben vollständig erhalten!) und eröffnet einen vorausgefüllten [Einlage-Beleg](/docs/bareinlage-und-barentnahme) über exakt den Differenzbetrag.
-   - **Fehlbetrag (`Gezählt < Soll-Bestand`):** Die Aktionsschaltfläche zeigt rot **`Entnahme (<Differenz>)`** und eröffnet entsprechend einen vorausgefüllten [Entnahme-Beleg](/docs/bareinlage-und-barentnahme) (Zählwerte bleiben ebenfalls gespeichert).
-   - Nachdem Sie die Ausgleichsbuchung bar abgeschlossen haben, öffnen Sie erneut **Tagesabschluss → Tagesabschluss ausführen** — Ihre gezählten Stückelungen stehen noch im Dialog, die Differenz ist jetzt `0,00 €` und Sie können den Tagesabschluss ausführen.
+
+![Kassensturz-Dialog „Kassenbestand bestätigen“ im 3-Spalten-Layout (Scheine, Münzen, Ziffernblock) mit Soll/Ist-Differenz und Ausgleichs-Button](/docs/images/kb/android/dialog-cash-count.avif)
+
+### Schritt 2: Abgleich mit dem Soll-Bestand und Differenzbuchung
+
+- **Übereinstimmung (`Differenz = 0,00 €`):** Es erscheint das Bestätigungsbanner **Kassenbestand stimmt überein** und die Schaltfläche **Tagesabschluss ausführen** wird aktiv. Tippen Sie darauf, um den Z-Bon verbindlich zu erstellen.
+- **Überschuss (`Gezählt > Soll-Bestand`):** Die untere Aktionsschaltfläche zeigt rot **`Einlage (<Differenz>)`**. Ein Tipp darauf schließt den Dialog vorübergehend (Ihre erfassten Zählwerte bleiben vollständig erhalten!) und eröffnet einen vorausgefüllten [Einlage-Beleg](/docs/bareinlage-und-barentnahme) über exakt den Differenzbetrag.
+- **Fehlbetrag (`Gezählt < Soll-Bestand`):** Die Aktionsschaltfläche zeigt rot **`Entnahme (<Differenz>)`** und eröffnet entsprechend einen vorausgefüllten [Entnahme-Beleg](/docs/bareinlage-und-barentnahme) (Zählwerte bleiben ebenfalls gespeichert).
+- Nachdem Sie die Ausgleichsbuchung bar abgeschlossen haben, öffnen Sie erneut **Tagesabschluss → Tagesabschluss ausführen** — Ihre gezählten Stückelungen stehen noch im Dialog, die Differenz ist jetzt `0,00 €` und Sie können den Tagesabschluss ausführen.
+
+![Vorausgefüllter Einlage-Beleg zum Ausgleich eines Bargeld-Überschusses beim Kassensturz](/docs/images/kb/android/dialog-cash-deposit.avif)
+
+![Vorausgefüllter Entnahme-Beleg zum Ausgleich eines Bargeld-Fehlbetrags beim Kassensturz](/docs/images/kb/android/dialog-cash-withdrawal.avif)
 
 ## Inhalt des Z-Bons, Sofortdruck und automatische Nachverarbeitung
 
 Unmittelbar nach dem Abschluss vergibt QuixPOS die nächste fortlaufende **Berichtsnummer** (unter **Einstellungen → Basisdaten → Berichtsnummern** vorab erhöh-, aber nie verringerbar), ordnet alle bezahlten und stornierten Belege dieser Periode zu und zeigt direkt die fertige **TAGESABSCHLUSS**-Vorschau:
+
+![Druckfertige Vorschau des Tagesabschlussberichts (Z-Bon) mit Umsatz-, Steuer-, Bargeldbestands- und Unterschriftsbereich](/docs/images/kb/android/dialog-reconciliation-report.avif)
 
 - **Sofortdruck:** Tippen Sie direkt im Vorschaudialog auf **Drucken**, um den Z-Bon auf dem Bondrucker auszugeben.
 - **Inhalt des Z-Bons (Standardvorlage):**
@@ -79,20 +95,6 @@ Unmittelbar nach dem Abschluss vergibt QuixPOS die nächste fortlaufende **Beric
 - **„Tagesabschluss ausführen“ im Kassensturz bleibt grau:** Entweder ist die **Differenz** ungleich `0,00 €` (nutzen Sie dann den angebotenen **Einlage**- bzw. **Entnahme**-Button) oder eine Wert-Zeile enthält einen ungültigen Betrag (rot markiert).
 - **Warnung nach dem Abschluss („Kassenabschluss konnte nicht per E-Mail gesendet werden“):** Der Tagesabschluss selbst wurde dennoch lokal sauber erstellt und gespeichert. Prüfen Sie unter **Einstellungen → E-Mail** die SMTP-Daten und senden Sie den Bericht anschließend über **Alle Belege → Vorherige → #<ID> → E-Mail senden** erneut.
 - **Rechnungsbelege im Tagesabschluss:** Über [Ausliefern auf Rechnung](/docs/kasse-kunden-und-kundengruppen) abgeschlossene Belege sind keine Bar- oder Kartenzahlungen und erscheinen daher nicht in den Summen **BAR** / **KARTE** oder im **Bargeldbestand**.
-
-## Ansichten aus der Oberfläche
-
-![Dialog „Tagesabschluss“ mit Einlage/Entnahme, Summenübersicht und Hinweis auf offene Belege](/docs/images/kb/android/dialog-reconciliation.avif)
-
-![Dialog „Bareinlage“ zur Erfassung einer Kassenbewegung](/docs/images/kb/android/dialog-cash-deposit.avif)
-
-![Dialog „Barentnahme“ zur Erfassung einer Kassenbewegung](/docs/images/kb/android/dialog-cash-withdrawal.avif)
-
-![Halten-zum-Scharfschalten am Tagesabschluss-Button](/docs/images/kb/android/armed-hold-tile-reconcile.avif)
-
-![Kassensturz-Zählprotokoll („Kassenbestand bestätigen“) mit 3-Spalten-Stückelung und Soll/Ist-Differenz](/docs/images/kb/android/dialog-cash-count.avif)
-
-![Vorschau des Tagesabschlussberichts (Z-Bon)](/docs/images/kb/android/dialog-reconciliation-report.avif)
 
 ## Verwandte Themen
 

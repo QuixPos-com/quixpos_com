@@ -27,6 +27,10 @@ Während ein Solo-Checkout läuft, überwacht QuixPOS alle **2 Sekunden** den On
 2. Liegt bereits ein erfolgreicher Endstatus vor, schließt QuixPOS den Beleg regulär als bezahlt ab.
 3. Liegt keine Zahlung vor, sendet QuixPOS einen Abbruchbefehl an das Terminal, storniert die lokale Transaktion, öffnet den Beleg wieder als **Offen** und meldet **„Terminal offline — Zahlung storniert“**.
 
+Den aktuellen Verbindungs-, Akku- und MQTT-Status Ihres Kartenterminals prüfen Sie jederzeit über das Kreditkarten-Symbol (**SumUp**) in der App-Leiste:
+
+![SumUp-Statusdialog in der App-Leiste zur Diagnose von Terminal-Online-Status, gekoppelten Geräten und MQTT-/IoT-Verbindung](/docs/images/kb/android/dialog-payment-terminal.avif)
+
 ## Ausstehende Belege prüfen („SumUp erneut prüfen“)
 
 Bleibt ein Beleg nach einem App-Neustart, Netzwerkausfall oder nach dem Weglegen der Belegansicht im Status **Ausstehend**, gehen Sie wie folgt vor:
@@ -63,6 +67,8 @@ Der manuelle Rückfall hilft immer dann, wenn eine Zahlung über ein separates S
 1. Öffnen Sie den betroffenen offenen (nicht leeren, keine Kassenbewegung) oder ausstehenden Beleg.
 2. Halten Sie die Schaltfläche **SumUp** (bzw. **SumUp erneut prüfen**) **3 Sekunden lang gedrückt**. Nach 350 ms erscheint oben an der Schaltfläche ein Fortschrittsbalken; nach 3 Sekunden öffnet sich der Dialog **SumUp-Transaktion** mit Belegnummer und Summe (`Beleg <Nr.> · <Betrag>`).
 
+![Dialog „SumUp-Transaktion“ nach 3-Sekunden-Langdruck mit Feld für die SumUp-Transaktions-ID sowie den Optionen „Bei SumUp prüfen“ und „Unbestätigt schließen“](/docs/images/kb/android/dialog-manual-sumup.avif)
+
 ### Weg 1: Transaktion sofort verifizieren („Bei SumUp prüfen“)
 
 *Voraussetzung: Im SumUp-Bereich müssen gültige Solo-API-Zugangsdaten (Händlercode & API-Schlüssel) konfiguriert sein, damit QuixPOS die SumUp-Cloud abfragen kann.*
@@ -89,6 +95,8 @@ Wenn aktuell kein Internet besteht oder Sie den Transaktionscode erst später na
 - In der Belegansicht erscheint ein roter Hinweisblock **SumUp unbestätigt** („SumUp-Transaktion noch nicht bestätigt. Verknüpfe eine abgeschlossene SumUp-Transaktion, um den Auftrag zu synchronisieren.“).
 - **Die Auftragssynchronisation an QuixPOS Mgmt (Dashback) bleibt automatisch blockiert**, damit keine unbestätigten Kartenzahlungen ungeprüft in die Warenwirtschaft gelangen. In den **Belegdetails** (1,5 s Langdruck auf den Beleg) sehen Sie `Dashback-Sync: Blockiert (SumUp unbestätigt)` und das rote Badge `Dashback: Blockiert`. Auch ein manuelles Reaktivieren des Syncs ist bis zur Bestätigung gesperrt.
 
+![Rot markierter Beleg „SumUp unbestätigt“ mit Warnhinweis und Aktionskachel „SumUp verknüpfen“ in der unteren Aktionsleiste](/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif)
+
 ### Unbestätigten Beleg nachträglich verknüpfen („SumUp verknüpfen“)
 
 1. Öffnen Sie unter **Alle Belege** den mit **`· SumUp unbestätigt`** markierten Beleg.
@@ -110,12 +118,6 @@ Wenn aktuell kein Internet besteht oder Sie den Transaktionscode erst später na
 | **Diese SumUp-Transaktion ist bereits mit Beleg … verknüpft** | Duplikatschutz: Der Code wurde bereits für einen anderen Beleg verwendet. | Transaktionscode der tatsächlichen Zahlung für diesen Beleg eingeben. |
 | **Dieser Beleg hat bereits eine bestätigte Zahlung** | Der Beleg wurde bereits erfolgreich verknüpft oder regulär bezahlt. | Keine weitere Verknüpfung erforderlich. |
 | **Verknüpfe zuerst eine bestätigte SumUp-Transaktion, bevor dieser Beleg synchronisiert werden kann.** | Im Belegdetails-Dialog wurde versucht, den Dashback-Sync für einen unbestätigten Beleg anzustoßen. | Beleg öffnen und über **SumUp verknüpfen** bestätigen — danach startet der Sync automatisch. |
-
-## Ansichten aus der Oberfläche
-
-![Manueller SumUp-Rückfall (3-Sekunden-Langdruck): Bei SumUp prüfen oder Unbestätigt schließen](/docs/images/kb/android/dialog-manual-sumup.avif)
-
-![Rot markierter Beleg „SumUp unbestätigt“ mit Schaltfläche „SumUp verknüpfen“](/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif)
 
 ## Verwandte Themen
 

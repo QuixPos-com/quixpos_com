@@ -77,7 +77,9 @@ Während der Installation führt das MSI-Paket alle notwendigen Systemschritte s
 4. **Ereignisprotokoll und Erkennung:** Registriert die Quelle `quixPosServer` in der Windows-Ereignisanzeige (**Anwendung**) sowie die nicht-geheimen Installationspfade in der Windows-Registry (`HKLM\SOFTWARE\quixPosServer`), damit der Tray-Monitor und spätere Updates den Server automatisch wiederfinden.
 5. **Tray-Monitor starten:** Bei einer grafischen Erstinstallation mit aktivem Tray-Monitor startet `quixPosServer-tray.exe` am Ende der Installation automatisch im Infobereich neben der Uhr.
 
-Fahren Sie nach Abschluss der Installation direkt mit der [Erstinbetriebnahme nach der Windows-Server-Installation](/docs/erstinbetriebnahme-windows) fort.
+Sobald der Dienst läuft, erreichen Sie das integrierte **QuixPOS Mgmt** im Browser unter `http://127.0.0.1:4208/` und melden sich mit dem im Assistenten eingerichteten Admin-Konto an. Fahren Sie anschließend direkt mit der [Erstinbetriebnahme nach der Windows-Server-Installation](/docs/erstinbetriebnahme-windows) fort.
+
+![Erster Browser-Aufruf von QuixPOS Mgmt nach der Windows-Installation: Anmeldebildschirm mit E-Mail-/Passwort-Login](/docs/images/kb/mgmt/01-auth-shell/login-empty.avif)
 
 ## Wichtige Regeln und typische Fehler
 

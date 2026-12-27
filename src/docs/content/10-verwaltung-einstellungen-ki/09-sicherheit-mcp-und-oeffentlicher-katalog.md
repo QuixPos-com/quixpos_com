@@ -15,6 +15,8 @@ description: Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & M
 
 Sofern auf Ihrem Server die [Passwort-Anmeldung](/docs/anmeldung-und-passwort-auth) aktiviert ist (Standard auf dem Windows-Server und dem eingebetteten Android-Server), finden Sie im Tab **Sicherheit & MCP** die Schaltfläche zum **Passwort ändern** für Ihr eigenes Benutzerkonto. Neue Passwörter müssen mindestens **8 Zeichen** (maximal 1.024 Zeichen) lang sein.
 
+![Dialog „Passwort ändern“ für das eigene Benutzerkonto](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif)
+
 ## 2. Externe KI-Tools über MCP verbinden (OAuth 2.1 / PKCE)
 
 `quixPosServer` enthält einen integrierten **MCP-Server (Model Context Protocol)** über Streamable HTTP. Damit können externe KI-Werkzeuge (z. B. VS Code mit Copilot im Agent-Modus oder andere kompatible MCP-Clients) sicher und benutzerbezogen auf Ihre QuixPOS-Daten und Werkzeuge zugreifen — ganz ohne Kopieren langlebiger Passwörter oder statischer API-Tokens:
@@ -25,9 +27,15 @@ Sofern auf Ihrem Server die [Passwort-Anmeldung](/docs/anmeldung-und-passwort-au
 4. Melden Sie sich ggf. an und klicken Sie auf **Zulassen**. Die Sitzung wird sicher per OAuth 2.1 mit PKCE erstellt (der Autorisierungscode ist einmalig einlösbar).
 5. Der verbundene Client erscheint sofort in der Liste **Aktive MCP-Clients** im Tab **Sicherheit & MCP**.
 
+![OAuth-2.1-Bestätigungsseite beim Autorisieren eines externen MCP-Clients](/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-consent.avif)
+
+![Einstellungen → Sicherheit & MCP mit MCP-Server-URL und aktivem verbundenem MCP-Client](/docs/images/kb/mgmt/15-sse-oauth-responsive/settings-sicherheit-mcp-active.avif)
+
 ### Freigaben prüfen und widerrufen
 - In der Liste **Aktive MCP-Clients** sehen Sie alle derzeit berechtigten externen Anwendungen.
 - Über das Papierkorb-Symbol an einem Client widerrufen Sie dessen Zugriff nach Sicherheitsabfrage sofort — bestehende Tokens dieses Clients werden ungültig.
+
+![Widerrufen-Bestätigungsdialog für einen aktiven MCP-Client](/docs/images/kb/mgmt/15-sse-oauth-responsive/dialog-mcp-revoke-confirm.avif)
 
 ## 3. Öffentlicher Katalog (schreibgeschützte Produktabfrage)
 
@@ -43,16 +51,6 @@ Dabei werden die Daten mit kurzem Cache (`max-age=60`) bereitgestellt und enthal
 
 - Standardmäßig lauscht der Windows-Server im lokalen privaten Netzwerk (`HOST=0.0.0.0`, HTTP `4208`, selbstsigniertes HTTPS `8443`).
 - Wenn Sie QuixPOS Mgmt, MCP oder den öffentlichen Katalog über das **Internet** erreichbar machen möchten, stellen Sie immer einen **Reverse Proxy mit vertrauenswürdigem TLS-Zertifikat** (z. B. Caddy, nginx, IIS ARR oder Traefik) davor — siehe [Netzwerk, HTTP/HTTPS-Ports, mDNS, Windows-Firewall und Reverse Proxy](/docs/netzwerk-https-mdns-und-firewall).
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Sicherheit & MCP mit aktivem verbundenem MCP-Client und Token-Anzeige](/docs/images/kb/mgmt/15-sse-oauth-responsive/settings-sicherheit-mcp-active.avif)
-
-![Widerrufen-Bestätigungsdialog für einen aktiven MCP-Client](/docs/images/kb/mgmt/15-sse-oauth-responsive/dialog-mcp-revoke-confirm.avif)
-
-![OAuth-Bestätigungsseite beim Verbinden eines externen MCP-Clients](/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-consent.avif)
-
-![Dialog „Passwort ändern“](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif)
 
 ## Verwandte Themen
 

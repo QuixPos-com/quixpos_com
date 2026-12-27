@@ -48,6 +48,8 @@ Mit **UI-Steuerbarcodes** bedienen Sie die häufigsten Kassenabschlüsse direkt 
    - **Deaktivieren:** Lassen Sie ein Feld leer und speichern Sie — unter dem Feld erscheint `Deaktiviert (leer lassen zum Ausschalten)`.
 2. **Barcode-Streifen direkt drucken:** Tippen Sie rechts neben dem gewünschten Befehl auf **Drucken**. QuixPOS druckt einen kompakten 80-mm-Bonstreifen (576 px breit) mit Befehlstitel, Kurzbeschreibung, Code-128B-Barcode und Klartext und schneidet das Papier automatisch ab (ohne die Kassenlade zu öffnen). Den Streifen können Sie direkt neben der Kasse anbringen.
 
+![Einstellungen → Barcodes: UI-Steuerbarcodes (X8844, X8845, X8846) mit Drucken-Schaltfläche für 80-mm-Bonstreifen sowie Abschnitt „Kundennummern-Regeln“](/docs/images/kb/android/settings-barcodes.avif)
+
 ## Offene Dialoge und bezahlte Belege per Steuerbarcode schließen
 
 Wenn während des Kassierens ein Dialog, ein Overlay oder die Vorschau eines gerade bezahlten Belegs geöffnet ist, greift ein spezieller Komfort- und Schutzmechanismus:
@@ -78,10 +80,6 @@ Die vollständige Anwendung von Kundenkarten und Kundengruppenpreisen beim Kassi
 - **`Nur druckbare ASCII-Zeichen ohne Leerzeichen verwenden (z. B. X8844)`:** Entfernen Sie Leerzeichen, Umlaute oder Sonderzeichen außerhalb des druckbaren ASCII-Bereichs aus dem Befehlscode.
 - **`Richte einen Bondrucker ein, um Barcode-Streifen zu drucken.`:** Der Button **Drucken** ist erst aktiv, wenn unter **Einstellungen → Drucker** ein Belegdrucker eingerichtet wurde.
 - **Steuerbarcode löst nichts aus:** Prüfen Sie, ob bereits ein Beleg aktiv ist (für Barzahlung, Kartenzahlung oder Parken muss ein Beleg mit Positionen offen sein), ob kein Eingabefeld den Tastaturfokus hat und ob der Code unter **Einstellungen → Barcodes** nicht versehentlich geleert (deaktiviert) wurde.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Barcodes: UI-Steuerbarcodes (X8844, X8845, X8846), Bonstreifen-Druck und Kundennummern-Regeln](/docs/images/kb/android/settings-barcodes.avif)
 
 ## Verwandte Themen
 

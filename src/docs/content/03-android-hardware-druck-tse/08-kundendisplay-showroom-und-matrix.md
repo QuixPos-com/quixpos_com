@@ -31,6 +31,10 @@ description: Mit dem passiven Kundendisplay-Modus verwandeln Sie ein zweites And
 5. Geben Sie im Bestätigungsfeld (**Gerät als Kundendisplay sperren?**) Ihre **Admin-PIN** ein und tippen Sie auf **Jetzt aktivieren**.
 6. Über die gesamte App legt sich ein bildschirmfüllendes Vollbild-Overlay ohne Navigationsleiste; die Android-Zurück-Taste ist gesperrt.
 
+![Einstellungen → Kundendisplay bei noch fehlender Admin-PIN: rote Voraussetzungsprüfung mit Direktlink zu den Admin-Einstellungen](/docs/images/kb/android/settings-customerdisplay.avif)
+
+![Einstellungen → Kundendisplay im bereiten Zustand: Sync- und Admin-PIN-Voraussetzung grün, Modusauswahl und aktive Schaltfläche „In Kundendisplay-Modus wechseln“](/docs/images/kb/android/settings-customerdisplay-ready.avif)
+
 ## Kundendisplay von der Hauptkasse steuern
 
 Auf der Hauptkasse öffnen Sie über das Monitor-Symbol in der App-Leiste den Dialog **Kundendisplay**:
@@ -44,7 +48,17 @@ Auf der Hauptkasse öffnen Sie über das Monitor-Symbol in der App-Leiste den Di
 
 **Symbolfarbe in der App-Leiste der Hauptkasse:** Grau/gedimmt = Sync nicht konfiguriert oder Ausgabe ausgeschaltet (**AUS**); Primärfarbe = Ausgabe aktiv (**EIN**) und Uplink OK; Rot = Uplink-Fehler beim Senden an den Sync-Server.
 
-## Anzeigemodus 1: Uhr & Produktlaufband (Interaktive Kundenansicht)
+![Kundendisplay-Dialog auf der Hauptkasse mit Hauptschalter „Beleg auf Kundendisplay anzeigen“, Uplink-Status, Ziel-Display-Auswahl und Fernsteuerung](/docs/images/kb/android/dialog-customer-display.avif)
+
+## Die beiden Anzeigemodi: Uhr & Produktlaufband vs. Kategorie-Matrix
+
+Das Kundendisplay unterstützt zwei Vollbild-Anzeigemodi, zwischen denen Sie bereits beim Aktivieren oder jederzeit im laufenden Betrieb wechseln können:
+
+![Anzeigemodus „Uhr & Produktlaufband“ im Ruhemodus mit Uhrzeit, Datum und laufender Produktgalerie](/docs/images/kb/android/customer-display-clock.avif)
+
+![Anzeigemodus „Kategorie-Matrix“ als übersichtliche Varianten-Preistafel nach Kategorie](/docs/images/kb/android/customer-display-matrix.avif)
+
+### Anzeigemodus 1: Uhr & Produktlaufband (Interaktive Kundenansicht)
 
 Im Standardmodus **Uhr & Produktlaufband** wechselt das Kundendisplay je nach Kassenstatus automatisch zwischen vier Ansichten:
 
@@ -59,7 +73,7 @@ Im Standardmodus **Uhr & Produktlaufband** wechselt das Kundendisplay je nach Ka
    - **Drucken** (oder direktes Antippen des Bons): Löst den Bondruck auf der Hauptkasse aus (wechselt auf **Beleg wird gedruckt…** → **Gedruckt**).
    - **Schließen (`15`)**: Ein **15-Sekunden-Countdown** mit Fortschrittsbalken schließt die Bonvorschau automatisch wieder (während des Druckens pausiert der Countdown). Das Schließen gilt ausschließlich lokal für das Kundendisplay und schließt nicht den Beleg auf der Hauptkasse.
 
-## Anzeigemodus 2: Kategorie-Matrix (Preistafel)
+### Anzeigemodus 2: Kategorie-Matrix (Preistafel)
 
 Der Modus **Kategorie-Matrix** verwandelt das Kundendisplay in eine dauerhafte, übersichtliche Preistafel — unabhängig von laufenden Belegen oder Zahlungsvorgängen an der Kasse:
 
@@ -79,6 +93,8 @@ Da das Kundendisplay im Vollbild gesperrt ist, erfolgt der lokale Zugriff aussch
    - **Anzeigemodus sofort wechseln:** Schalten Sie direkt zwischen **Uhr & Produktlaufband** und **Kategorie-Matrix** um, ohne den Kundendisplay-Modus zu verlassen.
    - **Kundendisplay-Modus beenden:** Kehrt sofort in den regulären Kassenmodus zurück und startet TSE, Bondrucker, ZPL-Drucker, Druckerfreigabe, SumUp und S3-Sicherungen automatisch wieder.
 
+![Admin-PIN-Abfrage über den virtuellen Ziffernblock nach Tipp auf den Sync-Statuspunkt im Vollbild-Kundendisplay](/docs/images/kb/android/customer-display-exit-prompt.avif)
+
 ## 3D-Showroom-Modus (`/3d`)
 
 Im interaktiven **3D-Showroom** (Web-Demo-Umgebung) laufen Hauptkasse und Kundendisplay als eingebettete virtuelle Tablets zusammen mit einer simulierten Ladentheke:
@@ -94,12 +110,6 @@ Im interaktiven **3D-Showroom** (Web-Demo-Umgebung) laufen Hauptkasse und Kunden
 - **`Bitte zuerst eine Admin-PIN festlegen.`:** Richten Sie unter **Einstellungen → Admin** eine Admin-PIN ein, bevor Sie **In Kundendisplay-Modus wechseln** nutzen.
 - **Kundendisplay zeigt trotz offenem Beleg nur die Uhr/Laufband:** Prüfen Sie auf der Hauptkasse im **Kundendisplay**-Dialog, ob der Schalter **Beleg auf Kundendisplay anzeigen** auf **EIN** steht, ob das richtige **Ziel-Display** (oder **Alle Kundendisplays**) gewählt ist und ob der Statuspunkt am Kundendisplay in Primärfarbe (Live-Stream verbunden) leuchtet.
 - **Kundendisplay zeigt `Warte auf Katalog-Sync…` oder keine Kategorie-Matrix:** Warten Sie den initialen Katalog- und Bild-Sync ab bzw. prüfen Sie in QuixPOS Mgmt, ob Kategorien mit Vaterartikeln und Varianten für dieses Terminal freigegeben sind.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Kundendisplay: Modusauswahl (Uhr & Produktlaufband vs. Kategorie-Matrix)](/docs/images/kb/android/settings-customerdisplay.avif)
-
-![Kundendisplay-Statusdialog in der App-Leiste](/docs/images/kb/android/dialog-customer-display.avif)
 
 ## Verwandte Themen
 

@@ -19,37 +19,47 @@ description: Dieses Dokument zeigt den schnellen Scanner-gestützten Inventur-Ab
 
 ## Schritt-für-Schritt-Ablauf einer Scanner-Inventur
 
-Die Inventur-Seite ist konsequent für zügiges Arbeiten mit einem USB- oder Bluetooth-Barcodescanner (Keyboard-Wedge) optimiert:
+Die Inventur-Seite ist konsequent für zügiges Arbeiten mit einem USB- oder Bluetooth-Barcodescanner (Keyboard-Wedge) optimiert.
 
-1. **Lager und Buchungstext festlegen:**
-   - Wählen Sie im unteren grünen Scanner-Block das zu zählende **Lager** aus.
-   - Vergeben Sie einen aussagekräftigen **Buchungstext** (z. B. `Jahresinventur 2026` oder `Regal A`), der anschließend bei jeder gebuchten Differenz im [Buchungsjournal](/docs/buchungsjournal-und-historie) erscheint.
-2. **Ersten Artikel scannen:**
-   - Scannen Sie die **EAN** oder **Artikelnummer (SKU)** in das Feld **Barcode / EAN / Artikel-Nr. scannen** (und bestätigen Sie mit `Enter` oder **Scannen**).
-   - Der gescannte Artikel erscheint in der Liste oberhalb des Scanner-Blocks samt Vorschaubild, aktuellem Soll-Bestand im gewählten Lager und Eingabefeld für den neuen gezählten Ist-Bestand.
-3. **Gezählten Bestand eingeben und direkt weiterscannen:**
-   - Geben Sie den gezählten Bestand ein (`≥ 0`) und drücken Sie `Enter`, um sofort zum nächsten Scan zu springen.
-   - **Intelligente Scanner-Erkennung im Bestandsfeld:** Selbst wenn der Cursor noch im Mengenfeld der aktuellen Zeile steht, erkennt QuixPOS automatisch den schnellen Tasten-Burst eines Barcodescanners (8–18 Ziffern oder eine alphanumerische SKU) und scannt direkt den nächsten Artikel, statt den Barcode als Stückzahl einzutragen!
-4. **Artikel ohne Bestandsverfolgung direkt freischalten:**
-   - Scannen Sie einen Artikel, bei dem die Bestandsverfolgung noch deaktiviert ist, können Sie sie direkt in der Inventur-Zeile per Klick aktivieren und sofort einen Bestand zählen.
-   - **Vaterartikel und Stücklisten** können nicht direkt inventarisiert werden (sie tragen keinen eigenen physischen Bestand — scannen Sie stattdessen die konkreten Varianten bzw. Einzelkomponenten).
-5. **Inventur gesammelt buchen:**
-   - Ein Chip zeigt die Anzahl der gescannten Artikel (`N gescannt`).
-   - Die Schaltfläche **Inventur buchen (X)** zeigt in Klammern an, bei wie vielen Artikeln sich der neue Ist-Bestand tatsächlich vom bisherigen Soll-Bestand unterscheidet (sind alle gezählten Bestände unverändert, lautet sie **Inventur abschließen**).
-   - Mit einem Klick werden alle Differenzen gesammelt als Bestandskorrekturen in das ausgewählte Lager und ins Buchungsjournal geschrieben.
-   - Über **Leeren** können Sie die aktuelle Scan-Liste vor dem Buchen wieder zurücksetzen (einzelne Zeilen lassen sich auch über das Papierkorb-Symbol entfernen).
+### 1. Lager und Buchungstext festlegen
+
+- Wählen Sie im unteren grünen Scanner-Block das zu zählende **Lager** aus.
+- Vergeben Sie einen aussagekräftigen **Buchungstext** (z. B. `Jahresinventur 2026` oder `Regal A`), der anschließend bei jeder gebuchten Differenz im [Buchungsjournal](/docs/buchungsjournal-und-historie) erscheint.
+
+![Inventur-Startansicht mit Barcodescanner-Eingabefeld, Lagerauswahl und Buchungstext](/docs/images/kb/mgmt/07-inventur/inventur-idle.avif)
+
+### 2. Artikel per Barcode (EAN oder Artikelnummer) scannen
+
+- Scannen Sie die **EAN** oder **Artikelnummer (SKU)** in das Feld **Barcode / EAN / Artikel-Nr. scannen** (und bestätigen Sie mit `Enter` oder **Scannen**).
+- Jeder gescannte Artikel erscheint in der Liste oberhalb des Scanner-Blocks samt Vorschaubild, aktuellem Soll-Bestand im gewählten Lager (inkl. Hinweis auf Bestände in weiteren Lagern) und Eingabefeld für den neuen gezählten Ist-Bestand.
+
+![Mehrere per EAN und Artikelnummer gescannte Artikel in der Inventurliste mit aktuellem Soll-Bestand](/docs/images/kb/mgmt/07-inventur/inventur-scanned-ean.avif)
+
+### 3. Gezählten Bestand eingeben und direkt weiterscannen
+
+- Geben Sie den gezählten Bestand ein (`≥ 0`) und drücken Sie `Enter`, um sofort zum nächsten Scan zu springen.
+- **Intelligente Scanner-Erkennung im Bestandsfeld:** Selbst wenn der Cursor noch im Mengenfeld der aktuellen Zeile steht, erkennt QuixPOS automatisch den schnellen Tasten-Burst eines Barcodescanners (8–18 Ziffern oder eine alphanumerische SKU) und scannt direkt den nächsten Artikel, statt den Barcode als Stückzahl einzutragen!
+
+![Gescannte Position mit eingetragenem Ist-Bestand, Differenz-Badge und „Inventur buchen“](/docs/images/kb/mgmt/07-inventur/inventur-counted.avif)
+
+### 4. Artikel ohne Bestandsverfolgung direkt freischalten
+
+- Scannen Sie einen Artikel, bei dem die Bestandsverfolgung noch deaktiviert ist, können Sie sie direkt in der Inventur-Zeile per Klick aktivieren und sofort einen Bestand zählen.
+- **Vaterartikel und Stücklisten** können nicht direkt inventarisiert werden (sie tragen keinen eigenen physischen Bestand — scannen Sie stattdessen die konkreten Varianten bzw. Einzelkomponenten).
+
+### 5. Inventur gesammelt buchen
+
+- Ein Chip zeigt die Anzahl der gescannten Artikel (`N gescannt`).
+- Die Schaltfläche **Inventur buchen (X)** zeigt in Klammern an, bei wie vielen Artikeln sich der neue Ist-Bestand tatsächlich vom bisherigen Soll-Bestand unterscheidet (sind alle gezählten Bestände unverändert, lautet sie **Inventur abschließen**).
+- Mit einem Klick werden alle Differenzen gesammelt als Bestandskorrekturen in das ausgewählte Lager und ins Buchungsjournal geschrieben.
+- Über **Leeren** können Sie die aktuelle Scan-Liste vor dem Buchen wieder zurücksetzen (einzelne Zeilen lassen sich auch über das Papierkorb-Symbol entfernen).
 
 ## Wichtige Regeln und Hinweise
 
 - **Keine negativen Ist-Bestände:** Die Inventur akzeptiert nur gültige Zahlen `≥ 0`; bei einer fehlerhaften Eingabe bleibt die Buchen-Schaltfläche gesperrt.
 - **Lagerwechsel:** Wechseln Sie während einer offenen Scan-Liste das Lager, werden die angezeigten Soll-Bestände entsprechend dem neuen Ziel-Lager neu bewertet — buchen Sie am besten immer ein Lager komplett durch, bevor Sie zum nächsten wechseln.
 - **Doppel-Scans:** Wird derselbe Artikel erneut gescannt, wird die bestehende Zeile hervorgehoben, statt versehentlich doppelt angelegt zu werden.
-
-## Ansichten aus der Oberfläche
-
-![Inventur-Startansicht mit Barcodescanner-Eingabefeld, Lager und Buchungstext](/docs/images/kb/mgmt/07-inventur/inventur-idle.avif)
-
-![Gescannte Position mit neuem Ist-Bestand, Differenz-Badge und „Inventur buchen“](/docs/images/kb/mgmt/07-inventur/inventur-counted.avif)
+- **Unbekannte Barcodes:** Ist eine gescannte EAN oder Artikelnummer nicht im Sortiment vorhanden, meldet QuixPOS den Fehler direkt unterhalb des Scannerfelds, ohne den Scan-Fluss zu unterbrechen.
 
 ![Fehlermeldung bei unbekanntem Barcode im Scannerfeld](/docs/images/kb/mgmt/07-inventur/inventur-not-found.avif)
 

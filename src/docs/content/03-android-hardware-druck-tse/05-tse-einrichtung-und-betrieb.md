@@ -42,9 +42,16 @@ Sind mehrere geeignete Netzwerk- oder USB-Drucker vorhanden, wählen Sie im Bere
 
 ## Laufender Betrieb, Selbsttest, Zeitsynchronisation und TAR-Export
 
-Im laufenden Betrieb prüft QuixPOS den TSE-Status automatisch **alle 12 Sekunden**. Für die Epson-Drucker-TSE stehen im aktiven Zustand alle wichtigen Statuswerte und Wartungsfunktionen bereit:
+Im laufenden Betrieb prüft QuixPOS den TSE-Status automatisch **alle 12 Sekunden**. Für die Epson-Drucker-TSE stehen im aktiven Zustand alle wichtigen Statuswerte und Wartungsfunktionen bereit.
 
-- **Status- und Kapazitätsanzeige:** **Hersteller / Typ**, **BSI-Zertifizierungs-ID**, **TSE-Seriennummer (HEX)** und **(Base64)**, **Initialisierungsstatus** (**Initialisiert** / **Nicht initialisiert**), **Zustand & Selbsttest** (`PASS`, **Selbsttest OK** / **Selbsttest ausstehend**, **Entsperrt** / **Gesperrt**), **TSE-Uhrzeit** (**Gültig** / **Zeitsynchronisation erforderlich**), **Zertifikat gültig bis**, **Signaturen (erstellt / verbleibend)**, **TAR-Archivgröße** sowie im **TSE**-App-Leisten-Dialog zusätzlich **Registrierte Clients** und **Offene TSE-Transaktionen** (aktuell / maximal).
+### Status- und Kapazitätsanzeige
+
+Unter **Einstellungen → TSE** sehen Sie **Hersteller / Typ**, **BSI-Zertifizierungs-ID**, **TSE-Seriennummer (HEX)** und **(Base64)**, **Initialisierungsstatus** (**Initialisiert** / **Nicht initialisiert**), **Zustand & Selbsttest** (`PASS`, **Selbsttest OK** / **Selbsttest ausstehend**, **Entsperrt** / **Gesperrt**), **TSE-Uhrzeit** (**Gültig** / **Zeitsynchronisation erforderlich**), **Zertifikat gültig bis**, **Signaturen (erstellt / verbleibend)** sowie die **TAR-Archivgröße**. Im **TSE**-App-Leisten-Dialog erscheinen zusätzlich **Registrierte Clients** und **Offene TSE-Transaktionen** (aktuell / maximal):
+
+![TSE-Statusdialog in der App-Leiste mit Verbindung, Kassen- und TSE-Seriennummer sowie Kapazität (Clients und offene Transaktionen)](/docs/images/kb/android/dialog-tse-status.avif)
+
+### Automatischer Selbsttest, Zeitsynchronisation und Wartungsaktionen
+
 - **Automatischer 25-Stunden-Selbsttest & Zeitsync:** Ein Epson-TSE-Hardwaremodul verlangt gesetzlich regelmäßig (ca. alle 25 Stunden) einen Selbsttest. Da der Selbsttest die TSE-Uhrzeit zurücksetzt, führt QuixPOS Selbsttest und anschließende **UpdateTime**-Zeitsynchronisation automatisch im Hintergrund sowie bei Bedarf vor einer Transaktion aus.
   - **PIN-Schutz:** Schlägt die TimeAdmin-PIN-Authentifizierung fehl (`AUTHENTICATION_FAILED` oder `USER_IS_BLOCKED`), stoppt QuixPOS die automatische Wiederholung im 12-Sekunden-Takt, damit die verbleibenden PIN-Fehlversuche der TSE nicht unbemerkt aufgebraucht werden.
 - **Manuelle Wartungsaktionen unter Einstellungen → TSE:**
@@ -66,6 +73,8 @@ Wenn Sie statt einer Drucker-TSE eine Cloud-TSE einsetzen:
    - **Kassen-Seriennummer:** Eindeutige Kassen-ID (max. **30 Zeichen**).
 3. Tippen Sie auf **Speichern & verbinden**. QuixPOS holt das OAuth-Zugriffstoken (`Verbunden`).
 4. Über **Status aktualisieren** laden Sie die Details neu; über **Trennen** lösen Sie die Verbindung, um Host, Port oder Zugangsdaten zu ändern.
+
+![Einstellungen → TSE: Umschalter zwischen Drucker-TSE (Epson) und Cloud-TSE sowie verbundene Cloud-TSE mit Status aktualisieren und Trennen](/docs/images/kb/android/settings-tse.avif)
 
 > [!NOTE]
 > **Hinweis zu Einstellungen-QR:** Beim Übertragen von Einstellungen per QR-Code ([Einstellungen per QR-Code oder Datei exportieren und importieren](/docs/einstellungen-import-export-qr)) wird das TSE-Pairing-Token aus Sicherheitsgründen **nicht** mitübertragen — auf dem Zielgerät muss die TSE erneut verbunden werden.
@@ -91,6 +100,8 @@ QuixPOS bereitet alle erforderlichen Kassen- und TSE-Daten als fertiges Datenbla
 3. Rechts sehen Sie die Live-Vorschau des 80-mm-Datenblatts inklusive Firmen- und Standortdaten aus **Einstellungen → Basisdaten**, Softwareversion, TSE-Bauform, der langen **TSE-Seriennummer (HEX)** in gut lesbaren 8-Zeichen-Blöcken (zusätzlich im Dialog direkt kopierbar) sowie einer 4-Schritte-Kurzanleitung für Mein ELSTER.
 4. Tippen Sie auf **Drucken** (druckt auf dem konfigurierten 80-mm-Bondrucker) oder **Teilen** (übergibt das Datenblatt als PNG und Klartext-Zusammenfassung an das Android-Teilen-Menü, z. B. per E-Mail an die Steuerkanzlei; im Web **PNG speichern**).
 
+![Dialog „Finanzamt-Kassenmeldung (§ 146a AO)“ mit Eingabeformular links und 80-mm-Live-Vorschau des Datenblatts für Mein ELSTER rechts](/docs/images/kb/android/dialog-tse-tax-registration.avif)
+
 ## TSE-Statussymbol in der App-Leiste
 
 | Symbol / Farbe | Bedeutung |
@@ -107,14 +118,6 @@ QuixPOS bereitet alle erforderlichen Kassen- und TSE-Daten als fertiges Datenbla
 - **`Admin-PIN ist für den TAR-Export erforderlich` / `Admin-PIN ist für die Ersteinrichtung einer nicht initialisierten TSE erforderlich` / `PUK ist für die Ersteinrichtung einer nicht initialisierten TSE erforderlich`:** Tragen Sie die fehlenden PIN-/PUK-Felder ein.
 - **Fehlende Stammdaten im Finanzamt-Datenblatt:** Erscheint der Hinweis zu fehlenden Feldern, pflegen Sie Firma, Steuernummer und Anschrift unter **Einstellungen → Basisdaten** oder ergänzen Sie die Daten handschriftlich auf dem Ausdruck.
 - Ausführliche Fehlercodes und Abhilfen finden Sie in [Fehlerbehebung: TSE-Fehler und SumUp-Zahlungsprobleme](/docs/android-tse-und-sumup-probleme).
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → TSE (Epson-Drucker-TSE und Cloud-TSE)](/docs/images/kb/android/settings-tse.avif)
-
-![TSE-Statusdialog mit Verbindung, Seriennummer und Kapazität](/docs/images/kb/android/dialog-tse-status.avif)
-
-![TSE-Finanzamts-Datenblatt für Mein ELSTER (§ 146a Abs. 4 AO)](/docs/images/kb/android/dialog-tse-tax-registration.avif)
 
 ## Verwandte Themen
 

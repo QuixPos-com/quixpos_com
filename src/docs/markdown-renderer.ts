@@ -94,7 +94,12 @@ function isTableSeparator(line: string): boolean {
   return cells.length >= 2 && cells.every((c) => /^:?-{3,}:?$/.test(c))
 }
 
-function renderImageFigure(rawCaption: string, rawUrl: string, rawAttrs?: string): { html: string; isKb: boolean } {
+function renderImageFigure(
+  rawCaption: string,
+  rawUrl: string,
+  rawAttrs?: string,
+  isFirstImage = false,
+): { html: string; isKb: boolean } {
   let cleanUrl = rawUrl.trim()
   let cleanCaption = rawCaption.trim()
   let width = ''
@@ -159,11 +164,13 @@ function renderImageFigure(rawCaption: string, rawUrl: string, rawAttrs?: string
       ? 'docs-figure'
       : 'docs-figure is-standalone'
 
+  const loadingAttr = isFirstImage ? 'fetchpriority="high"' : 'loading="lazy"'
+
   const html = `
     <figure class="${figureClass}"${isPosMultiImage ? ` data-figure-container data-image-name="${escapeHtml(filename)}"` : ''}>
       ${deviceSwitcherHtml}
       <button type="button" class="docs-img-wrapper"${styleWrapper} data-lightbox-src="${escapeHtml(cleanUrl)}" data-caption="${escapeHtml(cleanCaption)}" aria-label="Ansicht vergrößern: ${escapeHtml(cleanCaption || filename)}">
-        <img src="${escapeHtml(cleanUrl)}" alt="${escapeHtml(cleanCaption)}" loading="lazy" decoding="async" class="docs-img" />
+        <img src="${escapeHtml(cleanUrl)}" alt="${escapeHtml(cleanCaption)}" ${loadingAttr} decoding="async" class="docs-img" />
         <span class="docs-img-overlay" aria-hidden="true">
           <span class="zoom-icon">🔍</span>
           <span class="zoom-text">Vergrößern</span>
@@ -335,6 +342,7 @@ export function renderMarkdown(markdown: string): RenderResult {
   const toc: TocItem[] = []
   const usedIds = new Set<string>()
   const output: string[] = []
+  let renderedImgCount = 0
 
   let i = 0
   while (i < lines.length) {
@@ -504,7 +512,8 @@ export function renderMarkdown(markdown: string): RenderResult {
         }
         const im = singleImgRe.exec(t)
         if (!im) break
-        figures.push(renderImageFigure(im[1], im[2], im[3]))
+        figures.push(renderImageFigure(im[1], im[2], im[3], renderedImgCount === 0))
+        renderedImgCount++
         i++
       }
 

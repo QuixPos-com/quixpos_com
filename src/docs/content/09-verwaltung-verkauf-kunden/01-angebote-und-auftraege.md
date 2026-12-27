@@ -17,20 +17,41 @@ Im Hauptmenü **Auftrag** stehen für den Verkauf zwei zentrale Ansichten bereit
 - **`Auftrag → Angebot`**: Liste aller Kundenangebote; über die Neu-Aktion legen Sie ein neues Angebot an.
 - **`Auftrag → Auftrag`**: Liste aller Kundenaufträge/Bestellungen — einschließlich der automatisch von gekoppelten Android-Kassen synchronisierten Verkaufsbelege.
 
+![Auftrag → Angebot: Übersicht aller erstellten Kundenangebote](/docs/images/kb/mgmt/10-quotes-orders/quotes-list.avif)
+
+![Auftrag → Auftrag: Übersicht aller Bestellungen und synchronisierten Kassenaufträge](/docs/images/kb/mgmt/10-quotes-orders/orders-list.avif)
+
 ## Angebote kalkulieren und erstellen
 
-1. Öffnen Sie **Auftrag → Angebot** und legen Sie ein neues Angebot an.
-2. Wählen Sie den **Kunden** (aus [Kunde → Liste](/docs/verwaltung-kunden-und-kundengruppen)), prüfen Sie Belegdatum und optionale externe Referenznummer.
-3. Fügen Sie **Artikelpositionen** (Einzelartikel, verkaufbare Varianten oder Stücklisten — **keine** abstrakten [Vaterartikel](/docs/artikeltypen-varianten-stueckliste-optionen)) mit Menge, Nettopreis, Rabatt in % (`0–100 %`) und Steuersatz hinzu.
-4. Speichern Sie das Angebot. Es erhält automatisch eine eindeutige Belegnummer aus dem [Nummernkreis `quote`](/docs/nummernkreise).
+### 1. Neues Angebot öffnen und Kopfdaten ausfüllen
+
+Öffnen Sie **Auftrag → Angebot** und legen Sie ein neues Angebot an. Wählen Sie den **Kunden** (aus [Kunde → Liste](/docs/verwaltung-kunden-und-kundengruppen)) und prüfen Sie Gültigkeits-/Belegdatum sowie eine optionale externe Referenznummer.
+
+![Formular „Neues Angebot“ mit Gültigkeitsdatum, Kundenauswahl und automatischer Angebotsnummer](/docs/images/kb/mgmt/10-quotes-orders/quote-new.avif)
+
+### 2. Artikelpositionen hinzufügen und speichern
+
+Fügen Sie über **Artikel suchen** oder direkt in der Positionstabelle **Artikelpositionen** (Einzelartikel, verkaufbare Varianten oder Stücklisten — **keine** abstrakten [Vaterartikel](/docs/artikeltypen-varianten-stueckliste-optionen)) mit Menge, Nettopreis, Rabatt in % (`0–100 %`) und Steuersatz hinzu.
+
+![Dialog „Artikel auswählen“ zum Hinzufügen von Artikeln zu einem Angebot oder Auftrag](/docs/images/kb/mgmt/10-quotes-orders/dialog-quote-article-search.avif)
+
+Speichern Sie das Angebot anschließend über **Speichern**. Es erhält automatisch eine eindeutige Belegnummer aus dem [Nummernkreis `quote`](/docs/nummernkreise).
 
 ## Angebot in Auftrag (Bestellung) umwandeln
 
-Sobald der Kunde das Angebot annimmt, wandeln Sie es direkt in der Detailansicht des Angebots in einen **Auftrag** um:
+Sobald der Kunde das Angebot annimmt, wandeln Sie es direkt in der Detailansicht des Angebots über **Bestellung erstellen** in einen **Auftrag** um:
 
 - **Was passiert beim Umwandeln:** QuixPOS kopiert sämtliche Positionen und Kopfdaten in einen neuen Auftragsbeleg (`order`) und vergibt automatisch eine neue Auftragsnummer aus dem [Nummernkreis `order`](/docs/nummernkreise).
 - **Original bleibt erhalten:** Das ursprüngliche Angebot wird dabei **nicht gelöscht**, sondern bleibt unverändert in Ihrer Angebotsliste dokumentiert.
 - **Wichtig — nicht idempotent:** Wenn Sie die Umwandlung für dasselbe Angebot ein zweites Mal auslösen, entsteht ein **weiterer neuer Auftrag**. Prüfen Sie daher vor einem erneuten Auslösen immer, ob der Auftrag bereits unter **Auftrag → Auftrag** angelegt wurde.
+
+![Detailansicht eines Kundenangebots mit Margenübersicht und der Aktion „Bestellung erstellen“](/docs/images/kb/mgmt/10-quotes-orders/quote-detail.avif)
+
+### Direkte Auftragserfassung ohne vorheriges Angebot
+
+Alternativ zur Umwandlung eines Angebots können Sie unter **Auftrag → Auftrag** jederzeit direkt einen neuen Auftrag anlegen, Kunden und Lieferdatum wählen und die gewünschten Artikelpositionen erfassen:
+
+![Formular „Neuer Auftrag“ zur direkten Anlage einer Bestellung ohne vorheriges Angebot](/docs/images/kb/mgmt/10-quotes-orders/order-new.avif)
 
 ## Aufträge verwalten, PDFs erzeugen und Kassen-Aufträge erkennen
 
@@ -41,22 +62,14 @@ In der Detailansicht eines Auftrags bündelt QuixPOS Mgmt alle weiteren Schritte
 - **Journal-Ansicht:** Zeigt alle zugehörigen Lager- und Zahlungsbuchungen direkt am Auftrag.
 - **Synchronisierte Kassenbons:** Belege, die auf einer gekoppelten Android-Kasse kassiert wurden, laufen als Aufträge ein (inkl. Kunden-, Zahlungs- und ggf. TSE-Metadaten) und fließen automatisch in die [Statistiken](/docs/statistiken-und-auswertungen) ein.
 
+![Auftrag mit erzeugtem Auftrags-PDF, Margenübersicht sowie offenen Bereichen für Lieferscheine und Zahlungen](/docs/images/kb/mgmt/10-quotes-orders/order-pdf-preview.avif)
+
+![Auftrag nach gebuchtem Versand („Geliefert“), erfasster Zahlung und protokollierten Bestandsbuchungen im Journal](/docs/images/kb/mgmt/11-fulfillment-returns/order-detail-paid-and-shipped.avif)
+
 ## Löschschutz bei Angeboten und Aufträgen (`409`)
 
 - Ein **Angebot** löst weder Lager- noch Zahlungsbuchungen aus und lässt sich regulär entfernen.
 - Ein **Auftrag** kann **nicht gelöscht** werden (**HTTP `409`**), sobald bereits eine **Auslieferung (Shipment)** oder ein Eintrag im [Buchungsjournal](/docs/buchungsjournal-und-historie) (z. B. eine Zahlung oder Bestandsbuchung) darauf verweist. Korrekturen erfolgen in diesem Fall über [Kundenretouren](/docs/kundenretouren), Auslieferungs-Storno oder Zahlungsstorno.
-
-## Ansichten aus der Oberfläche
-
-![Auftrag → Angebot: Übersicht aller Angebote](/docs/images/kb/mgmt/10-quotes-orders/quotes-list.avif)
-
-![Detailansicht eines Kundenangebots](/docs/images/kb/mgmt/10-quotes-orders/quote-detail.avif)
-
-![Auftrag → Auftrag: Übersicht aller Bestellungen](/docs/images/kb/mgmt/10-quotes-orders/orders-list.avif)
-
-![Auftrag mit erzeugtem Auftrags-PDF und Margenübersicht](/docs/images/kb/mgmt/10-quotes-orders/order-pdf-preview.avif)
-
-![Auftrag mit gebuchten Zahlungen und Auslieferungen](/docs/images/kb/mgmt/11-fulfillment-returns/order-detail-paid-and-shipped.avif)
 
 ## Verwandte Themen
 

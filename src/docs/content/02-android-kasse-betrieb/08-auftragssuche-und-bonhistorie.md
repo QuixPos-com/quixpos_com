@@ -23,17 +23,28 @@ Beim Öffnen dieser Ansichten legt sich das Milchglas-Overlay über den Katalog 
 
 ## Aufträge vom Server suchen und als Bon öffnen (**Auftrag suchen**)
 
-Mit **Auftrag suchen** kassieren Sie Vorbestellungen oder Aufträge aus [QuixPOS Mgmt](/docs/angebote-und-auftraege) direkt an der Kasse ab:
+Mit **Auftrag suchen** kassieren Sie Vorbestellungen oder Aufträge aus [QuixPOS Mgmt](/docs/angebote-und-auftraege) direkt an der Kasse ab.
+
+### Schritt 1: Aufträge suchen und Trefferliste prüfen
 
 1. Tippen Sie auf **Auftrag suchen**.
 2. Geben Sie in mindestens eines der beiden Felder einen Suchbegriff ein:
    - **Auftrag / Artikel:** Sucht nach Auftragsnummer, externer Auftragsnummer oder enthaltenen Artikeln.
    - **Kundennr.:** Filtert nach der Kundennummer.
 3. Tippen Sie auf **Suchen** (mit **Zurücksetzen** leeren Sie das Suchergebnis).
-4. **Treffer auswählen:**
+
+![Geöffnete Auftragssuche mit den Eingabefeldern „Auftrag / Artikel“ und „Kundennr.“](/docs/images/kb/android/panel-order-search.avif)
+
+![Trefferliste in „Auftrag suchen“ nach Suche nach „AU-2026“ mit Kundennummer, Empfänger und Betrag](/docs/images/kb/android/panel-order-search-results.avif)
+
+### Schritt 2: Auftrag als neuen Beleg übernehmen oder Details prüfen
+
+1. **Treffer auswählen:**
    - **Lokaler Beleg existiert bereits:** Erkennt QuixPOS anhand der (externen) Auftragsnummer, dass der Auftrag auf dieser Kasse bereits als Beleg angelegt wurde, zeigt die Zeile direkt Belegnummer, Kundennummer, Status und Summe an. Ein Tipp öffnet diesen bestehenden Beleg (offen → aktiv, geparkt → fortsetzen, bezahlt/storniert → Detailansicht).
    - **Noch kein lokaler Beleg:** Ein Tipp öffnet die Auftragsvorschau mit Auftragsnummer, Erstellungsdatum, Kundennummer, allen Positionen und **Gesamt**. Tippen Sie auf **Als neuen Beleg öffnen**, um einen neuen offenen Bon mit Referenz **`Auftrag <Nr.>`**, zugeordneter Kundennummer, allen regulären Auftragspositionen (Retourenzeilen im Auftrag werden ausgefiltert) und gestarteter TSE-Transaktion anzulegen.
-5. **Auftrags- oder Artikeldetails (1,5 s Halten):** Halten Sie in der Trefferliste einen Auftrag ohne lokalen Beleg **1,5 Sekunden** lang gedrückt, öffnet sich **Auftragsdetails** (Auftrags-ID, Auftragsnr., externe Auftragsnr., Kundennummer, Empfänger, Erstellt, Währung, Positionen). In der Auftragsvorschau öffnet 1,5 s Halten auf eine Position die **Artikelinformationen**.
+2. **Auftrags- oder Artikeldetails (1,5 s Halten):** Halten Sie in der Trefferliste einen Auftrag ohne lokalen Beleg **1,5 Sekunden** lang gedrückt, öffnet sich **Auftragsdetails** (Auftrags-ID, Auftragsnr., externe Auftragsnr., Kundennummer, Empfänger, Erstellt, Währung, Positionen). In der Auftragsvorschau öffnet 1,5 s Halten auf eine Position die **Artikelinformationen**.
+
+![Dialog „Auftragsdetails“ nach 1,5 s Halten auf einen Suchtreffer mit Auftragsdaten und allen Auftragspositionen](/docs/images/kb/android/dialog-order-info.avif)
 
 ## Bonhistorie: Letzter Beleg, Alle Belege und Vorherige Berichte
 
@@ -48,6 +59,10 @@ Mit **Auftrag suchen** kassieren Sie Vorbestellungen oder Aufträge aus [QuixPOS
   - Tippen Sie in **Aktuelle Belege** unten auf **Vorherige**, um **Vorherige Berichte** zu öffnen.
   - Für schnelle Zeitsprünge in weit zurückliegende Zeiträume tippen Sie oben rechts auf **`-1 Monat`** oder **`-1 Jahr`** (mehrfach tippbar für größere Rücksprünge; das Zurücksetzen-Symbol **Zeitraum zurücksetzen** springt wieder auf heute). Der gewählte Zeitfilter wirkt sowohl auf die Berichteliste als auch auf die Belegsuche.
   - Ein Tipp auf einen Tagesabschluss öffnet links dessen Belegliste (**Belege #<ID>**) und rechts die gerenderte Z-Bon-Vorschau.
+
+![Ansicht „Letzter Beleg“ mit Belegdetails links und druckfertiger Bonvorschau rechts](/docs/images/kb/android/pos-last-receipt.avif)
+
+![Ansicht „Aktuelle Belege“ unter „Alle Belege“ mit Statusübersicht sowie „Suchen“ und „Vorherige“](/docs/images/kb/android/pos-all-receipts.avif)
 
 ## Belegdetailansicht und Nachdruck
 
@@ -74,14 +89,6 @@ Halten Sie in **Alle Belege**, in einem früheren Tagesabschluss oder bei einem 
 - **„Mindestens 3 Zeichen eingeben.“ bei der Belegsuche:** Sowohl die lokale Belegsuche in **Alle Belege** als auch die Katalogsuche starten erst ab mindestens 3 Zeichen.
 - **„Drucker-IP in den Druckereinstellungen konfigurieren“ beim Nachdruck:** Richten Sie unter **Einstellungen → Drucker** zuerst einen aktiven Belegdrucker ein.
 - **Beleg erscheint nicht in QuixPOS Mgmt:** Öffnen Sie über 1,5 s Halten auf dem Beleg die **Belegdetails** und prüfen Sie den **Dashback-Sync**-Status. Steht dort **Blockiert (SumUp unbestätigt)**, verknüpfen Sie zuerst die SumUp-Transaktion; steht dort **Synchronisiert**, können Sie über **Dashback-Sync erneut aktivieren** eine erneute Übertragung erzwingen.
-
-## Ansichten aus der Oberfläche
-
-![Ansicht „Letzter Beleg“ mit Nachdruck- und Aktionsoptionen](/docs/images/kb/android/pos-last-receipt.avif)
-
-![Bonhistorie unter „Alle Belege“](/docs/images/kb/android/pos-all-receipts.avif)
-
-![Auftragssuche zum Auffinden von Server-Aufträgen direkt an der Kasse](/docs/images/kb/android/panel-order-search.avif)
 
 ## Verwandte Themen
 

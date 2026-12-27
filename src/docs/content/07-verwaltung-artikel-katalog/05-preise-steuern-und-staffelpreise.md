@@ -19,11 +19,15 @@ Alle Verkaufspreise werden in der Preis-Kachel der Artikel-Detailansicht gepfleg
 - **Brutto-Komfort in der Oberfläche:** In QuixPOS Mgmt können Sie Preise direkt als **Brutto** (Endkundenpreis) oder **Netto** eingeben; die jeweils andere Seite wird anhand des gewählten Steuersatzes automatisch umgerechnet (`Brutto = Netto × (1 + Steuersatz / 100)`).
 - **Unternehmens-Steuersätze:** Die auswählbaren Standard-Steuersätze (z. B. **19 %** Regelsteuersatz, **7 %** ermäßigter Steuersatz, **0 %**) stammen aus den [Unternehmenseinstellungen](/docs/unternehmen-und-mitglieder). Für Unternehmenseinstellungen gelten `0–100 %`; auf Artikel-, Lieferanten- und Belegzeilenebene akzeptiert das System Steuersätze bis `1000 %` (technische Obergrenze).
 
+![Preis-Kachel im Bearbeitungsmodus mit Brutto-/Netto-Umrechnung, Steuersatz und Einheit](/docs/images/kb/mgmt/06-article-detail/article-box-price-editing.avif)
+
 ## Mengeneinheit und automatische Grundpreisberechnung
 
 In der Preis-Kachel weisen Sie dem Artikel seine **Einheit** und die **Inhaltsmenge** zu (z. B. `0,5 l` oder `250 g`). Die verfügbaren Einheiten (inkl. Basiseinheit und Umrechnungsfaktor, z. B. `ml → l` mit Faktor `1000` oder `g → kg` mit Faktor `1000`) verwalten Sie direkt über den Einheiten-Editor — siehe [Merkmale, Attribute, Hersteller/Marken und Einheiten](/docs/merkmale-attribute-und-marken).
 
 - Sobald Verkaufspreis, Inhaltsmenge und Basiseinheit vorliegen und sich der Grundpreis vom Stückpreis unterscheidet, berechnet QuixPOS automatisch den **Grundpreis** (z. B. `€ 4,05 / L`) und stellt ihn auch auf [Preisetiketten](/docs/etikettenvorlagen-und-druck) über den Platzhalter `{{baseprice}}` bereit.
+
+![Einheiten-Editor für Verkaufseinheiten, Basiseinheiten und Umrechnungsfaktoren](/docs/images/kb/mgmt/06-article-detail/dialog-unit-editor.avif)
 
 ## Staffelpreise und Kundengruppen-Preise
 
@@ -35,6 +39,8 @@ In der Preis-Kachel weisen Sie dem Artikel seine **Einheit** und die **Inhaltsme
 | **Mindestmenge** | Ganzzahl. Für **alle Kunden** mindestens **`2`** (da Menge `1` der reguläre Basispreis ist); für eine **spezifische Kundengruppe** bereits ab **`1`** möglich (damit erhält die Gruppe ab dem ersten Stück ihren eigenen Preis). |
 | **Preismodus** | Entweder **Festpreis** (fester Brutto-/Netto-Stückpreis) **oder** **Rabatt in %** (`0–100 %`, berechnet vom Standard-Basispreis). Festpreis und Rabatt % dürfen in derselben Zeile nicht kombiniert werden. |
 | **Rundungsregel** *(im Rabatt-Modus)* | Legt fest, wie der rabattierte Bruttopreis gerundet wird: **Centgenau (0,01 €)**, **0,05 € / 0,10 € / 0,50 € / 1,00 €** (jeweils *kaufmännisch*, *abrunden* oder *aufrunden*) sowie psychologische Endungen **Endung ,99 €**, **Endung ,95 €** oder **Endung ,90 €**. |
+
+![Dialog „Staffelpreise“ befüllt mit Festpreis-Staffel, Rabatt-Staffel, Kundengruppe und Rundungsregel („Endung ,99 €“)](/docs/images/kb/mgmt/09-customers-groups/dialog-price-tiers-populated.avif)
 
 ### Wichtige Validierungsregeln für Preisstaffeln
 - Der **Standard-Basispreis** (alle Kunden, Menge `1`) darf **kein prozentualer Rabatt** sein (*„Base price cannot be a rebate“*).
@@ -51,14 +57,6 @@ Sobald Artikelpreise mit der Android-Kasse synchronisiert wurden, wendet die Kas
 4. **Standard-Basispreis**
 
 Ist ein Kundengruppen- oder Staffelpreis günstiger als der Basispreis, zeigt die Android-Kasse auf dem Bon den regulären Stückpreis samt automatisch berechnetem prozentualem Zeilenrabatt an — manuell an der Kasse geänderte Zeilenpreise bleiben jedoch geschützt. Details dazu finden Sie unter [Kunden zuordnen und Kundengruppen-Regeln an der Kasse](/docs/kasse-kunden-und-kundengruppen).
-
-## Ansichten aus der Oberfläche
-
-![Preis-Kachel im Bearbeitungsmodus (Brutto/Netto, Steuer, Einheit)](/docs/images/kb/mgmt/06-article-detail/article-box-price-editing.avif)
-
-![Dialog „Staffelpreise“ befüllt mit Festpreis-Staffel, Rabatt-Staffel, Kundengruppe und Rundungsregel („Endung ,99 €“)](/docs/images/kb/mgmt/09-customers-groups/dialog-price-tiers-populated.avif)
-
-![Einheiten-Editor für Verkaufseinheiten und Grundpreise](/docs/images/kb/mgmt/06-article-detail/dialog-unit-editor.avif)
 
 ## Verwandte Themen
 

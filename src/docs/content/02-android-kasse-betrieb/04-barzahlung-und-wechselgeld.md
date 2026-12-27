@@ -43,6 +43,8 @@ Für die Eingabe von **Gegeben** stehen Ihnen zwei schnelle Wege (auch kombinier
 > [!NOTE]
 > **Hinweis für große Tablets:** Auf großen Tablets im Querformat (≥ 1200 × 750 dp) vergrößert QuixPOS automatisch den Ziffernblock, die Betragszeilen, die Euro-Badges und die Schaltfläche **Abschließen** für komfortableres Tippen.
 
+![Dialog „Kassieren Bar“ mit Cent-Shift-Ziffernblock, Betragszeilen, Kassenladen-Symbol und Euro-Schein-/Münzleiste](/docs/images/kb/android/dialog-cash-checkout.avif)
+
 ## Nach dem Abschluss: Schublade, Wechselgeld-Stückelung und Auto-Schließen
 
 Unmittelbar nach dem Tippen auf **Abschließen** laufen folgende Schritte ab:
@@ -52,6 +54,10 @@ Unmittelbar nach dem Tippen auf **Abschließen** laufen folgende Schritte ab:
 3. **Visuelle Wechselgeld-Stückelung:** Links erscheinen die Belegdetails mit dem Block **Zahlung** (**Gegeben** und groß hervorgehobenem **Zurück**). Bei Euro-Belegen mit Wechselgeld > `0,00 €` zeigt QuixPOS daneben automatisch die optimale Euro-Rückgeld-Stückelung in Scheinen (`200 €`–`5 €`) und Münzen (`2 €`–`1 ct`) inklusive Mehrfachzählern wie `2×`.
 4. **Bonvorschau & Druck:** Rechts über dem Katalog erscheint die Bonvorschau — ein Tipp auf den Bon (oder auf **Drucken** links) druckt den Kassenbon aus.
 5. **Automatisches Schließen beim Schließen der Kassenlade:** Wurde die Kassenschublade beim Barabschluss automatisch geöffnet und erkennt der Bondrucker anschließend, dass Sie die Lade wieder zuschieben, schließt QuixPOS die Belegansicht automatisch und kehrt zur startbereiten Kassenoberfläche zurück. (Bricht die Druckerverbindung ab, schlägt der Schubladenimpuls fehl oder wechseln Sie zwischendurch in eine andere Ansicht, bleibt die Belegansicht sicherheitshalber geöffnet.)
+
+![Abgeschlossener Barbeleg (passend bezahlt) mit Bonvorschau und TSE-QR-Code über dem Milchglas-Overlay](/docs/images/kb/android/pos-paid-overlay.avif)
+
+![Abgeschlossener Barbeleg mit Wechselgeld und automatischer Euro-Rückgeld-Stückelung (Scheine und Münzen)](/docs/images/kb/android/receipt-detail-cash-change-breakdown.avif)
 
 ## Glatter Betrag (**Summe glätten**)
 
@@ -64,6 +70,8 @@ Wenn Sie krumme Beträge (z. B. `14,37 €`) auf einen runden Endbetrag ab- oder
    - **`x,00`:** Rundet direkt auf den nächstniedrigeren vollen Euro ab (z. B. `14,37 €` → `14,00 €`) und schließt den Dialog sofort.
    - **Endsumme (Ziffernblock im Cent-Shift-Modus) + Übernehmen:** Geben Sie einen beliebigen Zielbetrag ≥ `0,00 €` ein (sowohl Abrundungen als auch Aufrundungen sind möglich).
    - **Zurücksetzen:** Erscheint, sobald bereits eine Glättung aktiv ist, und entfernt die Glättungszeile wieder.
+
+![Dialog „Summe glätten“ mit Schnellabrundung (x,x0 / x,00) und Cent-Shift-Eingabe einer runden Endsumme](/docs/images/kb/android/dialog-smooth-total.avif)
 
 **Wie „Summe glätten“ auf dem Beleg verbucht wird:**
 
@@ -78,14 +86,6 @@ Wenn Sie krumme Beträge (z. B. `14,37 €`) auf einen runden Endbetrag ab- oder
 - **„x,x0“ oder „x,00“ ist ausgegraut:** Der aktuelle Betrag ist bereits auf 10 Cent bzw. volle Euro glatt, oder ein Abrunden würde auf `0,00 €` oder darunter fallen. Nutzen Sie in diesem Fall die manuelle Eingabe unter **Endsumme**.
 - **„Summe glätten“ lässt sich nicht antippen:** Die Funktion steht nicht bei leeren Belegen, bei [Kassenbewegungen](/docs/bareinlage-und-barentnahme) (Einlage/Entnahme) oder bei negativer Summe ohne bestehende Glättungszeile zur Verfügung.
 - **Kassenlade öffnet nicht / Ansicht schließt nicht automatisch:** Prüfen Sie in der App-Leiste das Drucker-Symbol sowie die Einstellungen unter [Bondrucker und Kassenlade](/docs/bondrucker-escpos-und-ble) und [Fehlerbehebung: Bondrucker & Kassenlade](/docs/android-druck-und-kassenlade).
-
-## Ansichten aus der Oberfläche
-
-![Dialog „Kassieren Bar“ mit Cent-Shift-Ziffernblock und Euro-Stückelungen](/docs/images/kb/android/dialog-cash-checkout.avif)
-
-![Bezahlt-Ansicht nach abgeschlossenem Kassiervorgang](/docs/images/kb/android/pos-paid-overlay.avif)
-
-![Abgeschlossener Barbeleg mit visueller Euro-Wechselgeld-Stückelung (Scheine & Münzen)](/docs/images/kb/android/receipt-detail-cash-change-breakdown.avif)
 
 ## Verwandte Themen
 

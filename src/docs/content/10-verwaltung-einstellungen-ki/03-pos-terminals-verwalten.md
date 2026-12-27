@@ -23,6 +23,8 @@ description: Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kass
 4. Nach dem Anlegen zeigt die Terminal-Karte eine **6-stellige Kopplungs-PIN** an.
 5. Tragen Sie Serveradresse, Port und diese PIN auf dem Android-Tablet unter [Einstellungen → Synchronisation](/docs/synchronisation-und-kopplung) ein (oder nutzen Sie dort die automatische mDNS-Suche). Die PIN wird beim Koppeln atomar verbraucht und durch ein dauerhaftes Authentifizierungs-Token ersetzt.
 
+![Einstellungen → POS Terminal: Angelegte Terminals mit 6-stelliger Kopplungs-PIN, Kundengruppe und Optionen](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif)
+
 ## Einstellungen pro POS-Terminal
 
 An jeder Terminal-Karte lassen sich folgende Optionen gezielt steuern:
@@ -37,6 +39,8 @@ An jeder Terminal-Karte lassen sich folgende Optionen gezielt steuern:
 | **Reihenfolge / Sortierung** | Über Pfeile oder Sortiernummer ordnen Sie die Terminals in der Oberfläche und in Statistik-Filtern. |
 | **Freigegebene Terminal-Drucker** | Zeigt alle Bondrucker und ZPL-Etikettendrucker an, die dieses Android-Tablet über die [Hintergrund-Druckerfreigabe](/docs/druckerfreigabe-hintergrunddienst) gemeldet hat — inklusive Online-Status, Testdruck, Aktivieren/Deaktivieren und Reihenfolge. |
 
+![POS-Terminal-Karte mit angeschlossenen, über die Android-Druckerfreigabe gemeldeten Bondruckern und ZPL-Druckern samt Testdruck](/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-printers.avif)
+
 ## Die 5 Artikel-Filter für den Kassen-Sync
 
 Um unfertige oder nur für den Online-Versand gedachte Artikel automatisch von der Kasse fernzuhalten, können Sie pro Terminal bis zu fünf Filter aktivieren:
@@ -47,16 +51,12 @@ Um unfertige oder nur für den Online-Versand gedachte Artikel automatisch von d
 4. **Ohne Langbeschreibung überspringen** — prüft die Standardsprache *(Varianten erben vom Vaterartikel)*.
 5. **Ohne Preis oder Preis 0 überspringen** — überträgt nur Artikel mit effektivem Terminal-Preis `> 0` *(Vaterartikel über ihre Varianten)*.
 
+![Aktivierte Artikel-Sync-Filter an einem POS-Terminal unter Einstellungen → POS Terminal](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-filter-on.avif)
+
 ## Terminal entkoppeln oder löschen
 
 - **Entkoppeln:** Hebt die Gerätebindung auf, trennt sofort aktive Synchronisations- und Event-Streams, setzt den Kundendisplay-Zustand zurück, entfernt flüchtige Druckerregistrierungen und erzeugt bei Bedarf eine neue Kopplungs-PIN für ein neues Tablet.
 - **Löschen — Schutzregel (`409`):** Ein POS-Terminal kann **nicht gelöscht** werden, sobald bereits Kassenaufträge, Zahlungen oder Sendungen mit diesem Terminal verknüpft sind. Deaktivieren oder entkoppeln Sie das Terminal stattdessen.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → POS Terminal mit Kopplungs-PINs und Optionen](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif)
-
-![Aktivierte Artikel-Sync-Filter an einem POS-Terminal](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-filter-on.avif)
 
 ## Verwandte Themen
 

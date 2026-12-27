@@ -23,9 +23,13 @@ Dieser Tab ist **ausschließlich für Administratoren** sichtbar (und im VHost-B
   - Klappen Sie im Tab **Backups** einen beliebigen stündlichen, täglichen oder monatlichen Sicherungsstand auf, um die enthaltenen Dateien Ihres [VFS-Arbeitsbereichs](/docs/ki-assistent-webchat-und-vfs) (z. B. versehentlich überschriebene Skills, Applets oder Dokumente) zu durchsuchen.
   - Per Klick stellen Sie einzelne Dateien sicher aus dem Archiv wieder her (geschützte Systempfade und Symlink-Ausbrüche werden vom Server automatisch abgewiesen).
 
+![Einstellungen → Backups: Aktiver Sicherungsdienst (SQLite) mit stündlichen, täglichen und monatlichen Snapshots sowie VFS-Archiven](/docs/images/kb/mgmt/kb-extra/settings-backups-active.avif)
+
 ## 2. Mandanten-Import, Mandanten-Export und Unternehmen löschen (`Einstellungen → Import/Export`)
 
 Alle Aktionen im Tab **Import/Export** sind **Administratoren** vorbehalten:
+
+![Einstellungen → Import/Export für Mandanten-ZIP-Export, fortsetzbaren Chunk-Upload und Unternehmen löschen](/docs/images/kb/mgmt/02-settings-dialog/settings-import-export.avif)
 
 ### Mandanten-Export (ZIP-Archiv)
 - Exportiert das aktuelle Unternehmen — einschließlich **Kategorien**, **Marken**, **Artikel** und **Bilder** — mit Live-Fortschrittsanzeige (inkl. Dateigröße, Übertragungsrate und Restzeit) als vollständiges **ZIP-Archiv** auf Ihren Rechner.
@@ -44,13 +48,9 @@ Alle Aktionen im Tab **Import/Export** sind **Administratoren** vorbehalten:
 - Der Tab **Gesundheit** ist auf regulären **Windows-Servern** sichtbar (und bei **eingebettetem Android-Server** sowie im VHost-Betrieb automatisch ausgeblendet).
 - Zeigt den allgemeinen Serverzustand sowie — sofern in `dashrust.env` eine optionale Redis-Latenzüberwachung (`HEALTH_MONITOR_ENABLED=true`) aktiviert ist — Live-Antwortzeiten und Gesundheitsverläufe des Servers.
 
-## Ansichten aus der Oberfläche
+![Einstellungen → Gesundheit: Aktuelle Server-Latenz pro Minute (letzte 3 Stunden)](/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif)
 
-![Einstellungen → Backups (stündliche, tägliche und monatliche Sicherungen)](/docs/images/kb/mgmt/02-settings-dialog/settings-backups.avif)
-
-![Einstellungen → Import/Export für Mandanten-ZIP-Archive](/docs/images/kb/mgmt/02-settings-dialog/settings-import-export.avif)
-
-![Einstellungen → Gesundheit mit Server-Latenzverlauf](/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif)
+![Einstellungen → Gesundheit: Langzeitverlauf (30 Tage) mit rollierendem Durchschnitt und Maximum](/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit-30d.avif)
 
 ## Verwandte Themen
 

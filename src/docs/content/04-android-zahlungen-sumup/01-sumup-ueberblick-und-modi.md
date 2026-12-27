@@ -34,6 +34,12 @@ Grundvoraussetzungen für Kartenzahlungen mit SumUp in QuixPOS:
 | **Mehrere Kassen am Konto** | Saubere Trennung pro Kasse über die Kassen-Seriennummer | Gerätegebundene SDK-Sitzung und Bluetooth-Kopplung | Belegbezogener Duplikatschutz verhindert Mehrfachverwendung |
 | **Live-Betragsänderung („Summe glätten“)** | Ja — bricht alten Solo-Checkout automatisch ab und startet nach 300 ms neu | Nicht während des geöffneten SDK-Fensters | Vor dem manuellen Abschließen beliebig anpassbar |
 
+Die beiden konfigurierbaren Betriebsarten **Solo** und **Lite/Air** im direkten Vergleich unter **Einstellungen → SumUp**:
+
+![Modus „Solo“ unter Einstellungen → SumUp: verbundenes Konto über die Cloud-API mit Händlercode, maskiertem API-Schlüssel und optionalen IoT-Webhooks](/docs/images/kb/android/settings-sumup-solo-connected.avif)
+
+![Modus „Lite/Air“ unter Einstellungen → SumUp: Anmeldung direkt über das Android-Merchant-SDK ohne Händlercode oder API-Schlüssel](/docs/images/kb/android/settings-sumup-lite.avif)
+
 ## Wann Sie welchen Modus wählen sollten
 
 ### 1. Modus „Solo“ (Cloud-Readers-API + optionale IoT-Webhooks)

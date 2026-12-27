@@ -21,6 +21,10 @@ Wenn Sie aus QuixPOS Mgmt heraus Etiketten (ZPL) oder ESC/POS-Ausdrucke (z. B. I
 2. **Drucker-Agenten & Android-Druckerfreigabe (`Einstellungen → Drucker-Agent` und `Einstellungen → POS Terminal`):**
    - Überbrücken Drucker, die lokal per **Bluetooth/BLE**, **USB** oder im lokalen Laden-WLAN an einem Kassen-Tablet oder separaten Drucker-Agenten hängen — ohne dass der Server direkten Netzwerkzugriff auf den Drucker benötigt.
 
+![Einstellungen → Drucker: Direkt vom Server erreichbare Netzwerkdrucker (ESC/POS und ZPL)](/docs/images/kb/mgmt/02-settings-dialog/settings-drucker-populated.avif)
+
+![Dialog zum Hinzufügen eines direkten Netzwerkdruckers unter Einstellungen → Drucker](/docs/images/kb/mgmt/02-settings-dialog/dialog-add-printer-filled.avif)
+
 ## 1. Drucker über die Android-Hintergrund-Druckerfreigabe (empfohlen für Kassentablets)
 
 Wenn Ihre Android-Kasse bereits mit dem Server gekoppelt ist und in der Android-App unter **Einstellungen → Drucker** die **Druckerfreigabe** aktiv ist (Standard: EIN; beim eingebetteten Android-Server zwingend dauerhaft EIN):
@@ -36,6 +40,10 @@ Für Standorte mit dediziertem Drucker-Agenten (ohne POS-Terminal) richten Admin
 3. Nach dem Koppeln meldet der Agent seine verfügbaren Drucker und deren Live-Status an den Server.
 4. Administratoren können Agenten **umbenennen**, **aktivieren/deaktivieren**, per Pfeil/Sortiernummer **umsortieren** oder löschen.
 
+![Einstellungen → Drucker-Agent mit Kopplungs-QR-Code, Status und Sortierung](/docs/images/kb/mgmt/02-settings-dialog/settings-drucker-agent-populated.avif)
+
+![Sicherheitsabfrage vor dem Löschen eines Drucker-Agenten](/docs/images/kb/mgmt/02-settings-dialog/dialog-confirm-delete-agent.avif)
+
 ## Drucker verwalten, testen und Reihenfolge festlegen
 
 Für jeden gemeldeten Agent- oder Terminal-Drucker stehen in der Druckzeile folgende Funktionen bereit:
@@ -44,14 +52,6 @@ Für jeden gemeldeten Agent- oder Terminal-Drucker stehen in der Druckzeile folg
 - **Reihenfolge:** Über Auf-/Ab-Pfeile bestimmen Sie, welcher ZPL- oder Bondrucker in Auswahllisten ganz oben als Standard angeboten wird.
 - **Testdruck:** Sendet sofort einen Testauftrag (z. B. Testetikett) an den gewählten Drucker, um die gesamte Kette Server → Agent/Android-App → Drucker zu prüfen.
 - **Druckauftrag-Status:** Druckaufträge durchlaufen feste Zustände (`wartend` → `in Bearbeitung` → `abgeschlossen` / `abgebrochen` / `fehlgeschlagen`); einmal abgeschlossene oder fehlgeschlagene Aufträge werden nicht mehr nachträglich überschrieben.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Drucker (direkte Netzwerkdrucker)](/docs/images/kb/mgmt/02-settings-dialog/settings-drucker-populated.avif)
-
-![Dialog zum Hinzufügen eines Druckers](/docs/images/kb/mgmt/02-settings-dialog/dialog-add-printer-filled.avif)
-
-![Einstellungen → Drucker-Agent mit Kopplungs-QR-Code](/docs/images/kb/mgmt/02-settings-dialog/settings-drucker-agent-populated.avif)
 
 ## Verwandte Themen
 

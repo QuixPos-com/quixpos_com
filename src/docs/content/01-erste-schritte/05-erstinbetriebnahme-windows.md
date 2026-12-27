@@ -49,6 +49,8 @@ Der Windows-Server liefert die Verwaltungsoberfläche **QuixPOS Mgmt** direkt ü
 
 Melden Sie sich auf der Seite **QuixPOS — Management Interface Login** mit Ihrer **E-Mail** und Ihrem **Passwort** per Klick auf **Anmelden** an.
 
+![Anmeldeseite „QuixPOS — Management Interface Login“ mit E-Mail und Passwort](/docs/images/kb/mgmt/01-auth-shell/login-filled-ready.avif)
+
 > [!IMPORTANT]
 > **Sicherheitsempfehlung:** Ändern Sie nach dem ersten Login ein vorläufiges Passwort über das Benutzermenü → **Passwort ändern** und legen Sie für weitere Teammitglieder eigene Benutzerkonten unter **Einstellungen → Mitglieder → Passwort-Benutzer anlegen** an.
 
@@ -66,6 +68,8 @@ Nach der ersten Anmeldung öffnet sich automatisch der Einrichtungsdialog für I
    - **International:** englische Kürzel (`SKU-00001`, `C-01001`, `DEL-00001` …)
 5. Klicken Sie auf **Unternehmen anlegen**. QuixPOS richtet automatisch die Standard-Kundengruppe **POS**, die Wurzelkategorie, zwei Standard-ZPL-Etikettenvorlagen sowie den Datei-Arbeitsbereich (VFS) mit Standard-Skills und Beispiel-Applets ein.
 
+![Einrichtungsdialog für das erste Unternehmen mit Sprache, Steuersätzen und Nummernkreis-Vorlagen](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-ready.avif)
+
 ## Schritt 4: Sortiment anlegen und erstes POS-Terminal für Android vorbereiten
 
 1. Erstellen Sie unter **Artikel → Kategorieen** Ihre ersten Warengruppen und legen Sie unter **Artikel** erste Produkte an — oder importieren Sie ein bestehendes Unternehmens-Archiv (ZIP) unter **Einstellungen → Import/Export**.
@@ -74,6 +78,8 @@ Nach der ersten Anmeldung öffnet sich automatisch der Einrichtungsdialog für I
 4. Prüfen Sie die zugewiesene **Kundengruppe** (Standard: `Standard (POS)`) und lassen Sie den Schalter **Alle Kategorien für dieses Terminal aktivieren** bei Bedarf eingeschaltet.
 5. Klicken Sie auf **Hinzufügen**.
 6. In der neuen Terminal-Karte wird sofort die **6-stellige PIN** (`PIN: ...`) angezeigt. Mit dieser PIN koppeln Sie nun Ihre Android-Kasse (siehe [Erstinbetriebnahme der QuixPOS Android-App](/docs/erstinbetriebnahme-android)).
+
+![Einstellungen → POS Terminal in QuixPOS Mgmt mit angelegten Kassen und 6-stelliger Kopplungs-PIN](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif)
 
 ## Schritt 5: Netzwerk, Firewall und Windows-Defender-Ausnahmen prüfen
 
@@ -91,14 +97,6 @@ Nach der ersten Anmeldung öffnet sich automatisch der Einrichtungsdialog für I
 - **Zertifikatswarnung im Browser auf Port `8443`:** Das Zertifikat unter `C:\ProgramData\quixPosServer\certs\` ist für das lokale Netzwerk selbstsigniert — eine Browser-Warnung im LAN ist normal. Für einen Zugriff über das öffentliche Internet schalten Sie stets einen Reverse Proxy (Caddy, nginx, IIS ARR oder Traefik) mit gültigem TLS-Zertifikat vor `http://127.0.0.1:4208`.
 - **Android-Kasse findet den Server nicht:** Prüfen Sie zuerst das Windows-Netzwerkprofil (**Privat** statt **Öffentlich**) und ob im Tray `Running` (grünes Symbol) angezeigt wird.
 - **Datenbank nie im laufenden Betrieb kopieren:** Stoppen Sie vor einem manuellen Kopieren von `C:\ProgramData\quixPosServer\data\dash.db` immer zuerst den Dienst über **Stop Service**, damit alle ausstehenden Transaktionen sauber in die Datenbankdatei geschrieben werden.
-
-## Ansichten aus der Oberfläche
-
-![QuixPOS Mgmt: Erster Login mit dem initialen Admin-Konto](/docs/images/kb/mgmt/01-auth-shell/login-filled-ready.avif)
-
-![QuixPOS Mgmt: Einrichtungsassistent für das erste Unternehmen samt Nummernkreisen](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-ready.avif)
-
-![QuixPOS Mgmt: Erstes POS-Terminal mit 6-stelliger Kopplungs-PIN](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif)
 
 ## Verwandte Themen
 

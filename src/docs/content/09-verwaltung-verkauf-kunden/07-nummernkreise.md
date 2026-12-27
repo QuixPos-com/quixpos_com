@@ -17,6 +17,8 @@ description: Dieses Dokument zeigt, wie Administratoren unter Einstellungen → 
 - **Alle Mitglieder** des Unternehmens können die konfigurierten Nummernkreise einsehen.
 - **Nur Administratoren** können Präfix, Stellenzahl und nächste Nummer ändern und über das Speichern-Symbol rechts in jeder Zeile sichern.
 
+![Einstellungen → Nummernkreise: Übersicht aller konfigurierten Nummernkreise](/docs/images/kb/mgmt/02-settings-dialog/settings-nummernkreise.avif)
+
 ## Aufbau und Grenzwerte jedes Nummernkreises
 
 Jede Zeile der Tabelle steuert genau einen Nummerntyp über drei Felder:
@@ -26,6 +28,10 @@ Jede Zeile der Tabelle steuert genau einen Nummerntyp über drei Felder:
 | **Präfix** | Fester Text vor der laufenden Zahl (kann auch leer sein) | `0` bis **`50` Zeichen** | `AU-`, `ANG-`, `A-`, `200` |
 | **Stellenzahl (`padding`)** | Mindestanzahl Ziffern — fehlende Stellen werden links mit Nullen aufgefüllt (`0` = keine führenden Nullen) | Ganzzahl **`0` bis `50`** | `5` → `00042` |
 | **Nächste Nummer (`next`)** | Ganzzahliger Zähler für das nächste erzeugte Objekt (wird danach automatisch um 1 hochgezählt) | Ganzzahl **`1` bis `2.147.483.646`** | `42` → ergibt `AU-00042` |
+
+Änderungen an Präfix, Stellenzahl oder Zähler nehmen Administratoren direkt in der jeweiligen Zeile vor und bestätigen sie über das **Speichern**-Symbol am Zeilenende:
+
+![Zeilenweises Bearbeiten von Präfix, Stellenzahl und nächster Nummer in Einstellungen → Nummernkreise](/docs/images/kb/mgmt/02-settings-dialog/settings-nummernkreise-editing.avif)
 
 ## Alle Nummernkreis-Typen in QuixPOS
 
@@ -48,19 +54,19 @@ Je nach genutzten Modulen legt das System folgende Nummernkreise an (fehlende Ty
 
 Die Nummernkreise unter **Einstellungen → Nummernkreise** gelten für sämtliche Dokumente auf dem Server / in QuixPOS Mgmt. Die **lokalen Kassenbonnummern** (Standardpräfix `R-`, Länge `5`, z. B. `R-00001`) und Z-Berichtsnummern jeder einzelnen Android-Kasse konfigurieren Sie separat direkt auf dem jeweiligen Tablet unter [Einstellungen → Basisdaten](/docs/einstellungen-uebersicht-und-stammdaten) (damit mehrere Kassen offline konfliktfreie Bonnummern vergeben können).
 
+## Nummernkreis-Vorlagen bei der Unternehmensanlage
+
+Bereits beim Anlegen eines neuen Unternehmens bietet der Einrichtungsdialog fertige Nummernkreis-Vorlagen samt Live-Vorschau — etwa **International** (`SKU-`, `C-`, `Q-`, `ORD-`, `DEL-`) oder **Kurzkürzel** (`A-`, `K-`, `AG-`, `AU-`, `L-`) —, die sich direkt übernehmen oder anschließend individuell anpassen lassen:
+
+![Nummernkreis-Vorlage „International“ bei der Unternehmensanlage (SKU-, C-, Q-, ORD-, DEL-)](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-preset-intl.avif)
+
+![Nummernkreis-Vorlage „Kurzkürzel“ bei der Unternehmensanlage (A-, K-, AG-, AU-, L-)](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-preset-short.avif)
+
 ## Tipps für den Praxisbetrieb
 
 - **Vor dem ersten Beleg festlegen:** Stellen Sie gewünschte Präfixe (z. B. mit Jahresbezug oder Firmenkürzel) und Zählerstände idealerweise direkt bei der [Erstinbetriebnahme](/docs/erstinbetriebnahme-windows) ein.
 - **Zähler nicht zurückdrehen:** Setzen Sie **Nächste Nummer** niemals unter bereits vergebene Belegnummern, um Kollisionen zu vermeiden.
 - **Änderungen zeilenweise speichern:** Jede Zeile hat eine eigene **Speichern**-Schaltfläche rechts — vergessen Sie nach der Eingabe nicht den Klick auf das Disketten-Symbol.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Nummernkreise Übersicht](/docs/images/kb/mgmt/02-settings-dialog/settings-nummernkreise.avif)
-
-![Präfix, Stellenzahl und nächste Nummer bearbeiten](/docs/images/kb/mgmt/02-settings-dialog/settings-nummernkreise-editing.avif)
-
-![Nummernkreis-Vorlagen beim Anlegen eines neuen Unternehmens](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-preset-intl.avif)
 
 ## Verwandte Themen
 

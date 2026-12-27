@@ -17,11 +17,25 @@ description: Dieses Dokument beschreibt die Pflege der Kundenkartei unter Kunde 
 - **`Kunde → Liste`**: Durchsuchbare Übersicht aller Kunden Ihres Unternehmens mit Kundennummer (automatisch aus dem [Nummernkreis `entity`](/docs/nummernkreise)), Name, Kundengruppe und schnellem Öffnen der Kundendetails.
 - **`Kunde → neu`**: Formular zum Erfassen eines neuen Kundenstamms.
 
+![Kunde → Liste: Vollständige Kundenkartei mit Kundennummer und Kundengruppe](/docs/images/kb/mgmt/09-customers-groups/customers-list.avif)
+
+![Gefilterte Kundenliste bei aktiver Suche nach Name oder Firma](/docs/images/kb/mgmt/09-customers-groups/customers-list-filtered.avif)
+
+### Neuen Kunden anlegen (`Kunde → neu`)
+
+Über **Kunde → neu** erfassen Sie neue Privat- oder Geschäftskunden samt Kundengruppe und Kontaktdaten direkt im Erfassungsformular:
+
+![Kunde → neu: Formular zum Erfassen eines neuen Kundenstamms](/docs/images/kb/mgmt/09-customers-groups/customer-new.avif)
+
+### Kunden-Detailansicht
+
 In der **Kunden-Detailansicht** pflegen Sie alle Daten an einem Ort:
 - **Stammdaten & Kundengruppe:** Kundenname/Firma, Kundennummer und Zugehörigkeit zu einer Kundengruppe (z. B. *POS*, *Stammkunden*, *Händler*).
 - **Anschriften (Adressen):** Sie können einem Kunden mehrere Anschriften hinterlegen (z. B. Rechnungsadresse und abweichende Lieferadresse), die bei Aufträgen und Paketen genutzt werden.
 - **Ansprechpartner (Kontakte):** Beliebig viele Kontaktpersonen mit Telefonnummer, E-Mail-Adresse und Rolle.
 - **Kundenhistorie:** Überblick über bisherige Angebote, Aufträge, Retouren und Zahlungen des Kunden.
+
+![Kunden-Detailansicht eines Geschäftskunden mit Stammdaten, Anschriften und Ansprechpartnern](/docs/images/kb/mgmt/09-customers-groups/customer-detail-b2b.avif)
 
 ### Löschschutz für Kunden (`409`)
 Ein Kunde kann **nicht gelöscht** werden (**HTTP `409`**), solange noch ein Angebot, Auftrag, eine Retoure, ein Wareneingang oder eine Paketadresse (`package`) auf diesen Kunden bzw. eine seiner Adressen verweist.
@@ -40,20 +54,12 @@ Ein Kunde kann **nicht gelöscht** werden (**HTTP `409`**), solange noch ein Ang
   - Eine benutzerdefinierte Kundengruppe wird nur dann durch `409` geschützt, wenn verknüpfte Kunden bereits Belege/Referenzen haben, die das Löschen verbieten.
   - **Achtung:** Sofern keine solchen Beleg-Sperren greifen, löscht das Entfernen einer eigenen Kundengruppe kaskadierend sowohl **reguläre Kunden dieser Gruppe** als auch **gruppenspezifische Artikelpreise**! Verschieben Sie betroffene Kunden daher zuvor in eine andere Gruppe, falls Sie sie behalten möchten.
 
+![Kunde → Gruppen: Kundengruppen verwalten und geschützte Systemgruppe „POS“ erkennen](/docs/images/kb/mgmt/09-customers-groups/customer-groups.avif)
+
 ## 3. Zusammenspiel mit der Android-Kasse
 
 - Synchronisierte Kunden und ihre Kundengruppe werden automatisch an gekoppelte Android-Kassen übertragen und stehen dort im Dialog **Kunde zuordnen** sowie per Kundenkarten-Barcode zur Verfügung.
 - An der Android-Kasse hat die im Kundenstamm hinterlegte **Stamm-Kundengruppe** immer Vorrang vor den lokalen [Kundennummern-Regeln](/docs/kasse-kunden-und-kundengruppen) (diese greifen nur für unbekannte / nicht synchronisierte Kundenkarten).
-
-## Ansichten aus der Oberfläche
-
-![Kunde → Liste: Kundenkartei](/docs/images/kb/mgmt/09-customers-groups/customers-list.avif)
-
-![Kunde → neu: Neuen Kundenstamm anlegen](/docs/images/kb/mgmt/09-customers-groups/customer-new.avif)
-
-![Kunden-Detailansicht mit Adressen und Ansprechpartnern](/docs/images/kb/mgmt/09-customers-groups/customer-detail-b2b.avif)
-
-![Kunde → Gruppen mit geschützter Systemgruppe POS](/docs/images/kb/mgmt/09-customers-groups/customer-groups.avif)
 
 ## Verwandte Themen
 

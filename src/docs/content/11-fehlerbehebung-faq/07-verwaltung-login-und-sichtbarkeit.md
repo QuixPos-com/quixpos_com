@@ -24,6 +24,10 @@ QuixPOS Mgmt blendet einzelne Registerkarten im [Einstellungen-Dialog](/docs/ein
 | **Tab `Supplier` am Artikel gesperrt** | Der geöffnete Artikel ist ein **Vaterartikel** | Gewünschte **Variante (Kindartikel)** öffnen — Lieferanten liegen auf Variantenebene. |
 | **Tab `Beschreibung` am Artikel gesperrt** | Der geöffnete Artikel ist ein **Variations-Kind** | Zugehörigen **Vaterartikel** öffnen — Beschreibungen werden vom Vater vererbt. |
 
+![Einstellungen-Dialog für normale Benutzer: Die Admin-Tabs „Backups“ und „Mitglieder“ sind ausgeblendet](/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-settings.avif)
+
+![Lageransicht ohne Admin-Rechte: Schaltflächen zum Hinzufügen und Umsortieren sind gesperrt](/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-lager-disabled.avif)
+
 ## 2. Anmelde- und Passwort-Probleme lösen
 
 | Problem / Fehlermeldung | Ursache | Lösung |
@@ -35,17 +39,13 @@ QuixPOS Mgmt blendet einzelne Registerkarten im [Einstellungen-Dialog](/docs/ein
 | **Fehler `No company selected` (`400`)** | Benutzer ist angemeldet, gehört aber noch keinem Unternehmen an oder hat keines ausgewählt | Im ersten Start-Dialog bzw. über das Benutzermenü oben ein bestehendes Unternehmen auswählen oder ein neues Unternehmen anlegen. |
 | **Neuer Passwort-Benutzer lässt sich im Tab `Mitglieder` nicht anlegen** | Passwort kürzer als 8 Zeichen (`8–1024` Zeichen), E-Mail bereits vergeben (`409`) oder Passwort-Anmeldung am Server deaktiviert (`403`) | Prüfen, dass `PASSWORD_AUTH_ENABLED=true` in `dashrust.env` gesetzt ist; bei bereits bestehender E-Mail den Benutzer stattdessen im oberen Bereich **Mitglieder** per E-Mail hinzufügen. |
 
-## Ansichten aus der Oberfläche
+![Anmeldefehler bei fehlenden oder ungültigen Zugangsdaten auf der Login-Seite](/docs/images/kb/mgmt/01-auth-shell/login-validation-error.avif)
 
-![Einstellungen-Dialog für normale Benutzer: Tabs „Backups“ und „Mitglieder“ sind ausgeblendet](/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-settings.avif)
+![Fehlermeldung im Dialog „Passwort ändern“ bei falschem aktuellem Passwort](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-wrong-current.avif)
 
-![Lageransicht ohne Admin-Rechte (Hinzufügen/Sortieren gesperrt)](/docs/images/kb/mgmt/16-reload-restart-rbac/rbac-staff-lager-disabled.avif)
+Bei der Anmeldung externer MCP-Clients über OAuth 2.1 weist eine entsprechende Fehlerseite auf abgelaufene, abgebrochene oder ungültige Autorisierungsparameter hin — starten Sie die Verbindung in diesem Fall direkt im MCP-Client neu.
 
-![Anmeldefehler bei ungültigen Zugangsdaten](/docs/images/kb/mgmt/01-auth-shell/login-validation-error.avif)
-
-![Fehlermeldung bei falschem aktuellem Passwort](/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-wrong-current.avif)
-
-![Fehlerseite bei ungültiger OAuth-/MCP-Autorisierungsanfrage](/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-error.avif)
+![Fehlerseite bei ungültiger oder abgelaufener OAuth-/MCP-Autorisierungsanfrage](/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-error.avif)
 
 ## Verwandte Themen
 

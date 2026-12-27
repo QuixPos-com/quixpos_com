@@ -22,6 +22,8 @@ Nicht jede QuixPOS-Installation nutzt den Demo-Modus. Der Zugriff auf **Demo-Mod
 | **Native Android-App (`QuixPOS`)** | **Nein** | **Über QuixPOS** | Startet immer sauber für den Echtbetrieb; zeigt Website, Changelog, Kassen-Seriennummer und Build-ID |
 | **Windows-Server (`quixPosServer`)** | Standardmäßig **Nein** (`DEMO_MODE=false`) | — *(Verwaltung im Browser)* | Neue Unternehmen starten mit leerem Artikelkatalog sowie Standard-Vorlagen |
 
+![Kassenoberfläche mit der QuixPOS-Logo-Kachel oben links im Produktkatalog zum Öffnen von „Demo-Modus“ bzw. „Über QuixPOS“](/docs/images/kb/android/pos-idle.avif)
+
 ## Funktionen im Web-Demo-Modus (Dialog „Demo-Modus“)
 
 Auf einer Demo-Web-Domain richtet QuixPOS beim ersten Laden automatisch drei Sandbox-Verbindungen ein, sodass Sie das gesamte Kassensystem ohne eigene Hardware sofort ausprobieren können:
@@ -29,6 +31,8 @@ Auf einer Demo-Web-Domain richtet QuixPOS beim ersten Laden automatisch drei San
 - **Demo-Sync-Server:** `dashdemo.quixpos.com` (Port `443`) synchronisiert automatisch das Beispiel-Sortiment inklusive Artikelbildern.
 - **Sandbox-Cloud-TSE:** `tse.quixpos.com` (Port `20001`, Bind-PIN `12345678`) wird automatisch mit einer erzeugten Demo-Kassen-Seriennummer (max. 30 Zeichen) angebunden, die im Browser gespeichert bleibt.
 - **SumUp-Sandbox (`Solo`-Modus):** Vorkonfiguriertes Testkonto für Kartenzahlungen.
+
+![Dialog „Demo-Modus“ mit Hinweis auf Sandbox-Dienste, Link zum virtuellen SumUp-Kartenleser, Changelog, Android-APK sowie Reset-Aktionen](/docs/images/kb/android/dialog-demo-mode.avif)
 
 ### Virtuellen Kartenleser im Demo-Modus koppeln
 

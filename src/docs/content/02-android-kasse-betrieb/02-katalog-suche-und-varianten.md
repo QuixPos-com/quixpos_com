@@ -40,6 +40,8 @@ Auf den Katalogebenen begegnen Ihnen fünf Kacheltypen:
 3. Mehrere durch Leerzeichen getrennte Suchbegriffe werden mit **UND** verknüpft (alle Begriffe müssen vorkommen). Durchsucht werden **Artikelname**, **SKU / Art.-Nr.**, **Barcode / EAN** und **Variantenbezeichnung** — einschließlich aller Varianten-Kindartikel.
 4. Tippen Sie einen Treffer an, um ihn dem Beleg hinzuzufügen, oder schließen Sie die Suche über das `×`-Symbol bzw. **Escape**.
 
+![Geöffnete Katalogsuche („Name, SKU, Barcode suchen…“) direkt über dem Artikelraster](/docs/images/kb/android/pos-catalog-search.avif)
+
 **Verhalten der Enter-Taste in der Suche:**
 
 - **Genau 1 Treffer:** Der Artikel wird sofort auf den Bon gelegt (bei einem Vaterartikel öffnet sich die Variantenauswahl) und die Suche schließt sich.
@@ -66,6 +68,10 @@ Wird genau ein Artikel gefunden, landet er unmittelbar auf dem offenen Bon (ist 
   - **Optionale Zusätze:** Öffnen den Dialog `<Artikelname> — Optionen wählen`. Haken Sie die gewünschten Zusätze an (mit Preis- und Mengenangabe) und bestätigen Sie mit **Hinzufügen** (oder brechen Sie mit **Abbrechen** ab).
 - **Stücklisten (Artikellisten):** Beim Antippen eines Stücklistenartikels löst QuixPOS alle enthaltenen Komponenten (inklusive Mengen-Multiplikator) automatisch auf den Beleg auf. Hat der übergeordnete Stücklisten-Container den Preis `0,00 €`, erscheinen nur seine Komponenten; hat er einen eigenen Preis ungleich `0,00 €`, wird er zusammen mit seinen Komponenten gebucht.
 
+![Varianten-Auswahldialog nach Antippen eines Vaterartikels mit Einzelpreisen je Ausprägung](/docs/images/kb/android/dialog-variant-picker.avif)
+
+![Dialog „Optionen wählen“ beim Hinzufügen eines Artikels mit optionalen Zusätzen](/docs/images/kb/android/dialog-product-options.avif)
+
 ## Artikel- und Kategorieinformationen per langem Drücken (1,5 Sekunden)
 
 Halten Sie eine Produktkachel (im Katalog, in Suchergebnissen, im Varianten-Dialog oder bei Artikeloptionen) oder eine Kategoriekachel **1,5 Sekunden** lang gedrückt (Fortschrittsleiste am oberen Rand), um alle lokal gespeicherten Details schreibgeschützt einzusehen:
@@ -73,24 +79,16 @@ Halten Sie eine Produktkachel (im Katalog, in Suchergebnissen, im Varianten-Dial
 - **Artikelinformationen:** Bild, Name, Bruttopreis, Nettopreis, Steuersatz, Variantenpreisspanne, Pfand, alle hinterlegten **Staffelpreise & Rabatte** (inkl. Prozentrabatt und Ersparnis nach Kundengruppe/Kunde/Menge), Artikel-ID, SKU, Barcode, Bestandsführung/Bestand, Haupt- und alle Kategorien, Varianten-Hierarchie, Optionsliste, Stückliste sowie Bildquelle (**Eigenes Bild**, **Vom Vaterartikel geerbt** oder **Kein Bild gespeichert**) und letztes Änderungsdatum.
 - **Kategorieinformationen:** Live-Überblendungsvorschau, Kategorie-ID, Name, übergeordnete Kategorie, Pfad, Sortierung, direkte und rekursive Artikelzahlen, Liste der Unterkategorien sowie eine detaillierte Bildübersicht (**gesamt · im Seitenverhältnis-Bin · geladen**) mit Pixelabmessungen, Seitenverhältnis, Datei-/Cache-Größe, Hash und Status (**Aktiv**, **Ausstehend**, **Übersprungen (Verhältnis)**).
 
+![Schreibgeschützte Artikelinformationen (Preise, SKU, EAN, Bestand, Varianten und Bildquelle) nach 1,5 s Halten](/docs/images/kb/android/dialog-article-info.avif)
+
+![Schreibgeschützte Kategorieinformationen mit Hierarchie, Artikelzählern und Bild-Sync-Details nach 1,5 s Halten](/docs/images/kb/android/dialog-category-info.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **„Keine Produkte gefunden.“ trotz Eingabe:** Die Suche wird erst ab **3 Zeichen** aktiv. Prüfen Sie außerdem bei mehreren Wörtern, ob wirklich alle Begriffe im Artikelnamen, der SKU, dem Barcode oder der Variante enthalten sind.
 - **Barcode-Scan landet als `?`-Position auf dem Bon:** Der gescannte Code stimmt weder exakt mit einem Barcode noch mit einer SKU im lokalen Katalog überein (oder trifft mehrere Artikel gleichzeitig). Vor dem Kassieren müssen Sie diese Position antippen und einen Preis vergeben (oder sie entfernen).
 - **Scanner reagiert nicht bei offenem Dialog:** Normale Artikel-Barcodes sind aus Sicherheitsgründen blockiert, solange ein Dialog oder eine Historienansicht geöffnet ist (nur UI-Steuerbarcodes bleiben aktiv). Bei geöffnetem Website-Lesezeichen-Tab landen Scanner-Eingaben ausschließlich in der aktuell sichtbaren Webseite.
 - **Katalog ist leer oder veraltet:** Prüfen Sie das Wolken-Symbol in der App-Leiste (**Synchronisation**) und ob für das Terminal Kategorien in [QuixPOS Mgmt](/docs/kategorien-und-sortimentsbaum) freigegeben sind.
-
-## Ansichten aus der Oberfläche
-
-![Katalogsuche ab 3 Zeichen direkt über der Kachelfläche](/docs/images/kb/android/pos-catalog-search.avif)
-
-![Varianten-Auswahldialog beim Tippen auf einen Vaterartikel](/docs/images/kb/android/dialog-variant-picker.avif)
-
-![Optionen-Dialog beim Hinzufügen eines Artikels mit Zusatzoptionen](/docs/images/kb/android/dialog-product-options.avif)
-
-![Artikel-Info-Dialog nach 1,5-Sekunden-Langdruck auf eine Artikelkachel](/docs/images/kb/android/dialog-article-info.avif)
-
-![Kategorie-Info-Dialog nach 1,5-Sekunden-Langdruck auf eine Kategoriekachel](/docs/images/kb/android/dialog-category-info.avif)
 
 ## Verwandte Themen
 

@@ -26,6 +26,8 @@ Im oberen Bereich von **Infos → Statistik** stehen zwei zentrale Filter zur Ve
 2. **POS-Terminal-Filter (`Alle Terminals`):**
    - Sobald POS-Terminals im Unternehmen existieren, können Sie über das Dropdown neben dem Zeitregler zwischen **Alle Terminals** (Gesamtunternehmen inkl. Kassen und Aufträgen) oder einem **einzelnen POS-Terminal** wählen, um gezielt die Umsätze einer einzelnen Kasse auszuwerten.
 
+![Infos → Statistik: Top-Artikel, Top-Kategorien und Umsatzdiagramme mit Zeitraum- und POS-Terminal-Filter](/docs/images/kb/mgmt/12-infos-stats/infos-statistics.avif)
+
 ## Enthaltene Auswertungs-Kacheln unter `Infos → Statistik`
 
 | Kachel | Inhalt & Details |
@@ -42,11 +44,11 @@ Im oberen Bereich von **Infos → Statistik** stehen zwei zentrale Filter zur Ve
 - Fahren Sie mit der Maus (oder tippen Sie auf dem Tablet) auf einen beliebigen Balken eines Umsatzdiagramms, zeigt der Tooltip exakt die **Anzahl der Verkäufe** sowie den **Netto-Umsatz in Euro** für diesen Zeitabschnitt an.
 - **Wichtige Berechnungsgrundlage:** Alle Umsatzbeträge in den Statistiken sind **Netto-Umsätze** (ohne Mehrwertsteuer), damit unterschiedliche Steuersätze (z. B. 7 % und 19 %) sauber vergleichbar bleiben.
 
-## Ansichten aus der Oberfläche
+## Einzelartikel-Auswertung im Artikel-Tab `Stats`
 
-![Infos → Statistik: Top-Artikel, Top-Kategorien und Umsatzdiagramme mit Terminal-Filter](/docs/images/kb/mgmt/12-infos-stats/infos-statistics.avif)
+Für die gezielte Entwicklung eines einzelnen Produkts öffnen Sie den Artikel in QuixPOS Mgmt und wechseln auf die Registerkarte **Stats**. Dort sehen Sie den zeitlichen Verlauf von Netto-Umsatz, verkaufter Menge und Lagerbestand in Tages- bzw. Monatsauflösung direkt am Artikel:
 
-![Einzelartikel-Statistik im Artikel-Tab „Stats“](/docs/images/kb/mgmt/12-infos-stats/article-tab-stats-populated.avif)
+![Einzelartikel-Statistik im Artikel-Tab „Stats“ mit Netto-Umsatz, Verkaufsmenge und Bestandsverlauf](/docs/images/kb/mgmt/12-infos-stats/article-tab-stats-populated.avif)
 
 ## Verwandte Themen
 

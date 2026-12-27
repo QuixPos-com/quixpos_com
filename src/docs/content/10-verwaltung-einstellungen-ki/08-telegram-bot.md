@@ -17,12 +17,16 @@ description: Dieses Dokument zeigt Schritt für Schritt, wie Administratoren ein
 2. Öffnen Sie in QuixPOS Mgmt [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) (Admin-Rechte erforderlich), tragen Sie den Token im Feld **Telegram Bot-Key** (`keys.telegram`) ein und speichern Sie die Zeile. Der Server startet den Bot-Abruf (Polling) automatisch im Hintergrund.
 3. Hinterlegen Sie unter **Einstellungen → Einstellungen** außerdem einen **OpenRouter API-Key** (`keys.openrouter`), sofern kein zentrales [API-Guthaben](/docs/ki-assistent-webchat-und-vfs) genutzt wird.
 
+![Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram) und OpenRouter API-Key (keys.openrouter)](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif)
+
 ## Schritt 2: Berechtigte Chat-IDs freischalten (`Einstellungen → Mitglieder`)
 
 Aus Sicherheitsgründen antwortet der Bot **ausschließlich** auf ausdrücklich freigegebene Telegram-Konten:
 1. Öffnen Sie [Einstellungen → Mitglieder](/docs/unternehmen-und-mitglieder) (nur für Administratoren sichtbar).
 2. Fügen Sie im Abschnitt **Telegram** die **Telegram Chat-ID** des Mitarbeiters hinzu, vergeben Sie einen Namen und wählen Sie die Rolle (**Benutzer** oder **Administrator**).
 3. Jede Chat-ID kann pro Unternehmen nur einmal eingetragen werden (`409` bei Duplikat). Oben im Abschnitt zeigt QuixPOS den verbundenen Bot-Namen an.
+
+![Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder mit @BotFather-Anleitung und freigegebenen Chat-IDs](/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif)
 
 ## Nutzung im Alltag: Text, Sprache, Fotos und Dokumente
 
@@ -46,10 +50,6 @@ Schreiben Sie dem Bot direkt in Telegram wie im [KI-Webchat](/docs/ki-assistent-
 ## Wichtige Einschränkung im Telegram-Modus
 
 - **Keine Unteragenten (`subagent`) über Telegram:** Im Telegram-Modus führt der Bot sämtliche Aufgaben direkt mit seinen eigenen Werkzeugen aus (ohne parallele Unteragenten). Sehr umfangreiche mehrteilige Analysen oder interaktive Dateibearbeitungen erledigen Sie bei Bedarf noch komfortabler im [Webchat in QuixPOS Mgmt](/docs/ki-assistent-webchat-und-vfs).
-
-## Ansichten aus der Oberfläche
-
-![Freigegebene Telegram Chat-IDs und verbundener Bot-Status unter Einstellungen → Mitglieder](/docs/images/kb/mgmt/02-settings-dialog/settings-mitglieder-populated.avif)
 
 ## Verwandte Themen
 

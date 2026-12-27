@@ -18,6 +18,8 @@ Die beiden Aktionen **Einstellungen-QR exportieren** und **Einstellungen-QR impo
 - **Für den Kamera-Scan** auf Android benötigt QuixPOS die Kamera-Berechtigung.
 - **Für „QR drucken“** muss unter **Einstellungen → Drucker** ein Bondrucker eingerichtet sein (andernfalls wird der Drucken-Button ausgeblendet).
 
+![Einstellungen → Import / Export mit Datenbank-Werkzeugen, S3-Sicherung und den darunterliegenden Einstellungen-QR-Aktionen](/docs/images/kb/android/settings-importexport.avif)
+
 ## Alle 9 auswählbaren Einstellungsgruppen im Überblick
 
 Beim Export wählen Sie über Kontrollkästchen unter **Einbeziehen** gezielt aus, welche Gruppen in den QR-Code aufgenommen werden (standardmäßig sind alle 9 Gruppen angehakt; es werden jeweils nur tatsächlich ausgefüllte Felder exportiert):
@@ -55,6 +57,8 @@ Folgende gerätespezifische oder lokal gebundene Daten bleiben immer auf dem jew
    - **QR drucken** *(sofern ein Bondrucker konfiguriert ist)*: Druckt den QR-Code inklusive Gruppenbeschriftung auf Bonpapier aus – ideal für das Einrichten mehrerer Tablets nacheinander oder zur sicheren Ablage im Tresor.
    - **QR teilen:** Erzeugt ein PNG-Bild des QR-Codes samt Gruppenbeschriftung und öffnet den Android-Teilen-Dialog (z. B. für verschlüsselte Übertragung oder Archivierung).
 
+![Dialog „Einstellungen-QR“ beim Export mit Gruppen-Kontrollkästchen, Feldvorschau, Live-QR-Code und „QR teilen“-Schaltfläche](/docs/images/kb/android/dialog-settings-qr-export.avif)
+
 > [!IMPORTANT]
 > **Sicherheitshinweis:** Ein Einstellungen-QR kann sensible Geheimnisse enthalten (z. B. SumUp-API-Schlüssel, SMTP-Passwort, S3-Secret-Key, Sync-Auth-Token oder TSE-Bind-PIN). Teilen oder drucken Sie solche QR-Codes nur über sichere Kanäle und entsorgen Sie nicht mehr benötigte Ausdrucke sicher.
 
@@ -68,6 +72,10 @@ Folgende gerätespezifische oder lokal gebundene Daten bleiben immer auf dem jew
 3. Nach erfolgreichem Einlesen erscheinen unter **Übernehmen** nur die Gruppen, die tatsächlich in den geladenen Daten enthalten sind. Deaktivieren Sie bei Bedarf einzelne Gruppen, die Sie nicht überschreiben möchten.
 4. Prüfen Sie die Vorschau unter **<Anzahl> Felder zum Import** und tippen Sie auf **Einstellungen übernehmen**.
 5. QuixPOS speichert alle ausgewählten Felder, startet betroffene Dienste (Sync, TSE, SumUp, S3, Sprache, Design) automatisch neu und meldet *„<Anzahl> Einstellungen aus QR importiert“*.
+
+![Dialog „Einstellungen-QR importieren“ vor dem Einlesen mit Kamera-Scanner und Dateiauswahl („Oder Datei“)](/docs/images/kb/android/dialog-settings-qr-import.avif)
+
+![Eingelesener Einstellungen-QR mit auswählbaren Gruppen, Feldvorschau und Schaltfläche „Einstellungen übernehmen“](/docs/images/kb/android/dialog-settings-qr-import-loaded.avif)
 
 ## Einzel-Export/-Import für Sprache und Design als JSON-Datei
 
@@ -85,16 +93,6 @@ Details zum Aufbau dieser Dateien finden Sie unter [Oberfläche, Kachelgröße, 
 - **QR-Code wird sehr dicht und schwer lesbar:** Wenn Sie gleichzeitig **Eigene Sprache** oder **Eigenes Design** (große JSON-Inhalte) zusammen mit einem langen **Sync-Zertifikat** auswählen, wächst die Datenmenge stark an. Teilen Sie den Transfer in diesem Fall auf **zwei separate QR-Codes** auf (oder übertragen Sie Sprache/Design per JSON-Datei bzw. den QR als Bilddatei über **QR teilen** → **Oder Datei**).
 - **Cloud-TSE zeigt nach QR-Import „Nicht verbunden“:** Das ist beabsichtigt, da das gerätegebundene TSE-Auth-Token nie übertragen wird. Öffnen Sie am Zielgerät **Einstellungen → TSE**, prüfen Sie ggf. die **Kassen-Seriennummer** (jedes physische Kassengerät benötigt eine eigene eindeutige Seriennummer!) und tippen Sie auf **Speichern & verbinden**.
 - **Mehrere Kassen teilen sich denselben Sync-Token:** Wenn Sie die Gruppe **Sync** auf ein zweites Kassengerät kopieren, teilen sich beide Geräte dasselbe POS-Terminal-Token. Für den regulären Mehrkassenbetrieb sollten Sie stattdessen in QuixPOS Mgmt pro Kasse ein eigenes [POS-Terminal anlegen und koppeln](/docs/pos-terminals-verwalten).
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Import / Export](/docs/images/kb/android/settings-importexport.avif)
-
-![Dialog „Einstellungen als QR-Code exportieren“ mit Gruppenauswahl](/docs/images/kb/android/dialog-settings-qr-export.avif)
-
-![Dialog „Einstellungen per QR-Code importieren“](/docs/images/kb/android/dialog-settings-qr-import.avif)
-
-![Vorschau eingelesener QR-Einstellungen vor dem Übernehmen](/docs/images/kb/android/dialog-settings-qr-import-loaded.avif)
 
 ## Verwandte Themen
 

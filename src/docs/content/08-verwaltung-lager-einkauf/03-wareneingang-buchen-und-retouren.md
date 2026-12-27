@@ -13,7 +13,9 @@ description: Dieses Dokument erklärt, wie Sie einen gespeicherten Wareneingang 
 
 ## Wo Sie Wareneingänge einbuchen
 
-Öffnen Sie den gewünschten Wareneingang über **Lieferung → Liste** (oder direkt nach dem Speichern unter **Lieferung → Neu**) und starten Sie den Dialog zum **Einbuchen** (komplette Lieferung oder einzelne Positionen).
+Öffnen Sie den gewünschten Wareneingang über **Lieferung → Liste** (oder direkt nach dem Speichern unter **Lieferung → Neu**) und starten Sie über **Lieferung verbuchen** den Dialog zum **Einbuchen** (komplette Lieferung oder einzelne Positionen).
+
+![Gespeicherter, noch ungebuchter Wareneingang mit der Schaltfläche „Lieferung verbuchen“](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-detail-unbooked.avif)
 
 ## Ablauf beim Einbuchen eines Wareneingangs
 
@@ -27,6 +29,16 @@ description: Dieses Dokument erklärt, wie Sie einen gespeicherten Wareneingang 
    - Der Dialog zeigt pro Position die noch offenen Restmengen an. Sie können **alle offenen Mengen** oder gezielt ausgewählte Zeilen einbuchen (maximal 1.000 Positionen pro Sammelbuchung).
    - **Berechnung im Lager:** Für Artikel mit aktiver Bestandsverfolgung bucht QuixPOS exakt **`Menge × VPE (pu)`** als Zugang (`ACCEPTANCE` + `WAREHOUSE`) in das unveränderliche [Buchungsjournal](/docs/buchungsjournal-und-historie) ein.
    - **Negative Positionen auf einer Lieferung** werden automatisch als **`RETURN`**-Eintrag verarbeitet.
+
+![Dialog „Lieferung verbuchen“ im buchungsbereiten Zustand mit ausgewähltem Ziellager und Buchungsmengen](/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-book-delivery-ready.avif)
+
+Nach Abschluss der Buchung wechselt der Status rechts auf **Vollständig gebucht** und alle erzeugten Lagerzugänge erscheinen direkt in der Buchungsübersicht unterhalb der Positionstabelle:
+
+![Vollständig eingebuchter Wareneingang mit Statusanzeige und protokollierten Lagerzugängen](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-detail.avif)
+
+Über **PDF erstellen** erzeugen und betrachten Sie jederzeit das zugehörige **Wareneingangs-PDF** (zum Abhaken oder Archivieren) direkt als Vorschau am Beleg:
+
+![Erzeugtes Wareneingangs-PDF direkt als Vorschau am Beleg](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-pdf-preview.avif)
 
 ## Schutz gegen Doppelbuchung und Löschschutz (`409`)
 
@@ -42,16 +54,6 @@ Wenn Sie gelieferte Ware (z. B. beschädigt oder falsch geliefert) an den Liefer
 3. Auch hier verhindert eine atomare Sperre jede Doppelbuchung (`409`), und bereits gebuchte Retouren sind dauerhaft vor dem Löschen geschützt.
 
 > **Abgrenzung:** Rücksendungen von **Kunden** an Ihren Shop (mit positivem Bestandszugang und optionaler Kaufpreis-Erstattung) werden unter [Auftrag → Retoure](/docs/kundenretouren) abgewickelt.
-
-## Ansichten aus der Oberfläche
-
-![Gespeicherter, noch ungebuchter Wareneingang](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-detail-unbooked.avif)
-
-![Dialog „Lieferung verbuchen“ im buchungsbereiten Zustand mit ausgewähltem Ziellager](/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-book-delivery-ready.avif)
-
-![Vollständig eingebuchter Wareneingang](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-detail.avif)
-
-![Erzeugtes Wareneingangs-PDF direkt am Beleg](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-pdf-preview.avif)
 
 ## Verwandte Themen
 

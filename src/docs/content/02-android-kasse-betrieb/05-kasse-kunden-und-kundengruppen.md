@@ -34,7 +34,11 @@ Es gibt drei Wege, einen Kunden mit dem aktuellen Beleg zu verknüpfen:
 
 **Kundendetails prüfen:** Halten Sie in der Liste von **Kunde zuweisen** einen Eintrag **1,5 Sekunden** lang gedrückt, um den schreibgeschützten Dialog **Kundendetails** zu öffnen (Kunden-ID, Kundennummer, Vor- und Nachname, Kundengruppe mit Standard-Hinweis, Gruppenrabatt in %, E-Mail, Telefon und Notiz).
 
+![Dialog „Kunde zuweisen“ mit Suchfeld, freier Zuweisung, „Ausliefern auf Rechnung“ und „Entfernen“](/docs/images/kb/android/dialog-assign-customer.avif)
+
 **Anzeige am Beleg und Entfernen:** Im Belegkopf erscheint der zugeordnete Kunde als `<Kundengruppenname> <Kundennummer>` (wenn eine Kundengruppe greift) oder als `Kunde <Kundennummer>`. Über **Entfernen** im Dialog **Kunde ändern** lösen Sie die Zuordnung wieder — alle Katalogpositionen werden sofort auf Standardpreise zurückgerechnet.
+
+![Belegdetailansicht mit im Belegkopf und auf dem Kassenbon ausgewiesener Kundennummer (Kd-Nr. K-1005)](/docs/images/kb/android/receipt-detail-customer.avif)
 
 ## Ausliefern auf Rechnung
 
@@ -80,12 +84,6 @@ Sobald ein Artikel hinzugefügt, seine Menge geändert oder ein Kunde am offenen
 - **Erwarteter Gruppenrabatt greift nicht:** Prüfen Sie die Reihenfolge der Regeln (eine allgemeinere Regel weiter oben wie `Knnnn` mit **Keine (Standardpreise)** greift vor `K1nnn`, wenn sie darüber steht). Prüfen Sie außerdem per langem Drücken auf die Artikelkachel unter **Artikelinformationen → Staffelpreise & Rabatte**, ob für die gewählte Kundengruppe tatsächlich günstigere Preise synchronisiert wurden.
 - **„Noch keine Kundengruppen synchronisiert.“:** Koppeln Sie den Sync-Server und stoßen Sie über das Wolken-Symbol in der App-Leiste **Jetzt synchronisieren** an.
 - **„Zuweisen“ oder „Ausliefern auf Rechnung“ ist deaktiviert:** Für **Ausliefern auf Rechnung** muss zuerst ein Kunde zugeordnet sein; zudem können beide Aktionen über **Einstellungen → Admin** an die Admin-PIN gebunden sein.
-
-## Ansichten aus der Oberfläche
-
-![Dialog „Kunde zuordnen“ mit Suche und Kundengruppen-Erkennung](/docs/images/kb/android/dialog-assign-customer.avif)
-
-![Belegdetail mit zugeordnetem Kunden](/docs/images/kb/android/receipt-detail-customer.avif)
 
 ## Verwandte Themen
 

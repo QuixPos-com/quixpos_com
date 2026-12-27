@@ -16,6 +16,8 @@ description: Dieses Dokument erklärt den Versandprozess von Aufträgen unter Au
 - **Aus einem Auftrag heraus:** Öffnen Sie eine Bestellung unter **Auftrag → Auftrag** und starten Sie den Dialog zum **Ausliefern**. Dort sehen Sie pro Artikel die bestellte Menge, die bereits ausgelieferte Menge und die offene Restmenge.
 - **Zentrale Übersicht:** Alle Auslieferungen (Shipments) und Lieferscheine des Unternehmens finden Sie gebündelt unter **Auftrag → Ausliefern**.
 
+![Auftrag → Ausliefern: Zentrale Übersicht aller Auslieferungen und Lieferscheine](/docs/images/kb/mgmt/11-fulfillment-returns/fulfillment-queue.avif)
+
 ## Nummerierung und Ablauf einer Auslieferung
 
 QuixPOS nummeriert Auslieferungen automatisch auf Basis der zugehörigen Auftragsnummer nach dem Schema **`<Auftragsnummer>-L-1`**, **`<Auftragsnummer>-L-2`** usw. (konfigurierbar über den [Nummernkreis `shipment`](/docs/nummernkreise)).
@@ -27,6 +29,8 @@ Beim Anlegen einer Auslieferung wählen Sie:
 4. **Lager & Versandstatus:** Sie können wahlweise im **Ein-Schritt-Verfahren** oder im **Zwei-Schritt-Verfahren** ausliefern:
    - **Ein-Schritt-Versand (`shipped`):** Erstellt die Auslieferung und bucht den Lagerbestand sofort atomar ab.
    - **Zwei-Schritt-Versand (`draft` → `shipped`):** Legt die Sendung zunächst als Entwurf (`draft`) an (z. B. zum Kommissionieren und Paketlabel-Druck). Erst wenn Sie den Versandstatus auf **`shipped`** umstellen (oder die Auslieferung explizit als versendet buchen), erfolgt die Bestandsabbuchung.
+
+![Dialog „Lieferschein erstellen“ mit gewählter Versandart, Lager und offenen Liefermengen](/docs/images/kb/mgmt/10-quotes-orders/dialog-order-shipment.avif)
 
 ## Statusübergänge und Lagerbestandsbuchung
 
@@ -40,6 +44,10 @@ Beim Anlegen einer Auslieferung wählen Sie:
 - **Kein doppeltes Buchen:** Wenn Sie bei einer bereits auf `shipped` gesetzten Sendung nachträglich den **Trackingcode** oder die **Versandart** korrigieren, wird der Bestand **nicht** ein zweites Mal abgebucht.
 - **Lagerbestand-Prüfung:** Für Artikel mit aktivierter Bestandsverfolgung (`track_stock`) prüft QuixPOS vor dem Ausbuchen, ob genügend Bestand im gewählten Lager vorhanden ist (Standardlager = erstes Lager nach Sortierung, falls kein Lager explizit gewählt wurde). Bei unzureichendem Bestand wird der Vorgang mit **HTTP `409`** (*„Insufficient stock“*) abgelehnt.
 
+![Detailansicht einer Auslieferung mit Versandart, Sendungsstatus und Trackingdaten](/docs/images/kb/mgmt/10-quotes-orders/dialog-shipment-detail.avif)
+
+![Bestellung im Status „Geliefert“ mit erzeugtem Lieferschein und abgebuchten Lagermengen im Journal](/docs/images/kb/mgmt/10-quotes-orders/order-detail-shipped.avif)
+
 ## Auslieferung löschen oder stornieren — die drei Fälle
 
 Wenn Sie versuchen, eine Auslieferung zu löschen, unterscheidet QuixPOS streng nach dem bisherigen Buchungs- und Versandzustand:
@@ -47,14 +55,6 @@ Wenn Sie versuchen, eine Auslieferung zu löschen, unterscheidet QuixPOS streng 
 1. **Sendung/Paket bereits `shipped` oder Auslieferung bereits `cancelled`:** Löschen wird mit **HTTP `409`** abgewiesen (*„Shipped shipment cannot be deleted“* / *„Shipment already cancelled“*). Eine bereits versendete Ware wird stattdessen über eine [Kundenretoure](/docs/kundenretouren) zurückgebucht.
 2. **Noch ungebucht (keine Journaleinträge, kein `shipped`):** Auslieferung, Sendungsentwürfe und Pakete werden vollständig gelöscht.
 3. **Bereits im Journal gebucht, aber kein Paket im Status `shipped`:** Der Datensatz bleibt zur Nachvollziehbarkeit im Endzustand **`cancelled`** erhalten und QuixPOS schreibt automatisch ausgleichende **`STORNO`**-Gegenbuchungen in das Buchungsjournal, die den Lagerbestand wiederherstellen.
-
-## Ansichten aus der Oberfläche
-
-![Auftrag → Ausliefern: Übersicht aller Auslieferungen](/docs/images/kb/mgmt/11-fulfillment-returns/fulfillment-queue.avif)
-
-![Dialog „Lieferschein erstellen“ mit gewählter Versandart und offenen Liefermengen](/docs/images/kb/mgmt/10-quotes-orders/dialog-order-shipment.avif)
-
-![Detailansicht einer Auslieferung](/docs/images/kb/mgmt/10-quotes-orders/dialog-shipment-detail.avif)
 
 ![Sicherheitsabfrage beim Löschen bzw. Stornieren eines Lieferscheins](/docs/images/kb/mgmt/10-quotes-orders/dialog-shipment-delete-confirm.avif)
 

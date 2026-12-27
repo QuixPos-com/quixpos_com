@@ -22,6 +22,8 @@ Die Verbindungsdaten richten Sie unter **Einstellungen → Synchronisation** ein
 - In **QuixPOS Mgmt** wurde unter **Einstellungen → POS-Terminals** ein neues POS-Terminal angelegt und ein **6-stelliger Kopplungscode** erzeugt (siehe [POS-Terminals anlegen, koppeln, Kategorien freigeben und entkoppeln](/docs/pos-terminals-verwalten)).
 - Für die automatische Server-Suche per mDNS befinden sich Server und Android-Gerät im selben WLAN/LAN, **UDP-Port 5353** ist nicht blockiert und auf neueren Android-Versionen (ab Android 17) wurde die Berechtigung für das lokale Netzwerk erteilt.
 
+![QuixPOS Mgmt → Einstellungen → POS Terminal: angelegte Kassen-Terminals mit erzeugtem 6-stelligen Kopplungscode (PIN)](/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif)
+
 ## Sync-Server im Netzwerk per mDNS suchen (Android)
 
 Statt IP-Adresse und Port abzutippen, können Sie auf Android das lokale Netzwerk nach HTTPS-Servern durchsuchen:
@@ -53,8 +55,12 @@ Statt IP-Adresse und Port abzutippen, können Sie auf Android das lokale Netzwer
    - Es handelt sich um den genau 6-stelligen Zifferncode vom Sync-Server – **nicht** um Ihr Benutzer-Login-Passwort.
 4. Tippen Sie auf **Koppeln**. QuixPOS tauscht den Code gegen ein dauerhaftes **Auth-Token** (sowie die zugehörige Mandant-ID), speichert alle Felder und startet sofort die Hintergrundsynchronisation.
 
+![Dialog „Mit Sync-Server koppeln“ zur Eingabe des 6-stelligen Kopplungscodes aus QuixPOS Mgmt](/docs/images/kb/android/dialog-sync-pair.avif)
+
 **Gekoppelter Zustand & Trennen:**
 Nach erfolgreicher Kopplung werden **Host / IP**, **Port**, **Serverzertifikat** und das gekürzte **Auth-Token** schreibgeschützt angezeigt. Möchten Sie Host, Port oder Zertifikat ändern, tippen Sie zuerst auf **Trennen** – dabei wird das Auth-Token lokal entfernt und die Felder werden wieder bearbeitbar.
+
+![Einstellungen → Synchronisation im gekoppelten Zustand mit schreibgeschützten Verbindungsdaten, gekürztem Auth-Token und Schaltfläche „Trennen“](/docs/images/kb/android/settings-sync.avif)
 
 ## Transportprotokoll (HTTP/3), Live-Stream und Hintergrund-Sync
 
@@ -89,6 +95,8 @@ Tippen Sie auf das Wolken-Symbol, öffnet sich der Dialog **Synchronisation** mi
 - **Jetzt synchronisieren:** Löst sofort einen manuellen Abgleich aus.
 - **Leeren:** Löscht lokal zwischengespeicherte Katalog-, Bild-, Kunden- und Kundengruppendaten sowie alle Sync-Zähler und die gespeicherte Server-Datenbank-UUID, damit der Katalog komplett frisch geladen wird. **Ihre lokalen Belege, Z-Berichte und Einstellungen bleiben beim „Leeren“ vollständig erhalten.** Ist die Synchronisation per Schalter pausiert, bleibt sie auch nach **Leeren** pausiert.
 
+![Statusdialog „Synchronisation“ aus der oberen App-Leiste mit Zählern, allen acht Sync-Workern, Live-Stream-Status und den Aktionen „Leeren“ sowie „Jetzt synchronisieren“](/docs/images/kb/android/dialog-sync-status.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **Datenbank-UUID-Schutz (`Synchronisation blockiert`):** Jede Server-Datenbank besitzt eine eindeutige UUID, die QuixPOS beim ersten Abgleich speichert. Verbinden Sie die Kasse versehentlich mit einer *anderen* Datenbank (z. B. Test- vs. Produktivserver oder neu aufgesetzter Server), blockiert QuixPOS die Synchronisation sofort mit:
@@ -98,12 +106,6 @@ Tippen Sie auf das Wolken-Symbol, öffnet sich der Dialog **Synchronisation** mi
 - **Server nicht erreichbar (`https://<Host>:<Port> nicht erreichbar`):** Prüfen Sie, ob der Server läuft, Port **8443** in der Windows-Firewall freigegeben ist und beide Geräte im selben Netzwerk sind (siehe [Fehlerbehebung: Android-Synchronisation, mDNS, HTTPS und Kopplung](/docs/android-sync-und-verbindungsfehler)).
 - **Keine Server beim mDNS-Scan gefunden:** Prüfen Sie, ob mDNS am Server aktiv ist, ob sich Tablet und Server im selben Subnetz/WLAN befinden (kein Gast-WLAN mit Client-Isolation!), ob UDP 5353 erlaubt ist und ob die Android-Berechtigung für das lokale Netzwerk erteilt wurde. Alternativ tragen Sie IP-Adresse und Port direkt von Hand ein.
 - **Zertifikatsfehler beim Speichern:** Ein eingetragenes Zertifikat muss zwingend die vollständigen Zeilen `-----BEGIN CERTIFICATE-----` und `-----END CERTIFICATE-----` enthalten; ansonsten lassen Sie das Feld leer.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Synchronisation (Server, Port, PIN-Kopplung)](/docs/images/kb/android/settings-sync.avif)
-
-![Sync-Statusdialog in der App-Leiste](/docs/images/kb/android/dialog-sync-status.avif)
 
 ## Verwandte Themen
 

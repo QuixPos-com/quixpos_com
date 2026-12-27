@@ -24,6 +24,8 @@ Für jedes neu angelegte Unternehmen erstellt QuixPOS automatisch zwei einsatzbe
 | **`FD057X032Z1`** | `448 × 256 px` (~56 × 32 mm) | `Artikel` | Artikelname (`{{name}}`), Grundpreis (`{{baseprice}}`), Barcode (`EAN13`), invertierte Preisbox (`{{price}}`) |
 | **`E025X013Z1`** | `200 × 104 px` (~25 × 13 mm) | `Artikel` | Kompaktes Preisetikett mit invertierter Preisbox (`{{price}}`) |
 
+![Artikel → Vorlagen: Übersicht der mitgelieferten Standardvorlagen und eigenen Etikettenvorlagen](/docs/images/kb/mgmt/03-master-data/label-templates-populated.avif)
+
 ## Vorlage erstellen, kopieren und im Editor gestalten
 
 Über **Neue Vorlage** (oder über das Kopieren-Menü aus einer bestehenden Vorlage, automatisch benannt als `… (Kopie)`) öffnen Sie den visuellen Canvas-Editor:
@@ -38,6 +40,10 @@ Für jedes neu angelegte Unternehmen erstellt QuixPOS automatisch zwei einsatzbe
    - **Breitenklasse:** **2 Zoll** (`448 px` bei 203 DPI / `640 px` bei 300 DPI), **4 Zoll** (`832 px` bei 203 DPI / `1248 px` bei 300 DPI) oder **Manuell**.
    - **Zulässige Abmessungen:** Im Editor **`10 mm` bis `300 mm`** Breite und Höhe (technisch auf dem Server `1` bis `4096 px`).
 3. **Elemente platzieren:** Fügen Sie Textboxen (Schriftarten u. a. `Outfit`, `Barlow Semi Condensed`, Ausrichtung, Invertierung, abgerundete Ecken, Drehung) und Barcodes (`EAN13`, `CODE128` usw.) hinzu.
+
+![Etiketten-Editor im Format 2 Zoll bei 203 DPI mit dynamischen Platzhaltern und Barcode](/docs/images/kb/mgmt/03-master-data/dialog-label-template-editor.avif)
+
+![Etiketten-Editor umgestellt auf 4 Zoll Breite und 300 DPI Druckauflösung](/docs/images/kb/mgmt/03-master-data/dialog-label-template-editor-4in-300dpi.avif)
 
 ## Alle verfügbaren Platzhalter nach Zieltyp
 
@@ -59,20 +65,13 @@ Platzhalter werden beim Druck automatisch mit den echten Daten ersetzt (Groß-/K
 
 ## Etiketten drucken
 
-- **Artikel-Etiketten:** Öffnen Sie einen Artikel und wechseln Sie in den Tab **Label**, wählen Sie Vorlage, ZPL-Drucker und Kopienanzahl und starten Sie den Druck.
+- **Artikel-Etiketten:** Öffnen Sie einen Artikel und wechseln Sie in den Tab **Label**, prüfen Sie die Live-Vorschau, wählen Sie Vorlage, ZPL-Drucker und Kopienanzahl und starten Sie den Direktdruck.
+
+![Artikel-Tab „Label“ mit gerenderter ZPL-Etikettenvorschau und Direktdruck](/docs/images/kb/mgmt/06-article-detail/article-tab-label-preview.avif)
+
 - **Kategorie- und Marken-Etiketten:** Klicken Sie in **Artikel → Kategorieen** bzw. **Artikel → Marken** auf das Etiketten-Symbol am jeweiligen Eintrag.
 - **Freie Etiketten & Testdruck:** Direkt auf der Seite **Artikel → Vorlagen** können Sie freie Etiketten drucken oder jede Vorlage mit realistischen Musterdaten testdrucken.
 - **Ausgabeweg:** Der Server rendert das Etikett (oder interpoliert direkt hinterlegten ZPL-Code) und stellt einen Druckauftrag für den gewählten ZPL-Drucker ein. Ist der Drucker über die [Android-Hintergrund-Druckerfreigabe](/docs/druckerfreigabe-hintergrunddienst) freigegeben, holt die Android-App den Auftrag automatisch ab und druckt ihn auf dem lokal per Bluetooth/USB/WLAN angeschlossenen ZPL-Drucker.
-
-## Ansichten aus der Oberfläche
-
-![Artikel → Vorlagen: Übersicht der Etikettenvorlagen](/docs/images/kb/mgmt/03-master-data/label-templates-populated.avif)
-
-![Etiketten-Editor (2 Zoll · 203 DPI) mit dynamischen Platzhaltern](/docs/images/kb/mgmt/03-master-data/dialog-label-template-editor.avif)
-
-![Etiketten-Editor umgestellt auf 4 Zoll und 300 DPI](/docs/images/kb/mgmt/03-master-data/dialog-label-template-editor-4in-300dpi.avif)
-
-![Artikel-Tab „Label“ mit ZPL-Etikettenvorschau und Direktdruck](/docs/images/kb/mgmt/06-article-detail/article-tab-label-preview.avif)
 
 ## Verwandte Themen
 

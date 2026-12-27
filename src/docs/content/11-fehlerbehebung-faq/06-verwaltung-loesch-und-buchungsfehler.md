@@ -24,6 +24,10 @@ QuixPOS schützt Buchhaltung, Lagerbestand und das unveränderliche SHA-512-Buch
 | **Ungültige EAN / Doppelte EAN** | `400` | EAN hat nicht 8, 12, 13 oder 14 Ziffern, falsche GS1-Prüfziffer oder existiert bereits am Artikel | Prüfziffer korrigieren und nur gültige GS1-Barcodes ohne Duplikate speichern. |
 | **Stückliste als Vaterartikel / Vaterartikel mit Preis/Bestand/Lieferant** | `400` | Unzulässige Artikeltyp-Kombination | Regeln der [Artikeltypen-Matrix](/docs/artikeltypen-varianten-stueckliste-optionen) beachten: Preise, Bestand, Gewicht, Versandklassen und Lieferanten gehören immer auf die verkaufbaren Endprodukte. |
 
+![Löschschutz-Fehlermeldung (400) beim Versuch, einen Vaterartikel mit Kindvarianten zu löschen](/docs/images/kb/mgmt/06-article-detail/error-delete-parent-with-children.avif)
+
+![Löschschutz-Fehlermeldung (409) beim Versuch, einen Artikel mit aktivem Lagerbestand zu löschen](/docs/images/kb/mgmt/06-article-detail/error-delete-article-with-stock.avif)
+
 ## 2. Lager, Wareneingang & Inventur
 
 | Fehlermeldung / Situation | Code | Ursache | Richtige Lösung |
@@ -33,6 +37,10 @@ QuixPOS schützt Buchhaltung, Lagerbestand und das unveränderliche SHA-512-Buch
 | **`Insufficient stock`** | `409` | Zu wenig Bestand im gewählten Lager für Versand oder negative Korrektur | Bestand im Ziel-Lager prüfen, ggf. Wareneingang einbuchen oder Inventur durchführen. |
 | **`Delivery line already accepted on ledger`** | `409` | Lieferposition wurde bereits eingebucht (Schutz vor Doppelbuchung) | Nichts weiter tun — Buchung ist bereits im [Buchungsjournal](/docs/buchungsjournal-und-historie) enthalten. |
 | **Lagerort lässt sich nicht löschen** | `409` | Lager hat bereits Journalbuchungen **oder** ist das letzte Lager bei aktiven bestandsgeführten Artikeln | Lager mit Historie behalten (umbenennen/nach unten sortieren) oder zuerst ein Ersatzlager anlegen. |
+
+![Löschschutz-Fehlermeldung (409) beim Versuch, ein Lager mit vorhandenen Buchungen zu löschen](/docs/images/kb/mgmt/11-fulfillment-returns/error-delete-warehouse-with-ledger.avif)
+
+![Warnhinweis im Dialog „Lieferung verbuchen“, solange kein Ziellager ausgewählt ist](/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-book-delivery.avif)
 
 ## 3. Verkauf, Versand, Kunden, Konten & Terminals
 
@@ -44,17 +52,9 @@ QuixPOS schützt Buchhaltung, Lagerbestand und das unveränderliche SHA-512-Buch
 | **Kundengruppe `POS` oder `Lieferanten` nicht löschbar** | `409` | Geschützte Systemgruppen | Systemgruppen können niemals gelöscht werden. *(Achtung: Eigene Gruppen ohne Beleg-Sperre löschen ihre Kunden und Gruppenpreise kaskadierend mit!)* |
 | **Letzter Administrator nicht entfernbar / herabstufbar** | `409` | Unternehmen muss mindestens einen Administrator behalten | Zuerst einem anderen Mitglied die Rolle **Administrator** geben — siehe [Unternehmen & Mitglieder](/docs/unternehmen-und-mitglieder). |
 
-## Ansichten aus der Oberfläche
+Auch bei Unternehmens-Stammdaten greifen strenge Validierungsregeln: Unzulässige Werte wie Steuersätze außerhalb von `0–100 %` werden direkt im Formular abgewiesen.
 
-![Validierungsfehler bei ungültigem Steuersatz (> 100 %)](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-tax-error.avif)
-
-![Löschschutz-Fehlermeldung beim Versuch, einen Vaterartikel mit Kindvarianten zu löschen](/docs/images/kb/mgmt/06-article-detail/error-delete-parent-with-children.avif)
-
-![Löschschutz-Fehlermeldung beim Versuch, einen Artikel mit aktivem Lagerbestand zu löschen](/docs/images/kb/mgmt/06-article-detail/error-delete-article-with-stock.avif)
-
-![Löschschutz-Fehlermeldung beim Versuch, ein Lager mit vorhandenen Buchungen zu löschen](/docs/images/kb/mgmt/11-fulfillment-returns/error-delete-warehouse-with-ledger.avif)
-
-![Warnhinweis im Dialog „Lieferung verbuchen“, solange kein Ziellager ausgewählt ist](/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-book-delivery.avif)
+![Validierungsfehler (400) bei ungültigem Steuersatz über 100 % in der Unternehmens-Einrichtung](/docs/images/kb/mgmt/01-auth-shell/dialog-company-setup-tax-error.avif)
 
 ## Verwandte Themen
 

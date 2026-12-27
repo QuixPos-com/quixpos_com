@@ -15,6 +15,8 @@ description: Dieses Dokument erklärt, wie Sie unter Artikel → Versandklassen 
 
 Öffnen Sie in QuixPOS Mgmt **Artikel → Versandklassen**. Versandklassen klassifizieren Artikel nach ihren Versandkosten- und Versandbedingungen (z. B. *Standardpaket*, *Sperrgut*, *Briefversand*, *Kühlware* oder *Direktversand / Dropshipping*).
 
+![Artikel → Versandklassen: Übersicht der angelegten Versandklassen](/docs/images/kb/mgmt/03-master-data/shipping-classes.avif)
+
 ## Neue Versandklasse anlegen
 
 Im Kopfbereich der Seite tragen Sie die Daten ein und legen die Klasse direkt an:
@@ -26,23 +28,22 @@ Im Kopfbereich der Seite tragen Sie die Daten ein und legen die Klasse direkt an
 | **Steuersatz** | Standardmäßig der Regelsteuersatz Ihres Unternehmens (z. B. **19 %**); auswählbar aus den hinterlegten Unternehmens-Steuersätzen. Ein Wechsel des Steuersatzes rechnet automatisch das zuletzt nicht bearbeitete Preisfeld nach. |
 | **Dropshipper** *(Checkbox)* | Kennzeichnet Versandklassen für Artikel, die direkt über einen Drittanbieter/Dropshipper statt aus dem eigenen Lager versendet werden. |
 
-## Versandklassen bearbeiten, bereinigen und löschen
+![Ausgefülltes Formular für eine neue Versandklasse mit Netto-/Bruttopreis, Steuersatz und Dropshipper-Option](/docs/images/kb/mgmt/03-master-data/shipping-classes-form-filled.avif)
 
+## Versandklassen filtern, bearbeiten, bereinigen und löschen
+
+- **Live-Filter im Namensfeld:** Beim Tippen in das Such-/Namensfeld wird die Liste sofort auf passende Versandklassen eingeschränkt.
 - **Inline bearbeiten:** Jede bestehende Versandklasse lässt sich direkt in der Übersicht umbenennen, im Preis/Steuersatz anpassen oder in der Dropshipper-Option umschalten. Die Kachel zeigt zudem an, wie vielen Artikeln die Klasse aktuell zugeordnet ist.
-- **Ungenutzte Versandklassen löschen:** Sobald Versandklassen existieren, die von keinem Artikel verwendet werden (`0 Artikel`), erscheint die Schaltfläche **Ungenutzte Versandklassen löschen**, mit der Sie nach einer Sicherheitsabfrage alle ungenutzten Einträge in einem Schritt entfernen.
-- **Einzeln löschen:** Eine einzelne Versandklasse lässt sich direkt an ihrem Eintrag löschen.
+- **Ungenutzte Versandklassen löschen:** Sobald Versandklassen existieren, die von keinem Artikel verwendet werden (`0 Artikel`), erscheint die Schaltfläche **Alle ungenutzten löschen** (bzw. **Ungenutzte Versandklassen löschen**), mit der Sie nach einer Sicherheitsabfrage alle ungenutzten Einträge in einem Schritt entfernen.
+- **Einzeln löschen:** Eine einzelne Versandklasse lässt sich direkt an ihrem Eintrag über das Papierkorb-Symbol löschen.
+
+![Gefilterte Versandklassen-Liste bei aktiver Suche inklusive Nutzungszähler und Schaltfläche „Alle ungenutzten löschen“](/docs/images/kb/mgmt/03-master-data/shipping-classes-filtered.avif)
 
 ## Versandklassen einem Artikel zuordnen
 
 - Die Zuordnung erfolgt in der Artikel-Detailansicht (ein Artikel kann einer oder mehreren Versandklassen zugeordnet werden).
 - **Wichtige Regel für Varianten:** [Vaterartikel](/docs/artikeltypen-varianten-stueckliste-optionen) dürfen **keine Versandklassen** besitzen — weisen Sie Versandklassen stets den verkaufbaren Einzelartikeln oder Variations-Kindern zu.
 - **Abgrenzung zu Versandarten (Carriers):** Versandklassen sind Artikeleigenschaften für Versandkosten-Kategorien unter **Artikel → Versandklassen**; die konkreten Paketdienstleister und Sendungsverfolgung (z. B. DHL) richten Sie unter [Auftrag → Versandarten](/docs/versandarten-und-dhl) ein.
-
-## Ansichten aus der Oberfläche
-
-![Artikel → Versandklassen Übersicht](/docs/images/kb/mgmt/03-master-data/shipping-classes.avif)
-
-![Neue Versandklasse mit Netto-/Bruttopreis, Steuersatz und Dropshipper-Option anlegen](/docs/images/kb/mgmt/03-master-data/shipping-classes-form-filled.avif)
 
 ## Verwandte Themen
 

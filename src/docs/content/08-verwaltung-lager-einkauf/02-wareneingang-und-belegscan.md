@@ -15,26 +15,40 @@ description: Dieses Dokument beschreibt die Erfassung neuer Wareneingänge unter
 
 Öffnen Sie in QuixPOS Mgmt **Lieferung → Neu** (die bisher erfassten Wareneingänge finden Sie unter **Lieferung → Liste**). Solange ein ungespeicherter Wareneingangs-Entwurf mit Positionen existiert, hebt das Hauptmenü das **Lieferung**-Symbol farblich hervor, damit offene Entwürfe nicht übersehen werden.
 
+![Lieferung → Liste: Übersicht erfasster Wareneingänge](/docs/images/kb/mgmt/08-deliveries-suppliers/deliveries-list.avif)
+
 ## Schritt-für-Schritt: Neuen Wareneingang anlegen
 
-1. **Lieferanten wählen (oder neu anlegen):**
-   - Wählen Sie oben den Lieferanten aus. Fehlt er noch, klicken Sie direkt auf **Lieferant anlegen**.
-   - Sobald ein Lieferant ausgewählt ist, lädt QuixPOS automatisch dessen verknüpften Artikelkatalog (Lieferanten-SKU, interne SKU, EAN, bisherige VPE und Einkaufspreise).
-2. **Belegkopf ausfüllen:**
-   - **Belegtyp:** Rechnung oder Lieferschein (bei Lieferscheinen dürfen Einkaufspreise und Steuersätze leer bleiben).
-   - **Externe Belegnummer** (Rechnungs- oder Lieferscheinnummer des Lieferanten) und **Belegdatum** (Standard: heutiges Datum).
-3. **PDF-Beleg hochladen & auslesen (Belegscan / OCR):**
-   - Ziehen Sie die PDF-Rechnung oder den Lieferschein des Lieferanten in den Anhangbereich oder wählen Sie die Datei aus.
-   - Die Seiten werden direkt im Browser gerendert und lassen sich seitenweise inspizieren und auslesen (OCR / automatische Positionserfassung; eine erneute Analyse aktualisiert die extrahierten Daten).
-   - Alternativ können Sie eine Lieferantenrechnung auch im [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs) oder über den [Telegram-Bot](/docs/telegram-bot) anhängen: Der Assistent füllt direkt den **persistenten Wareneingangs-Entwurf** des Unternehmens, der beim Öffnen von **Lieferung → Neu** automatisch geladen wird.
-4. **Positionen prüfen und Artikeln zuordnen:**
-   - Bekannte Lieferanten-Artikelnummern, interne SKUs oder EANs werden automatisch erkannt und mit hinterlegter **VPE (`pu`)** übernommen.
-   - **Bestehenden Artikel zuordnen:** Wählen Sie in der Zeile einen vorhandenen Artikel aus; QuixPOS verknüpft ihn sofort dauerhaft mit dem Lieferanten und dessen `LiefArtNr`.
-   - **Fehlenden Artikel direkt anlegen:** Existiert ein Produkt noch nicht, legen Sie es direkt aus der Zeile heraus an — es wird sofort erstellt und dem Lieferanten zugeordnet (*„Artikel … erstellt und Lieferanten-Artikel … zugeordnet.“*).
-   - Nicht-Produktzeilen wie Versandkosten, Verpackungspauschalen oder Bearbeitungsgebühren gehören nicht als Artikelpositionen in den Wareneingang.
-5. **Speichern und Wareneingang-PDF erzeugen:**
-   - Mit dem Speichern entsteht der Wareneingangsbeleg (inkl. Aktualisierung der [Lieferantenkonditionen](/docs/lieferanten-und-ek-konditionen)) und der Entwurf wird geleert.
-   - Über die PDF-Funktion können Sie ein serverseitiges **Wareneingang-PDF** (inkl. Barcodes, Thumbnails und Kontrollkästchen zum Abhaken im Lager) erzeugen, das automatisch als Anhang am Beleg gespeichert wird.
+### 1. Lieferanten wählen (oder neu anlegen) und Belegkopf ausfüllen
+
+- Wählen Sie oben den **Lieferanten** aus. Fehlt er noch, klicken Sie direkt auf **Lieferant anlegen**.
+- Sobald ein Lieferant ausgewählt ist, lädt QuixPOS automatisch dessen verknüpften Artikelkatalog (Lieferanten-SKU, interne SKU, EAN, bisherige VPE und Einkaufspreise).
+- **Belegtyp:** Rechnung oder Lieferschein (bei Lieferscheinen dürfen Einkaufspreise und Steuersätze leer bleiben).
+- **Externe Belegnummer** (Rechnungs- oder Lieferscheinnummer des Lieferanten) und **Belegdatum** (Standard: heutiges Datum).
+
+![Lieferung → Neu: Wareneingangs-Entwurf mit Belegkopf, Positionen, VPE und PDF-Analyse-Hinweisen](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-new-draft.avif)
+
+### 2. PDF-Beleg hochladen & auslesen (Belegscan / OCR)
+
+- Ziehen Sie die PDF-Rechnung oder den Lieferschein des Lieferanten in den Anhangbereich oder wählen Sie die Datei über **Datei hochladen** aus.
+- Die Seiten werden direkt im Browser gerendert und lassen sich seitenweise inspizieren und auslesen (OCR / automatische Positionserfassung; eine erneute Analyse aktualisiert die extrahierten Daten). Der ausgelesene Text lässt sich direkt im integrierten Betrachter innerhalb von **Neue Lieferung** prüfen, kopieren oder herunterladen.
+- Alternativ können Sie eine Lieferantenrechnung auch im [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs) oder über den [Telegram-Bot](/docs/telegram-bot) anhängen: Der Assistent füllt direkt den **persistenten Wareneingangs-Entwurf** des Unternehmens, der beim Öffnen von **Lieferung → Neu** automatisch geladen wird.
+
+![Integrierte PDF- und OCR-Textvorschau direkt in „Neue Lieferung“ zum Prüfen ausgelesener Rechnungspositionen](/docs/images/kb/mgmt/kb-extra/delivery-pdf-viewer.avif)
+
+### 3. Positionen prüfen und Artikeln zuordnen
+
+- Bekannte Lieferanten-Artikelnummern, interne SKUs oder EANs werden automatisch erkannt und mit hinterlegter **VPE (`pu`)** übernommen.
+- **Bestehenden Artikel zuordnen:** Wählen Sie in der Zeile über **Artikel suchen** einen vorhandenen Artikel aus; QuixPOS verknüpft ihn sofort dauerhaft mit dem Lieferanten und dessen `LiefArtNr`.
+- **Fehlenden Artikel direkt anlegen:** Existiert ein Produkt noch nicht, legen Sie es direkt aus der Zeile heraus an — es wird sofort erstellt und dem Lieferanten zugeordnet (*„Artikel … erstellt und Lieferanten-Artikel … zugeordnet.“*).
+- Nicht-Produktzeilen wie Versandkosten, Verpackungspauschalen oder Bearbeitungsgebühren gehören nicht als Artikelpositionen in den Wareneingang.
+
+![Artikelsuche zur Zuordnung bestehender Artikel innerhalb des Wareneingangs](/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-delivery-article-search.avif)
+
+### 4. Speichern und Wareneingang-PDF erzeugen
+
+- Mit dem Speichern entsteht der Wareneingangsbeleg (inkl. Aktualisierung der [Lieferantenkonditionen](/docs/lieferanten-und-ek-konditionen)) und der Entwurf wird geleert.
+- Über die PDF-Funktion (**PDF erstellen**) können Sie ein serverseitiges **Wareneingang-PDF** (inkl. Barcodes, Thumbnails und Kontrollkästchen zum Abhaken im Lager) erzeugen, das automatisch als Anhang am Beleg gespeichert wird.
 
 ## Umgang mit Entwürfen
 
@@ -44,14 +58,6 @@ description: Dieses Dokument beschreibt die Erfassung neuer Wareneingänge unter
 ## Wichtig: Speichern ≠ Bestand einbuchen
 
 Das Speichern unter **Lieferung → Neu** dokumentiert zunächst den Wareneingang und aktualisiert die Einkaufskonditionen. Die eigentliche **Lagerbestandserhöhung** erfolgt anschließend über den Schritt [Wareneingang einbuchen](/docs/wareneingang-buchen-und-retouren).
-
-## Ansichten aus der Oberfläche
-
-![Lieferung → Liste: Übersicht erfasster Wareneingänge](/docs/images/kb/mgmt/08-deliveries-suppliers/deliveries-list.avif)
-
-![Lieferung → Neu: Wareneingangs-Entwurf mit Positionen, VPE und PDF-Hinweisen](/docs/images/kb/mgmt/08-deliveries-suppliers/delivery-new-draft.avif)
-
-![Artikelsuche zur Zuordnung innerhalb des Wareneingangs](/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-delivery-article-search.avif)
 
 ## Verwandte Themen
 

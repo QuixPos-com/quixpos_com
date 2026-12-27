@@ -28,6 +28,8 @@ In der Windows-Standardkonfiguration ist der lokale Backup-Dienst automatisch ak
 - **Wiederherstellung einzelner VFS-Dateien:** Über QuixPOS Mgmt unter **Einstellungen → Backups** können Administratoren vorhandene Sicherungen einsehen und einzelne VFS-Dateien direkt wiederherstellen (siehe [Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit](/docs/backups-import-export-und-vfs)).
 - **Hinweis bei MSSQL:** Bei `DB_PROVIDER=mssql` enthalten die lokalen Backups nur `storage.tar` und `vfs.tar.gz` — die MSSQL-Datenbank muss separat im SQL Server gesichert werden.
 
+![QuixPOS Mgmt → Einstellungen → Backups: aktiver SQLite-Backup-Dienst mit stündlichen, täglichen und monatlichen Snapshots inklusive VFS-Dateigröße](/docs/images/kb/mgmt/kb-extra/settings-backups-active.avif)
+
 ## MSI-Updates (Upgrade auf eine neue Version)
 
 Für ein Update laden Sie das neue MSI-Paket (z. B. `quixPosServer-v0.2.0-x64.msi`) herunter und führen es grafisch per Doppelklick oder unbeaufsichtigt über `msiexec /i ... /qn` aus. Auch eine Reparatur- oder Neuinstallation derselben Version ist ohne vorherige Deinstallation möglich.
@@ -89,6 +91,10 @@ Gehen Sie für einen sauberen Umzug exakt in dieser Reihenfolge vor:
    - `JWT_SECRET` — wichtig für verschlüsselte Zugangsdaten (wenn kein eigener `CREDENTIALS_ENCRYPTION_KEY` gesetzt ist).
    - `CREDENTIALS_ENCRYPTION_KEY` — **zwingend**, falls gesetzt, damit gespeicherte DHL- und Telegram-Zugangsdaten weiter entschlüsselbar bleiben.
 4. **Konfiguration prüfen und Zieldienst starten:** Führen Sie `--check-config` aus, starten Sie den Dienst (`Start Service`), prüfen Sie das grüne Tray-Symbol (`Running`), melden Sie sich in QuixPOS Mgmt an und verifizieren Sie Artikelbestand, Bilder und POS-Synchronisation.
+
+Ergänzend zum vollständigen Dateisystem-Umzug können Sie einen einzelnen Mandantenbestand (Kategorien, Artikel, Varianten, Marken, Pfand und Bilder) auch direkt über **QuixPOS Mgmt → Einstellungen → Import/Export** als ZIP-Archiv exportieren und auf einem Zielserver wieder importieren.
+
+![QuixPOS Mgmt → Einstellungen → Import/Export: mandantenbezogener Katalog-Export und -Import als ZIP-Archiv](/docs/images/kb/mgmt/02-settings-dialog/settings-import-export.avif)
 
 ## Wichtige Regeln und typische Fehler
 

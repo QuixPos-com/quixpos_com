@@ -21,6 +21,8 @@ Die Schaltfläche **SumUp** in der unteren Aktionsleiste des Belegs ist nur akti
 - **Mindestbetrag 1,00 €**: Die Belegsumme muss **mindestens 1,00 €** betragen. Liegt die Summe darunter (aber ein Terminal ist bereit), zeigt der deaktivierte Button die Beschriftung **`Ab 1 €`** (bei manuellem Aufruf: „Die Summe muss mindestens €1,00 sein“).
 - **Terminal bereit**: SumUp ist konfiguriert und das ausgewählte Terminal ist **online** (bei **Solo**: Status `paired` und online; bei **Lite/Air**: SDK angemeldet und Bluetooth-Leser verbunden). Während einer kurzen Hintergrund-Statusabfrage bleibt der Bereit-Zustand stabil, sodass der Button nicht flackert.
 
+![SumUp-Statusdialog in der App-Leiste zur schnellen Prüfung von Kontoverbindung, Terminalstatus und MQTT-/IoT-Anbindung vor dem Zahlungsstart](/docs/images/kb/android/dialog-payment-terminal.avif)
+
 ## Kartenzahlung starten (Tipp oder Steuerbarcode)
 
 Sie haben zwei Möglichkeiten, den Kartenzahlungsvorgang auszulösen:
@@ -68,6 +70,8 @@ Möchte Ihr Kunde beim Zahlen am SumUp Solo beispielsweise auf einen runden Betr
 3. Danach sendet QuixPOS automatisch einen Abbruch für den alten Betrag an das SumUp Solo und startet sofort einen neuen Kartenzahlungs-Checkout mit der neuen Summe.
 4. **Schutzregel**: War die ursprüngliche Zahlung in genau diesem Augenblick bereits erfolgreich verbucht, verweigert QuixPOS die Änderung sicher, damit kein bezahlter Beleg verfälscht wird.
 
+![Dialog „Summe glätten“ zum Aufrunden oder Anpassen der Endsumme — während eines Solo-Checkouts überträgt QuixPOS den neuen Betrag automatisch ans Terminal](/docs/images/kb/android/dialog-smooth-total.avif)
+
 ## Laufende Kartenzahlung abbrechen oder pausieren
 
 Je nach Situation stehen Ihnen vier verschiedene Wege zur Verfügung:
@@ -91,20 +95,20 @@ Wenn eine laufende Kartenzahlung blockiert (etwa weil das Terminal nicht mehr re
 > [!IMPORTANT]
 > **Wichtige Schutzregel beim Hard-Cancel:** Sollte der Beleg während der 10 Sekunden bereits erfolgreich bezahlt worden sein, verweigert QuixPOS den Abbruch und zeigt stattdessen **„Zahlung erfolgreich“** an. Ein bezahlter Beleg wird niemals irrtümlich wieder geöffnet.
 
+### Alternative bei Störungen: Manueller SumUp-Rückfall (3-Sekunden-Langdruck)
+
+Wurde eine Kartenzahlung nach einem Abbruch oder Ausfall direkt auf einem externen SumUp-Terminal angenommen, halten Sie bei geöffnetem oder ausstehendem Beleg (ohne aktive Abfrage) die Schaltfläche **SumUp** **3 Sekunden lang gedrückt**, um den Dialog **SumUp-Transaktion** zu öffnen ([SumUp-Störungen, verwaiste Transaktionen und manueller Rückfall](/docs/sumup-stoerungen-und-offene-transaktionen)). Dort verifizieren Sie die Zahlung sofort per **Bei SumUp prüfen** oder schließen den Beleg vorübergehend per **Unbestätigt schließen** ab und verknüpfen ihn später über die rote Schaltfläche **SumUp verknüpfen**:
+
+![Dialog „SumUp-Transaktion“ (geöffnet per 3-Sekunden-Langdruck auf die SumUp-Taste) mit „Bei SumUp prüfen“ und „Unbestätigt schließen“](/docs/images/kb/android/dialog-manual-sumup.avif)
+
+![Belegdetail nach „Unbestätigt schließen“ mit roter Warnung „SumUp unbestätigt“ und Aktionskachel „SumUp verknüpfen“](/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **Beleg bleibt bei TSE-Fehler bezahlt**: Wenn die SumUp-Zahlung durchgeht, die TSE aber vorübergehend nicht erreichbar ist, geht die Kartenzahlung nicht verloren — der Beleg wird als bezahlt gespeichert und lässt sich später über **TSE erneut** nachsignieren (siehe [Offene TSE-Transaktionen, eigene Signatur und TSE-Neustart](/docs/tse-transaktionen-und-neustart)).
 - **3-Sekunden-Halten vs. 10-Sekunden-Halten**: Die 3-Sekunden-Haltegeste für die [manuelle SumUp-Zahlung](/docs/sumup-stoerungen-und-offene-transaktionen) ist nur aktiv, wenn **keine** Abfrage läuft; während einer laufenden Abfrage aktiviert langes Drücken ausschließlich den 10-Sekunden-Notabbruch.
 - **Keine doppelten Zahlungen am selben Terminal**: Starten Sie keine neue Kartenzahlung für einen zweiten Beleg, solange das Solo-Terminal noch auf einen ersten Beleg wartet — QuixPOS blockiert dies bewusst und nennt die betroffene Belegnummer.
 - **Belegdaten nach dem Druck prüfen**: Transaktionscode, Karte (`VISA •••• 1234`) und Eingabemodus erscheinen in der Belegdetailansicht unter **Zahlung** sowie — per 1,5 s Langdruck auf einen Beleg in der Liste — im Dialog **Belegdetails** unter **SumUp-Status** und **SumUp-Transaktionscode**.
-
-## Ansichten aus der Oberfläche
-
-![Zahlungsterminal-Statusdialog in der App-Leiste](/docs/images/kb/android/dialog-payment-terminal.avif)
-
-![Dialog „Manuelles SumUp“ (geöffnet per 3-Sekunden-Langdruck auf die SumUp-Taste)](/docs/images/kb/android/dialog-manual-sumup.avif)
-
-![Belegdetail mit roter Warnung „SumUp unbestätigt“ und Schaltfläche „SumUp verknüpfen“](/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif)
 
 ## Verwandte Themen
 

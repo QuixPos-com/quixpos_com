@@ -26,15 +26,25 @@ description: Dieses Dokument hilft bei Verbindungs- und Synchronisationsprobleme
 
 ## Diagnose-Checkliste in 3 Schritten
 
-1. **In der Android-App:** Tippen Sie oben in der App-Leiste auf das **Cloud-/Sync-Symbol** (`Sync-Status`). Dort sehen Sie direkt den Verbindungszustand, Event-Stream-Status (`verbunden` / `getrennt` / `Polling-Fallback`), die erkannte Backend-Version und konkrete Fehler pro Sync-Bereich.
-2. **Auf dem Windows-Server:** Öffnen Sie `http://<Server-IP>:4208/api/health` im Browser des Tablets. Antwortet der Server dort nicht mit `ok`, liegt ein Netzwerk- oder Firewall-Problem vor — siehe [Fehlerbehebung: Windows-Dienst startet nicht, Ports, Firewall und MSSQL](/docs/windows-server-start-und-netzwerk).
-3. **Nach Terminal-Entkopplung:** Wurde das Terminal in QuixPOS Mgmt entkoppelt oder deaktiviert, trennt der Server die Kasse sofort. Koppeln Sie die Kasse unter **Einstellungen → Synchronisation** mit der neuen PIN erneut.
+### Schritt 1: Sync-Status in der Android-App prüfen
 
-## Ansichten aus der Oberfläche
+Tippen Sie oben in der App-Leiste auf das **Cloud-/Sync-Symbol** (`Sync-Status`). Dort sehen Sie direkt den Verbindungszustand, Event-Stream-Status (`verbunden` / `getrennt` / `Polling-Fallback`), die erkannte Backend-Version und konkrete Fehler pro Sync-Bereich.
 
-![Sync-Statusdialog zur Diagnose von Verbindung, Event-Stream und Backend-Version](/docs/images/kb/android/dialog-sync-status.avif)
+![Sync-Statusdialog im gekoppelten Betrieb mit Verbindungsstatus, Event-Stream und Backend-Version](/docs/images/kb/android/dialog-sync-status.avif)
 
-![Synchronisations-Einstellungen für Host, Port und PIN-Kopplung](/docs/images/kb/android/settings-sync.avif)
+![Sync-Statusdialog im ungekoppelten Zustand („Server: Nicht konfiguriert“, „Live-Stream: getrennt“)](/docs/images/kb/android/dialog-sync-status-unpaired.avif)
+
+### Schritt 2: Erreichbarkeit des Windows-Servers prüfen
+
+Öffnen Sie `http://<Server-IP>:4208/api/health` im Browser des Tablets. Antwortet der Server dort nicht mit `ok`, liegt ein Netzwerk- oder Firewall-Problem vor — siehe [Fehlerbehebung: Windows-Dienst startet nicht, Ports, Firewall und MSSQL](/docs/windows-server-start-und-netzwerk).
+
+### Schritt 3: Nach Terminal-Entkopplung neu koppeln
+
+Wurde das Terminal in QuixPOS Mgmt entkoppelt oder deaktiviert, trennt der Server die Kasse sofort. Tragen Sie Server-Host und Port unter **Einstellungen → Synchronisation** ein und koppeln Sie die Kasse mit der neuen 6-stelligen PIN erneut.
+
+![Synchronisations-Einstellungen in der Android-App für Host, Port und Serverzertifikat](/docs/images/kb/android/settings-sync.avif)
+
+![Dialog „Mit Sync-Server koppeln“ zur Eingabe des 6-stelligen Kopplungscodes](/docs/images/kb/android/dialog-sync-pair.avif)
 
 ## Verwandte Themen
 

@@ -36,6 +36,8 @@ description: Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette
 > [!TIP]
 > **Tipp bei Systemwechsel:** Wenn Sie eine bestehende Kasse ablösen und die bisherige Beleg- oder Z-Bon-Nummerierung fortführen möchten, tragen Sie die gewünschte Startnummer jetzt unter **Nächste Beleg-Nr.** bzw. **Nächste Berichts-Nr.** ein.
 
+![Einstellungen → Basisdaten mit Sprache, Firma, Standortname, Adresse, Währung und Steuernummer](/docs/images/kb/android/settings-baseinfo.avif)
+
 ## Schritt 2: Datenquelle einrichten (Server-Anbindung)
 
 Wählen Sie nun je nach Ihrem gewünschten [Betriebsmodus](/docs/betriebsmodi-lokal-vs-windows) **Variante A** (ohne zusätzlichen PC) oder **Variante B** (mit separatem Windows- oder Sync-Server).
@@ -62,6 +64,10 @@ Wählen Sie nun je nach Ihrem gewünschten [Betriebsmodus](/docs/betriebsmodi-lo
 6. Nach der Meldung `Gekoppelt` startet die Hintergrundsynchronisation automatisch und lädt Kategorien, Produkte, Kunden, Kundengruppen und Bilder. Den aktuellen Stand sehen Sie jederzeit per Tipp auf das **Cloud-Symbol** in der App-Leiste (**Synchronisation**).
 7. *(Optional)* Hinterlegen Sie unter **Einstellungen → Website-Lesezeichen** die URL Ihres QuixPOS Mgmt-Servers, um die Verwaltung direkt als Tab aus der Kassen-App zu öffnen.
 
+![Dialog „Mit Sync-Server koppeln“ zur Eingabe des 6-stelligen Kopplungscodes](/docs/images/kb/android/dialog-sync-pair.avif)
+
+![Einstellungen → Synchronisation nach erfolgreicher Kopplung mit Host, Port, Zertifikat und Auth-Token](/docs/images/kb/android/settings-sync.avif)
+
 ## Schritt 3: Admin-PIN, Drucker, TSE und Zahlungsmittel einrichten
 
 Sobald Ihr Sortiment synchronisiert ist, schließen Sie die Grundkonfiguration ab:
@@ -71,6 +77,10 @@ Sobald Ihr Sortiment synchronisiert ist, schließen Sie die Grundkonfiguration a
 3. **TSE einrichten (**Einstellungen → TSE**):** Verbinden Sie Ihre **Epson-Drucker-TSE** (über den ausgewählten Netzwerkdrucker) oder Ihre **Cloud-TSE** und tragen Sie Ihre Kassen-Seriennummer ein. Prüfen Sie den Status über das **TSE-Symbol** in der App-Leiste.
 4. **Kartenzahlung mit SumUp (**Einstellungen → SumUp**):** Richten Sie optional **SumUp Solo** (Cloud-API) oder **SumUp Lite/Air** (Bluetooth/Android-SDK) ein und koppeln Sie Ihr Kartenlesegerät.
 5. **Feinschliff (**Einstellungen → Oberfläche**, **E-Mail**, **Import / Export**):** Passen Sie Kachelgröße, Theme und ggf. ein eigenes Katalog-Logo an, hinterlegen Sie bei Bedarf SMTP-Daten für den automatischen Versand des Tagesabschlusses und aktivieren Sie lokale oder S3-Sicherungen.
+
+![Einstellungen → Drucker zum Einrichten von Bondruckern, ZPL-Etikettendruckern und Druckerfreigabe](/docs/images/kb/android/settings-printer.avif)
+
+![Einstellungen → TSE zur Anbindung einer Epson-Drucker-TSE oder Cloud-TSE samt Statusprüfung](/docs/images/kb/android/settings-tse.avif)
 
 ## Schritt 4: Ersten Funktionscheck durchführen
 
@@ -88,14 +98,6 @@ Wechseln Sie zurück auf den Kassenbildschirm und prüfen Sie:
 - **Fehlermeldung „Der Kopplungscode ist falsch oder abgelaufen“:** Erzeugen Sie in QuixPOS Mgmt ein neues POS-Terminal (oder entkoppeln Sie das vorhandene, um eine neue 6-stellige PIN zu erhalten) und versuchen Sie die Kopplung erneut. Achten Sie darauf, nicht Ihr QuixPOS-Mgmt-Login-Passwort einzugeben.
 - **„Keine HTTPS-Server im lokalen Netzwerk gefunden“ beim mDNS-Scan:** Prüfen Sie, ob Tablet und Server im selben WLAN/Subnetz sind, ob Android die Berechtigung für das lokale Netzwerk erteilt hat und ob auf dem Windows-Server Port `8443` (TCP) sowie Port `5353` (UDP) freigegeben sind.
 - **App-Update-Kanal prüfen:** Unter **Einstellungen → Admin → App-Updates** ist standardmäßig der Kanal `Candidate` voreingestellt (`Release`, `Candidate`, `Snapshot`). Wählen Sie für maximale Stabilität im Ladenbetrieb den Kanal `Release`.
-
-## Ansichten aus der Oberfläche
-
-![Android-App: Einstellungen → Basisdaten (Firmenname, Belegnummern, Steuersatz)](/docs/images/kb/android/settings-baseinfo.avif)
-
-![Android-App: Einstellungen → Synchronisation für Kopplung mit dem Server](/docs/images/kb/android/settings-sync.avif)
-
-![Android-App: Einstellungen → Drucker und Druckerfreigabe](/docs/images/kb/android/settings-printer.avif)
 
 ## Verwandte Themen
 

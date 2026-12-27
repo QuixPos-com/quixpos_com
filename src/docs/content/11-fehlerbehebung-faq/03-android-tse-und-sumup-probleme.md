@@ -21,6 +21,10 @@ description: Dieses Dokument sammelt alle konkreten Fehlerbilder und Lösungen r
 | **Epson-TSE-Selbsttest schlägt fehl / PIN-Fehlversuchs-Schutz** | Falsche TimeAdmin-PIN (wiederholte Fehlversuche könnten die TSE sperren — QuixPOS pausiert automatische `UpdateTime`-Versuche zum Schutz) | Korrekte **TimeAdmin-PIN** in **Einstellungen → TSE** prüfen und speichern; niemals wiederholt geratene PINs probieren (bei Sperrung ist der **PUK** erforderlich). |
 | **Warnung `Zertifikat bis: …` läuft bald ab** | Das TSE-Sicherheitszertifikat erreicht sein gesetzliches Ablaufdatum | Rechtzeitig vor Ablauf eine neue TSE beschaffen, einbinden und die alte TSE samt TAR-Export archivieren (Finanzamtsmeldung nach § 146a Abs. 4 AO aktualisieren). |
 
+![TSE-Statusdialog mit Verbindungsstatus, Neustart-Option und offenen Transaktionen](/docs/images/kb/android/dialog-tse-status.avif)
+
+![Einstellungen → TSE mit offenen Transaktionen und direkter Aktion „Mit 0 abschließen“](/docs/images/kb/android/settings-tse-open-transactions.avif)
+
 ## Teil 2: SumUp-Zahlungsprobleme lösen
 
 | Symptom / Meldung | Ursache | Lösung |
@@ -36,11 +40,7 @@ description: Dieses Dokument sammelt alle konkreten Fehlerbilder und Lösungen r
 | **`SumUp-SDK ist nicht angemeldet` (Lite/Air)** | Im Modus `Lite/Air` ist keine aktive SumUp-Anmeldung auf dem Android-Gerät vorhanden | **Einstellungen → SumUp** öffnen und erneut beim SumUp-SDK anmelden. *(Hinweis: Lite/Air funktioniert nur in der nativen Android-App, nicht im Browser.)* |
 | **Gekoppeltes SumUp Solo verschwunden nach Gerätewechsel** | Solo-Leser sind an die Kassen-Seriennummer (`cashRegisterId`) gebunden | Prüfen Sie unter **Einstellungen → Basisdaten** die Kassen-Seriennummer oder koppeln Sie das Solo-Lesegerät unter [SumUp-Lesegeräte verwalten](/docs/sumup-lesegeraete-verwalten) erneut. |
 
-## Ansichten aus der Oberfläche
-
-![TSE-Statusdialog mit Verbindungsstatus und offenen Transaktionen](/docs/images/kb/android/dialog-tse-status.avif)
-
-![Manueller SumUp-Rückfalldialog (3-Sekunden-Langdruck)](/docs/images/kb/android/dialog-manual-sumup.avif)
+![Manueller SumUp-Rückfalldialog (3-Sekunden-Langdruck) zur Nachprüfung oder zum unbestätigten Schließen](/docs/images/kb/android/dialog-manual-sumup.avif)
 
 ![Rot markierter Beleg „SumUp unbestätigt“ mit Aktion „SumUp verknüpfen“](/docs/images/kb/android/receipt-detail-sumup-unconfirmed.avif)
 

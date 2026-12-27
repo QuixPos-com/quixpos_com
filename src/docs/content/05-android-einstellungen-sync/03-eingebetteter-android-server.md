@@ -21,15 +21,28 @@ Sie finden die Steuerung ganz oben unter **Einstellungen → Synchronisation** i
 - Standardmäßig ist der interne Server **ausgeschaltet**.
 - Für den zuverlässigen Dauerbetrieb im Hintergrund – insbesondere im **Vollen Netzwerk-Modus** – sollten Sie die beim Einschalten angefragten Android-Systemberechtigungen für **Benachrichtigungen** und **Akku-Optimierung deaktivieren** zulassen.
 
+![Einstellungen → Synchronisation: Bei ausgeschaltetem internem Server werden die externen Sync-Server-Verbindungsdaten angezeigt; auf Android steht darüber der Abschnitt „Internen Server verwenden“](/docs/images/kb/android/settings-sync.avif)
+
 ## Was beim Einschalten automatisch geschieht
 
 Sobald Sie **Internen Server verwenden** einschalten, übernimmt QuixPOS folgende Aufgaben vollautomatisch:
 
-1. **Vollständig isoliertes Backend auf dem Gerät:** QuixPOS startet das eingebettete `quixPosServer`-Backend in einem eigenen, streng getrennten Datenverzeichnis (`quixposserver/` im App-Speicher) mit eigener SQLite-Datenbank (`dash.db`), eigenem Medienspeicher, VFS-Arbeitsbereich, Uploads und Protokollen. Die lokale Kassen-Datenbank (`pos420.db`) bleibt davon vollständig isoliert.
-2. **Direkte Synchronisation ohne Kopplungscode:** Die Kasse kommuniziert intern direkt mit dem Backend – ohne Netzwerk-Socket und ohne manuelles Eingeben eines 6-stelligen Kopplungscodes. Die Felder für einen externen Sync-Server werden automatisch ausgeblendet. Im Sync-Statusdialog steht als Server **Interner Server (direkt)** und als Protokoll `direct`; das Wolken-Symbol in der App-Leiste erscheint **ausgefüllt**.
-3. **Automatisch angemeldetes QuixPOS Mgmt:** In der oberen App-Leiste erscheint automatisch ein **QuixPOS Mgmt**-Lesezeichen-Symbol, das die komplette Verwaltungsoberfläche direkt über `http://127.0.0.1:<Port>/` öffnet – bereits angemeldet als lokaler Administrator (`local@pos.quixpos`). Bereits gespeicherte Lesezeichen auf QuixPOS Mgmt oder den früheren Sync-Host werden dabei sauber ersetzt, sodass kein doppeltes Symbol entsteht (Details siehe [Website-Lesezeichen und integriertes QuixPOS Mgmt](/docs/website-lesezeichen-und-quixpos-mgmt)).
-4. **Dauerhafte Druckerfreigabe aktiviert:** Unter **Einstellungen → Drucker** ist der Schalter **Lokale Drucker für Sync-Server freigeben** bei aktivem internem Server **immer aktiv** und fest eingeschaltet. So können Sie aus dem integrierten QuixPOS Mgmt heraus sofort auf Ihren lokalen ESC/POS-Bondruckern und ZPL-Etikettendruckern drucken.
-5. **Hochpriorisierter Vordergrunddienst & automatischer Neustart:** Android betreibt den internen Server über einen permanenten Vordergrunddienst mit dauerhafter Benachrichtigung (**QuixPOS Server**), CPU-Wachhalte-Sperre und Low-Latency-WLAN-Sperre. Der Server läuft selbst dann weiter, wenn QuixPOS im Hintergrund ist, das Display ausgeschaltet wird oder die App aus der Liste zuletzt geöffneter Apps gewischt wird. Nach einem **Geräteneustart** oder einem **App-Update** startet der Vordergrunddienst den internen Server automatisch mit der gespeicherten Konfiguration wieder.
+### 1. Vollständig isoliertes Backend auf dem Gerät
+QuixPOS startet das eingebettete `quixPosServer`-Backend in einem eigenen, streng getrennten Datenverzeichnis (`quixposserver/` im App-Speicher) mit eigener SQLite-Datenbank (`dash.db`), eigenem Medienspeicher, VFS-Arbeitsbereich, Uploads und Protokollen. Die lokale Kassen-Datenbank (`pos420.db`) bleibt davon vollständig isoliert.
+
+### 2. Direkte Synchronisation ohne Kopplungscode
+Die Kasse kommuniziert intern direkt mit dem Backend – ohne Netzwerk-Socket und ohne manuelles Eingeben eines 6-stelligen Kopplungscodes. Die Felder für einen externen Sync-Server werden automatisch ausgeblendet. Im Sync-Statusdialog steht als Server **Interner Server (direkt)** und als Protokoll `direct`; das Wolken-Symbol in der App-Leiste erscheint **ausgefüllt**.
+
+### 3. Automatisch angemeldetes QuixPOS Mgmt
+In der oberen App-Leiste erscheint automatisch ein **QuixPOS Mgmt**-Lesezeichen-Symbol, das die komplette Verwaltungsoberfläche direkt über `http://127.0.0.1:<Port>/` öffnet – bereits angemeldet als lokaler Administrator (`local@pos.quixpos`). Bereits gespeicherte Lesezeichen auf QuixPOS Mgmt oder den früheren Sync-Host werden dabei sauber ersetzt, sodass kein doppeltes Symbol entsteht (Details siehe [Website-Lesezeichen und integriertes QuixPOS Mgmt](/docs/website-lesezeichen-und-quixpos-mgmt)). Die Einstellungsansicht von QuixPOS Mgmt passt sich dabei automatisch an den eingebetteten Betrieb an: Alle lokalen Verwaltungsbereiche von **Unternehmen** über **Drucker** und **Backups** bis **Sicherheit & MCP** stehen bereit, während der rein serverseitige Latenz-Tab **Gesundheit** ausgeblendet bleibt.
+
+![QuixPOS Mgmt im eingebetteten Modus: vollständige Einstellungsverwaltung ohne den rein serverseitigen Tab „Gesundheit“](/docs/images/kb/mgmt/kb-extra/settings-embedded-mode.avif)
+
+### 4. Dauerhafte Druckerfreigabe aktiviert
+Unter **Einstellungen → Drucker** ist der Schalter **Lokale Drucker für Sync-Server freigeben** bei aktivem internem Server **immer aktiv** und fest eingeschaltet. So können Sie aus dem integrierten QuixPOS Mgmt heraus sofort auf Ihren lokalen ESC/POS-Bondruckern und ZPL-Etikettendruckern drucken.
+
+### 5. Hochpriorisierter Vordergrunddienst & automatischer Neustart
+Android betreibt den internen Server über einen permanenten Vordergrunddienst mit dauerhafter Benachrichtigung (**QuixPOS Server**), CPU-Wachhalte-Sperre und Low-Latency-WLAN-Sperre. Der Server läuft selbst dann weiter, wenn QuixPOS im Hintergrund ist, das Display ausgeschaltet wird oder die App aus der Liste zuletzt geöffneter Apps gewischt wird. Nach einem **Geräteneustart** oder einem **App-Update** startet der Vordergrunddienst den internen Server automatisch mit der gespeicherten Konfiguration wieder.
 
 ## Loopback-Modus (Standard) vs. Voller Netzwerk-Modus
 

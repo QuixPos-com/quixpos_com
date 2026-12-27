@@ -15,6 +15,8 @@ description: Dieses Dokument beschreibt die Abwicklung von Kundenrücksendungen 
 
 Öffnen Sie in QuixPOS Mgmt **Auftrag → Retoure**. Dort sehen Sie die Übersicht aller Kundenretouren und können neue Rücksendungen erfassen oder bestehende Retouren öffnen.
 
+![Auftrag → Retoure: Übersicht aller Kundenretouren](/docs/images/kb/mgmt/11-fulfillment-returns/retouren-list.avif)
+
 > [!IMPORTANT]
 > **Wichtige Abgrenzung der drei Retouren-Arten in QuixPOS:**
 > - **Kundenretoure im Backoffice (`Auftrag → Retoure`):** Rücksendung eines Kunden zu einem Versand- oder Backoffice-Auftrag.
@@ -23,30 +25,33 @@ description: Dieses Dokument beschreibt die Abwicklung von Kundenrücksendungen 
 
 ## Schritt-für-Schritt: Kundenretoure abwickeln
 
-1. **Retoure anlegen:**
-   - Öffnen Sie **Auftrag → Retoure** und legen Sie eine neue Retoure an (automatische Belegnummer aus dem [Nummernkreis `retoure`](/docs/nummernkreise), typisch `RET-…`).
-   - Ordnen Sie den **Kunden** und die zurückgesendeten **Artikelpositionen** (mit Menge, Preis und Steuersatz) zu.
-2. **Rücksendung (Shipment) erfassen & Ware wieder einbuchen:**
-   - Über den Sendungsdialog der Retoure erfassen Sie den Rückversand (QuixPOS bietet dabei bevorzugt [Versandarten](/docs/versandarten-und-dhl) an, die als **Retouren-Versandart** markiert sind).
-   - Sobald der Sendungsstatus auf **`shipped`** wechselt, bucht QuixPOS die Artikelzeilen **genau einmal** in das [Buchungsjournal](/docs/buchungsjournal-und-historie):
-     - Buchungstyp **`RETOURE`** mit **positiver** Lagermenge (`WAREHOUSE` im gewählten Lager bzw. im Standardlager für bestandsgeführte Artikel).
-     - Dadurch erhöht sich Ihr verfügbarer Lagerbestand sauber und revisionssicher.
-3. **Kaufpreis erstatten (Zahlung buchen):**
-   - Erfassen Sie die Rückzahlung direkt an der Retoure über die Zahlungsfunktion (gleicher Mechanismus wie bei [Auftragszahlungen](/docs/zahlungen-und-konten)).
-   - Wählen Sie das **Konto** (z. B. Geschäftskonto, Kasse, PayPal), die **Zahlungsart** und den **negativen Betrag** (negativer Betrag = Erstattung an den Kunden).
-   - Die Erstattung wird als `PAYMENT`-Eintrag im Buchungsjournal protokolliert und erscheint auch in der zentralen Liste unter **Auftrag → Zahlungen** (dort über den Belegart-Filter **Retouren** gezielt filterbar).
+### 1. Retoure anlegen
+
+- Öffnen Sie **Auftrag → Retoure** und legen Sie eine neue Retoure an (automatische Belegnummer aus dem [Nummernkreis `retoure`](/docs/nummernkreise), typisch `RET-…`).
+- Ordnen Sie den **Kunden** und die zurückgesendeten **Artikelpositionen** (mit Menge, Preis und Steuersatz) zu.
+
+![Formular zum Anlegen einer neuen Kundenretoure mit Retourendatum, Kunde, RET-Nummer und Positionen](/docs/images/kb/mgmt/11-fulfillment-returns/retoure-new.avif)
+
+### 2. Rücksendung (Shipment) erfassen & Ware wieder einbuchen
+
+- Über den Sendungsdialog (**Lieferscheine → + Liefern**) der Retoure erfassen Sie den Rückversand (QuixPOS bietet dabei bevorzugt [Versandarten](/docs/versandarten-und-dhl) an, die als **Retouren-Versandart** markiert sind).
+- Sobald der Sendungsstatus auf **`shipped`** wechselt, bucht QuixPOS die Artikelzeilen **genau einmal** in das [Buchungsjournal](/docs/buchungsjournal-und-historie):
+  - Buchungstyp **`RETOURE`** mit **positiver** Lagermenge (`WAREHOUSE` im gewählten Lager bzw. im Standardlager für bestandsgeführte Artikel).
+  - Dadurch erhöht sich Ihr verfügbarer Lagerbestand sauber und revisionssicher.
+
+### 3. Kaufpreis erstatten (Zahlung buchen)
+
+- Erfassen Sie die Rückzahlung direkt an der Retoure über **Erstattungen / Zahlungen → + Erstattung** (gleicher Mechanismus wie bei [Auftragszahlungen](/docs/zahlungen-und-konten)).
+- Wählen Sie das **Konto** (z. B. Geschäftskonto, Kasse, PayPal), die **Zahlungsart** und den **negativen Betrag** (negativer Betrag = Erstattung an den Kunden).
+- Die Erstattung wird als `PAYMENT`-Eintrag im Buchungsjournal protokolliert und erscheint auch in der zentralen Liste unter **Auftrag → Zahlungen** (dort über den Belegart-Filter **Retouren** gezielt filterbar).
+
+![Detailansicht einer Kundenretoure mit Positionen sowie den Bereichen „Lieferscheine“ und „Erstattungen / Zahlungen“](/docs/images/kb/mgmt/11-fulfillment-returns/retoure-detail.avif)
 
 ## Schutzregeln bei Kundenretouren (`409`)
 
 - **Löschschutz:** Sobald für eine Kundenretoure bereits eine Sendung oder ein Journaleintrag (Wareneingang oder Erstattungszahlung) existiert, lässt sich die Retoure nicht mehr löschen (**HTTP `409`**).
 - **Storno einer Erstattung:** Eine versehentlich falsch gebuchte Erstattung wird über das Entfernen der Zahlung sauber per **`PAYMENT_STORNO`**-Gegenbuchung im Journal ausgeglichen.
 - **Keine Doppelbuchung:** Jede Retouren-Position kann nur genau einmal in den Lagerbestand eingebucht werden.
-
-## Ansichten aus der Oberfläche
-
-![Auftrag → Retoure: Liste aller Kundenretouren](/docs/images/kb/mgmt/11-fulfillment-returns/retouren-list.avif)
-
-![Detailansicht einer Kundenretoure](/docs/images/kb/mgmt/11-fulfillment-returns/retoure-detail.avif)
 
 ## Verwandte Themen
 

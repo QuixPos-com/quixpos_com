@@ -22,6 +22,8 @@ description: Dieses Dokument löst die häufigsten Druck- und Hardwareprobleme a
 | **TSE wird bei Epson-Bluetooth-Drucker nicht gefunden (`Nicht erkannt`)** | Epson-TSE wird über Bluetooth/BLE technisch **nicht unterstützt** | Drucker per **LAN/Netzwerk** oder **USB** verbinden oder auf eine **Cloud-TSE** wechseln. |
 | **TSE-QR-Code fehlt auf dem Bon** | Platzhalter `<TSEQR/>` fehlt in der Vorlage oder TSE hat den Beleg nicht signiert | In [Einstellungen → Drucker → Bonvorlagen](/docs/bonvorlagen-und-vorschau) prüfen, ob `<TSEQR/>` in der Vorlage steht, und die Live-Vorschau samt TSE-Diagnosehinweisen öffnen. |
 
+![Einstellungen → Drucker in der Android-App: Bondrucker-Verbindung, Druckqualität und Schalter für die Hintergrund-Druckerfreigabe](/docs/images/kb/android/settings-printer.avif)
+
 ## 2. Kassenschublade (Kassenlade)
 
 - **Lade öffnet nicht:**
@@ -30,6 +32,8 @@ description: Dieses Dokument löst die häufigsten Druck- und Hardwareprobleme a
 - **Barbeleg schließt sich nach dem Kassieren nicht automatisch beim Zuschieben der Lade:**
   - Das automatische Schließen greift nur, wenn die Kassenlade per Impuls geöffnet wurde und der Epson-Drucker den geschlossenen Zustand (`DRAWER_OPEN_LEVEL_LOW`) meldet.
   - Schlägt der Öffnungsimpuls fehl oder reißt die Druckerverbindung ab, bleibt die Belegansicht absichtlich geöffnet, damit Sie den Beleg sicher manuell schließen können.
+
+![Drucker-Statusdialog der App-Leiste mit Papier-, Deckel- und Kassenladen-Test](/docs/images/kb/android/dialog-printer.avif)
 
 ## 3. ZPL-Etikettendrucker & Hintergrund-Druckerfreigabe
 
@@ -40,13 +44,7 @@ description: Dieses Dokument löst die häufigsten Druck- und Hardwareprobleme a
 | **ZPL-Bluetooth-Drucker wird beim Scan nicht gefunden** | Bluetooth/Standortberechtigung fehlt oder Drucker ist noch mit anderem Gerät gekoppelt | Android-Bluetooth-Berechtigungen prüfen, Drucker in Kopplungsmodus versetzen und den 3,5-s-Scan erneut starten. |
 | **Etikettengröße passt nicht oder abgeschnitten** | Vorlagen-DPI (`203` vs. `300 DPI`) oder Breite/Höhe stimmt nicht mit den eingelegten Etiketten überein | Unter [Artikel → Vorlagen](/docs/etikettenvorlagen-und-druck) DPI und Millimetermaße an die Etikettenrolle anpassen. |
 
-## Ansichten aus der Oberfläche
-
-![Drucker-Statusdialog mit Papier-, Deckel- und Kassenladen-Test](/docs/images/kb/android/dialog-printer.avif)
-
-![Bondrucker-Einstellungen und Schalter für die Hintergrund-Druckerfreigabe](/docs/images/kb/android/settings-printer.avif)
-
-![ZPL-Etikettendrucker-Status unter Einstellungen → Drucker](/docs/images/kb/android/settings-zpl-printers.avif)
+![ZPL-Etikettendrucker-Status unter Einstellungen → Drucker in der Android-App](/docs/images/kb/android/settings-zpl-printers.avif)
 
 ## Verwandte Themen
 

@@ -49,6 +49,8 @@ In der Liste **Kartenterminals** sehen Sie zu jedem Gerät den **Namen** (oder �
 - **Liste aktualisieren**: Über **Terminals aktualisieren** laden Sie die aktuelle Geräteliste samt aktuellem Kopplungsstatus neu aus der SumUp-Cloud.
 - **Entfernen**: Über das Papierkorb-Symbol (**`<Name>` entfernen**) entkoppeln und löschen Sie ein Solo-Terminal aus Ihrem SumUp-Händlerkonto („Terminal entfernt“). War es das aktive Primärterminal, wählt QuixPOS automatisch ein verbleibendes Einzelterminal oder setzt die Auswahl zurück. (Virtuelle 3D-Showroom-Terminals können nicht gelöscht werden.)
 
+![Einstellungen → SumUp → Kartenterminals: gekoppelte SumUp-Solo-Geräte („Ausgewählt“ / „Auswählen“, Entfernen-Symbol) sowie Formular zum Koppeln neuer Terminals](/docs/images/kb/android/settings-sumup-solo-readers.avif)
+
 ## SumUp Lite/Air-Lesegeräte koppeln (Bluetooth / Android)
 
 Im Modus **Lite/Air** erfolgt die Hardware-Kopplung über das integrierte SumUp-Android-SDK:
@@ -90,6 +92,8 @@ Beim Antippen öffnet sich der Statusdialog **SumUp** (löst sofort eine frische
   - **Verbunden für** (ununterbrochene Verbindungsdauer) und **Letztes Ereignis** (`Nie` oder Zeit seit letztem Webhook)
   - **Fehler**: erscheint bei Verbindungs- oder Berechtigungsproblemen
 - **Aktionen**: Über **Aktualisieren** stoßen Sie jederzeit einen manuellen Statusabruf an; das Zahnrad-Symbol oben im Dialog führt direkt zu **Einstellungen → SumUp**.
+
+![SumUp-Statusdialog in der App-Leiste mit Händlerstatus, gekoppelten Terminals, Terminalstatus und Bereich „MQTT / IoT“](/docs/images/kb/android/dialog-payment-terminal.avif)
 
 ## Wichtige Regeln und typische Fehler
 

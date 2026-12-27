@@ -15,6 +15,8 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 
 **Applets** sind kompakte, wiederverwendbare JavaScript-Programme im [VFS-Arbeitsbereich](/docs/ki-assistent-webchat-und-vfs) Ihres Unternehmens. Sie laufen sicher in einer vom Server isolierten Sandbox mit Speicher- und Zeitbegrenzung, greifen automatisch authentifiziert auf die Daten Ihres aktuellen Mandanten zu und liefern strukturierte Tabellen (CSV), Excel-Dateien (`ExcelJS`), PDFs (`PDFDocument`) oder direkte Aktionen. Applets können auch an bestimmte Seiten in QuixPOS Mgmt angepinnt werden.
 
+![Die 6 mitgelieferten Standard-Applets im VFS-Ordner applets/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applets-expanded.avif)
+
 ### Die 6 mitgelieferten Standard-Applets
 
 | Applet-Datei | Funktion & typischer Einsatz |
@@ -25,6 +27,10 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 | **`category-inventory.applet.js`** | *Kategorie-Übersicht* — listet jede Kategorie mit Tiefe im Baum, Artikelanzahl und Anzahl der Unterkategorien auf (sortierbar nach Artikelzahl, Name oder Tiefe). |
 | **`delivery-register.applet.js`** | *Wareneingangs-Register* — wertet Lieferungen in einem Datumszeitraum (`dateFrom` / `dateTo`) mit Lieferant, Positionsanzahl und Netto-Summe aus. |
 | **`order-revenue-by-month.applet.js`** | *Monatsumsatz* — gruppiert Aufträge nach Kalendermonat (`YYYY-MM`) mit Auftragszahl, Positionen und Netto-Umsatz. |
+
+![Ausgeführtes Applet mit Eingabeformular, Ergebnistabelle und CSV-Export](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applet-executed.avif)
+
+![An eine Artikel-Detailseite angepinntes Applet (ArticleEAN.applet.js) mit direkter Ausführungs- und Code-Ansicht](/docs/images/kb/mgmt/14-vfs-applets-skills/dialog-pinned-applet.avif)
 
 ## 2. Skills (`skills/<name>/SKILL.md`)
 
@@ -38,8 +44,12 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 6. **`exceljs`** — Erstellung, Bearbeitung und Formatierung von Excel- (`.xlsx`) und CSV-Tabellen im VFS.
 7. **`pdfkit`** — Erstellung formatierter PDF-Berichte, Kataloge und Dokumente im VFS.
 
+![Die 7 mitgelieferten Standard-Skills im VFS-Ordner skills/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-skills-expanded.avif)
+
 ### Standard-Applets oder Standard-Skills wiederherstellen
 Falls mitgelieferte Dateien versehentlich geändert oder gelöscht wurden, stellen Administratoren sie unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) mit einem Klick über **Standard-Skills wiederherstellen** bzw. **Beispiel-Applets wiederherstellen** wieder auf den aktuellen Werkszustand her *(bestehende gleichnamige Dateien werden dabei überschrieben)*.
+
+![Bestätigungsdialog „Beispiel-Applets wiederherstellen?“ unter Einstellungen → Einstellungen](/docs/images/kb/mgmt/02-settings-dialog/dialog-confirm-restore-applets.avif)
 
 ## 3. Geplante Assistenten-Timer (`Einstellungen → Assistent Timer`)
 
@@ -49,15 +59,7 @@ Der KI-Assistent kann zeitgesteuerte Hintergrund-Aufgaben (Cron-Jobs) für Ihr U
 - **Übersicht im Tab `Assistent Timer`:** Jede Karte zeigt Bezeichnung, **Cron-Zeitplan** (z. B. `0 8 * * 1`), maximale Schrittanzahl (`Max. X Schritte`), zugewiesene Skills, den hinterlegten Prompt sowie die letzte Notiz des Assistenten (`lastagentnote`) — lange Prompts und Notizen lassen sich ausklappen.
 - **Timer löschen:** Über das Papierkorb-Symbol an der jeweiligen Karte stoppen und entfernen Sie einen geplanten Timer dauerhaft (nach Sicherheitsabfrage *„Assistent Timer löschen?“*).
 
-## Ansichten aus der Oberfläche
-
-![Standard-Applets im VFS-Ordner applets/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applets-expanded.avif)
-
-![Ausgeführtes Applet mit Eingabeformular, Ergebnistabelle und CSV-Export](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applet-executed.avif)
-
-![Standard-Skills im VFS-Ordner skills/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-skills-expanded.avif)
-
-![Einstellungen → Assistent Timer mit geplantem Cron-Job](/docs/images/kb/mgmt/02-settings-dialog/settings-assistent-timer-populated.avif)
+![Einstellungen → Assistent Timer mit geplantem Cron-Job, Schrittlimit, Skills und Prompt](/docs/images/kb/mgmt/02-settings-dialog/settings-assistent-timer-populated.avif)
 
 ## Verwandte Themen
 

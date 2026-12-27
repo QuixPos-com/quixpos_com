@@ -17,9 +17,16 @@ Klicken Sie in einer Artikel-Detailansicht auf die Foto-Kachel (oder beim Bearbe
 
 - **Bild hochladen:** Wählen Sie eine oder mehrere Bilddateien von Ihrem Computer bzw. Tablet. Die Bilder werden bereits im Browser platzsparend in das moderne **AVIF**-Format umgewandelt und zusätzlich mit einer kompakten Sofort-Vorschau (ThumbHash) versehen.
 - **Bild einfügen (Zwischenablage):** Fügt ein kopiertes Bild direkt aus der Zwischenablage ein (auch beim Teilen eines Fotos aus einer anderen Android-App in den Lesezeichen-Browser von QuixPOS).
-- **Neues Suchen:** Startet die integrierte Bildsuche (über den konfigurierten Suchdienst) anhand des Artikelnamens, der Marke oder der EAN und übernimmt ausgewählte Treffer mit einem Klick.
 - **Reihenfolge ändern:** Ziehen Sie Bilder per Drag-and-Drop an die gewünschte Position; das erste Bild dient als Hauptbild in Listen, Kategorien und an der Kasse.
 - **Bild löschen:** Entfernt die Bildverknüpfung von diesem Artikel (die eigentliche Bilddatei wird erst vom Server gelöscht, wenn kein anderer Artikel oder keine Kategorie mehr auf dieses Bild verweist).
+
+![Bilder-Dialog am Artikel mit hochgeladenen Fotos (Sortieren, Hintergrund entfernen, Im Chat bearbeiten)](/docs/images/kb/mgmt/06-article-detail/dialog-article-photos-populated.avif)
+
+### Integrierte Online-Bildsuche („Neues Suchen“)
+
+Über **Neues Suchen** im Bilder-Dialog starten Sie die integrierte Bildsuche (über den konfigurierten Suchdienst) anhand des Artikelnamens, der Marke oder der EAN und übernehmen passende Treffer mit einem Klick direkt als Produktfoto.
+
+![Integrierte Online-Bildsuche direkt aus dem Bilder-Dialog eines Artikels](/docs/images/kb/mgmt/06-article-detail/dialog-article-image-search.avif)
 
 ## Hintergrund entfernen und im KI-Chat bearbeiten
 
@@ -35,25 +42,20 @@ Die Schaltfläche **Matrix** im Bilder-Dialog erzeugt automatisch ein profession
 - **Verfügbar für:**
   - **Kategorien** — wählbare Bildquellen: **Unterkategorien**, **Vater- & Solo-Artikel** oder **Varianten- & Solo-Artikel**.
   - **Artikel** (Vaterartikel und Stücklisten) — wählbare Bildquellen: **Varianten** bzw. **Stücklisten-Komponenten**.
+
+![Kategoriebilder-Dialog mit Matrix-Mosaik-Schaltfläche zum Erzeugen eines Übersichtsbilds](/docs/images/kb/mgmt/04-categories/dialog-category-photos.avif)
+
 - **Layout-Optionen im Matrix-Dialog:**
   - **Kacheln pro kurzer Seite:** `1` bis `8`, **Anzahl der Bilder:** `1` bis `20` (Schnellauswahl `1, 2, 3, 4, 5, 6, 8`), maximale Rasterseite `64`.
   - **Seitenverhältnis:** Symmetrische Auswahl von Hochformat (`1:8`) über Quadrat (`1:1`) bis Querformat (`8:1`) — es werden nur exakt ganzzahlige Raster angeboten.
   - **Hintergrundfarbe (`backgroundColor`):** Wählen Sie eine Vorgabe, einen beliebigen Hex-Farbwert (`#RRGGBB` oder `#RGB`), **`transparent`** oder belassen Sie den Unternehmens-Standard.
 
+![Matrix-Dialog für Kachelmosaike mit Bildquellen, Kachelanzahl, Seitenverhältnis und Hintergrundfarbe](/docs/images/kb/mgmt/06-article-detail/dialog-category-matrix.avif)
+
 ### Unternehmensweite Standard-Hintergrundfarbe & KI-Bildmodell
 - Die Standardfarbe für Matrix-Mosaike wird unter **Einstellungen → Einstellungen** über den Schlüssel **`matrixmodebackgroundcolor`** festgelegt (Standard: **`#ffffff`** = Weiß; erlaubt sind `#RRGGBB`, `#RGB`, `transparent` oder leer für `#ffffff`).
 - Wird im Matrix-Dialog eine feste Farbe (z. B. `#ffffff`) gewählt und ist ein OpenRouter-API-Schlüssel hinterlegt, generiert der Server das Mosaik mit harmonischem Hintergrund über das konfigurierte Bildmodell.
 - **Automatischer Fallback & Inhaltsfilter (HTTP 422):** Lehnt das primäre Bildmodell eine Anfrage wegen seiner Inhaltsrichtlinien ab, versucht der Server **automatisch einmalig** das konfigurierte Fallback-Modell (`modelslugimagefallback`, Standard `qwen/qwen-image-2.1-turbo`). Schlägt auch dieser Versuch fehl, erscheint ein klarer Hinweis wegen einer Inhaltsrichtlinien-Verletzung (`CONTENT_POLICY_VIOLATION` / HTTP `422`) — Details zur Behebung siehe [Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot](/docs/ki-bildgenerierung-und-telegram-fehler).
-
-## Ansichten aus der Oberfläche
-
-![Bilder-Dialog am Artikel mit hochgeladenen Fotos (Sortieren, Hintergrund entfernen, Im Chat bearbeiten)](/docs/images/kb/mgmt/06-article-detail/dialog-article-photos-populated.avif)
-
-![Integrierte Online-Bildsuche direkt am Artikel](/docs/images/kb/mgmt/06-article-detail/dialog-article-image-search.avif)
-
-![Kategoriebilder-Dialog mit Matrix-Mosaik-Schaltfläche](/docs/images/kb/mgmt/04-categories/dialog-category-photos.avif)
-
-![Matrix-Dialog für Kachelmosaike mit Bildquellen, Seitenverhältnis und Hintergrundfarbe](/docs/images/kb/mgmt/06-article-detail/dialog-category-matrix.avif)
 
 ## Verwandte Themen
 

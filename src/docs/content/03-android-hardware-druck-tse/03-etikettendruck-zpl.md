@@ -18,6 +18,8 @@ description: In der QuixPOS Android-App richten Sie einen oder mehrere Zebra- bz
 - **Aufgabenteilung mit QuixPOS Mgmt:** In der Android-App binden Sie die ZPL-Drucker-Hardware an, überwachen Papier-/Druckkopfstatus und drucken Diagnose-Testetiketten. Das Gestalten von Etikettenvorlagen und das eigentliche Drucken von Artikeletiketten erfolgt in **QuixPOS Mgmt** ([Etikettenvorlagen gestalten und Etiketten drucken](/docs/etikettenvorlagen-und-druck)), das die ZPL-Druckaufträge über die [Hintergrund-Druckerfreigabe](/docs/druckerfreigabe-hintergrunddienst) an die Android-App weiterleitet.
 - **Berechtigungen (Android):** Für BLE muss Bluetooth eingeschaltet sein und die Android-Bluetooth-Berechtigung erteilt sein; für USB ist die einmalige Bestätigung der Android-USB-Freigabe erforderlich.
 
+![QuixPOS Mgmt (Artikeldetail → Etiketten): Vorschau von ZPL-Etikettenvorlagen, die über den Android-ZPL-Proxy gedruckt werden](/docs/images/kb/mgmt/06-article-detail/article-tab-label-preview.avif)
+
 ## ZPL-Drucker hinzufügen (BLE, TCP und USB)
 
 Sie können beliebig viele ZPL-Drucker parallel betreiben (auch gemischt über BLE, TCP und USB). Gehen Sie im Bereich **ZPL-Drucker hinzufügen** wie folgt vor:
@@ -27,7 +29,7 @@ Sie können beliebig viele ZPL-Drucker parallel betreiben (auch gemischt über B
    - **TCP / Netzwerk (Port 9100)**
    - **USB Direkt**
 2. Tragen Sie optional einen sprechenden **Druckername** ein (z. B. `Regal ZD410`). Bleibt das Feld leer, vergibt QuixPOS automatisch einen Namen aus Gerätename, IP oder USB-Pfad.
-3. Konfigurieren Sie das gewählte Verbindungsziel:
+3. Konfigurieren Sie das gewählte Verbindungsziel entsprechend der folgenden Übersicht:
 
 | Verbindungsart | Erforderliche Felder / Schritte | Technische Details |
 | --- | --- | --- |
@@ -35,7 +37,9 @@ Sie können beliebig viele ZPL-Drucker parallel betreiben (auch gemischt über B
 | **TCP / Netzwerk (Port 9100)** | **Drucker-IP / Host** (z. B. `192.168.1.60`) und **TCP-Port** (Standard **`9100`**, gültiger Bereich `1–65535`). | Raw-TCP-Socket direkt an den ZPL-Port des Druckers. |
 | **USB Direkt** | Standardmäßig ist **Jeden Zebra-USB-Drucker automatisch erkennen** gewählt. Über **USB-Geräte aktualisieren** lassen sich angeschlossene USB-Drucker anzeigen und gezielt auswählen. | Erkennt Zebra-Drucker (USB-Vendor-ID `0x0A5F`) sowie allgemeine USB-Drucker. Fehlt die Berechtigung, wird der Android-USB-Dialog beim Auswählen des Geräts ausgelöst (**USB-Berechtigung erteilen**). |
 
-4. Tippen Sie auf **Drucker hinzufügen**. QuixPOS speichert den Drucker (standardmäßig aktiviert) und startet sofort die Statusüberwachung.
+Tippen Sie abschließend auf **Drucker hinzufügen**. QuixPOS speichert den Drucker (standardmäßig aktiviert) und startet sofort die Statusüberwachung.
+
+![Einstellungen → Drucker: Abschnitt „ZPL-Etikettendrucker (Proxy)“ für Zebra-Etikettendrucker über BLE, TCP und USB](/docs/images/kb/android/settings-zpl-printers.avif)
 
 ## Testetikett drucken, aktivieren/deaktivieren und verwalten
 
@@ -71,10 +75,6 @@ Ein Fehler an einem aktivierten ZPL-Drucker färbt auch das **Drucker**-Symbol i
 - **`Aktuell kein USB-Drucker angeschlossen.` / `USB permission not granted`:** Prüfen Sie das USB-OTG-Kabel, tippen Sie auf **USB-Geräte aktualisieren** und bestätigen Sie beim Auswählen des Druckers die Android-USB-Abfrage.
 - **`Testetikett fehlgeschlagen: …`:** Prüfen Sie bei TCP-Druckern, ob Drucker und Tablet im selben Netzwerk sind und Port `9100` (oder der konfigurierte Port) erreichbar ist. Bei BLE-Druckern hilft oft ein Aus- und Einschalten des Druckers, wenn eine vorherige GATT-Sitzung hängt.
 - **`Gültigen Port eingeben (1–65535)` / `BLE-Druckeradresse auswählen oder eingeben`:** Validierungsfehler im Formular — korrigieren Sie die Eingabe vor dem Tippen auf **Drucker hinzufügen**.
-
-## Ansichten aus der Oberfläche
-
-![Einstellungen → Drucker: Konfigurierte ZPL-Etikettendrucker (BLE, TCP, USB) und Status](/docs/images/kb/android/settings-zpl-printers.avif)
 
 ## Verwandte Themen
 

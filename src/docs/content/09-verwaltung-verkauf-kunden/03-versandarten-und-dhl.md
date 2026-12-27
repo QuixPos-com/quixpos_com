@@ -23,6 +23,8 @@ description: Dieses Dokument zeigt, wie Administratoren unter Auftrag → Versan
   - **Retouren-Versandart (`isReverse`):** Kennzeichnet Versandarten für Rücksendungen. Im Auslieferungsdialog eines normalen Auftrags werden vorrangig ausgehende Versandarten angeboten; im Dialog einer [Kundenretoure](/docs/kundenretouren) vorrangig als Retouren-Versandart markierte Dienstleister.
 - **Löschschutz (`409`):** Eine Versandart kann **nicht gelöscht** werden, solange noch mindestens eine Sendung (Shipping) darauf verweist.
 
+![Auftrag → Versandarten: Versanddienstleister (Carriers) anlegen, sortieren und Optionen festlegen](/docs/images/kb/mgmt/11-fulfillment-returns/shipping-methods.avif)
+
 > **Abgrenzung:** Versanddienstleister unter **Auftrag → Versandarten** steuern den Versand und das Tracking. Artikelbezogene Versandkosten-Kategorien und Steuersätze pflegen Sie hingegen unter [Artikel → Versandklassen](/docs/versandklassen).
 
 ## 2. DHL Paket DE anbinden (`Einstellungen → Versand`)
@@ -41,10 +43,16 @@ Die DHL-API-Client-Zugangsdaten des Servers müssen in der Server-Konfiguration 
 2. Beim Speichern prüft der Server die Zugangsdaten **sofort live** gegen die DHL-Parcel-DE-API (`/token` + `/hello`), speichert das Passwort **verschlüsselt** (`secretBox` / AES-256-GCM) und cached das Zugriffs-Token (ein Hintergrunddienst frischt DHL-Tokens automatisch rechtzeitig auf).
 3. **Pro Unternehmen ist in der Oberfläche genau ein aktives DHL-Konto vorgesehen** (bei bestehender Verbindung erscheint eine Konto-Karte statt eines weiteren „Hinzufügen“-Formulars).
 
+![Einstellungen → Versand: DHL-Paket-DE-Zugangsdaten eingeben und live prüfen](/docs/images/kb/mgmt/02-settings-dialog/settings-versand-filled.avif)
+
+![Einstellungen → Versand: Verbundenes DHL-Paket-DE-Konto mit Statusanzeige sowie Testen, Bearbeiten und Trennen](/docs/images/kb/mgmt/02-settings-dialog/settings-versand-connected.avif)
+
 ### Konto prüfen, bearbeiten und trennen
 - **Verbindung testen:** Prüft live, ob Zugangsdaten und DHL-API erreichbar sind.
 - **Bearbeiten:** Änderungen an Name, Abrechnungsnummer oder verknüpftem Carrier werden direkt gespeichert; Änderungen an Benutzername oder Passwort werden vor dem Speichern erneut live gegen DHL geprüft.
 - **Trennen:** Nach Sicherheitsabfrage werden das hinterlegte Konto, die verschlüsselten Zugangsdaten und alle zwischengespeicherten Sitzungstokens vollständig gelöscht.
+
+![Bestätigungsdialog „DHL-Konto trennen?“ vor dem Entfernen der hinterlegten Zugangsdaten](/docs/images/kb/mgmt/02-settings-dialog/dialog-dhl-disconnect-confirm.avif)
 
 ## Typische Fehler bei der DHL-Anbindung
 
@@ -52,16 +60,6 @@ Die DHL-API-Client-Zugangsdaten des Servers müssen in der Server-Konfiguration 
 - **Ungültige Zugangsdaten (`400`):** Prüfen Sie im DHL GKP, ob es sich um einen aktiven **Systembenutzer** handelt und das Passwort nicht abgelaufen ist.
 - **DHL-Konto bereits vorhanden (`409`):** Für dieselbe Umgebung und denselben Benutzernamen kann kein zweites Konto registriert werden.
 - **DHL-API nicht konfiguriert / Rate-Limit:** Prüfen Sie die Serverkonfiguration bzw. warten Sie bei vorübergehendem DHL-Limit kurz ab.
-
-## Ansichten aus der Oberfläche
-
-![Auftrag → Versandarten (Carriers)](/docs/images/kb/mgmt/11-fulfillment-returns/shipping-methods.avif)
-
-![Einstellungen → Versand: DHL Paket DE Zugangsdaten eingeben](/docs/images/kb/mgmt/02-settings-dialog/settings-versand-filled.avif)
-
-![Einstellungen → Versand: Verbundenes DHL Paket DE Konto mit Testen, Bearbeiten und Trennen](/docs/images/kb/mgmt/02-settings-dialog/settings-versand-connected.avif)
-
-![Bestätigungsdialog „DHL-Konto trennen?“](/docs/images/kb/mgmt/02-settings-dialog/dialog-dhl-disconnect-confirm.avif)
 
 ## Verwandte Themen
 

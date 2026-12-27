@@ -23,10 +23,14 @@ QuixPOS Mgmt öffnet sich im Browser (unter Windows standardmäßig unter `http:
 | **Kunde** | `Liste`, `neu`, `Gruppen` | Kundenkartei, neue Kunden anlegen und Kundengruppen |
 | **Infos** | `Artikel-Historie`, `Logbuch`, `Journal`, `Statistik` | Änderungsverläufe, unveränderliches Buchungsjournal und Auswertungen |
 
-Über die Kopf- bzw. Benutzerleiste erreichen Sie zusätzlich den **Mandantenwechsel**, den [Einstellungen-Dialog](/docs/einstellungen-dialog-und-rechte) (Zahnrad-/Menüpunkt), das **Abmelden** sowie die schwebende Schaltfläche für den [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs).
+Über die Kopf- bzw. Benutzerleiste erreichen Sie zusätzlich den **Mandantenwechsel**, den [Einstellungen-Dialog](/docs/einstellungen-dialog-und-rechte) (Zahnrad-/Menüpunkt), das **Abmelden**, optionale **Hilfehinweise** (blenden kontextbezogene `?`-Symbole direkt an den Menüpunkten ein) sowie die schwebende Schaltfläche für den [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs).
 
 > [!NOTE]
 > **Hinweis zur Schreibweise:** Das Untermenü für den Kategoriebaum heißt in der Oberfläche exakt **Kategorieen** (`Artikel → Kategorieen`).
+
+![Hauptnavigation in QuixPOS Mgmt mit linker Hauptleiste, Untermenü und aktivierten Hilfehinweisen an den Menüpunkten](/docs/images/kb/mgmt/01-auth-shell/shell-help-enabled.avif)
+
+![Benutzermenü in der linken Navigationsleiste für Mandantenwechsel, Einstellungen, Passwortänderung und Abmelden](/docs/images/kb/mgmt/01-auth-shell/user-menu-open.avif)
 
 ## Automatische Rückkehr zum letzten Artikel
 
@@ -37,9 +41,30 @@ QuixPOS Mgmt merkt sich während einer Sitzung automatisch den zuletzt geöffnet
 Die **Artikelliste** ist die zentrale Einstiegsseite für die schnelle Volltextsuche im gesamten Sortiment:
 
 - **Sofortsuche im lokalen Index:** Die Suche arbeitet direkt gegen den im Browser zwischengespeicherten Artikelindex und reagiert ohne spürbare Verzögerung auf Artikelnamen, Artikelnummern (SKU), Barcodes (EAN) und Schlagworte.
-- **Kategorie-Filter (Facetten):** Zu jedem Suchergebnis werden passende Kategorie-Facetten mit Trefferanzahl angezeigt, sodass Sie große Ergebnismengen mit einem Klick auf eine Kategorie eingrenzen können.
 - **Seitenweise Darstellung:** Große Trefferlisten werden übersichtlich paginiert; ein Klick auf einen Treffer öffnet direkt die Artikel-Detailansicht (`/artikel/<SKU>`).
 - **Live-Aktualisierung:** Änderungen an Artikeln, Beständen oder Kategorien — auch durch Kollegen oder gekoppelte Kassen — werden in Echtzeit über die Serververbindung aktualisiert, ohne dass Sie die Seite neu laden müssen.
+
+![Artikel → Liste mit Sofortsuche, Filterleiste und kompakter Trefferliste](/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif)
+
+### Sofortsuche nach EAN-Barcode oder Artikelnummer (SKU)
+
+Tippen oder scannen Sie einen EAN-Barcode oder eine Artikelnummer (SKU) direkt in das Suchfeld ein, grenzt der lokale Suchindex die Trefferliste unmittelbar während der Eingabe ein — ideal für schnelle Nachschlagevorgänge im Lager oder an der Theke.
+
+![Sofortsuche in der Artikelliste nach einem EAN-Barcode](/docs/images/kb/mgmt/05-articles-list-table/articles-search-by-ean.avif)
+
+![Sofortsuche in der Artikelliste nach einer Artikelnummer (SKU)](/docs/images/kb/mgmt/05-articles-list-table/articles-search-by-sku.avif)
+
+### Kategorie-Filter (Facetten) und erweiterte Filterauswahl
+
+Zu jedem Suchergebnis werden passende Kategorie-Facetten mit Trefferanzahl sowie Filter nach Kategorien, Marken, Lieferanten und weiteren Eigenschaften angeboten, sodass Sie große Ergebnismengen mit wenigen Klicks gezielt eingrenzen können.
+
+![Filter-Auswahl in der Artikelliste zum Eingrenzen nach Kategorien und weiteren Kriterien](/docs/images/kb/mgmt/05-articles-list-table/articles-filter-popover.avif)
+
+### Dunkles Design in der Artikelliste
+
+QuixPOS Mgmt unterstützt neben der hellen Oberfläche auch ein **dunkles Design (Dark Mode)**, das sich über das Benutzermenü umschalten lässt und sämtliche Ansichten — einschließlich der Artikelliste — augenschonend darstellt.
+
+![Artikelliste im dunklen Design (Dark Mode)](/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-articles.avif)
 
 ## Tabellenansicht (`Artikel → Tabelle`)
 
@@ -48,6 +73,8 @@ Für den systematischen Vergleich vieler Artikel eignet sich **Artikel → Tabel
 - Stellt Artikel zeilenweise mit strukturierten Spalten (Artikelnummer, Name, Preise, Bestand und weitere Kennzahlen) dar.
 - Erlaubt das schnelle Durchgehen, Filtern und direkte Öffnen einzelner Artikel per Klick auf die Zeile.
 - Änderungen an Namen, Preisen oder Beständen in der Detailansicht oder an der Kasse spiegeln sich unmittelbar in der Tabellenansicht wider.
+
+![Artikel → Tabelle für den strukturierten Spaltenvergleich vieler Artikel](/docs/images/kb/mgmt/05-articles-list-table/articles-table.avif)
 
 ## Aufbau der Artikel-Detailansicht
 
@@ -60,18 +87,6 @@ Wenn Sie einen Artikel öffnen, zeigt QuixPOS Mgmt eine Kachel-Ansicht mit folge
 - Bei **Vaterartikeln** ist der Tab **Supplier** gesperrt, da Lieferanten auf Variantenebene gepflegt werden.
 - Bei **Variations-Kindern** ist der Tab **Beschreibung** gesperrt, da die Produktbeschreibung vom Vaterartikel geerbt wird.
 - Auf kompakten Bildschirmen (z. B. innerhalb der Android-App im Lesezeichen-Browser) passen sich Kachelraster und Menüs automatisch an schmale Ansichten an.
-
-## Ansichten aus der Oberfläche
-
-![Hauptnavigation in QuixPOS Mgmt mit aktivierten Hilfehinweisen](/docs/images/kb/mgmt/01-auth-shell/shell-help-enabled.avif)
-
-![Artikel → Liste mit Sofortsuche und Kategorie-Facetten](/docs/images/kb/mgmt/05-articles-list-table/articles-list.avif)
-
-![Filter-Auswahl in der Artikelliste](/docs/images/kb/mgmt/05-articles-list-table/articles-filter-popover.avif)
-
-![Artikel → Tabelle für tabellarischen Vergleich](/docs/images/kb/mgmt/05-articles-list-table/articles-table.avif)
-
-![Artikelliste im dunklen Design](/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-articles.avif)
 
 ## Verwandte Themen
 

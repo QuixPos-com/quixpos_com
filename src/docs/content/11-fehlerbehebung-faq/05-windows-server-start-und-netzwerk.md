@@ -41,6 +41,10 @@ Bevor Sie Einstellungen ändern, prüfen Sie Konfiguration, Dienstzustand und Pr
 | **MSSQL-Verbindung schlägt fehl** | TCP/IP in SQL Server nicht aktiviert, Port `1433` blockiert oder Zertifikatsprüfung (`MSSQL_TRUST_SERVER_CERTIFICATE=false`) lehnt selbstsigniertes SQL-Zertifikat ab | Im **SQL Server Configuration Manager** TCP/IP auf Port `1433` aktivieren, SQL-Dienst neu starten und bei lokalem/selbstsigniertem Zertifikat `MSSQL_TRUST_SERVER_CERTIFICATE=true` in `dashrust.env` prüfen. |
 | **Nach einem Upgrade stimmt etwas nicht — Rollback nötig** | Fehlerhafte neue Version oder unerwünschte Änderung | Neue MSI deinstallieren (`C:\ProgramData\quixPosServer\` bleibt erhalten!), alte MSI installieren und bei Bedarf das automatisch erzeugte `data\backups\pre-upgrade-*.db` bei gestopptem Dienst zurückkopieren — siehe [Updates, Backups und Rollback](/docs/updates-backups-und-rollback). |
 
+Sobald der Dienst wieder läuft und QuixPOS Mgmt im Browser unter `http://127.0.0.1:4208/` erreichbar ist, bestätigt der Tab **Einstellungen → Gesundheit** die laufenden Server-Antwortzeiten.
+
+![Einstellungen → Gesundheit in QuixPOS Mgmt zur Kontrolle der Server-Erreichbarkeit und Antwortzeiten](/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif)
+
 ## Wichtig beim Kopieren von `dash.db`
 
 Kopieren oder ersetzen Sie `C:\ProgramData\quixPosServer\data\dash.db` **niemals bei laufendem Dienst**: Stoppen Sie den Dienst stets sauber über den Tray (**Stop Service**) oder `quixPosServer.exe service stop`, damit SQLite die WAL-Datei vollständig in `dash.db` zurückschreibt (`PRAGMA wal_checkpoint(TRUNCATE)`).
