@@ -156,13 +156,13 @@ function organizationNode(): Record<string, unknown> {
       width: 800,
       height: 800,
     },
-    sameAs: ['https://discord.gg/5ftjruDFJ', 'https://t.me/sebseb7'],
+    sameAs: ['https://t.me/sebseb7'],
     contactPoint: [
       {
         '@type': 'ContactPoint',
         contactType: 'customer support',
         email: 'quixpos@gmail.com',
-        url: 'https://discord.gg/5ftjruDFJ',
+        url: `${SITE_URL}/bugs`,
         availableLanguage: ['de'],
       },
       {

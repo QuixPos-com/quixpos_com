@@ -6,6 +6,20 @@ import type { LightboxItem } from './DocsLightbox'
 import { Pos, renderPosSmallCaps } from './PosText'
 import { Link } from './Router'
 
+const CATEGORY_BUG_COMPONENT: Record<string, string> = {
+  'erste-schritte': 'general',
+  'android-kasse-betrieb': 'pos-android',
+  'android-hardware-druck-tse': 'hardware',
+  'android-zahlungen-sumup': 'hardware',
+  'android-einstellungen-sync': 'pos-android',
+  'windows-server-installation': 'server',
+  'verwaltung-artikel-katalog': 'backoffice',
+  'verwaltung-lager-einkauf': 'backoffice',
+  'verwaltung-verkauf-kunden': 'backoffice',
+  'verwaltung-einstellungen-ki': 'backoffice',
+  'fehlerbehebung-faq': 'general',
+}
+
 export interface DocsArticleProps {
   page: DocPage
   category: DocCategory
@@ -167,6 +181,21 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
         </div>
 
         <article class="docs-article" dangerouslySetInnerHTML={{ __html: html }} />
+
+        <aside class="docs-bug-banner" aria-label="Bug melden">
+          <div class="docs-bug-banner-text">
+            <strong>Fehler gefunden oder Problem noch offen?</strong>
+            <span>
+              Melde Fehler in Quix<Pos /> oder dieser Anleitung direkt im Bug-Tracker und verfolge den Status.
+            </span>
+          </div>
+          <Link
+            class="docs-bug-banner-btn"
+            href={`/bugs?component=${encodeURIComponent(CATEGORY_BUG_COMPONENT[category.id] || 'general')}&from=${encodeURIComponent(page.id)}`}
+          >
+            Bug melden →
+          </Link>
+        </aside>
 
         <div class="docs-pagination">
           {prev ? (

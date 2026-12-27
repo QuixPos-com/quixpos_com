@@ -64,10 +64,21 @@ export function BugsRoute() {
   const [bugs, setBugs] = useState<BugReport[]>([])
   const [filterStatus, setFilterStatus] = useState<'all' | BugStatus>('all')
 
-  // Form state
+  // Form state (supports optional ?component=...&from=<docId> prefill from /docs)
   const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [component, setComponent] = useState<BugComponent>('pos-android')
+  const [description, setDescription] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    const fromDoc = new URLSearchParams(window.location.search).get('from')?.trim()
+    return fromDoc && /^[a-z0-9-]+$/i.test(fromDoc) ? `Dokumentationsseite: /docs/${fromDoc}\n\n` : ''
+  })
+  const [component, setComponent] = useState<BugComponent>(() => {
+    if (typeof window === 'undefined') return 'pos-android'
+    const param = new URLSearchParams(window.location.search).get('component') as BugComponent | null
+    if (param && COMPONENT_OPTIONS.some((o) => o.value === param)) {
+      return param
+    }
+    return 'pos-android'
+  })
   const [severity, setSeverity] = useState<BugSeverity>('normal')
   const [appVersion, setAppVersion] = useState('')
 

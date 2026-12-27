@@ -378,9 +378,9 @@ function build() {
     indexLines.push('');
   }
 
-  indexLines.push('## Support & Community');
+  indexLines.push('## Support & Bug Reports');
   indexLines.push('');
-  indexLines.push('- [Technical Support (Discord)](https://discord.gg/5ftjruDFJ): Direct developer support, hardware/setup help, and community discussion.');
+  indexLines.push(`- [Bug Reports & Support Portal](${SITE_URL}/bugs): Submit bug reports, report documentation issues, and track resolution status.`);
   indexLines.push('- Email: quixpos@gmail.com');
   indexLines.push('- Telegram: [@sebseb7](https://t.me/sebseb7)');
   indexLines.push('');

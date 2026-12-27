@@ -142,6 +142,7 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
 
     return (
       <div id="docs-view" class="docs-view">
+        <div class="atmosphere" aria-hidden="true" />
         <header class="docs-header">
           <div class="docs-header-left">
             <button
@@ -168,14 +169,9 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
             </Link>
           </div>
           <div class="docs-header-right">
-            <a
-              class="docs-header-discord"
-              href="https://discord.gg/5ftjruDFJ"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Discord Support ↗
-            </a>
+            <Link class="docs-header-bugs" href="/bugs">
+              Bug melden
+            </Link>
             <Link class="docs-back-btn" href="/">
               ← Startseite
             </Link>

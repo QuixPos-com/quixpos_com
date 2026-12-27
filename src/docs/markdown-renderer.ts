@@ -216,7 +216,9 @@ function formatInline(raw: string): string {
 
   // 5. Protect links [label](url)
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
-    const trimmedUrl = url.trim()
+    const rawUrl = url.trim()
+    const isInternalBugs = /^https:\/\/quixpos\.com\/bugs\/?$/i.test(rawUrl)
+    const trimmedUrl = isInternalBugs ? '/bugs' : rawUrl
     const isExt = /^https?:\/\//i.test(trimmedUrl)
     const target = isExt ? ' target="_blank" rel="noopener noreferrer"' : ''
     const isPosApk =
