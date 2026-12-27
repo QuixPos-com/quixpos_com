@@ -59,8 +59,8 @@ Im Abschnitt **Einstellungen → Import / Export → S3-Sicherung** hinterlegen 
 
 ### Einrichtung per 1-Scan-QR mit dem AWS Manager (empfohlen)
 
-1. Öffnen Sie **Einstellungen → Import / Export → S3-Sicherung**.
-2. Tippen Sie auf **Aus AWS Manager scannen** (unterhalb des Buttons finden Sie den Direktlink zum AWS Manager: `https://github.com/sebseb7/awsManager/releases/latest`).
+1. Laden Sie bei Bedarf den **[AWS Manager](https://github.com/sebseb7/awsManager/releases)** herunter und erzeugen Sie dort den S3-QR-Code.
+2. Öffnen Sie in QuixPOS **Einstellungen → Import / Export → S3-Sicherung** und tippen Sie auf **Aus AWS Manager scannen** (unterhalb des Buttons zeigt die App ebenfalls den Direktlink zum AWS Manager).
 3. Scannen Sie auf Android direkt per Kamera den vom AWS Manager erzeugten QR-Code (oder wählen Sie eine JSON-/QR-Bilddatei).
 4. QuixPOS übernimmt **S3 Bucket**, **S3 Region**, **S3 Access Key** und **S3 Secret Key** automatisch und startet den Backup-Dienst neu (*„S3-Sicherungseinstellungen aus AWS Manager übernommen“*).
 

@@ -12,7 +12,7 @@ badge: Übersicht
 
 Beginnen Sie bei der Einrichtung einer neuen Android-Kasse mit den **Basisdaten** (Firma, Standortname, Steuernummer, Währung, Beleg- und Berichtsnummern) und entscheiden Sie unter **Synchronisation**, ob die Kasse mit einem externen Server gekoppelt wird oder den **eingebetteten Android-Server** direkt auf dem Tablet nutzt. Bei aktivem internem Server erhalten Sie sofort ein automatisch angemeldetes **QuixPOS Mgmt**-Lesezeichen sowie eine dauerhafte lokale Druckerfreigabe.
 
-Im nächsten Schritt passen Sie **Oberfläche** (Design, Kachelgröße, eigenes Logo, Sprache), **Admin-Schutz** (Admin-PIN, geschützte Aktionen und Android-Update-Kanal) sowie die laufende Datensicherung über **E-Mail (SMTP)** und **automatische S3-Backups** an. Für das schnelle Übertragen der Konfiguration auf weitere Tablets nutzen Sie **Einstellungen-QR**; für vollständige Sicherungen, JTL-POS-Migrationen, Integritätsprüfungen und Versionsvergleiche stehen die Werkzeuge unter **Import / Export** und das In-App-**Changelog** bereit.
+Im nächsten Schritt passen Sie **Oberfläche** (Design, Kachelgröße, eigenes Logo, Sprache), **Admin-Schutz** (Admin-PIN, geschützte Aktionen und Android-Update-Kanal) sowie die laufende Datensicherung über **E-Mail (SMTP)** und **automatische S3-Backups** (optional per 1-Scan-QR aus dem [AWS Manager](https://github.com/sebseb7/awsManager/releases)) an. Für das schnelle Übertragen der Konfiguration auf weitere Tablets nutzen Sie **Einstellungen-QR**; für vollständige Sicherungen, JTL-POS-Migrationen, Integritätsprüfungen und Versionsvergleiche stehen die Werkzeuge unter **Import / Export** und das In-App-**Changelog** bereit.
 
 ## Themen in diesem Bereich
 

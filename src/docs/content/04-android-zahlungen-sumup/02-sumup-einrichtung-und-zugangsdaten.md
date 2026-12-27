@@ -17,7 +17,7 @@ description: Unter Einstellungen → SumUp richten Sie die Kartenzahlung für So
 
 Welche Daten Sie vorab bereithalten sollten:
 
-- **Für SumUp Solo**: Ihren **Händlercode** (8 Zeichen) und einen **API-Schlüssel** (`sup_sk_…`) aus dem SumUp-Entwicklerportal. Optional für Echtzeit-Webhooks: den QR-Code aus dem **AWS Manager** (`IoT Webhooks -> POS Keys & QR`) oder die einzelnen AWS-IoT-Zugangsdaten.
+- **Für SumUp Solo**: Ihren **Händlercode** (8 Zeichen) und einen **API-Schlüssel** (`sup_sk_…`) aus dem SumUp-Entwicklerportal. Optional für Echtzeit-Webhooks: den QR-Code aus dem **[AWS Manager](https://github.com/sebseb7/awsManager/releases)** (`IoT Webhooks -> POS Keys & QR`) oder die einzelnen AWS-IoT-Zugangsdaten.
 - **Für SumUp Lite/Air**: Die Zugangsdaten Ihres SumUp-Händlerkontos (E-Mail und Passwort) für die Anmeldung direkt auf dem Android-Gerät. Händlercode und API-Schlüssel sind hier nicht erforderlich.
 
 ## Variante 1: SumUp Solo einrichten (Cloud-API)
@@ -44,7 +44,7 @@ Im Solo-Modus fragt QuixPOS laufende Kartenzahlungen standardmäßig alle **2 Se
 
 ### Schnell-Einrichtung mit 1-Scan-QR („Aus AWS Manager scannen“)
 
-1. Öffnen Sie im **AWS Manager** den Bereich `IoT Webhooks -> POS Keys & QR` und lassen Sie den Pos420-QR-Code anzeigen.
+1. Öffnen Sie im **[AWS Manager](https://github.com/sebseb7/awsManager/releases)** den Bereich `IoT Webhooks -> POS Keys & QR` und lassen Sie den Pos420-QR-Code anzeigen.
 2. Tippen Sie in QuixPOS unter **Einstellungen → SumUp → IoT-Webhooks** auf **Aus AWS Manager scannen**.
 3. Richten Sie die Kamera auf den QR-Code (im Web oder falls kein direkter Kamerascan genutzt wird, öffnet sich der Dialog **AWS Manager IoT-Webhook-QR scannen**, der auch den Datei-Import unterstützt).
 4. QuixPOS übernimmt automatisch **Webhook**, **IoT-Endpunkt**, **AWS-Region**, **MQTT-Topic**, **Client-ID-Präfix**, **IAM Access Key ID** und **IAM Secret Access Key**, speichert sofort und startet den SumUp-Dienst neu (Meldung: „IoT-Webhook-Einstellungen aus AWS Manager übernommen“).
@@ -100,7 +100,7 @@ War das SumUp-SDK auf dem Gerät bereits angemeldet, **Lite/Air** aber noch nich
 | **SumUp-Konto konnte nicht verbunden werden** / HTTP 401/403 | Händlercode und API-Schlüssel passen nicht zusammen, der Schlüssel ist abgelaufen oder hat fehlende Berechtigungen. | API-Schlüssel im SumUp-Portal prüfen (Live vs. Sandbox nicht mischen!) und Internetverbindung testen. |
 | **Gültige https://-URL eingeben** | Im Feld **Webhook** wurde `http://` oder eine ungültige Adresse eingetragen. | Vollständige Adresse beginnend mit `https://` eingeben oder Feld leer lassen. |
 | **Gültiges MQTT-Topic ohne + oder # Wildcards eingeben** | Das Topic enthält Leerzeichen, `+`, `#` oder beginnt/endet mit `/`. | Exaktes Kanal-Topic ohne Wildcards verwenden (z. B. `pos420/webhooks/filiale-1`). |
-| **Das ist kein gültiger AWS-Manager-QR-Code…** | Gescannt wurde ein falscher QR-Code (z. B. normaler Einstellungs-QR oder S3-QR). | Im AWS Manager gezielt den QR-Code unter `IoT Webhooks -> POS Keys & QR` erzeugen. |
+| **Das ist kein gültiger AWS-Manager-QR-Code…** | Gescannt wurde ein falscher QR-Code (z. B. normaler Einstellungs-QR oder S3-QR). | Im [AWS Manager](https://github.com/sebseb7/awsManager/releases) gezielt den QR-Code unter `IoT Webhooks -> POS Keys & QR` erzeugen. |
 | **Lite/Air-Checkout ist nur auf Android verfügbar…** | Variante **Lite/Air** wurde im Webbrowser gewählt. | Im Browser die Variante **Solo** nutzen oder die QuixPOS Android-App verwenden. |
 | **Partnerschlüssel ist für Lite/Air erforderlich** | Die verwendete App-Installation enthält keinen hinterlegten SumUp-Partnerschlüssel. | Offizielle QuixPOS-Android-APK installieren oder den Modus **Solo** verwenden. |
 

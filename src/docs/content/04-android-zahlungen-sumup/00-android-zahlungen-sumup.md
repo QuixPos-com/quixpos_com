@@ -10,7 +10,7 @@ badge: Übersicht
 > [!NOTE]
 > Dieser Bereich erklärt vollständig, wie Sie Kartenzahlungen mit SumUp in der QuixPOS Android-App einrichten, betreiben und absichern — von der Wahl zwischen **Solo** (Cloud-API + optionale AWS-IoT-MQTT-Webhooks) und **Lite/Air** (Bluetooth über das Android-Merchant-SDK) über die Einrichtung von Zugangsdaten und Lesegeräten bis zum Kassierablauf, 10-Sekunden-Notabbruch und dem manuellen SumUp-Rückfall bei Störungen.
 
-Gehen Sie bei der Einführung von SumUp an Ihrer Kasse am besten Schritt für Schritt vor: Entscheiden Sie sich im **Überblick** zuerst für die passende Betriebsart (**Solo** oder **Lite/Air**), hinterlegen Sie anschließend unter **Einstellungen → SumUp** die Zugangsdaten (und bei Bedarf die Echtzeit-**IoT-Webhooks** per 1-Scan-QR aus dem AWS Manager) und koppeln Sie Ihr Kartenterminal.
+Gehen Sie bei der Einführung von SumUp an Ihrer Kasse am besten Schritt für Schritt vor: Entscheiden Sie sich im **Überblick** zuerst für die passende Betriebsart (**Solo** oder **Lite/Air**), hinterlegen Sie anschließend unter **Einstellungen → SumUp** die Zugangsdaten (und bei Bedarf die Echtzeit-**IoT-Webhooks** per 1-Scan-QR aus dem [AWS Manager](https://github.com/sebseb7/awsManager/releases)) und koppeln Sie Ihr Kartenterminal.
 
 Für den täglichen Kassenbetrieb erfahren Sie danach alle Details zum Kassiervorgang (inklusive Mindestbetrag **1,00 €**, Steuerbarcode **`X8845`**, Live-Rundung über **Summe glätten** und Abbruchwegen) sowie zum sicheren Umgang mit Offline-Terminals, ausstehenden Belegen, dem **10-Sekunden-Hard-Cancel** und dem **3-Sekunden-Langdruck** für manuelle Prüfung und nachträgliches **SumUp verknüpfen**.
 

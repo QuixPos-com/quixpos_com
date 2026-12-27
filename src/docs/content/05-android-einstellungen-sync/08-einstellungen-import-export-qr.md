@@ -68,7 +68,7 @@ Folgende gerätespezifische oder lokal gebundene Daten bleiben immer auf dem jew
 2. Wählen Sie eine der beiden Quellen:
    - **Mit Kamera scannen:** Öffnet den nativen QR-Scanner (im Web die Live-Kamera). Richten Sie die Kamera auf einen QuixPOS-Einstellungen-QR-Code (auf Bildschirm oder Papierausdruck).
    - **Oder Datei:** Öffnet die Dateiauswahl. Sie können sowohl eine **JSON-/Textdatei** mit den Einstellungen als auch eine **gespeicherte QR-Bilddatei** (z. B. zuvor über **QR teilen** empfangenes PNG) auswählen – QuixPOS dekodiert den QR-Code automatisch aus dem Bild.
-   - *Praktisches Detail:* Der Importdialog akzeptiert neben regulären QuixPOS-Einstellungen-QRs auch eigenständige **AWS-Manager-S3-QR-Codes** und ordnet sie direkt der Gruppe **S3-Sicherung** zu.
+   - *Praktisches Detail:* Der Importdialog akzeptiert neben regulären QuixPOS-Einstellungen-QRs auch eigenständige S3-QR-Codes aus dem **[AWS Manager](https://github.com/sebseb7/awsManager/releases)** und ordnet sie direkt der Gruppe **S3-Sicherung** zu.
 3. Nach erfolgreichem Einlesen erscheinen unter **Übernehmen** nur die Gruppen, die tatsächlich in den geladenen Daten enthalten sind. Deaktivieren Sie bei Bedarf einzelne Gruppen, die Sie nicht überschreiben möchten.
 4. Prüfen Sie die Vorschau unter **<Anzahl> Felder zum Import** und tippen Sie auf **Einstellungen übernehmen**.
 5. QuixPOS speichert alle ausgewählten Felder, startet betroffene Dienste (Sync, TSE, SumUp, S3, Sprache, Design) automatisch neu und meldet *„<Anzahl> Einstellungen aus QR importiert“*.
