@@ -489,7 +489,7 @@
         {
           "url": "/docs/images/kb/windows/tray-01-menu-running.avif",
           "caption": "Kontextmenü des Windows System-Tray-Monitors im laufenden Zustand („QuixPOS Server — Running“)",
-          "width": 221,
+          "width": 228,
           "height": 250
         },
         {
@@ -3701,7 +3701,7 @@
         {
           "url": "/docs/images/kb/windows/tray-01-menu-running.avif",
           "caption": "Kontextmenü des Windows System-Tray-Monitors im Normalbetrieb („QuixPOS Server — Running“) mit aktiviertem Autostart „Start Monitor on Logon“",
-          "width": 221,
+          "width": 228,
           "height": 250
         },
         {
@@ -3719,7 +3719,7 @@
         {
           "url": "/docs/images/kb/windows/tray-04-menu-degraded.avif",
           "caption": "Tray-Kontextmenü im gestörten Zustand „QuixPOS Server — Running — /health unreachable on :4208“",
-          "width": 429,
+          "width": 438,
           "height": 250
         }
       ],
@@ -7840,7 +7840,7 @@
         {
           "url": "/docs/images/kb/windows/tray-04-menu-degraded.avif",
           "caption": "Tray-Kontextmenü bei nicht erreichbarem /health-Endpunkt („Running — /health unreachable on :4208“)",
-          "width": 429,
+          "width": 438,
           "height": 250
         },
         {
