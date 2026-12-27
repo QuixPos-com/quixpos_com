@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks'
+import { Pos } from '../components/PosText'
 import { Link } from '../components/Router'
 import { SiteHeader } from '../components/SiteHeader'
 import * as api from '../api'
@@ -182,7 +183,9 @@ export function OAuthAuthorizeRoute() {
       />
 
       <main class="account-main">
-        <h1>QuixPOS Anmeldung</h1>
+        <h1>
+          Quix<Pos /> Anmeldung
+        </h1>
         {error && (
           <p class="acc-msg error" role="alert">
             {error}
@@ -195,7 +198,7 @@ export function OAuthAuthorizeRoute() {
           <section class="acc-card">
             <h2>Ungültige Anfrage</h2>
             <p class="hint">
-              Bitte starte die Anmeldung erneut von deiner QuixPOS-Instanz aus (fehlende oder ungültige{' '}
+              Bitte starte die Anmeldung erneut von deiner Quix<Pos />-Instanz aus (fehlende oder ungültige{' '}
               <code>redirect_uri</code>).
             </p>
           </section>
@@ -203,7 +206,7 @@ export function OAuthAuthorizeRoute() {
           <section class="acc-card">
             <h2>Mit Google anmelden</h2>
             <p>
-              Melde dich mit deinem Google-Konto bei QuixPOS an, um dich anschließend auf{' '}
+              Melde dich mit deinem Google-Konto bei Quix<Pos /> an, um dich anschließend auf{' '}
               <strong>{clientHost}</strong> anzumelden.
             </p>
             <div style={{ margin: '1.25rem 0 1rem' }}>
@@ -248,7 +251,7 @@ export function OAuthAuthorizeRoute() {
           <section class="acc-card">
             <h2>Anmeldung bei {clientHost}</h2>
             <p>
-              Die Instanz <strong>{ctx.client.origin}</strong> möchte dein QuixPOS-Profil (verknüpft mit Google) zur
+              Die Instanz <strong>{ctx.client.origin}</strong> möchte dein Quix<Pos />-Profil (verknüpft mit Google) zur
               Authentifizierung verwenden.
             </p>
 

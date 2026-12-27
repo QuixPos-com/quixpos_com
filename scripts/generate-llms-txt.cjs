@@ -328,6 +328,7 @@ function build() {
   indexLines.push('- [Live POS Demo](https://posdemo.quixpos.com): Try the QuixPOS browser SPA/PWA checkout directly.');
   indexLines.push('- [Live Article Management Demo](https://dashdemo.quixpos.com): Explore the QuixPOS Backoffice SPA/PWA.');
   indexLines.push(`- [Account & Cloud Portal](${SITE_URL}/account): Provision and manage cloud instances via Google Sign-In.`);
+  indexLines.push(`- [Bug Reports & Status Tracking](${SITE_URL}/bugs): Submit bug reports and track resolution status via Google Sign-In.`);
   indexLines.push(`- [Documentation Hub](${SITE_URL}/docs): Complete German user manuals, hardware guides, and configuration references.`);
   indexLines.push('');
 
@@ -349,10 +350,12 @@ function build() {
   indexLines.push('## Direct Downloads');
   indexLines.push('');
   indexLines.push(`- [Windows Server Beta (.msi, x64)](${SITE_URL}/quixPosServer-v0.1.0-x64.msi): On-premise pure-Rust backend installer for Windows (v0.1.0, free during beta until mid-2027).`);
-  indexLines.push(`- [Android Server Beta (.apk)](${SITE_URL}/QuixPOSSrvApp-0.1.0-release.apk): On-premise pure-Rust backend packaged as an Android app (v0.1.0, free during beta until mid-2027).`);
   if (apkUrl) {
     indexLines.push(`- [Android POS App (.apk, arm64)](${apkUrl}): Native Android POS app (Android 11+) with integrated Article Management PWA tab.`);
   }
+  indexLines.push(`- [Android Server Beta (.apk)](${SITE_URL}/QuixPOSSrvApp-0.1.0-release.apk): On-premise pure-Rust backend packaged as an Android app (v0.1.0, free during beta until mid-2027).`);
+  indexLines.push(`- [Linux Server Beta (ARM64 .tar.gz)](${SITE_URL}/quixPosServer-v0.1.0-aarch64.tar.gz): On-premise pure-Rust backend archive for Linux ARM64 (v0.1.0, e.g., Raspberry Pi, AWS Graviton; free during beta until mid-2027).`);
+  indexLines.push(`- [Linux Server Beta (x86_64 .tar.gz)](${SITE_URL}/quixPosServer-v0.1.0-x86_64.tar.gz): On-premise pure-Rust backend archive for Linux Intel/AMD x86_64 (v0.1.0, free during beta until mid-2027).`);
   indexLines.push(`- [All Downloads & Release Channels](${SITE_URL}/docs/downloads-releases): Includes Web POS, QuixPOS2JTL, and CloudTSE links.`);
   indexLines.push('');
 
@@ -371,6 +374,7 @@ function build() {
   indexLines.push('');
   indexLines.push('- [Technical Support (Discord)](https://discord.gg/5ftjruDFJ): Direct developer support, hardware/setup help, and community discussion.');
   indexLines.push('- Email: quixpos@gmail.com');
+  indexLines.push('- Telegram: [@sebseb7](https://t.me/sebseb7)');
   indexLines.push('');
 
   indexLines.push('## Optional');

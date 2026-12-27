@@ -11,6 +11,18 @@ export interface RenderResult {
   toc: TocItem[]
 }
 
+function applyPosSmallCapsToHtml(html: string): string {
+  const parts = html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<kbd\b[^>]*>[\s\S]*?<\/kbd>|<[^>]+>)/g)
+  return parts
+    .map((part) => {
+      if (part.startsWith('<')) return part
+      return part.replace(/(?<!\/)(Quix)?POS(?![A-Za-z])/g, (_, prefix = '') => {
+        return `${prefix}<span class="pos-sc">POS</span>`
+      })
+    })
+    .join('')
+}
+
 function escapeHtml(text: string): string {
   return text
     .replace(/&/g, '&amp;')
@@ -256,7 +268,7 @@ export function renderMarkdown(markdown: string): RenderResult {
     // Inline Code: `code`
     text = text.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
 
-    return text
+    return applyPosSmallCapsToHtml(text)
   }
 
   for (let i = 0; i < lines.length; i++) {

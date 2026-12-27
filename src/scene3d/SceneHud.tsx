@@ -1,6 +1,7 @@
 import type { RefObject } from 'preact'
 import { useEffect } from 'preact/hooks'
 import { Link } from '../components/Router'
+import type { VirtualScreensSnapshot } from './challengeLayout'
 import { ZEBRA_REELS } from './config'
 import { OfficeGoogleLoginOverlay } from './OfficeGoogleLoginOverlay'
 import { ShowroomChallengeWidget } from './ShowroomChallengeWidget'
@@ -27,6 +28,11 @@ export interface SceneHudProps {
   isReelPickerOpen: boolean
   officeGoogleLogin: OfficeGoogleLoginState | null
   challengeProgress: ShowroomChallengeProgress
+  virtualScreensListenerRef?: RefObject<
+    ((snapshot: VirtualScreensSnapshot) => void) | null
+  >
+  lastVirtualScreensRef?: RefObject<VirtualScreensSnapshot | null>
+  hudLayoutKey?: string
   stickRefs: TouchStickRefs
   laserReticleRef: RefObject<HTMLDivElement | null>
   scannerPreviewCanvasRef: RefObject<HTMLCanvasElement | null>
@@ -69,6 +75,9 @@ export function SceneHud({
   isReelPickerOpen,
   officeGoogleLogin,
   challengeProgress,
+  virtualScreensListenerRef,
+  lastVirtualScreensRef,
+  hudLayoutKey,
   stickRefs,
   laserReticleRef,
   scannerPreviewCanvasRef,
@@ -237,6 +246,12 @@ export function SceneHud({
 
       <ShowroomChallengeWidget
         progress={challengeProgress}
+        virtualScreensListenerRef={virtualScreensListenerRef}
+        lastVirtualScreensRef={lastVirtualScreensRef}
+        hudLayoutKey={
+          hudLayoutKey ??
+          `${heldMode}|${officeGoogleLogin?.waiting ? 1 : 0}|${isReelPickerOpen ? 1 : 0}`
+        }
         onReset={onResetChallenge}
         onSelectView={onSelectView}
       />

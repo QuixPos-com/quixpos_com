@@ -1,3 +1,4 @@
+import { Pos } from '../components/PosText'
 import { Link } from '../components/Router'
 import '../legal.css'
 
@@ -6,7 +7,9 @@ export function PrivacyPolicyRoute() {
     <div class="legal-page">
       <header class="legal-header">
         <Link class="logo" href="/">
-          QuixPOS.com
+          <span>
+            Quix<Pos />.com
+          </span>
         </Link>
       </header>
 
@@ -20,14 +23,19 @@ export function PrivacyPolicyRoute() {
           Datenschutz-Grundverordnung (DSGVO) ist:
         </p>
         <p>
-          Amygdala AI
+          Seb Green
           <br />
           E-Mail: quixpos@gmail.com
+          <br />
+          Telegram:{' '}
+          <a href="https://t.me/sebseb7" target="_blank" rel="noopener noreferrer">
+            @sebseb7
+          </a>
         </p>
 
         <h2>2. Überblick</h2>
         <p>
-          Über diese Website kannst du das Kassensystem QuixPOS kostenlos testen. Dafür meldest
+          Über diese Website kannst du das Kassensystem Quix<Pos /> kostenlos testen. Dafür meldest
           du dich mit deinem Google-Konto an („Google Single Sign-On“) und kannst anschließend
           eine eigene Test-Instanz anlegen. Wir verarbeiten dabei nur die Daten, die für diesen
           Zweck erforderlich sind.

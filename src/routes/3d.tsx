@@ -4,6 +4,7 @@ import {
   mountBackgroundAudio,
   readStoredAudioSettings,
 } from '../scene3d/backgroundAudio'
+import type { VirtualScreensSnapshot } from '../scene3d/challengeLayout'
 import { DEFAULT_ZEBRA_REEL_ID, getZebraReelById } from '../scene3d/config'
 import { mountSceneEngine } from '../scene3d/createSceneEngine'
 import { SceneHud } from '../scene3d/SceneHud'
@@ -49,6 +50,10 @@ export function ThreeDRoute() {
   const scannerPreviewCanvasRef = useRef<HTMLCanvasElement>(null)
   const officeLoginOverlayRef = useRef<HTMLDivElement>(null)
   const officeLoginHintRef = useRef<HTMLButtonElement>(null)
+  const virtualScreensListenerRef = useRef<
+    ((snapshot: VirtualScreensSnapshot) => void) | null
+  >(null)
+  const lastVirtualScreensRef = useRef<VirtualScreensSnapshot | null>(null)
   const audioMutedRef = useRef(false)
 
   const controllerRef = useRef<SceneController | null>(null)
@@ -131,6 +136,10 @@ export function ThreeDRoute() {
             prev[step] ? prev : { ...prev, [step]: true },
           )
         },
+        onVirtualScreensChange: (snapshot) => {
+          lastVirtualScreensRef.current = snapshot
+          virtualScreensListenerRef.current?.(snapshot)
+        },
       },
     })
 
@@ -211,6 +220,9 @@ export function ThreeDRoute() {
           isReelPickerOpen={isReelPickerOpen}
           officeGoogleLogin={officeGoogleLogin}
           challengeProgress={challengeProgress}
+          virtualScreensListenerRef={virtualScreensListenerRef}
+          lastVirtualScreensRef={lastVirtualScreensRef}
+          hudLayoutKey={`${fullscreenTabletId ?? ''}|${heldMode}|${officeGoogleLogin?.waiting ? 1 : 0}|${isReelPickerOpen ? 1 : 0}`}
           stickRefs={stickRefs}
           laserReticleRef={laserReticleRef}
           scannerPreviewCanvasRef={scannerPreviewCanvasRef}

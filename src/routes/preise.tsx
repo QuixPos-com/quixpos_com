@@ -94,7 +94,7 @@ export function PreiseRoute() {
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <span class="pricing-cta-note">
-                Bis Mitte 2027 kostenlos nutzbar (Beta) · Lizenz ab 1. Juni 2027
+                Bis 1. Juni 2027: kostenlose Beta
               </span>
               <div class="pricing-cta-links">
                 <a
@@ -102,14 +102,28 @@ export function PreiseRoute() {
                   href="/quixPosServer-v0.1.0-x64.msi"
                   download="quixPosServer-v0.1.0-x64.msi"
                 >
-                  Beta-Download (Windows x64)
+                  Windows (x64)
                 </a>
                 <a
                   class="pricing-cta-link"
                   href="/QuixPOSSrvApp-0.1.0-release.apk"
                   download="QuixPOSSrvApp-0.1.0-release.apk"
                 >
-                  Beta-Download (Android .apk)
+                  Android (.apk)
+                </a>
+                <a
+                  class="pricing-cta-link"
+                  href="/quixPosServer-v0.1.0-aarch64.tar.gz"
+                  download="quixPosServer-v0.1.0-aarch64.tar.gz"
+                >
+                  Linux (ARM64)
+                </a>
+                <a
+                  class="pricing-cta-link"
+                  href="/quixPosServer-v0.1.0-x86_64.tar.gz"
+                  download="quixPosServer-v0.1.0-x86_64.tar.gz"
+                >
+                  Linux (x86_64)
                 </a>
               </div>
             </div>

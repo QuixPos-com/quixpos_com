@@ -24,6 +24,7 @@ public/android_changelog/
 # Release artefacts (deployed directly, not committed to git)
 public/*.apk
 public/*.msi
+public/*.tar.gz
 
 # Editor directories and files
 .vscode/*

@@ -1,4 +1,5 @@
 import type { RefObject } from 'preact'
+import type { VirtualScreensSnapshot } from './challengeLayout'
 import type { SceneBroadcastChannel } from './iframeChannel'
 import type {
   NormalizedUvRect,
@@ -346,6 +347,7 @@ export interface SceneCallbacks {
   onScannerTargetChange?: (target: ScannerTargetId) => void
   onOfficeGoogleLoginChange?: (state: OfficeGoogleLoginState | null) => void
   onChallengeAdvance?: (step: ShowroomChallengeStepId) => void
+  onVirtualScreensChange?: (snapshot: VirtualScreensSnapshot) => void
 }
 
 export interface SceneRecordingStartOptions {

@@ -236,6 +236,7 @@
 }
 
 .pricing-cta-note {
+  align-self: start;
   font-size: 0.84rem;
   line-height: 1.3rem;
   font-weight: 500;
@@ -245,9 +246,10 @@
 
 .pricing-cta-links {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0.25rem 0.8rem;
 }
 
 .pricing-cta-link {
@@ -399,8 +401,8 @@
 
   .pricing-card-cta {
     display: grid;
-    grid-template-rows: auto 1.3rem minmax(1.3rem, auto);
-    row-gap: 0.4rem;
+    grid-template-rows: auto minmax(1.3rem, auto) minmax(2.8rem, auto);
+    row-gap: 0.45rem;
   }
 }
 

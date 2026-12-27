@@ -244,6 +244,60 @@ export function postOAuthAuthorize(payload: {
 
 export const NAME_RE = /^(?!-)[a-z0-9-]{3,63}(?<!-)$/
 
+export type BugComponent =
+  | 'pos-android'
+  | 'pos-web'
+  | 'backoffice'
+  | 'server'
+  | 'hardware'
+  | 'website'
+  | 'general'
+
+export type BugSeverity = 'low' | 'normal' | 'high' | 'critical'
+
+export type BugStatus = 'open' | 'in_progress' | 'resolved' | 'closed' | 'wontfix'
+
+export interface BugReport {
+  id: number
+  googleAuthId: number
+  userEmail?: string
+  title: string
+  description: string
+  component: BugComponent
+  severity: BugSeverity
+  status: BugStatus
+  appVersion: string | null
+  adminNote: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export const listBugReports = (scope?: 'all' | 'mine') =>
+  request<{ bugs: BugReport[]; isAdmin: boolean }>(
+    scope ? `/bugs?scope=${encodeURIComponent(scope)}` : '/bugs',
+  )
+
+export const createBugReport = (payload: {
+  title: string
+  description: string
+  component: BugComponent
+  severity: BugSeverity
+  appVersion?: string
+}) =>
+  request<{ bug: BugReport; telegramSent: boolean }>('/bugs', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+
+export const updateBugReport = (
+  id: number,
+  patch: { status?: BugStatus; adminNote?: string | null },
+) =>
+  request<{ bug: BugReport }>(`/bugs/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(patch),
+  })
+
 export const isExtendEligible = (validUntil: string) =>
   new Date(validUntil).getTime() - Date.now() <= 90 * 24 * 3600 * 1000
 

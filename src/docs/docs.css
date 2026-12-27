@@ -156,7 +156,7 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 1.25rem;
   color: var(--docs-text-white);
   text-decoration: none;

@@ -179,9 +179,12 @@ async function startServer() {
         template = await vite.transformIndexHtml(url, template)
 
         const { render } = await vite.ssrLoadModule('/src/entry-server.tsx')
-        const { html, title, description, headTags } = render(url)
+        const { html, title, description, headTags, normalizedRoute } = render(url)
 
-        let pageHtml = template.replace('<!--ssr-outlet-->', () => html)
+        let pageHtml = template.replace(
+          /<div id="app"><!--ssr-outlet--><\/div>/,
+          () => `<div id="app" data-ssr-route="${escapeHtmlAttr(normalizedRoute || url)}">${html}</div>`,
+        )
         if (title) {
           pageHtml = pageHtml.replace(/<title>.*?<\/title>/, () => `<title>${escapeHtmlText(title)}</title>`)
         }

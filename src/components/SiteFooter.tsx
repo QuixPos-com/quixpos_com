@@ -4,6 +4,7 @@ import {
   FALLBACK_ANDROID_APK_URL,
   resolveLatestAndroidApk,
 } from '../apkDownload'
+import { Pos } from './PosText'
 import { Link } from './Router'
 
 export function SiteFooter() {
@@ -36,7 +37,10 @@ export function SiteFooter() {
           height="20"
           aria-hidden="true"
         />
-        <span class="logo-inline">QuixPOS</span> · Kassensystem
+        <span class="logo-inline">
+          Quix<Pos />
+        </span>{' '}
+        · Kassensystem
       </p>
       <p class="footer-links">
         <a

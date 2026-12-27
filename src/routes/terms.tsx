@@ -1,3 +1,4 @@
+import { Pos } from '../components/PosText'
 import { Link } from '../components/Router'
 import '../legal.css'
 
@@ -6,7 +7,9 @@ export function TermsRoute() {
     <div class="legal-page">
       <header class="legal-header">
         <Link class="logo" href="/">
-          QuixPOS.com
+          <span>
+            Quix<Pos />.com
+          </span>
         </Link>
       </header>
 
@@ -17,18 +20,23 @@ export function TermsRoute() {
         <h2>1. Anbieter und Geltungsbereich</h2>
         <p>
           Diese Nutzungsbedingungen gelten für die Nutzung dieser Website sowie der darüber
-          angebotenen kostenlosen Test-Instanzen des Kassensystems QuixPOS. Anbieter ist:
+          angebotenen kostenlosen Test-Instanzen des Kassensystems Quix<Pos />. Anbieter ist:
         </p>
         <p>
-          Amygdala AI
+          Seb Green
           <br />
           E-Mail: quixpos@gmail.com
+          <br />
+          Telegram:{' '}
+          <a href="https://t.me/sebseb7" target="_blank" rel="noopener noreferrer">
+            @sebseb7
+          </a>
         </p>
 
         <h2>2. Leistungsbeschreibung</h2>
         <p>
           Nach der Anmeldung mit einem Google-Konto kannst du eine kostenlose Test-Instanz von
-          QuixPOS anlegen. Die Test-Instanz dient ausschließlich dazu, die Funktionen des
+          Quix<Pos /> anlegen. Die Test-Instanz dient ausschließlich dazu, die Funktionen des
           Kassensystems kennenzulernen und auszuprobieren. Die Nutzung ist kostenlos; es
           entstehen keine Zahlungsverpflichtungen und es wird kein Abonnement automatisch
           kostenpflichtig verlängert.

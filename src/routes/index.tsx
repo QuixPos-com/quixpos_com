@@ -9,6 +9,7 @@ import {
   getHeroSlides,
   isChristmasChestSeason,
 } from '../components/HeroCarousel'
+import { Pos } from '../components/PosText'
 import { Link } from '../components/Router'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
@@ -45,6 +46,30 @@ const HERO_VIDEOS = [
   },
 ] as const
 
+const OTHER_SERVER_DOWNLOADS = [
+  {
+    href: '/QuixPOSSrvApp-0.1.0-release.apk',
+    download: 'QuixPOSSrvApp-0.1.0-release.apk',
+    label: 'Android Server',
+    meta: 'v0.1.0 · .apk',
+    icon: 'android' as const,
+  },
+  {
+    href: '/quixPosServer-v0.1.0-aarch64.tar.gz',
+    download: 'quixPosServer-v0.1.0-aarch64.tar.gz',
+    label: 'Linux Server',
+    meta: 'v0.1.0 · ARM64',
+    icon: 'linux' as const,
+  },
+  {
+    href: '/quixPosServer-v0.1.0-x86_64.tar.gz',
+    download: 'quixPosServer-v0.1.0-x86_64.tar.gz',
+    label: 'Linux Server',
+    meta: 'v0.1.0 · x86_64',
+    icon: 'linux' as const,
+  },
+] as const
+
 type ZoomGroup = 'hero' | 'infographics' | 'videos'
 
 interface ZoomState {
@@ -55,6 +80,7 @@ interface ZoomState {
 interface IndexRouteState {
   zoom: ZoomState | null
   christmas: boolean
+  moreDownloadsOpen: boolean
   apkUrl: string
   apkFile: string
   apkResolved: boolean
@@ -67,6 +93,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   state: IndexRouteState = {
     zoom: null,
     christmas: false,
+    moreDownloadsOpen: false,
     apkUrl: FALLBACK_ANDROID_APK_URL,
     apkFile: FALLBACK_ANDROID_APK_FILE,
     apkResolved: false,
@@ -76,6 +103,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   private carouselRef = createRef<HeroCarousel>()
   private lightboxRef = createRef<HTMLDivElement>()
   private videoRef = createRef<HTMLVideoElement>()
+  private moreDownloadsRef = createRef<HTMLDivElement>()
   private lastWheelNavAt = 0
   private wheelAccum = 0
   private wheelResetTimer: number | null = null
@@ -138,7 +166,12 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   }
 
   private onKeyDown = (e: KeyboardEvent) => {
-    if (this.state.zoom === null) return
+    if (this.state.zoom === null) {
+      if (e.key === 'Escape' && this.state.moreDownloadsOpen) {
+        this.setState({ moreDownloadsOpen: false })
+      }
+      return
+    }
     if (e.key === 'Escape') {
       this.closeZoom()
       return
@@ -150,6 +183,14 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault()
       this.stepZoom(-1)
+    }
+  }
+
+  private onDocumentPointerDown = (e: PointerEvent) => {
+    if (!this.state.moreDownloadsOpen) return
+    const target = e.target as Node | null
+    if (target && !this.moreDownloadsRef.current?.contains(target)) {
+      this.setState({ moreDownloadsOpen: false })
     }
   }
 
@@ -265,6 +306,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
       this.setState({ christmas: true })
     }
     window.addEventListener('keydown', this.onKeyDown)
+    document.addEventListener('pointerdown', this.onDocumentPointerDown)
     void resolveLatestAndroidApk().then((apk) => {
       if (this.isMountedFlag) {
         this.setState({ apkUrl: apk.href, apkFile: apk.file, apkResolved: true })
@@ -297,6 +339,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   componentWillUnmount() {
     this.isMountedFlag = false
     window.removeEventListener('keydown', this.onKeyDown)
+    document.removeEventListener('pointerdown', this.onDocumentPointerDown)
     this.attachLightboxWheel(false)
     if (this.wheelResetTimer !== null) {
       window.clearTimeout(this.wheelResetTimer)
@@ -328,7 +371,9 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                   width="72"
                   height="72"
                 />
-                uixPOS
+                <span>
+                  uix<Pos />
+                </span>
               </p>
               <h1 class="headline">Kasse.</h1>
               <p class="lede">
@@ -361,24 +406,6 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                 </a>
                 <a
                   class="hero-download-link"
-                  href="/QuixPOSSrvApp-0.1.0-release.apk"
-                  download="QuixPOSSrvApp-0.1.0-release.apk"
-                >
-                  <svg
-                    class="hero-download-icon"
-                    viewBox="0 0 24 24"
-                    width="17"
-                    height="17"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
-                  </svg>
-                  <span>Android Server</span>
-                  <span class="hero-download-meta">v0.1.0 · .apk</span>
-                </a>
-                <a
-                  class="hero-download-link"
                   href={this.state.apkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -404,9 +431,108 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                   >
                     <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
                   </svg>
-                  <span>Android POS</span>
+                  <span>
+                    Android <Pos />
+                  </span>
                   <span class="hero-download-meta">.apk · arm64</span>
                 </a>
+                <div class="hero-downloads-more" ref={this.moreDownloadsRef}>
+                  <button
+                    type="button"
+                    class={`hero-download-link hero-download-more-trigger${this.state.moreDownloadsOpen ? ' is-open' : ''}`}
+                    aria-expanded={this.state.moreDownloadsOpen}
+                    aria-haspopup="menu"
+                    onClick={() =>
+                      this.setState((prev) => ({
+                        moreDownloadsOpen: !prev.moreDownloadsOpen,
+                      }))
+                    }
+                  >
+                    <svg
+                      class="hero-download-icon"
+                      viewBox="0 0 24 24"
+                      width="16"
+                      height="16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 3v12" />
+                      <path d="M7 10l5 5 5-5" />
+                      <path d="M4 20h16" />
+                    </svg>
+                    <span>Weitere Downloads</span>
+                    <svg
+                      class="hero-download-chevron"
+                      viewBox="0 0 20 20"
+                      width="15"
+                      height="15"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5.5 7.5L10 12l4.5-4.5"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  {this.state.moreDownloadsOpen && (
+                    <div
+                      class="hero-downloads-popper"
+                      role="menu"
+                      aria-label="Weitere Downloads"
+                    >
+                      {OTHER_SERVER_DOWNLOADS.map((item) => (
+                        <a
+                          key={item.href}
+                          class="hero-downloads-popper-item"
+                          role="menuitem"
+                          href={item.href}
+                          download={item.download}
+                          onClick={() => this.setState({ moreDownloadsOpen: false })}
+                        >
+                          {item.icon === 'android' ? (
+                            <svg
+                              class="hero-download-icon"
+                              viewBox="0 0 24 24"
+                              width="17"
+                              height="17"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            >
+                              <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
+                            </svg>
+                          ) : (
+                            <svg
+                              class="hero-download-icon"
+                              viewBox="0 0 24 24"
+                              width="16"
+                              height="16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                              <path d="M7.5 9.5L10.5 12l-3 2.5" />
+                              <path d="M13 14.5h3.5" />
+                            </svg>
+                          )}
+                          <span class="hero-downloads-popper-label">{item.label}</span>
+                          <span class="hero-download-meta">{item.meta}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
               <div class="hero-videos" aria-label="Einführungsvideos">
                 {HERO_VIDEOS.map((video, index) => (
@@ -460,9 +586,11 @@ export class IndexRoute extends Component<object, IndexRouteState> {
 
           <section class="section basics" id="grundlagen">
             <div class="section-inner">
-              <h2>Was QuixPOS ist</h2>
+              <h2>
+                Was Quix<Pos /> ist
+              </h2>
               <p>
-                QuixPOS ist ein KassenSichV-konformes Kassensystem für den Einzelhandel.
+                Quix<Pos /> ist ein KassenSichV-konformes Kassensystem für den Einzelhandel.
                 Die Kasse läuft im Browser als Web-App oder als Android-App.
                 Unterstützt werden USB- und SD-TSEs sowie Kartenterminals von SumUp
                 (Air, Lite, Solo) und O.P.I.-kompatible Terminals.
@@ -470,9 +598,9 @@ export class IndexRoute extends Component<object, IndexRouteState> {
               <ul class="basics-list">
                 <li>
                   <strong>Kasse &amp; Artikelverwaltung aus einem Guss</strong>
-                  Am POS schnell bonieren, in der Artikelverwaltung Sortiment und Preise
-                  pflegen – in der Android-POS-App ist alles direkt über einen eigenen Tab
-                  erreichbar. Die Datenbank läuft wahlweise direkt auf dem POS-Gerät, auf
+                  Am <Pos /> schnell bonieren, in der Artikelverwaltung Sortiment und Preise
+                  pflegen – in der Android-<Pos />-App ist alles direkt über einen eigenen Tab
+                  erreichbar. Die Datenbank läuft wahlweise direkt auf dem <Pos />-Gerät, auf
                   einem lokalen Server oder als Cloud-Dienst.
                 </li>
                 <li>
@@ -520,10 +648,12 @@ export class IndexRoute extends Component<object, IndexRouteState> {
               <div class="paths">
                 <a class="path" href="https://posdemo.quixpos.com" target="_blank" rel="noopener noreferrer">
                   <span class="path-kicker">posdemo.quixpos.com</span>
-                  <span class="path-title">Demo POS</span>
+                  <span class="path-title">
+                    Demo <Pos />
+                  </span>
                   <span class="path-text">
                     Eine nutzbare Kassendemonstration im kleinen Maßstab – so
-                    fühlt sich QuixPOS am Tresen an.
+                    fühlt sich Quix<Pos /> am Tresen an.
                   </span>
                   <span class="path-cta">Demo starten →</span>
                 </a>

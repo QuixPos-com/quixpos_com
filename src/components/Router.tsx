@@ -1,15 +1,26 @@
 import { Component, toChildArray } from 'preact'
 import type { ComponentChildren, VNode } from 'preact'
+import {
+  matchPath,
+  resolveLegacyHashRedirect,
+  resolveRouteId,
+  stripQueryAndHash,
+  type RouteComponent,
+  type RouteId,
+  type RouteParams,
+} from '../routes/routeMap'
 import { applyClientMeta } from '../seo'
 
-export interface RouteParams {
-  [key: string]: string
-}
+export { matchPath }
+export type { RouteParams }
 
 export interface RouterProps {
   url?: string
   children: ComponentChildren
   onChange?: (path: string) => void
+  resolveComponent?: (id: RouteId) => RouteComponent | undefined
+  loadComponent?: (id: RouteId) => Promise<RouteComponent>
+  onPrefetch?: (path: string) => void
 }
 
 export interface RouterState {
@@ -18,7 +29,7 @@ export interface RouterState {
 
 let activeRouterInstance: Router | null = null
 
-export function navigate(to: string, replace = false) {
+export function navigate(to: string, replace = false, scrollToTop = false) {
   if (typeof window === 'undefined') return
 
   if (replace) {
@@ -28,83 +39,82 @@ export function navigate(to: string, replace = false) {
   }
 
   if (activeRouterInstance) {
-    activeRouterInstance.handlePathChange(to)
+    activeRouterInstance.handlePathChange(to, scrollToTop)
   }
 }
 
-export function matchPath(pattern: string, path: string): { matches: boolean; params: RouteParams } {
-  // Normalize paths (strip trailing slashes except root)
-  const normPattern = pattern === '/' ? '/' : pattern.replace(/\/+$/, '')
-  const normPath = path === '/' ? '/' : path.replace(/\/+$/, '')
-
-  if (normPattern === '*' || normPattern === normPath) {
-    return { matches: true, params: {} }
+function getInternalHref(anchor: HTMLAnchorElement): string | null {
+  const href = anchor.getAttribute('href')
+  if (!href) return null
+  if (
+    anchor.hasAttribute('download') ||
+    href.startsWith('http://') ||
+    href.startsWith('https://') ||
+    href.startsWith('//') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:') ||
+    href.startsWith('#') ||
+    anchor.getAttribute('target') === '_blank'
+  ) {
+    return null
   }
-
-  const patternParts = normPattern.split('/')
-  const pathParts = normPath.split('/')
-
-  if (patternParts.length !== pathParts.length) {
-    return { matches: false, params: {} }
-  }
-
-  const params: RouteParams = {}
-  for (let i = 0; i < patternParts.length; i++) {
-    const pPart = patternParts[i]
-    const uPart = pathParts[i]
-
-    if (pPart.startsWith(':')) {
-      params[pPart.slice(1)] = decodeURIComponent(uPart)
-    } else if (pPart !== uPart) {
-      return { matches: false, params: {} }
-    }
-  }
-
-  return { matches: true, params }
+  return href
 }
 
 export class Router extends Component<RouterProps, RouterState> {
+  private navSeq = 0
+
   constructor(props: RouterProps) {
     super(props)
     const initialPath = props.url || (typeof window !== 'undefined' ? window.location.pathname : '/')
     this.state = {
-      currentPath: initialPath,
+      currentPath: stripQueryAndHash(initialPath),
     }
   }
 
   componentDidMount() {
     activeRouterInstance = this
 
-    // Handle legacy hash route redirect: #docs/some-page -> /docs/some-page
     if (typeof window !== 'undefined') {
-      const hash = window.location.hash
-      if (hash.startsWith('#docs/') || hash.startsWith('#dokumentation/')) {
-        const sub = hash.replace(/^#(docs|dokumentation)\/?/, '')
-        const target = sub ? `/docs/${sub}` : '/docs'
-        window.history.replaceState({}, '', target)
-        this.handlePathChange(target)
-      } else if (hash === '#docs' || hash === '#dokumentation') {
-        window.history.replaceState({}, '', '/docs')
-        this.handlePathChange('/docs')
+      const legacyTarget = resolveLegacyHashRedirect(window.location.hash)
+      if (legacyTarget) {
+        window.history.replaceState({}, '', legacyTarget)
+        this.handlePathChange(legacyTarget)
       }
 
       window.addEventListener('popstate', this.onPopState)
       document.addEventListener('click', this.onGlobalClick)
+      if (this.props.onPrefetch) {
+        document.addEventListener('pointerover', this.onGlobalPrefetch)
+        document.addEventListener('focusin', this.onGlobalPrefetch)
+      }
     }
   }
 
   componentWillUnmount() {
+    this.navSeq += 1
     if (activeRouterInstance === this) {
       activeRouterInstance = null
     }
     if (typeof window !== 'undefined') {
       window.removeEventListener('popstate', this.onPopState)
       document.removeEventListener('click', this.onGlobalClick)
+      document.removeEventListener('pointerover', this.onGlobalPrefetch)
+      document.removeEventListener('focusin', this.onGlobalPrefetch)
     }
   }
 
   onPopState = () => {
-    this.handlePathChange(window.location.pathname)
+    this.handlePathChange(window.location.pathname, false)
+  }
+
+  onGlobalPrefetch = (e: Event) => {
+    const target = (e.target as HTMLElement | null)?.closest('a')
+    if (!target) return
+    const href = getInternalHref(target)
+    if (href) {
+      this.props.onPrefetch?.(href)
+    }
   }
 
   onGlobalClick = (e: MouseEvent) => {
@@ -112,47 +122,54 @@ export class Router extends Component<RouterProps, RouterState> {
       return
     }
 
-    const target = (e.target as HTMLElement).closest('a')
+    const target = (e.target as HTMLElement | null)?.closest('a')
     if (!target) return
 
-    const href = target.getAttribute('href')
+    const href = getInternalHref(target)
     if (!href) return
 
-    // Download, external, or anchor-only link
-    if (
-      target.hasAttribute('download') ||
-      href.startsWith('http://') ||
-      href.startsWith('https://') ||
-      href.startsWith('//') ||
-      href.startsWith('mailto:') ||
-      href.startsWith('tel:') ||
-      target.getAttribute('target') === '_blank'
-    ) {
-      return
-    }
-
-    // Same-page hash navigation like #id
-    if (href.startsWith('#')) {
-      return
-    }
-
     e.preventDefault()
-    navigate(href)
-    window.scrollTo(0, 0)
+    navigate(href, false, true)
   }
 
-  handlePathChange(path: string) {
-    const cleanPath = path.split('?')[0].split('#')[0] || '/'
+  private commitPath(cleanPath: string, scrollToTop: boolean) {
     this.setState({ currentPath: cleanPath }, () => {
       applyClientMeta(cleanPath)
+      if (scrollToTop && typeof window !== 'undefined') {
+        window.scrollTo(0, 0)
+      }
       if (this.props.onChange) {
         this.props.onChange(cleanPath)
       }
     })
   }
 
+  handlePathChange(path: string, scrollToTop = false) {
+    const cleanPath = stripQueryAndHash(path)
+    const seq = ++this.navSeq
+    const routeId = resolveRouteId(cleanPath)
+
+    const { resolveComponent, loadComponent } = this.props
+    if (resolveComponent && loadComponent && !resolveComponent(routeId)) {
+      void loadComponent(routeId)
+        .then(() => {
+          if (seq !== this.navSeq) return
+          this.commitPath(cleanPath, scrollToTop)
+        })
+        .catch(() => {
+          if (seq !== this.navSeq) return
+          if (typeof window !== 'undefined') {
+            window.location.assign(path)
+          }
+        })
+      return
+    }
+
+    this.commitPath(cleanPath, scrollToTop)
+  }
+
   render() {
-    const { children } = this.props
+    const { children, resolveComponent } = this.props
     const { currentPath } = this.state
 
     const childList = toChildArray(children) as VNode<RouteProps>[]
@@ -164,8 +181,17 @@ export class Router extends Component<RouterProps, RouterState> {
 
       const match = matchPath(path, currentPath)
       if (match.matches) {
-        // Clone element with matches params and currentPath
-        return <RouteWrapper child={child} params={match.params} currentPath={currentPath} />
+        const Comp =
+          child.props.component ??
+          (child.props.routeId && resolveComponent ? resolveComponent(child.props.routeId) : undefined)
+        return (
+          <RouteWrapper
+            child={child}
+            component={Comp}
+            params={match.params}
+            currentPath={currentPath}
+          />
+        )
       }
     }
 
@@ -175,14 +201,14 @@ export class Router extends Component<RouterProps, RouterState> {
 
 interface RouteWrapperProps {
   child: VNode<RouteProps>
+  component?: RouteComponent
   params: RouteParams
   currentPath: string
 }
 
 class RouteWrapper extends Component<RouteWrapperProps> {
   render() {
-    const { child, params, currentPath } = this.props
-    const Comp = child.props.component
+    const { child, component: Comp, params, currentPath } = this.props
     if (Comp) {
       return <Comp params={params} currentPath={currentPath} />
     }
@@ -192,7 +218,8 @@ class RouteWrapper extends Component<RouteWrapperProps> {
 
 export interface RouteProps {
   path: string
-  component?: any
+  routeId?: RouteId
+  component?: RouteComponent
   children?: ComponentChildren
 }
 
@@ -221,16 +248,23 @@ export class Link extends Component<LinkProps> {
     if (this.props.onClick) {
       this.props.onClick(e)
     }
-    const { href, target } = this.props
-    if (target === '_blank' || href.startsWith('http') || href.startsWith('//')) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) {
       return
     }
-    if (href.startsWith('#')) {
+    const { href, target } = this.props
+    if (
+      target === '_blank' ||
+      href.startsWith('http://') ||
+      href.startsWith('https://') ||
+      href.startsWith('//') ||
+      href.startsWith('mailto:') ||
+      href.startsWith('tel:') ||
+      href.startsWith('#')
+    ) {
       return
     }
     e.preventDefault()
-    navigate(href)
-    window.scrollTo(0, 0)
+    navigate(href, false, true)
   }
 
   render() {

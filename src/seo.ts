@@ -1,7 +1,20 @@
-import { findPageById } from './docs/docs-data'
-
 export const SITE_URL = 'https://quixpos.com'
 export const SITE_NAME = 'QuixPOS'
+
+export interface DocMetaLookupResult {
+  id: string
+  title: string
+  description: string
+  categoryTitle: string
+}
+
+export type DocMetaLookup = (pageId: string) => DocMetaLookupResult | null
+
+let registeredDocLookup: DocMetaLookup | null = null
+
+export function registerDocMetaLookup(lookup: DocMetaLookup): void {
+  registeredDocLookup = lookup
+}
 
 export interface SocialImageMeta {
   url: string
@@ -49,7 +62,7 @@ function organizationNode(): Record<string, unknown> {
   return {
     '@type': 'Organization',
     '@id': ORGANIZATION_ID,
-    name: 'Amygdala AI',
+    name: 'Seb Green',
     url: `${SITE_URL}/`,
     email: 'quixpos@gmail.com',
     logo: {
@@ -58,14 +71,23 @@ function organizationNode(): Record<string, unknown> {
       width: 800,
       height: 800,
     },
-    sameAs: ['https://discord.gg/5ftjruDFJ'],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer support',
-      email: 'quixpos@gmail.com',
-      url: 'https://discord.gg/5ftjruDFJ',
-      availableLanguage: ['de'],
-    },
+    sameAs: ['https://discord.gg/5ftjruDFJ', 'https://t.me/sebseb7'],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'quixpos@gmail.com',
+        url: 'https://discord.gg/5ftjruDFJ',
+        availableLanguage: ['de'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        name: 'Telegram (@sebseb7)',
+        url: 'https://t.me/sebseb7',
+        availableLanguage: ['de'],
+      },
+    ],
   }
 }
 
@@ -294,6 +316,39 @@ export function getPageMeta(url: string): PageMeta {
     }
   }
 
+  if (cleanUrl === '/bugs' || cleanUrl === '/bug') {
+    const title = 'Bug melden – QuixPOS'
+    const description =
+      'Fehler in QuixPOS melden und den aktuellen Bearbeitungsstatus eigener Bug-Reports verfolgen.'
+    const canonicalUrl = `${SITE_URL}/bugs`
+    return {
+      title,
+      description,
+      canonicalUrl,
+      robots: 'index, follow',
+      ogType: 'website',
+      image: DEFAULT_SOCIAL_IMAGE,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          organizationNode(),
+          {
+            '@type': 'WebPage',
+            name: title,
+            description,
+            url: canonicalUrl,
+            inLanguage: 'de-DE',
+            isPartOf: { '@id': WEBSITE_ID },
+          },
+          breadcrumbNode([
+            { name: 'Startseite', url: `${SITE_URL}/` },
+            { name: 'Bug melden', url: canonicalUrl },
+          ]),
+        ],
+      },
+    }
+  }
+
   if (cleanUrl === '/account') {
     return {
       title: 'Konto – QuixPOS',
@@ -415,11 +470,11 @@ export function getPageMeta(url: string): PageMeta {
 
   if (cleanUrl.startsWith('/docs/')) {
     const pageId = cleanUrl.slice('/docs/'.length).split('/')[0]
-    const match = pageId ? findPageById(pageId) : null
+    const match = pageId && registeredDocLookup ? registeredDocLookup(pageId) : null
     if (match) {
-      const title = `${match.page.title} – QuixPOS Dokumentation`
-      const description = match.page.description || DEFAULT_DESCRIPTION
-      const canonicalUrl = `${SITE_URL}/docs/${match.page.id}`
+      const title = `${match.title} – QuixPOS Dokumentation`
+      const description = match.description || DEFAULT_DESCRIPTION
+      const canonicalUrl = `${SITE_URL}/docs/${match.id}`
       return {
         title,
         description,
@@ -433,12 +488,12 @@ export function getPageMeta(url: string): PageMeta {
             organizationNode(),
             {
               '@type': 'TechArticle',
-              headline: match.page.title,
+              headline: match.title,
               description,
               url: canonicalUrl,
               mainEntityOfPage: canonicalUrl,
               inLanguage: 'de-DE',
-              articleSection: match.category.title,
+              articleSection: match.categoryTitle,
               image: DEFAULT_SOCIAL_IMAGE.url,
               author: { '@id': ORGANIZATION_ID },
               publisher: { '@id': ORGANIZATION_ID },
@@ -447,7 +502,7 @@ export function getPageMeta(url: string): PageMeta {
             breadcrumbNode([
               { name: 'Startseite', url: `${SITE_URL}/` },
               { name: 'Dokumentation', url: `${SITE_URL}/docs` },
-              { name: match.page.title, url: canonicalUrl },
+              { name: match.title, url: canonicalUrl },
             ]),
           ],
         },

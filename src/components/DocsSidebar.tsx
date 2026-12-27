@@ -1,5 +1,6 @@
 import { Component } from 'preact'
 import type { DocCategory } from '../docs/docs-data'
+import { renderPosSmallCaps } from './PosText'
 import { Link } from './Router'
 
 export interface DocsSidebarProps {
@@ -81,7 +82,7 @@ export class DocsSidebar extends Component<DocsSidebarProps> {
                 >
                   <div class="docs-category-title-wrap">
                     <span class="docs-category-icon" aria-hidden="true">{cat.icon}</span>
-                    <span>{cat.title}</span>
+                    <span>{renderPosSmallCaps(cat.title)}</span>
                   </div>
                   <span class="docs-category-chevron" aria-hidden="true">▼</span>
                 </button>

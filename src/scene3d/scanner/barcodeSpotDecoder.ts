@@ -1,9 +1,4 @@
-import {
-  prepareZXingModule,
-  readBarcodes,
-  type ReaderOptions,
-} from 'zxing-wasm/reader'
-import zxingReaderWasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url'
+import type { ReaderOptions } from 'zxing-wasm/reader'
 
 export interface DecodedSpotBarcode {
   code: string
@@ -30,23 +25,39 @@ for (let i = 0; i < 256; i++) {
   LINEAR_TO_SRGB[i] = Math.max(0, Math.min(255, Math.round(srgb * 255)))
 }
 
-let modulePrepared = false
+let zxingReadyPromise: Promise<typeof import('zxing-wasm/reader')> | null = null
 let reusableClamped: Uint8ClampedArray<ArrayBuffer> | null = null
 
-export function warmScannerDecoder(): void {
-  if (modulePrepared || typeof window === 'undefined') return
-  modulePrepared = true
-  try {
-    void prepareZXingModule({
-      overrides: {
-        locateFile: (path: string, prefix: string) =>
-          path.endsWith('.wasm') ? zxingReaderWasmUrl : prefix + path,
-      },
-      fireImmediately: true,
-    })
-  } catch {
-    // Module will retry on first readBarcodes call if needed
+function ensureZXingReady(): Promise<typeof import('zxing-wasm/reader')> {
+  if (!zxingReadyPromise) {
+    zxingReadyPromise = Promise.all([
+      import('zxing-wasm/reader'),
+      import('zxing-wasm/reader/zxing_reader.wasm?url'),
+    ])
+      .then(([mod, wasmUrlMod]) => {
+        const zxingReaderWasmUrl = wasmUrlMod.default
+        mod.prepareZXingModule({
+          overrides: {
+            locateFile: (path: string, prefix: string) =>
+              path.endsWith('.wasm') ? zxingReaderWasmUrl : prefix + path,
+          },
+          fireImmediately: true,
+        })
+        return mod
+      })
+      .catch((err) => {
+        zxingReadyPromise = null
+        throw err
+      })
   }
+  return zxingReadyPromise
+}
+
+export function warmScannerDecoder(): void {
+  if (typeof window === 'undefined') return
+  void ensureZXingReady().catch(() => {
+    // Module will retry on first decodeSpotPixels call if needed
+  })
 }
 
 function convertSpotPixelsToImageData(
@@ -116,7 +127,7 @@ export async function decodeSpotPixels(
   if (!imageData) {
     return null
   }
-  warmScannerDecoder()
+  const zxingPromise = ensureZXingReady()
 
   if (previewCtx) {
     const canvas = previewCtx.canvas
@@ -127,6 +138,7 @@ export async function decodeSpotPixels(
     previewCtx.putImageData(imageData, 0, 0)
   }
 
+  const { readBarcodes } = await zxingPromise
   const results = await readBarcodes(imageData, READER_OPTIONS)
   if (!results || results.length === 0) return null
 

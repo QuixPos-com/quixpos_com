@@ -2,6 +2,7 @@ import { Component, createRef } from 'preact'
 import { resolveLatestAndroidApk } from '../apkDownload'
 import type { DocCategory, DocPage } from '../docs/docs-data'
 import { renderMarkdown } from '../docs/markdown-renderer'
+import { Pos, renderPosSmallCaps } from './PosText'
 import { Link } from './Router'
 
 export interface DocsArticleProps {
@@ -150,13 +151,15 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
     return (
       <main id="docs-content-pane" class="docs-content-pane" ref={this.containerRef} onClick={this.handleClick}>
         <div class="docs-breadcrumbs">
-          <Link href="/">QuixPOS</Link>
+          <Link href="/">
+            Quix<Pos />
+          </Link>
           <span class="docs-crumb-sep">/</span>
           <Link href="/docs">Dokumentation</Link>
           <span class="docs-crumb-sep">/</span>
-          <span>{category.title}</span>
+          <span>{renderPosSmallCaps(category.title)}</span>
           <span class="docs-crumb-sep">/</span>
-          <span class="docs-crumb-current">{page.title}</span>
+          <span class="docs-crumb-current">{renderPosSmallCaps(page.title)}</span>
         </div>
 
         <article class="docs-article" dangerouslySetInnerHTML={{ __html: html }} />

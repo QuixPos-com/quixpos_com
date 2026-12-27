@@ -1,10 +1,24 @@
 import { Component } from 'preact'
 import { DOC_CATEGORIES, findPageById, getAllPages } from '../docs/docs-data'
+import { Pos } from '../components/PosText'
 import { Link } from '../components/Router'
 import type { RouteParams } from '../components/Router'
 import { DocsSidebar } from '../components/DocsSidebar'
 import { DocsArticle } from '../components/DocsArticle'
 import { DocsLightbox } from '../components/DocsLightbox'
+import { registerDocMetaLookup } from '../seo'
+import '../docs/docs.css'
+
+registerDocMetaLookup((pageId) => {
+  const match = findPageById(pageId)
+  if (!match) return null
+  return {
+    id: match.page.id,
+    title: match.page.title,
+    description: match.page.description,
+    categoryTitle: match.category.title,
+  }
+})
 
 export interface DocsRouteProps {
   params?: RouteParams
@@ -97,7 +111,9 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
                 height="28"
                 aria-hidden="true"
               />
-              QuixPOS
+              <span>
+                Quix<Pos />
+              </span>
               <span class="docs-badge-sub">Docs</span>
             </Link>
           </div>
@@ -120,7 +136,9 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Demo POS ↗
+              <span>
+                Demo <Pos /> ↗
+              </span>
             </a>
           </div>
         </header>

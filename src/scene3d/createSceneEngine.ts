@@ -5,6 +5,11 @@ import {
   stepCameraTween,
 } from './cameraPhysics'
 import {
+  createTabletScreenProjector,
+  type Rect2D,
+  type ScreenObstacle,
+} from './challengeLayout'
+import {
   DEFAULT_ZEBRA_REEL_ID,
   DRAWER_D,
   DRAWER_OPEN_OFFSET,
@@ -308,6 +313,21 @@ export function mountSceneEngine({
     camera.rotation.order = 'YXZ'
     camera.position.set(SPAWN_POS.x, SPAWN_POS.y, SPAWN_POS.z)
     camera.rotation.set(SPAWN_PITCH, SPAWN_YAW, 0, 'YXZ')
+
+    const projectTablets = createTabletScreenProjector(THREE)
+    const tweenDestCamera = new THREE.PerspectiveCamera(
+      58,
+      stageEl.clientWidth / Math.max(1, stageEl.clientHeight),
+      camera.near,
+      camera.far,
+    )
+    tweenDestCamera.rotation.order = 'YXZ'
+    let lastTrackedTween: SceneRuntimeState['cameraTween'] = null
+    let cachedDestScreens: ScreenObstacle[] | null = null
+    let lastDestStageW = 0
+    let lastDestStageH = 0
+    let lastDestTargetFov = 0
+    let lastScreenSignature = ''
 
     const focusBlurPass = createFocusBlurPass(
       THREE,
@@ -3933,6 +3953,7 @@ export function mountSceneEngine({
       }
 
       // Project 3D office screen ('dash-left') position for the Google login overlay
+      let officeLoginRect: Rect2D | null = null
       const officeOverlayEl = officeLoginOverlayRef?.current ?? null
       const officeHintEl = officeLoginHintRef?.current ?? null
       if (officeOverlayEl || officeHintEl) {
@@ -3985,10 +4006,76 @@ export function mountSceneEngine({
               state.pointerLocked || state.dragTurning,
             )
             officeHintEl?.classList.remove('is-visible')
+            officeLoginRect = {
+              left: clampedX - halfW,
+              top: clampedY - halfH,
+              right: clampedX + halfW,
+              bottom: clampedY + halfH,
+            }
           } else {
             officeOverlayEl?.classList.remove('is-visible', 'is-shielded')
             officeHintEl?.classList.add('is-visible')
           }
+        }
+      }
+
+      if (callbacks.onVirtualScreensChange) {
+        let powerMask = 0
+        for (let i = 0; i < tabletInstances.length; i++) {
+          if (tabletInstances[i].poweredOn) powerMask |= 1 << i
+        }
+        const tween = state.cameraTween
+        const targetFov =
+          MAX_ZOOM_FOV - state.targetZoomNorm * (MAX_ZOOM_FOV - MIN_ZOOM_FOV)
+        const loginKey = officeLoginRect
+          ? `${Math.round(officeLoginRect.left / 4)},${Math.round(officeLoginRect.top / 4)},${Math.round(officeLoginRect.right / 4)},${Math.round(officeLoginRect.bottom / 4)}`
+          : ''
+        const tweenKey = tween
+          ? `${Math.round(tween.toX / 4)},${Math.round(tween.toY / 4)},${Math.round(tween.toZ / 4)},${Math.round(tween.toYaw * 100)},${Math.round(tween.toPitch * 100)}`
+          : ''
+        const sig = `${Math.round(camera.position.x / 4)}|${Math.round(camera.position.y / 4)}|${Math.round(camera.position.z / 4)}|${Math.round(state.yaw * 200)}|${Math.round(state.pitch * 200)}|${Math.round(camera.fov * 20)}|${stageW}x${stageH}|${powerMask}|${state.fullscreenTabletId ?? ''}|${tweenKey}|${loginKey}`
+
+        if (sig !== lastScreenSignature) {
+          lastScreenSignature = sig
+          const screens = projectTablets(tabletInstances, camera, stageW, stageH)
+          if (tween) {
+            if (
+              lastTrackedTween !== tween ||
+              lastDestStageW !== stageW ||
+              lastDestStageH !== stageH ||
+              Math.abs(lastDestTargetFov - targetFov) > 0.05
+            ) {
+              lastTrackedTween = tween
+              lastDestStageW = stageW
+              lastDestStageH = stageH
+              lastDestTargetFov = targetFov
+              tweenDestCamera.fov = targetFov
+              tweenDestCamera.aspect = stageW / Math.max(1, stageH)
+              tweenDestCamera.position.set(tween.toX, tween.toY, tween.toZ)
+              tweenDestCamera.rotation.set(tween.toPitch, tween.toYaw, 0, 'YXZ')
+              tweenDestCamera.updateProjectionMatrix()
+              tweenDestCamera.updateMatrixWorld(true)
+              cachedDestScreens = projectTablets(
+                tabletInstances,
+                tweenDestCamera,
+                stageW,
+                stageH,
+              )
+            }
+          } else {
+            lastTrackedTween = null
+            cachedDestScreens = null
+          }
+
+          callbacks.onVirtualScreensChange({
+            stageWidth: stageW,
+            stageHeight: stageH,
+            screens,
+            destScreens: cachedDestScreens,
+            officeLoginRect,
+            isFullscreenScreen: state.fullscreenTabletId !== null,
+            isTweening: tween !== null,
+          })
         }
       }
 

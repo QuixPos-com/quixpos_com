@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import preact from '@preact/preset-vite'
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [preact()],
   server: {
     proxy: {
@@ -18,17 +18,25 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
-    rolldownOptions: {
-      output: {
-        manualChunks: (id) => {
-          if (id.includes('zxing-wasm')) {
-            return 'zxing'
-          }
-          if (id.includes('node_modules')) {
-            return 'vendor'
-          }
-        },
-      },
-    },
+    manifest: !isSsrBuild,
+    ...(isSsrBuild
+      ? {}
+      : {
+          rolldownOptions: {
+            output: {
+              manualChunks: (id) => {
+                if (id.includes('zxing-wasm')) {
+                  return 'zxing'
+                }
+                if (/[\\/]node_modules[\\/]three[\\/]/.test(id)) {
+                  return 'three'
+                }
+                if (/[\\/]node_modules[\\/]preact[\\/]/.test(id)) {
+                  return 'preact'
+                }
+              },
+            },
+          },
+        }),
   },
-})
+}))
