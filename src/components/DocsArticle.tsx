@@ -173,11 +173,23 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
             Quix<Pos />
           </Link>
           <span class="docs-crumb-sep">/</span>
-          <Link href="/docs">Dokumentation</Link>
-          <span class="docs-crumb-sep">/</span>
-          <Link href={`/docs/${category.id}`}>{renderPosSmallCaps(category.title)}</Link>
-          <span class="docs-crumb-sep">/</span>
-          <span class="docs-crumb-current">{renderPosSmallCaps(page.title)}</span>
+          {page.id === 'uebersicht' ? (
+            <span class="docs-crumb-current">Dokumentation</span>
+          ) : page.id === category.id ? (
+            <>
+              <Link href="/docs">Dokumentation</Link>
+              <span class="docs-crumb-sep">/</span>
+              <span class="docs-crumb-current">{renderPosSmallCaps(category.title)}</span>
+            </>
+          ) : (
+            <>
+              <Link href="/docs">Dokumentation</Link>
+              <span class="docs-crumb-sep">/</span>
+              <Link href={`/docs/${category.id}`}>{renderPosSmallCaps(category.title)}</Link>
+              <span class="docs-crumb-sep">/</span>
+              <span class="docs-crumb-current">{renderPosSmallCaps(page.title)}</span>
+            </>
+          )}
         </div>
 
         <article class="docs-article" dangerouslySetInnerHTML={{ __html: html }} />

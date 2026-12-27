@@ -509,6 +509,109 @@ function transformKbDoc({
   const seoDescription = smartTrim(abstractText, 158)
   const socialDescription = smartTrim(abstractText, 200)
 
+  // Build a clean web-native landing page for /docs (without Markdown/file-structure meta-text)
+  if (isRoot) {
+    const areaTitleById = new Map()
+    const quickItems = []
+    const areaItems = []
+
+    const qMatch = /###\s+Schnellzuordnung nach Produkt \/ Frage\s*\n+([\s\S]*?)(?=\n##\s+|$)/.exec(raw)
+    const aMatch = /##\s+Bereiche \(Ebene 2\)\s*\n+([\s\S]*)$/.exec(raw)
+
+    if (aMatch) {
+      for (const l of aMatch[1].split('\n')) {
+        const tm = /^-\s+\*\*\[([^\]]+)\]\(\.\/([^/]+)\/INDEX\.md\)\*\*\s*(.+)$/.exec(l.trim())
+        if (tm) {
+          const aId = areaIdFromDir(tm[2])
+          areaTitleById.set(tm[2], tm[1].trim())
+          areaItems.push(`- **[${tm[1].trim()}](/docs/${aId})** ${tm[3].trim()}`)
+        }
+      }
+    }
+
+    if (qMatch) {
+      for (const l of qMatch[1].split('\n')) {
+        const qm = /^-\s+\*\*(.+?):\*\*\s*\[([^\]]+)\]\(\.\/([^/]+)\/INDEX\.md\)/.exec(l.trim())
+        if (qm) {
+          const dirName = qm[3]
+          const aId = areaIdFromDir(dirName)
+          const niceTitle = areaTitleById.get(dirName) || qm[2]
+          quickItems.push(`- **${qm[1].trim()}:** [${niceTitle}](/docs/${aId})`)
+        }
+      }
+    }
+
+    const webTitle = 'QuixPOS Dokumentation'
+    const webAbstract =
+      'Offizielle deutsche Dokumentation für die QuixPOS Android-App, den Windows-Server (quixPosServer) und QuixPOS Mgmt — mit Schritt-für-Schritt-Anleitungen, Screenshots und Fehlerbehebung.'
+    const webSeoDesc = smartTrim(webAbstract, 158)
+    const webSocialDesc = smartTrim(webAbstract, 200)
+
+    const bodyParts = [
+      `# ${webTitle}`,
+      '',
+      '> [!NOTE]',
+      '> Willkommen im Handbuch für Anwender und Administratoren der **QuixPOS Android-App**, des **Windows-Servers (`quixPosServer`)** sowie der Weboberfläche **QuixPOS Mgmt**.',
+      '> Nutzen Sie die **Suche links in der Seitenleiste** oder wählen Sie direkt unten den passenden Themenbereich.',
+      '',
+      '## Schnellzuordnung nach Produkt & Aufgabe',
+      '',
+      ...quickItems,
+      '',
+      '## Alle Themenbereiche im Überblick',
+      '',
+      ...areaItems,
+    ]
+
+    const body = bodyParts.join('\n').trim()
+    const fmLines = [
+      '---',
+      `id: ${pageId}`,
+      `title: ${webTitle}`,
+      `description: ${webSeoDesc}`,
+      ...(badge ? [`badge: ${badge}`] : []),
+      '---',
+      '',
+      body,
+      '',
+    ]
+
+    const wordCount = countWords(body)
+    const readingMinutes = Math.max(1, Math.round(wordCount / 210))
+    const { datePublished, dateModified } = getGitDates(sourceAbs)
+
+    return {
+      markdownFileContent: fmLines.join('\n'),
+      seo: {
+        id: pageId,
+        kind: 'hub',
+        canonicalPath: '/docs',
+        title: webTitle,
+        seoTitle: buildSeoTitle(webTitle, true),
+        seoDescription: webSeoDesc,
+        socialDescription: webSocialDesc,
+        abstract: webAbstract,
+        categoryId: areaId,
+        categoryTitle: areaTitle,
+        appliesTo: ['Android-App (QuixPOS)', 'Windows-Server (quixPosServer)', 'QuixPOS Mgmt'],
+        tags: ['QuixPOS', 'Dokumentation', 'Handbuch', 'Android-Kasse', 'Windows-Server', 'QuixPOS Mgmt', 'TSE', 'SumUp'],
+        h2Headings: ['Schnellzuordnung nach Produkt & Aufgabe', 'Alle Themenbereiche im Überblick'],
+        wordCount,
+        readingMinutes,
+        datePublished,
+        dateModified,
+        ogImage: `/docs/og/${pageId}.jpg`,
+        ogImageAlt: 'QuixPOS Dokumentation – Handbuch für Android-Kasse, Windows-Server & QuixPOS Mgmt',
+        screenshots: [],
+        relatedIds: [],
+        howToSteps: [],
+        faqItems: [],
+        primaryShotSrcAbs: null,
+        primaryShotCaption: '',
+      },
+    }
+  }
+
   const lines = raw.split('\n')
   const out = []
   const pageScreenshots = []

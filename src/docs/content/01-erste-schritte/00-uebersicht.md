@@ -1,37 +1,31 @@
 ---
 id: uebersicht
-title: QuixPOS Wissensdatenbank
-description: Komplette deutsche QuixPOS Wissensdatenbank für die Android-Kasse, den Windows-Server (quixPosServer) und QuixPOS Mgmt – strukturiert in 11 Themenbereiche.
+title: QuixPOS Dokumentation
+description: Offizielle deutsche Dokumentation für die QuixPOS Android-App, den Windows-Server (quixPosServer) und QuixPOS Mgmt — mit Schritt-für-Schritt-Anleitungen…
 badge: Start
 ---
 
-# QuixPOS Wissensdatenbank
+# QuixPOS Dokumentation
 
 > [!NOTE]
-> **Zielgruppe:** Anwender und Administratoren der **QuixPOS Android-App** sowie des **Windows-Installers für das separate Backend (`quixPosServer`)** — jeweils einschließlich der Weboberfläche **QuixPOS Mgmt**.
-> **Sprache:** Deutsch · **Struktur:** 3 Ebenen (`Ebene 1: Hauptverzeichnis` → `Ebene 2: Bereichs-Übersicht` → `Ebene 3: Detail-Dokument` + Querverweise).
+> Willkommen im Handbuch für Anwender und Administratoren der **QuixPOS Android-App**, des **Windows-Servers (`quixPosServer`)** sowie der Weboberfläche **QuixPOS Mgmt**.
+> Nutzen Sie die **Suche links in der Seitenleiste** oder wählen Sie direkt unten den passenden Themenbereich.
 
-## Orientierung für die Navigation (3 Ebenen)
+## Schnellzuordnung nach Produkt & Aufgabe
 
-1. **Ebene 1 (diese Datei):** Wählen Sie anhand von Titel und Kurzbeschreibung den passenden der **11 Bereiche**.
-2. **Ebene 2 (`<bereich>/INDEX.md`):** Lesen Sie dort den kurzen Bereichsüberblick und wählen Sie anhand von Titel und Kurzbeschreibung das exakte Detail-Dokument.
-3. **Ebene 3 (`<bereich>/<thema>.md`):** Enthält **Titel**, **Kurzbeschreibung**, die vollständige **Ausführliche Beschreibung** (Menüpfade, Einstellungen, Standardwerte, Regeln, Fehlermeldungen) sowie gezielte **Verwandte Themen** für bereichsübergreifende Zusammenhänge.
+- **Einstieg, Betriebsmodus wählen (interner Android-Server vs. Windows-PC), Begriffe:** [Erste Schritte & Überblick](/docs/erste-schritte)
+- **Tägliches Kassieren auf dem Android-Tablet (Bon, Bar, Wechselgeld, Kunden, Retoure, Kassensturz, Z-Bon):** [Android-Kasse: Tagesbetrieb & Verkauf](/docs/android-kasse-betrieb)
+- **Kassen-Hardware (Bondrucker, Epson BLE, ZPL, Druckerfreigabe, TSE, Barcodescanner, Kundendisplay):** [Android-Kasse: Drucker, TSE, Scanner & Kundendisplay](/docs/android-hardware-druck-tse)
+- **Kartenzahlung mit SumUp (Solo, Lite/Air, Webhooks, manuelles SumUp):** [Android-Kasse: Kartenzahlungen mit SumUp](/docs/android-zahlungen-sumup)
+- **Android-App-Einstellungen (Sync, PIN-Kopplung, interner Server, Lesezeichen, Admin-PIN, Themes, E-Mail/S3, QR-Export, DB):** [Android-Kasse: Einstellungen, Synchronisation & Backups](/docs/android-einstellungen-sync)
+- **Windows-Server-Installer (`quixPosServer-v*-x64.msi`, Tray-App, `dashrust.env`, Ports/Firewall, Passwort-Auth, SQLite/MSSQL, Updates, CLI):** [Windows-Server (quixPosServer): Installation & Betrieb](/docs/windows-server-installation)
+- **QuixPOS Mgmt — Artikel, Varianten, Stücklisten, Kategorien, Preise, Merkmale, Bilder & Etiketten:** [QuixPOS Mgmt: Artikel, Kategorien & Etiketten](/docs/verwaltung-artikel-katalog)
+- **QuixPOS Mgmt — Lieferanten, Wareneingang/Belegscan, Lager, Inventur, Buchungsjournal & Statistiken:** [QuixPOS Mgmt: Einkauf, Wareneingang & Lager](/docs/verwaltung-lager-einkauf)
+- **QuixPOS Mgmt — Angebote, Aufträge, Auslieferungen, DHL/Versandarten, Retouren, Zahlungen, Kunden & Nummernkreise:** [QuixPOS Mgmt: Verkauf, Versand & Kunden](/docs/verwaltung-verkauf-kunden)
+- **QuixPOS Mgmt — alle 14 Einstellungs-Tabs, Mitglieder, POS-Terminals, Drucker-Agent, Backups, KI-Chat, Applets/Skills, Telegram & MCP:** [QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent](/docs/verwaltung-einstellungen-ki)
+- **Konkrete Fehlermeldungen, Sperren (400/409/422) und Störungsbehebung:** [Fehlerbehebung & Häufige Fragen](/docs/fehlerbehebung-faq)
 
-### Schnellzuordnung nach Produkt / Frage
-
-- **Einstieg, Betriebsmodus wählen (interner Android-Server vs. Windows-PC), Begriffe:** [01-erste-schritte](/docs/erste-schritte)
-- **Tägliches Kassieren auf dem Android-Tablet (Bon, Bar, Wechselgeld, Kunden, Retoure, Kassensturz, Z-Bon):** [02-android-kasse-betrieb](/docs/android-kasse-betrieb)
-- **Kassen-Hardware (Bondrucker, Epson BLE, ZPL, Druckerfreigabe, TSE, Barcodescanner, Kundendisplay):** [03-android-hardware-druck-tse](/docs/android-hardware-druck-tse)
-- **Kartenzahlung mit SumUp (Solo, Lite/Air, Webhooks, manuelles SumUp):** [04-android-zahlungen-sumup](/docs/android-zahlungen-sumup)
-- **Android-App-Einstellungen (Sync, PIN-Kopplung, interner Server, Lesezeichen, Admin-PIN, Themes, E-Mail/S3, QR-Export, DB):** [05-android-einstellungen-sync](/docs/android-einstellungen-sync)
-- **Windows-Server-Installer (`quixPosServer-v*-x64.msi`, Tray-App, `dashrust.env`, Ports/Firewall, Passwort-Auth, SQLite/MSSQL, Updates, CLI):** [06-windows-server-installation](/docs/windows-server-installation)
-- **QuixPOS Mgmt — Artikel, Varianten, Stücklisten, Kategorien, Preise, Merkmale, Bilder & Etiketten:** [07-verwaltung-artikel-katalog](/docs/verwaltung-artikel-katalog)
-- **QuixPOS Mgmt — Lieferanten, Wareneingang/Belegscan, Lager, Inventur, Buchungsjournal & Statistiken:** [08-verwaltung-lager-einkauf](/docs/verwaltung-lager-einkauf)
-- **QuixPOS Mgmt — Angebote, Aufträge, Auslieferungen, DHL/Versandarten, Retouren, Zahlungen, Kunden & Nummernkreise:** [09-verwaltung-verkauf-kunden](/docs/verwaltung-verkauf-kunden)
-- **QuixPOS Mgmt — alle 14 Einstellungs-Tabs, Mitglieder, POS-Terminals, Drucker-Agent, Backups, KI-Chat, Applets/Skills, Telegram & MCP:** [10-verwaltung-einstellungen-ki](/docs/verwaltung-einstellungen-ki)
-- **Konkrete Fehlermeldungen, Sperren (400/409/422) und Störungsbehebung:** [11-fehlerbehebung-faq](/docs/fehlerbehebung-faq)
-
-## Bereiche (Ebene 2)
+## Alle Themenbereiche im Überblick
 
 - **[Erste Schritte & Überblick](/docs/erste-schritte)** *(6 Themen)* — Dieser Bereich bietet den kompletten Einstieg in das QuixPOS-Ökosystem: Was QuixPOS leistet, wie sich der eingebettete Android-Server und der separate Windows-Server (`quixPosServer`) unterscheiden, wie Sie Android-Kasse und Windows-Server erstmals in Betrieb nehmen, wie der Demomodus samt Beispieldaten funktioniert und was alle wichtigen QuixPOS-Begriffe bedeuten.
 - **[Android-Kasse: Tagesbetrieb & Verkauf](/docs/android-kasse-betrieb)** *(9 Themen)* — Dieser Bereich erklärt den gesamten täglichen Verkaufsablauf an der QuixPOS Android-Kasse — von der Kassenoberfläche und Katalogsuche über Bonerstellung, Barzahlung, Kundenrabatte, Stornos und Retouren bis hin zu Kassenbewegungen, Auftragssuche und dem Tagesabschluss (Z-Bon). Hier finden Kassiererinnen, Kassierer und Admins präzise Schritt-für-Schritt-Anleitungen mit allen exakten Schaltflächen, Sicherheitsgesten und Buchungsregeln der App.
