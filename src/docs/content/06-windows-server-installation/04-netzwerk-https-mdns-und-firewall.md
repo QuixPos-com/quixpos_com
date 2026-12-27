@@ -23,6 +23,8 @@ Der Windows-Server bedient über seine beiden Ports gleichzeitig die API, die PO
 
 Sie können `HOST`, `PORT` und `HTTPS_PORT` bereits bei der Installation (MSI-Dialog oder `msiexec`), jederzeit über den Tray-Monitor (**Rechtsklick → `Network Settings...`**) oder direkt in `C:\ProgramData\quixPosServer\dashrust.env` anpassen.
 
+![Tray-Dialog „QuixPOS Server — Network Settings“ zur Anpassung von HOST, HTTP-Port 4208 und HTTPS-Port 8443](/docs/images/kb/windows/tray-02-network-settings.avif)
+
 ## Selbstsigniertes HTTPS-Zertifikat (`certs\`)
 
 Sobald `HTTPS_PORT` größer als `0` ist (Standard `8443`), prüft `quixPosServer` beim Start die Pfade `HTTPS_KEY_PATH` (Standard `C:\ProgramData\quixPosServer\certs\key.pem`) und `HTTPS_CERT_PATH` (Standard `C:\ProgramData\quixPosServer\certs\cert.pem`):

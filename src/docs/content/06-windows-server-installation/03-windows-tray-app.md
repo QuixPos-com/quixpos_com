@@ -56,6 +56,8 @@ Bei wichtigen Zustandswechseln blendet der Monitor automatisch Windows-Benachric
 | **`Start Monitor on Logon`** | Schaltet den benutzerbezogenen Autostart des Tray-Monitors (`HKCU\...\Run`) ein oder aus *(Hinweis: Der MSI-Installer registriert zusätzlich den systemweiten Autostart für alle Benutzer)* |
 | **`Exit Tray Monitor`** | Schließt **nur** das Tray-Symbol — der Windows-Dienst `quixPosServer` läuft im Hintergrund unverändert weiter! |
 
+![Kontextmenü des Windows System-Tray-Monitors im Normalbetrieb („QuixPOS Server — Running“) mit aktiviertem Autostart „Start Monitor on Logon“](/docs/images/kb/windows/tray-01-menu-running.avif)
+
 > [!IMPORTANT]
 > **Wichtiger Hinweis zu `Open QuixPos` und `FRONTEND_URL`:** Der Tray-Monitor liest beim Start die Datei `dashrust.env`, sofern das aktuelle Windows-Konto Leserechte besitzt.
 > - **Als normaler Windows-Benutzer:** `dashrust.env` ist durch Administrator-ACLs geschützt. Der Tray-Monitor nutzt dann automatisch `http://127.0.0.1:<PORT>/` (Standard `http://127.0.0.1:4208/`) — damit öffnet sich direkt das im Server eingebettete **QuixPOS Mgmt**.
@@ -73,6 +75,8 @@ Bei wichtigen Zustandswechseln blendet der Monitor automatisch Windows-Benachric
 3. Lassen Sie **`Restart service after saving`** (Dienst nach dem Speichern neu starten) angehakt und klicken Sie auf **`Save`** (oder **`Cancel`** zum Abbrechen).
 4. Falls `dashrust.env` geschützt ist, fragt Windows automatisch nach Administratorrechten (UAC). Der Monitor schreibt die geänderten Werte unter vollständigem Erhalt der NTFS-Berechtigungen in `dashrust.env`, aktualisiert die Registry-Werte unter `HKLM\SOFTWARE\quixPosServer` und startet den Dienst neu.
 
+![Dialog „QuixPOS Server — Network Settings“ im Tray-Monitor zum Ändern von Listen Interface (HOST), HTTP-Port und HTTPS-Port](/docs/images/kb/windows/tray-02-network-settings.avif)
+
 > [!IMPORTANT]
 > **Wichtige Folgehinweise bei Portänderungen:**
 > - Wenn Sie den **HTTP-Port** geändert haben, meldet der Dialog `Restart the tray monitor to poll the new HTTP port.` Beenden Sie den Tray-Monitor über **`Exit Tray Monitor`** und starten Sie ihn über **QuixPOS Server Ctrl** neu, damit die Statusabfrage den neuen Port verwendet.
@@ -89,11 +93,16 @@ Bei wichtigen Zustandswechseln blendet der Monitor automatisch Windows-Benachric
 - **`Restart service after saving`:** Standardmäßig aktiviert, damit ein neu eingetragenes Admin-Konto beim Dienststart sofort angelegt wird.
 - **`Save` / `Cancel`:** Beim Speichern erzwingt der Tray-Monitor immer `PASSWORD_AUTH_ENABLED=true` und erzeugt einen fehlenden `PASSWORD_PEPPER` automatisch — ein bereits vorhandener `PASSWORD_PEPPER` wird **niemals überschrieben**.
 
+![Dialog „QuixPOS Server — Password Auth Settings“ im Tray-Monitor zum Einrichten oder Bereinigen des initialen Admin-Kontos](/docs/images/kb/windows/tray-03-password-auth-settings.avif)
+
 ## Wichtige Regeln und typische Fehler
 
 - **Tray-Monitor beendet, aber Kassen laufen weiter:** Das ist beabsichtigt. `Exit Tray Monitor` beendet nur das Überwachungssymbol. Um den Server selbst zu stoppen, wählen Sie **`Stop Service`**.
 - **UAC-Abfrage bei Standardbenutzern:** Alle Dienstbefehle (`Start Service`, `Stop Service`, `Restart Service`) sowie das Speichern in der geschützten `dashrust.env` lösen unter Standardbenutzerkonten eine Windows-UAC-Abfrage aus. Wird diese abgebrochen, erscheint `Elevation cancelled or failed.` und es wird nichts geändert.
 - **Gelbes Symbol (`Running — /health unreachable on :4208`):** Der Dienst läuft, antwortet aber nicht auf HTTP. Prüfen Sie das Protokoll über **`Open Data Folder`** → `logs\quixPosServer.log` und führen Sie bei Bedarf eine Konfigurationsprüfung per CLI durch (siehe [Windows-Dienst, Befehlszeile (CLI), Protokolle und Ereignisanzeige](/docs/windows-dienst-cli-und-diagnose)).
+
+![Tray-Kontextmenü im gestörten Zustand „QuixPOS Server — Running — /health unreachable on :4208“](/docs/images/kb/windows/tray-04-menu-degraded.avif)
+
 - **Status auf der Konsole prüfen:** Zu Diagnosezwecken unterstützt der Tray-Monitor den Aufruf `quixPosServer-tray.exe --smoke-test`, der den aktuellen SCM- und `/health`-Zustand direkt ausgibt, ohne ein Tray-Symbol zu öffnen.
 - **Start- und Prüfwerkzeuge (`--check-config`, `--self-test`):** Diese Diagnosebefehle gehören zur Server-Datei `quixPosServer.exe` und werden über die Windows-Befehlszeile ausgeführt (siehe [Windows-Dienst, Befehlszeile (CLI), Protokolle und Ereignisanzeige](/docs/windows-dienst-cli-und-diagnose)).
 

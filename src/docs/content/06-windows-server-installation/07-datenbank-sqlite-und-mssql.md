@@ -97,6 +97,8 @@ Läuft der SQL Server auf demselben Windows-Rechner, sollte `quixPosServer` beim
   ```
   *(Für SQL Server Express oder benannte Instanzen passen Sie den Dienstnamen entsprechend an, z. B. `MSSQL$SQLEXPRESS`.)*
 
+![MSI-Konfigurationsdialog mit ausgewählter Datenbank „Microsoft SQL Server“ und aktivierter Dienstabhängigkeit „Vor dem Start auf MSSQLSERVER-Dienst warten“](/docs/images/kb/windows/msi-05-config-mssql.avif)
+
 ### Schritt 4: Prüfen und Dienst neu starten
 
 Validieren Sie die Konfiguration mit `--check-config` und starten Sie den Dienst anschließend über **`Restart Service`** (Tray) oder `quixPosServer.exe service restart` neu.

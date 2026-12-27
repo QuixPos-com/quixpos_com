@@ -26,6 +26,8 @@ Prüfen Sie als Erstes das Symbol **QuixPOS Server Ctrl** im Windows-Infobereich
 - **Gelbes Symbol (`Starting...`, `Stopping...`, `Degraded`):** Der Dienst startet gerade noch oder `/health` ist auf dem HTTP-Port nicht erreichbar.
 - **Rotes Symbol (`Stopped`):** Der Dienst läuft nicht. Klicken Sie mit der rechten Maustaste auf das Tray-Symbol und wählen Sie **Start Service** (Dienst starten).
 
+![Kontextmenü des Windows System-Tray-Monitors im laufenden Zustand („QuixPOS Server — Running“)](/docs/images/kb/windows/tray-01-menu-running.avif)
+
 ## Schritt 1: Initiales Admin-Konto prüfen oder nachträglich anlegen
 
 Bei einer Neuinstallation aktiviert der Windows-Installer automatisch die Passwort-Authentifizierung (`PASSWORD_AUTH_ENABLED=true`) und erzeugt sichere 64-stellige Zufallsschlüssel (`JWT_SECRET` und `PASSWORD_PEPPER`) in `C:\ProgramData\quixPosServer\dashrust.env`.
@@ -36,6 +38,8 @@ Bei einer Neuinstallation aktiviert der Windows-Installer automatisch die Passwo
   2. Tragen Sie unter **Initial Admin Email** eine gültige E-Mail-Adresse (z. B. `admin@quixpos.local`) und unter **Initial Admin Password** ein Passwort mit **8 bis 1024 Zeichen** ein.
   3. Lassen Sie das Häkchen bei **Restart service after saving** (Dienst nach dem Speichern neu starten) aktiviert und klicken Sie auf **Save** (Speichern).
   4. Bestätigen Sie die Windows-Benutzerkontensteuerung (UAC), damit die geschützte Datei `dashrust.env` aktualisiert und der Dienst neu gestartet wird.
+
+![Dialog „QuixPOS Server — Password Auth Settings“ im Tray-Monitor zum Nachpflegen von E-Mail und Initialpasswort](/docs/images/kb/windows/tray-03-password-auth-settings.avif)
 
 ## Schritt 2: QuixPOS Mgmt im Browser öffnen und anmelden
 

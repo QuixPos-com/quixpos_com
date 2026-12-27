@@ -29,6 +29,8 @@ Für den Betrieb von **QuixPOS Server** unter Windows benötigen Sie ein 64-Bit-
 
 ## Grafische Installation Schritt für Schritt
 
+![Willkommensbildschirm des deutschsprachigen MSI-Installationsassistenten „QuixPOS Server-Setup“](/docs/images/kb/windows/msi-01-welcome.avif)
+
 1. Laden Sie das Windows-Installationspaket `quixPosServer-v0.1.0-x64.msi` herunter und starten Sie es per Doppelklick.
 2. Bestätigen Sie den Willkommensbildschirm und akzeptieren Sie die Lizenzvereinbarung.
 3. Prüfen oder ändern Sie im Schritt **Zielordner** das Programmverzeichnis (Standard: `C:\Program Files\quixPosServer\`) und klicken Sie auf **Weiter**.
@@ -51,6 +53,8 @@ Darunter stehen vier Kontrollkästchen zur Verfügung:
 - **Windows-Firewallregel hinzufügen (lokales Subnetz, Privat)** *(Standard: aktiviert)* — richtet eingehende Windows-Firewallregeln für das lokale Subnetz im Netzwerkprofil **Privat** ein (TCP `PORT`, TCP `HTTPS_PORT` sofern ungleich `0` sowie UDP `5353` für mDNS/Bonjour).
 - **Automatischer (verzögerter) Dienststart** *(Standard: deaktiviert)* — stellt den Windows-Dienst auf *Automatisch (Verzögerter Start)* um, damit beim Windows-Systemstart zunächst Netzwerk- und andere Kerndienste hochfahren.
 - **Vor dem Start auf MSSQLSERVER-Dienst warten** *(Standard: deaktiviert; nur aktivierbar, wenn unter „Datenbank“ `Microsoft SQL Server` gewählt wurde)* — trägt eine Dienstabhängigkeit auf den lokalen Windows-Dienst `MSSQLSERVER` ein.
+
+![MSI-Konfigurationsdialog „Dienst- & Datenbankkonfiguration“ mit Standardwerten für Schnittstelle, HTTP/HTTPS-Ports, Datenordner, SQLite, Zeitzone und initialem Admin-Konto](/docs/images/kb/windows/msi-04-config-sqlite.avif)
 
 5. Klicken Sie auf **Weiter**. Der Assistent prüft alle Eingaben sofort vor Beginn der Installation. Bei Fehlern erscheint der Hinweisdialog **Bitte Eingaben prüfen:** (Details siehe Abschnitt *Wichtige Regeln und typische Fehler*).
 6. Klicken Sie auf **Installieren** und bestätigen Sie die Windows-Benutzerkontensteuerung (UAC).
@@ -90,6 +94,9 @@ Sobald der Dienst läuft, erreichen Sie das integrierte **QuixPOS Mgmt** im Brow
   - *„Admin E-Mail ist keine gültige E-Mail-Adresse (z. B. admin@quixpos.local).“* — Format `name@domain.tld` ohne Leer- oder Steuerzeichen verwenden.
   - *„Admin-Passwort muss mindestens 8 Zeichen lang sein (oder leer lassen).“* / *„Admin-Passwort darf höchstens 1024 Zeichen lang sein.“*
   - *„Bitte eine Admin E-Mail angeben, wenn ein Admin-Passwort gesetzt wird.“* — ein Passwort ohne E-Mail-Adresse ist nicht zulässig.
+
+![Validierungs-Fehlerdialog „QuixPOS Server-Setup — Ungültige Eingabe“ (Bitte Eingaben prüfen:) bei ungültiger E-Mail-Adresse und zu kurzem Admin-Passwort](/docs/images/kb/windows/msi-06-config-error.avif)
+
 - **„Eine neuere Version von QuixPOS Server ist bereits installiert.“:** Ein direktes Downgrade über eine neuere MSI-Version wird blockiert. Wie Sie sauber auf eine frühere Version zurückgehen, beschreibt [Updates, Vorab-Backups, Deinstallation, Rollback und Datenübernahme](/docs/updates-backups-und-rollback).
 - **Sprachunabhängige Berechtigungen:** Der Installer verwendet interne Windows-Sicherheitskennungen (SIDs), sodass die Berechtigungen sowohl auf deutschem Windows (*Administratoren*, *Benutzer*) als auch auf englischem Windows (*Administrators*, *Users*) zuverlässig greifen.
 - **Bestehende `dashrust.env` bei Neuinstallation oder Update:** Wenn am gewählten Datenordner bereits eine `dashrust.env` existiert, bleiben `JWT_SECRET` und ein gesetzter `PASSWORD_PEPPER` immer unangetastet. Änderungen an Schnittstelle, HTTP- oder HTTPS-Port aus dem grafischen Assistenten werden hingegen übernommen.

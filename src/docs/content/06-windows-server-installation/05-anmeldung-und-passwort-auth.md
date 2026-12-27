@@ -39,6 +39,8 @@ Um sich nach der Installation erstmals in QuixPOS Mgmt anzumelden, benötigt der
    - **Initial Admin Password (`min. 8 chars`):** Passwort mit 8 bis 1024 Zeichen eingeben
    - Kontrollkästchen **`Restart service after saving`** aktiviert lassen und auf **`Save`** klicken (UAC bestätigen)
 
+![Tray-Dialog „QuixPOS Server — Password Auth Settings“ zur Einrichtung des initialen Admin-Kontos und zur Bereinigung von PASSWORD_AUTH_INITIAL_PASSWORD](/docs/images/kb/windows/tray-03-password-auth-settings.avif)
+
 ### Wie der Server das initiale Konto beim Start anlegt
 
 Beim jedem Dienststart prüft `quixPosServer`, ob sowohl `PASSWORD_AUTH_INITIAL_EMAIL` als auch `PASSWORD_AUTH_INITIAL_PASSWORD` ausgefüllt sind:

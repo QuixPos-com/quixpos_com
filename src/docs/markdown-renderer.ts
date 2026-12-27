@@ -132,6 +132,7 @@ function renderImageFigure(
 
   const filename = cleanUrl.split('/').pop() || ''
   const isKbImage = cleanUrl.startsWith('/docs/images/kb/')
+  const isWindowShot = cleanUrl.startsWith('/docs/images/kb/windows/')
   const isPosMultiImage = !isKbImage && cleanUrl.includes('/docs/images/') && !filename.startsWith('quixpos-')
 
   const deviceSwitcherHtml = isPosMultiImage
@@ -159,7 +160,9 @@ function renderImageFigure(
   const styleWrapper = width ? ` style="max-width: ${escapeHtml(width)}; margin: 0 auto;"` : ''
   const styleCaption = width ? ` style="max-width: ${escapeHtml(width)}; margin: 0.75rem auto 0 auto; text-align: center;"` : ''
   const figureClass = isKbImage
-    ? 'docs-figure is-kb-shot'
+    ? isWindowShot
+      ? 'docs-figure is-kb-shot is-window-shot'
+      : 'docs-figure is-kb-shot'
     : isPosMultiImage
       ? 'docs-figure'
       : 'docs-figure is-standalone'

@@ -479,13 +479,25 @@
         "Schritt 4: Sortiment anlegen und erstes POS-Terminal für Android vorbereiten",
         "Schritt 5: Netzwerk, Firewall und Windows-Defender-Ausnahmen prüfen"
       ],
-      "wordCount": 1162,
+      "wordCount": 1186,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/erstinbetriebnahme-windows.jpg",
       "ogImageAlt": "Erstinbetriebnahme nach der Windows-Server-Installation – QuixPOS Dokumentation",
       "screenshots": [
+        {
+          "url": "/docs/images/kb/windows/tray-01-menu-running.avif",
+          "caption": "Kontextmenü des Windows System-Tray-Monitors im laufenden Zustand („QuixPOS Server — Running“)",
+          "width": 221,
+          "height": 250
+        },
+        {
+          "url": "/docs/images/kb/windows/tray-03-password-auth-settings.avif",
+          "caption": "Dialog „QuixPOS Server — Password Auth Settings“ im Tray-Monitor zum Nachpflegen von E-Mail und Initialpasswort",
+          "width": 610,
+          "height": 387
+        },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/login-filled-ready.avif",
           "caption": "Anmeldeseite „QuixPOS — Management Interface Login“ mit E-Mail und Passwort",
@@ -3547,7 +3559,7 @@
         "Was der Installer automatisch einrichtet",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1199,
+      "wordCount": 1234,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3555,10 +3567,28 @@
       "ogImageAlt": "Systemvoraussetzungen und grafische MSI-Installation unter Windows – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/windows/msi-01-welcome.avif",
+          "caption": "Willkommensbildschirm des deutschsprachigen MSI-Installationsassistenten „QuixPOS Server-Setup“",
+          "width": 627,
+          "height": 484
+        },
+        {
+          "url": "/docs/images/kb/windows/msi-04-config-sqlite.avif",
+          "caption": "MSI-Konfigurationsdialog „Dienst- & Datenbankkonfiguration“ mit Standardwerten für Schnittstelle, HTTP/HTTPS-Ports, Datenordner, SQLite, Zeitzone und initialem Admin-Konto",
+          "width": 627,
+          "height": 484
+        },
+        {
           "url": "/docs/images/kb/mgmt/01-auth-shell/login-empty.avif",
           "caption": "Erster Browser-Aufruf von QuixPOS Mgmt nach der Windows-Installation: Anmeldebildschirm mit E-Mail-/Passwort-Login",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/windows/msi-06-config-error.avif",
+          "caption": "Validierungs-Fehlerdialog „QuixPOS Server-Setup — Ungültige Eingabe“ (Bitte Eingaben prüfen:) bei ungültiger E-Mail-Adresse und zu kurzem Admin-Passwort",
+          "width": 510,
+          "height": 264
         }
       ],
       "relatedIds": [
@@ -3661,13 +3691,38 @@
         "Dialog „Password Auth Settings...“ (Passwort-Anmeldung)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1279,
+      "wordCount": 1337,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/windows-tray-app.jpg",
       "ogImageAlt": "Windows System-Tray-Monitor (quixPosServer-tray.exe) – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/windows/tray-01-menu-running.avif",
+          "caption": "Kontextmenü des Windows System-Tray-Monitors im Normalbetrieb („QuixPOS Server — Running“) mit aktiviertem Autostart „Start Monitor on Logon“",
+          "width": 221,
+          "height": 250
+        },
+        {
+          "url": "/docs/images/kb/windows/tray-02-network-settings.avif",
+          "caption": "Dialog „QuixPOS Server — Network Settings“ im Tray-Monitor zum Ändern von Listen Interface (HOST), HTTP-Port und HTTPS-Port",
+          "width": 623,
+          "height": 349
+        },
+        {
+          "url": "/docs/images/kb/windows/tray-03-password-auth-settings.avif",
+          "caption": "Dialog „QuixPOS Server — Password Auth Settings“ im Tray-Monitor zum Einrichten oder Bereinigen des initialen Admin-Kontos",
+          "width": 610,
+          "height": 387
+        },
+        {
+          "url": "/docs/images/kb/windows/tray-04-menu-degraded.avif",
+          "caption": "Tray-Kontextmenü im gestörten Zustand „QuixPOS Server — Running — /health unreachable on :4208“",
+          "width": 429,
+          "height": 250
+        }
+      ],
       "relatedIds": [
         "erstinbetriebnahme-windows",
         "netzwerk-https-mdns-und-firewall",
@@ -3718,13 +3773,20 @@
         "CORS-Freigaben für Browser-Zugriffe",
         "Sicherer Internet-Zugriff über einen Reverse Proxy"
       ],
-      "wordCount": 1144,
-      "readingMinutes": 5,
+      "wordCount": 1158,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/netzwerk-https-mdns-und-firewall.jpg",
       "ogImageAlt": "Netzwerk, HTTP/HTTPS-Ports, mDNS, Windows-Firewall und Reverse Proxy – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/windows/tray-02-network-settings.avif",
+          "caption": "Tray-Dialog „QuixPOS Server — Network Settings“ zur Anpassung von HOST, HTTP-Port 4208 und HTTPS-Port 8443",
+          "width": 623,
+          "height": 349
+        }
+      ],
       "relatedIds": [
         "windows-tray-app",
         "konfiguration-dashrust-env",
@@ -3774,8 +3836,8 @@
         "Benutzerverwaltung und Passwort-Reset über die Befehlszeile (Notfallhilfe)",
         "Google SSO zusätzlich einrichten"
       ],
-      "wordCount": 1149,
-      "readingMinutes": 5,
+      "wordCount": 1165,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/anmeldung-und-passwort-auth.jpg",
@@ -3792,6 +3854,12 @@
           "caption": "Fehlermeldung „E-Mail oder Passwort ist ungültig.“ bei fehlerhaften Anmeldedaten",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/windows/tray-03-password-auth-settings.avif",
+          "caption": "Tray-Dialog „QuixPOS Server — Password Auth Settings“ zur Einrichtung des initialen Admin-Kontos und zur Bereinigung von PASSWORD_AUTH_INITIAL_PASSWORD",
+          "width": 610,
+          "height": 387
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password.avif",
@@ -3906,13 +3974,20 @@
         "Microsoft SQL Server (MSSQL) einrichten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 987,
+      "wordCount": 1003,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/datenbank-sqlite-und-mssql.jpg",
       "ogImageAlt": "Datenbank-Betrieb: SQLite (Standard), MSSQL und Windows-Defender-Ausnahmen – QuixPOS Dokumentation",
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/windows/msi-05-config-mssql.avif",
+          "caption": "MSI-Konfigurationsdialog mit ausgewählter Datenbank „Microsoft SQL Server“ und aktivierter Dienstabhängigkeit „Vor dem Start auf MSSQLSERVER-Dienst warten“",
+          "width": 627,
+          "height": 484
+        }
+      ],
       "relatedIds": [
         "konfiguration-dashrust-env",
         "unbeaufsichtigte-installation-msiexec",
@@ -7749,13 +7824,25 @@
         "2. Häufige Windows-Fehlerbilder und Lösungen",
         "Wichtig beim Kopieren von dash.db"
       ],
-      "wordCount": 570,
+      "wordCount": 591,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/windows-server-start-und-netzwerk.jpg",
       "ogImageAlt": "Fehlerbehebung: Windows-Dienst startet nicht, Ports, Firewall und MSSQL – QuixPOS Dokumentation",
       "screenshots": [
+        {
+          "url": "/docs/images/kb/windows/msi-06-config-error.avif",
+          "caption": "MSI-Validierungsfehler „Bitte Eingaben prüfen:“ bei ungültiger E-Mail-Adresse oder zu kurzem Admin-Passwort",
+          "width": 510,
+          "height": 264
+        },
+        {
+          "url": "/docs/images/kb/windows/tray-04-menu-degraded.avif",
+          "caption": "Tray-Kontextmenü bei nicht erreichbarem /health-Endpunkt („Running — /health unreachable on :4208“)",
+          "width": 429,
+          "height": 250
+        },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-gesundheit.avif",
           "caption": "Einstellungen → Gesundheit in QuixPOS Mgmt zur Kontrolle der Server-Erreichbarkeit und Antwortzeiten",

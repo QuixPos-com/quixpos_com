@@ -957,6 +957,34 @@
   object-position: top center;
 }
 
+.docs-figure.is-window-shot .docs-img-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: var(--paper, #eef3f7);
+}
+
+.docs-figure.is-window-shot .docs-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(11, 18, 32, 0.14);
+}
+
+.docs-shot-grid .docs-figure.is-window-shot .docs-img-wrapper {
+  aspect-ratio: 16 / 10;
+  padding: 0.9rem;
+}
+
+.docs-shot-grid .docs-figure.is-window-shot .docs-img {
+  max-height: 100%;
+}
+
 .docs-shot-grid .docs-figcaption {
   margin-top: 0.6rem;
   padding: 0 0.25rem 0.15rem 0.25rem;
