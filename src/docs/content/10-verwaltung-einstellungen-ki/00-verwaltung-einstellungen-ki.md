@@ -1,0 +1,35 @@
+---
+id: verwaltung-einstellungen-ki
+title: QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent
+description: Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…
+badge: Übersicht
+---
+
+# QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent
+
+> [!NOTE]
+> Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat mit VFS und API-Guthaben, Applets/Skills/Timer, Telegram-Bot sowie Sicherheit, MCP (OAuth) und öffentlicher Katalog.
+
+Über den zentralen [Einstellungen-Dialog](/docs/einstellungen-dialog-und-rechte) steuern Sie das Zusammenspiel zwischen Ihrem Server, Ihren Android-Kassen und allen Zusatzdiensten. Administratoren pflegen hier [Unternehmensdaten und Benutzerkonten](/docs/unternehmen-und-mitglieder), koppeln neue [Android-Kassen als POS-Terminals](/docs/pos-terminals-verwalten), verwalten freigegebene [Drucker und Drucker-Agenten](/docs/drucker-und-drucker-agent) und überwachen [Server-Backups sowie Mandanten-Import/Export](/docs/backups-import-export-und-vfs).
+
+Darüber hinaus bündelt dieser Bereich alle intelligenten Automatisierungswerkzeuge von QuixPOS: den integrierten [KI-Webchat samt VFS-Arbeitsbereich](/docs/ki-assistent-webchat-und-vfs), wiederverwendbare [Applets, Skills und geplante Timer](/docs/applets-skills-und-timer), den mobilen [Telegram-Bot](/docs/telegram-bot) sowie [Passwort-Sicherheit, MCP-Anbindungen und den öffentlichen Katalog](/docs/sicherheit-mcp-und-oeffentlicher-katalog).
+
+## Themen in diesem Bereich
+
+- **[Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte)** — Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach Benutzerrolle (**Administrator** vs. **Benutzer**) und Betriebsmodus (**Windows-Server** vs. **eingebetteter Android-Server** vs. **VHost/Mandanten-Betrieb**) ein- oder ausgeblendet werden, und listet alle zentralen Schlüssel im Tab **Einstellungen** samt Standardwerten auf.
+- **[Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder)** — Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab **Unternehmen**, den Wechsel zwischen mehreren Unternehmen, das Anlegen neuer **Passwort-Benutzer**, das Hinzufügen bestehender Konten, **Auto-Einladungen** per E-Mail, Rollen (**Benutzer** vs. **Administrator**) sowie den Schutz des letzten Administrators im Tab **Mitglieder**.
+- **[POS-Terminals anlegen, koppeln, Kategorien freigeben und entkoppeln](/docs/pos-terminals-verwalten)** — Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter **Einstellungen → POS Terminal** in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige Kopplungs-PIN anzeigen, Wurzelkategorie, Standard-Kundengruppe und die 5 Artikel-Sync-Filter konfigurieren, freigegebene Drucker des Terminals steuern sowie Terminals sicher entkoppeln oder löschen.
+- **[Drucker und Drucker-Agent (inkl. Kopplung mit Android-Druckerfreigabe)](/docs/drucker-und-drucker-agent)** — Dieses Dokument erklärt den Unterschied zwischen **Einstellungen → Drucker** (direkt vom Server erreichbare Netzwerkdrucker) und **Einstellungen → Drucker-Agent** (über gekoppelte Agenten oder die Android-Hintergrund-Druckerfreigabe bereitgestellte Bondrucker und ZPL-Etikettendrucker), wie Agenten per QR-Code gekoppelt werden, wie Sie Drucker testen, sortieren und aktivieren sowie wie Druckaufträge verarbeitet werden.
+- **[Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit](/docs/backups-import-export-und-vfs)** — Dieses Dokument beschreibt die Wartungs- und Datensicherungs-Tabs im Einstellungen-Dialog von QuixPOS Mgmt: die dreistufigen automatischen Server-Backups samt gezielter VFS-Dateiwiederherstellung (**Backups**), den Mandanten-ZIP-Export und fortsetzbaren Chunk-ZIP-Import (**Import/Export**) sowie die Systemüberwachung (**Gesundheit**).
+- **[KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs)** — Dieses Dokument beschreibt den integrierten **KI-Assistenten (Webchat)** in QuixPOS Mgmt samt Dateianhängen, `@`-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion und Konversations-Verzweigung (Fork), erklärt den mandantenspezifischen **Datei-Arbeitsbereich (VFS)** und zeigt, wie Verbrauch und automatische Aufladungen im Tab **API-Guthaben** überwacht werden.
+- **[Applets, Skills und geplante Assistenten-Timer](/docs/applets-skills-und-timer)** — Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten **Applets** (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 eingebauten **Skills** (Wissens- und Ablaufanleitungen für den KI-Assistenten), die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter **Einstellungen → Assistent Timer**.
+- **[Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot)** — Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-**Telegram-Bot** mit QuixPOS verbinden (`keys.telegram` + Chat-IDs unter **Einstellungen → Mitglieder**), welche Dateitypen (PDF, CSV, Excel, TXT, JSON bis 20 MB), Fotos und Sprachnachrichten der Bot verarbeitet, wie die Befehle `/reset` und `/new` sowie die Inline-Schaltflächen **Abbrechen (`✖ Cancel`)** und **Zurückspulen (`↩ Continue from here`)** funktionieren und welche Besonderheiten im Telegram-Modus gelten.
+- **[Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog](/docs/sicherheit-mcp-und-oeffentlicher-katalog)** — Dieses Dokument beschreibt den Tab **Einstellungen → Sicherheit & MCP** in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder andere MCP-Clients) per OAuth 2.1 + PKCE ohne manuelles Token über `<Server-URL>/mcp` anbinden, aktive MCP-Freigaben prüfen und widerrufen sowie den optionalen schreibgeschützten **öffentlichen Katalog** (`/public/<companyId>/…`) verstehen.
+
+## Verwandte Bereiche
+
+- [Windows-Server (quixPosServer): Installation & Betrieb](/docs/windows-server-installation) — Basis-Server-Konfiguration (`dashrust.env`), Tray-App und Dienste
+- [Android-Kasse: Einstellungen, Synchronisation & Backups](/docs/android-einstellungen-sync) — Gegenstück zu POS-Terminals, Kopplung und internem Android-Server
+- [Android-Kasse: Drucker, TSE, Scanner & Kundendisplay](/docs/android-hardware-druck-tse) — Android-Hintergrund-Druckerfreigabe und ZPL-Drucker
+- [QuixPOS Mgmt: Artikel, Kategorien & Etiketten](/docs/verwaltung-artikel-katalog) — Etikettendruck, Kategorie-Freigaben und KI-Bildbearbeitung
+- [Fehlerbehebung & Häufige Fragen](/docs/fehlerbehebung-faq) — Lösungen bei fehlenden Tabs, Login-, KI- und Telegram-Problemen

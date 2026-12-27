@@ -2,6 +2,7 @@ import { Component, createRef } from 'preact'
 import { resolveLatestAndroidApk } from '../apkDownload'
 import type { DocCategory, DocPage } from '../docs/docs-data'
 import { renderMarkdown } from '../docs/markdown-renderer'
+import type { LightboxItem } from './DocsLightbox'
 import { Pos, renderPosSmallCaps } from './PosText'
 import { Link } from './Router'
 
@@ -10,7 +11,7 @@ export interface DocsArticleProps {
   category: DocCategory
   prev?: DocPage
   next?: DocPage
-  onOpenLightbox: (src: string, caption: string) => void
+  onOpenLightbox: (items: LightboxItem[], startIndex: number) => void
 }
 
 export interface DocsArticleState {
@@ -52,20 +53,18 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
     const resolved = await resolveLatestAndroidApk()
     if (!this.containerRef.current) return
     const currentLinks =
-      this.containerRef.current.querySelectorAll<HTMLAnchorElement>(
-        'a[data-pos-apk-link]',
-      )
+      this.containerRef.current.querySelectorAll<HTMLAnchorElement>('a[data-pos-apk-link]')
     currentLinks.forEach((a) => {
       a.href = resolved.href
       a.title = resolved.file
     })
   }
 
-
   private updateAllFigures() {
     if (!this.containerRef.current) return
 
     const figures = this.containerRef.current.querySelectorAll<HTMLElement>('[data-figure-container]')
+    if (figures.length === 0) return
     const { preferredDevice, preferredOrientation } = this.state
 
     figures.forEach((fig) => {
@@ -107,7 +106,6 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
     const target = e.target as HTMLElement
     if (!target) return
 
-    // Device switch button
     const devBtn = target.closest<HTMLButtonElement>('[data-device-btn]')
     if (devBtn) {
       e.preventDefault()
@@ -119,7 +117,6 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
       return
     }
 
-    // Orientation switch button
     const orientBtn = target.closest<HTMLButtonElement>('[data-orient-btn]')
     if (orientBtn) {
       e.preventDefault()
@@ -131,16 +128,23 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
       return
     }
 
-    // Lightbox image click
     const lightboxTrigger = target.closest<HTMLElement>('[data-lightbox-src]')
-    if (lightboxTrigger) {
+    if (lightboxTrigger && this.containerRef.current) {
       e.preventDefault()
-      const src = lightboxTrigger.getAttribute('data-lightbox-src')
-      const caption = lightboxTrigger.getAttribute('data-caption') || ''
-      if (src) {
-        this.props.onOpenLightbox(src, caption)
+      const triggers = Array.from(
+        this.containerRef.current.querySelectorAll<HTMLElement>('[data-lightbox-src]'),
+      )
+      const items: LightboxItem[] = triggers
+        .map((el) => ({
+          src: el.getAttribute('data-lightbox-src') || '',
+          caption: el.getAttribute('data-caption') || '',
+        }))
+        .filter((it) => Boolean(it.src))
+
+      const clickedIdx = triggers.indexOf(lightboxTrigger)
+      if (items.length > 0) {
+        this.props.onOpenLightbox(items, clickedIdx >= 0 ? clickedIdx : 0)
       }
-      return
     }
   }
 
@@ -157,7 +161,7 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
           <span class="docs-crumb-sep">/</span>
           <Link href="/docs">Dokumentation</Link>
           <span class="docs-crumb-sep">/</span>
-          <span>{renderPosSmallCaps(category.title)}</span>
+          <Link href={`/docs/${category.id}`}>{renderPosSmallCaps(category.title)}</Link>
           <span class="docs-crumb-sep">/</span>
           <span class="docs-crumb-current">{renderPosSmallCaps(page.title)}</span>
         </div>

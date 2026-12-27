@@ -1,9 +1,19 @@
 import renderToString from 'preact-render-to-string'
 import { App } from './components/App'
 import { findPageById, getAllPages } from './docs/docs-data'
+import docsSeoManifest from './docs/docs-seo.generated.json'
 import { getServerRouteComponent } from './routes/registry.server'
 import { resolveRouteEntry } from './routes/routeMap'
-import { buildHeadTags, getPageMeta, normalizePath, registerDocMetaLookup } from './seo'
+import {
+  buildHeadTags,
+  getPageMeta,
+  normalizePath,
+  registerDocMetaLookup,
+  registerDocsSeoManifest,
+  type GeneratedDocSeoRecord,
+} from './seo'
+
+registerDocsSeoManifest(docsSeoManifest.pages as Record<string, GeneratedDocSeoRecord>)
 
 registerDocMetaLookup((pageId) => {
   const match = findPageById(pageId)

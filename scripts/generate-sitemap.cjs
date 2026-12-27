@@ -1,8 +1,9 @@
 /**
  * generate-sitemap.cjs
  *
- * Generates sitemap.xml for quixpos.com based on static routes
- * and src/docs/content/** markdown documentation pages.
+ * Generates sitemap.xml with Google Image Sitemap extensions (xmlns:image)
+ * for quixpos.com based on static routes, src/docs/content/** markdown pages,
+ * and src/docs/docs-seo.generated.json (OG cards + UI screenshots).
  *
  * Writes to public/sitemap.xml and dist/sitemap.xml.
  *
@@ -18,6 +19,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'src', 'docs', 'content');
+const SEO_JSON_PATH = path.join(ROOT, 'src', 'docs', 'docs-seo.generated.json');
 const DIST_DIR = path.join(ROOT, 'dist');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 
@@ -25,6 +27,15 @@ const SITE_URL = 'https://quixpos.com';
 
 function stripBom(str) {
   return str.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+}
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 function getGitLastMod(targetPath, fallbackDate) {
@@ -64,6 +75,45 @@ function sortKey(item) {
   return m ? parseInt(m[1], 10) : 9999;
 }
 
+function loadSeoManifest() {
+  if (!fs.existsSync(SEO_JSON_PATH)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(SEO_JSON_PATH, 'utf8'));
+    return parsed?.pages || {};
+  } catch {
+    return {};
+  }
+}
+
+function collectImagesForDoc(seoRec) {
+  if (!seoRec) return [];
+  const images = [];
+  const seen = new Set();
+
+  if (seoRec.ogImage) {
+    const loc = `${SITE_URL}${seoRec.ogImage}`;
+    seen.add(loc);
+    images.push({
+      loc,
+      title: seoRec.title,
+      caption: seoRec.ogImageAlt || seoRec.title,
+    });
+  }
+
+  for (const shot of seoRec.screenshots || []) {
+    const loc = `${SITE_URL}${shot.url}`;
+    if (seen.has(loc)) continue;
+    seen.add(loc);
+    images.push({
+      loc,
+      title: shot.caption || seoRec.title,
+      caption: shot.caption || seoRec.title,
+    });
+  }
+
+  return images;
+}
+
 function writeToTargets(filename, content) {
   const targets = [path.join(PUBLIC_DIR, filename)];
   if (fs.existsSync(DIST_DIR)) {
@@ -84,15 +134,47 @@ function writeToTargets(filename, content) {
 function build() {
   const fallbackToday = new Date().toISOString().split('T')[0];
   const headDate = getGitLastMod(ROOT, fallbackToday);
+  const seoPages = loadSeoManifest();
+  const hubSeo = seoPages['uebersicht'];
 
   const staticUrls = [
-    { loc: `${SITE_URL}/`, priority: '1.0', changefreq: 'weekly' },
-    { loc: `${SITE_URL}/preise`, priority: '0.9', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/docs`, priority: '0.9', changefreq: 'weekly' },
-    { loc: `${SITE_URL}/3d`, priority: '0.7', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/bugs`, priority: '0.6', changefreq: 'monthly' },
-    { loc: `${SITE_URL}/privacypolicy`, priority: '0.3', changefreq: 'yearly' },
-    { loc: `${SITE_URL}/terms`, priority: '0.3', changefreq: 'yearly' },
+    {
+      loc: `${SITE_URL}/`,
+      priority: '1.0',
+      changefreq: 'weekly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/og-image.png`,
+          title: 'QuixPOS – Das effiziente Kassensystem für den Einzelhandel',
+          caption: 'QuixPOS – KassenSichV-konformes Kassensystem für Web, Android & Windows',
+        },
+      ],
+    },
+    { loc: `${SITE_URL}/preise`, priority: '0.9', changefreq: 'monthly', lastmod: headDate, images: [] },
+    {
+      loc: `${SITE_URL}/docs`,
+      priority: '0.9',
+      changefreq: 'weekly',
+      lastmod: hubSeo?.dateModified || headDate,
+      images: collectImagesForDoc(hubSeo),
+    },
+    {
+      loc: `${SITE_URL}/3d`,
+      priority: '0.7',
+      changefreq: 'monthly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/3dpic.jpg`,
+          title: '3D Showroom QuixPOS Kasse',
+          caption: 'Interaktiver 3D-Arbeitsplatz mit QuixPOS Kasse, Backoffice und SumUp Solo',
+        },
+      ],
+    },
+    { loc: `${SITE_URL}/bugs`, priority: '0.6', changefreq: 'monthly', lastmod: headDate, images: [] },
+    { loc: `${SITE_URL}/privacypolicy`, priority: '0.3', changefreq: 'yearly', lastmod: headDate, images: [] },
+    { loc: `${SITE_URL}/terms`, priority: '0.3', changefreq: 'yearly', lastmod: headDate, images: [] },
   ];
 
   const categoryFolders = fs
@@ -115,35 +197,48 @@ function build() {
       const id = parseFrontmatterId(raw);
       if (!id) continue;
 
-      const lastmod = getGitLastMod(filePath, headDate);
+      // Avoid duplicate entry: /docs/uebersicht canonicalizes to /docs (already listed above)
+      const seoRec = seoPages[id];
+      if (seoRec?.canonicalPath === '/docs') continue;
+
+      const lastmod = seoRec?.dateModified || getGitLastMod(filePath, headDate);
+      const priority = seoRec?.kind === 'collection' ? '0.85' : '0.8';
 
       docUrls.push({
-        loc: `${SITE_URL}/docs/${id}`,
-        priority: '0.8',
+        loc: `${SITE_URL}${seoRec?.canonicalPath || `/docs/${id}`}`,
+        priority,
         changefreq: 'weekly',
         lastmod,
+        images: collectImagesForDoc(seoRec),
       });
     }
   }
 
-  const allUrls = [...staticUrls.map((u) => ({ ...u, lastmod: headDate })), ...docUrls];
+  const allUrls = [...staticUrls, ...docUrls];
 
   const xmlLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ];
 
   for (const item of allUrls) {
     xmlLines.push('  <url>');
-    xmlLines.push(`    <loc>${item.loc}</loc>`);
+    xmlLines.push(`    <loc>${escapeXml(item.loc)}</loc>`);
     if (item.lastmod) {
-      xmlLines.push(`    <lastmod>${item.lastmod}</lastmod>`);
+      xmlLines.push(`    <lastmod>${escapeXml(item.lastmod)}</lastmod>`);
     }
     if (item.changefreq) {
-      xmlLines.push(`    <changefreq>${item.changefreq}</changefreq>`);
+      xmlLines.push(`    <changefreq>${escapeXml(item.changefreq)}</changefreq>`);
     }
     if (item.priority) {
-      xmlLines.push(`    <priority>${item.priority}</priority>`);
+      xmlLines.push(`    <priority>${escapeXml(item.priority)}</priority>`);
+    }
+    for (const img of item.images || []) {
+      xmlLines.push('    <image:image>');
+      xmlLines.push(`      <image:loc>${escapeXml(img.loc)}</image:loc>`);
+      if (img.title) xmlLines.push(`      <image:title>${escapeXml(img.title)}</image:title>`);
+      if (img.caption) xmlLines.push(`      <image:caption>${escapeXml(img.caption)}</image:caption>`);
+      xmlLines.push('    </image:image>');
     }
     xmlLines.push('  </url>');
   }

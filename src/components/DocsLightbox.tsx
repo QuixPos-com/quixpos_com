@@ -1,71 +1,158 @@
-import { Component } from 'preact'
+import { Component, createRef } from 'preact'
+
+export interface LightboxItem {
+  src: string
+  caption: string
+}
 
 export interface DocsLightboxProps {
-  src: string | null
-  caption: string
+  items: LightboxItem[]
+  activeIndex: number | null
+  onChangeIndex: (nextIndex: number) => void
   onClose: () => void
 }
 
 export class DocsLightbox extends Component<DocsLightboxProps> {
+  private dialogRef = createRef<HTMLDialogElement>()
+
   componentDidMount() {
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', this.handleKeyDown)
+    this.syncDialogState()
+    const dialog = this.dialogRef.current
+    if (dialog && typeof window !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
+      dialog.addEventListener('click', this.handleSafariBackdropClick)
     }
   }
 
   componentWillUnmount() {
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('keydown', this.handleKeyDown)
-      document.body.style.overflow = ''
+    const dialog = this.dialogRef.current
+    if (dialog) {
+      dialog.removeEventListener('click', this.handleSafariBackdropClick)
+      if (dialog.open) dialog.close()
     }
   }
 
   componentDidUpdate(prevProps: DocsLightboxProps) {
-    if (typeof window !== 'undefined') {
-      if (this.props.src && !prevProps.src) {
-        document.body.style.overflow = 'hidden'
-      } else if (!this.props.src && prevProps.src) {
-        document.body.style.overflow = ''
-      }
+    if (prevProps.activeIndex !== this.props.activeIndex) {
+      this.syncDialogState()
     }
   }
 
-  handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && this.props.src) {
+  private syncDialogState() {
+    const dialog = this.dialogRef.current
+    if (!dialog || typeof window === 'undefined') return
+    const isOpen = this.props.activeIndex !== null && this.props.items.length > 0
+    if (isOpen && !dialog.open) {
+      dialog.showModal()
+    } else if (!isOpen && dialog.open) {
+      dialog.close()
+    }
+  }
+
+  private handleSafariBackdropClick = (event: MouseEvent) => {
+    const dialog = this.dialogRef.current
+    if (!dialog || event.target !== dialog) return
+    const rect = dialog.getBoundingClientRect()
+    const inside =
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width
+    if (!inside) {
+      dialog.close()
+    }
+  }
+
+  private handleCloseEvent = () => {
+    if (this.props.activeIndex !== null) {
       this.props.onClose()
     }
   }
 
-  handleBackdropClick = (e: MouseEvent) => {
-    if (e.target === e.currentTarget) {
-      this.props.onClose()
+  private handleKeyDown = (e: KeyboardEvent) => {
+    const { items, activeIndex, onChangeIndex } = this.props
+    if (activeIndex === null || items.length <= 1) return
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      onChangeIndex((activeIndex - 1 + items.length) % items.length)
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      onChangeIndex((activeIndex + 1) % items.length)
     }
   }
 
   render() {
-    const { src, caption, onClose } = this.props
-    if (!src) return null
+    const { items, activeIndex, onChangeIndex } = this.props
+    const current = activeIndex !== null ? items[activeIndex] ?? null : null
+    const multi = items.length > 1
 
     return (
-      <div
-        class="docs-lightbox active"
-        aria-hidden="false"
-        role="dialog"
-        onClick={this.handleBackdropClick}
+      <dialog
+        ref={this.dialogRef}
+        class="docs-lightbox-dialog"
+        aria-labelledby="docs-lightbox-caption"
+        onClose={this.handleCloseEvent}
+        onKeyDown={this.handleKeyDown}
+        {...({ closedby: 'any' } as Record<string, string>)}
       >
-        <button
-          type="button"
-          class="docs-lightbox-close"
-          aria-label="Schließen"
-          onClick={onClose}
-        >
-          ×
-        </button>
-        <div class="docs-lightbox-content">
-          <img class="docs-lightbox-img" src={src} alt={caption || 'Vollbildansicht'} />
-          {caption ? <p class="docs-lightbox-caption">{caption}</p> : null}
-        </div>
-      </div>
+        {current ? (
+          <div class="docs-lightbox-frame">
+            <div class="docs-lightbox-topbar">
+              <span class="docs-lightbox-counter">
+                {activeIndex! + 1} / {items.length}
+              </span>
+              <div class="docs-lightbox-controls">
+                <a
+                  class="docs-lightbox-btn"
+                  href={current.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Bild in Originalgröße öffnen"
+                >
+                  Original ↗
+                </a>
+                <form method="dialog">
+                  <button type="submit" class="docs-lightbox-btn docs-lightbox-close-btn" aria-label="Schließen">
+                    ×
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="docs-lightbox-stage">
+              <img
+                class="docs-lightbox-img"
+                src={current.src}
+                alt={current.caption || 'Vollbildansicht'}
+                fetchpriority="low"
+              />
+            </div>
+
+            <div class="docs-lightbox-footer">
+              <p id="docs-lightbox-caption" class="docs-lightbox-caption">
+                {current.caption || 'Bildansicht'}
+              </p>
+              {multi ? (
+                <div class="docs-lightbox-nav">
+                  <button
+                    type="button"
+                    class="docs-lightbox-btn"
+                    onClick={() => onChangeIndex((activeIndex! - 1 + items.length) % items.length)}
+                  >
+                    ← Zurück
+                  </button>
+                  <button
+                    type="button"
+                    class="docs-lightbox-btn"
+                    onClick={() => onChangeIndex((activeIndex! + 1) % items.length)}
+                  >
+                    Weiter →
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+      </dialog>
     )
   }
 }

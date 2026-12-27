@@ -5,9 +5,16 @@ import { Link } from '../components/Router'
 import type { RouteParams } from '../components/Router'
 import { DocsSidebar } from '../components/DocsSidebar'
 import { DocsArticle } from '../components/DocsArticle'
-import { DocsLightbox } from '../components/DocsLightbox'
-import { registerDocMetaLookup } from '../seo'
+import { DocsLightbox, type LightboxItem } from '../components/DocsLightbox'
+import docsSeoManifest from '../docs/docs-seo.generated.json'
+import {
+  registerDocMetaLookup,
+  registerDocsSeoManifest,
+  type GeneratedDocSeoRecord,
+} from '../seo'
 import '../docs/docs.css'
+
+registerDocsSeoManifest(docsSeoManifest.pages as Record<string, GeneratedDocSeoRecord>)
 
 registerDocMetaLookup((pageId) => {
   const match = findPageById(pageId)
@@ -29,17 +36,56 @@ export interface DocsRouteState {
   searchQuery: string
   collapsedCategories: Set<string>
   isMobileSidebarOpen: boolean
-  lightboxSrc: string | null
-  lightboxCaption: string
+  lightboxItems: LightboxItem[]
+  lightboxIndex: number | null
+}
+
+function buildInitialCollapsed(activePageId: string): Set<string> {
+  const match = findPageById(activePageId)
+  const activeCatId = match?.category.id ?? DOC_CATEGORIES[0]?.id
+  const collapsed = new Set<string>()
+  for (const cat of DOC_CATEGORIES) {
+    if (cat.id !== activeCatId) {
+      collapsed.add(cat.id)
+    }
+  }
+  return collapsed
 }
 
 export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
-  state: DocsRouteState = {
-    searchQuery: '',
-    collapsedCategories: new Set<string>(),
-    isMobileSidebarOpen: false,
-    lightboxSrc: null,
-    lightboxCaption: '',
+  constructor(props: DocsRouteProps) {
+    super(props)
+    const allPages = getAllPages()
+    const defaultPageId = allPages.length > 0 ? allPages[0].id : 'uebersicht'
+    const activePageId = props.params?.pageId || defaultPageId
+    const initialSearch =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('q')?.trim() || ''
+        : ''
+    this.state = {
+      searchQuery: initialSearch,
+      collapsedCategories: buildInitialCollapsed(activePageId),
+      isMobileSidebarOpen: false,
+      lightboxItems: [],
+      lightboxIndex: null,
+    }
+  }
+
+  componentDidUpdate(prevProps: DocsRouteProps) {
+    const prevId = prevProps.params?.pageId
+    const nextId = this.props.params?.pageId
+    if (prevId !== nextId) {
+      const allPages = getAllPages()
+      const activeId = nextId || (allPages.length > 0 ? allPages[0].id : 'uebersicht')
+      const match = findPageById(activeId)
+      if (match && this.state.collapsedCategories.has(match.category.id)) {
+        this.setState((prev) => {
+          const nextSet = new Set(prev.collapsedCategories)
+          nextSet.delete(match.category.id)
+          return { collapsedCategories: nextSet }
+        })
+      }
+    }
   }
 
   handleSearchChange = (query: string) => {
@@ -66,12 +112,16 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
     this.setState({ isMobileSidebarOpen: false })
   }
 
-  handleOpenLightbox = (src: string, caption: string) => {
-    this.setState({ lightboxSrc: src, lightboxCaption: caption })
+  handleOpenLightbox = (items: LightboxItem[], startIndex: number) => {
+    this.setState({ lightboxItems: items, lightboxIndex: startIndex })
+  }
+
+  handleChangeLightboxIndex = (nextIndex: number) => {
+    this.setState({ lightboxIndex: nextIndex })
   }
 
   handleCloseLightbox = () => {
-    this.setState({ lightboxSrc: null, lightboxCaption: '' })
+    this.setState({ lightboxIndex: null })
   }
 
   render() {
@@ -80,12 +130,12 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
       searchQuery,
       collapsedCategories,
       isMobileSidebarOpen,
-      lightboxSrc,
-      lightboxCaption,
+      lightboxItems,
+      lightboxIndex,
     } = this.state
 
     const allPages = getAllPages()
-    const defaultPageId = allPages.length > 0 ? allPages[0].id : 'kassenuebersicht'
+    const defaultPageId = allPages.length > 0 ? allPages[0].id : 'uebersicht'
     const activePageId = params?.pageId || defaultPageId
 
     const match = findPageById(activePageId)
@@ -123,7 +173,6 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
               href="https://discord.gg/5ftjruDFJ"
               target="_blank"
               rel="noopener noreferrer"
-              title="Technischer Support auf Discord"
             >
               Discord Support ↗
             </a>
@@ -190,8 +239,9 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
         </div>
 
         <DocsLightbox
-          src={lightboxSrc}
-          caption={lightboxCaption}
+          items={lightboxItems}
+          activeIndex={lightboxIndex}
+          onChangeIndex={this.handleChangeLightboxIndex}
           onClose={this.handleCloseLightbox}
         />
       </div>

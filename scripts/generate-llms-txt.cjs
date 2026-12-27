@@ -32,13 +32,17 @@ const SITE_SUMMARY =
 const SITE_URL = 'https://quixpos.com';
 
 const CATEGORY_EN = {
-  '01-installation':    'Installation & Downloads',
-  '02-quixpos2jtl':     'JTL-Wawi Integration (QuixPOS2JTL)',
-  '03-grundlagen':      'POS Basics & Quick Start',
-  '04-kassieren':       'Checkout & Receipt Operations',
-  '05-artikel-katalog': 'Catalog & Products',
-  '06-einstellungen':   'Settings & Configuration',
-  '07-abschluss':       'End-of-Day & Backups',
+  '01-erste-schritte':              'Getting Started & Overview',
+  '02-android-kasse-betrieb':       'Android POS: Daily Checkout & Sales',
+  '03-android-hardware-druck-tse':  'Android POS: Printers, TSE, Scanners & Customer Display',
+  '04-android-zahlungen-sumup':     'Android POS: Card Payments with SumUp',
+  '05-android-einstellungen-sync':  'Android POS: Settings, Sync & Backups',
+  '06-windows-server-installation': 'Windows Server (quixPosServer): Installation & Operations',
+  '07-verwaltung-artikel-katalog':  'QuixPOS Mgmt: Articles, Categories & Labels',
+  '08-verwaltung-lager-einkauf':    'QuixPOS Mgmt: Purchasing, Receiving & Inventory',
+  '09-verwaltung-verkauf-kunden':   'QuixPOS Mgmt: Sales, Shipping & Customers',
+  '10-verwaltung-einstellungen-ki': 'QuixPOS Mgmt: Settings, Print Agent & AI Assistant',
+  '11-fehlerbehebung-faq':          'Troubleshooting & FAQ',
 };
 
 const PAGE_EN = {
@@ -201,11 +205,15 @@ function stripMarkdown(md) {
 }
 
 function readLatestAndroidApkUrl() {
-  const downloadsDoc = path.join(CONTENT_DIR, '01-installation', '01-downloads-releases.md');
-  if (!fs.existsSync(downloadsDoc)) return null;
-  const raw = fs.readFileSync(downloadsDoc, 'utf8');
-  const m = raw.match(/https:\/\/pos\.quixpos\.com\/(?:release|candidate|snapshot)\/QuixPOS-[A-Za-z0-9._-]+\.apk/);
-  return m ? m[0] : null;
+  const apkHelper = path.join(ROOT, 'src', 'apkDownload.ts');
+  if (fs.existsSync(apkHelper)) {
+    const raw = fs.readFileSync(apkHelper, 'utf8');
+    const fileMatch = raw.match(/FALLBACK_ANDROID_APK_FILE\s*=\s*'([^']+)'/);
+    if (fileMatch) {
+      return `https://pos.quixpos.com/candidate/${fileMatch[1]}`;
+    }
+  }
+  return null;
 }
 
 function buildTechnicalOverview(introLine) {
@@ -356,7 +364,7 @@ function build() {
   indexLines.push(`- [Android Server Beta (.apk)](${SITE_URL}/QuixPOSSrvApp-0.1.0-release.apk): On-premise pure-Rust backend packaged as an Android app (v0.1.0, free during beta until mid-2027).`);
   indexLines.push(`- [Linux Server Beta (ARM64 .tar.gz)](${SITE_URL}/quixPosServer-v0.1.0-aarch64.tar.gz): On-premise pure-Rust backend archive for Linux ARM64 (v0.1.0, e.g., Raspberry Pi, AWS Graviton; free during beta until mid-2027).`);
   indexLines.push(`- [Linux Server Beta (x86_64 .tar.gz)](${SITE_URL}/quixPosServer-v0.1.0-x86_64.tar.gz): On-premise pure-Rust backend archive for Linux Intel/AMD x86_64 (v0.1.0, free during beta until mid-2027).`);
-  indexLines.push(`- [All Downloads & Release Channels](${SITE_URL}/docs/downloads-releases): Includes Web POS, QuixPOS2JTL, and CloudTSE links.`);
+  indexLines.push(`- [Windows Server Installation Guide](${SITE_URL}/docs/systemvoraussetzungen-und-installation): Graphical MSI & silent msiexec deployment, Tray monitor, HTTPS/mDNS, and firewall setup.`);
   indexLines.push('');
 
   for (const { catTitle, pages } of sections) {

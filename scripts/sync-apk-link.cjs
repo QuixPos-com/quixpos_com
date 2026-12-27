@@ -68,10 +68,6 @@ async function resolveApkFile() {
 }
 
 async function syncApkLink() {
-  if (!fs.existsSync(DOC_FILE)) {
-    return;
-  }
-
   try {
     const resolved = await resolveApkFile();
     if (!resolved) {
@@ -80,17 +76,20 @@ async function syncApkLink() {
     }
 
     const { file, url: targetUrl, source } = resolved;
-    const rawDoc = fs.readFileSync(DOC_FILE, 'utf8');
-    const updatedDoc = rawDoc.replace(
-      /https:\/\/pos\.quixpos\.com\/(?:(?:release|candidate|snapshot)\/)?(?:quixpos-latest\.apk|QuixPOS-[A-Za-z0-9._-]+\.apk)/g,
-      targetUrl,
-    );
 
-    if (updatedDoc !== rawDoc) {
-      fs.writeFileSync(DOC_FILE, updatedDoc, 'utf8');
-      console.log(`[sync-apk-link] Updated APK link -> ${targetUrl} (from ${source})`);
-    } else {
-      console.log(`[sync-apk-link] APK link up to date (${targetUrl})`);
+    if (fs.existsSync(DOC_FILE)) {
+      const rawDoc = fs.readFileSync(DOC_FILE, 'utf8');
+      const updatedDoc = rawDoc.replace(
+        /https:\/\/pos\.quixpos\.com\/(?:(?:release|candidate|snapshot)\/)?(?:quixpos-latest\.apk|QuixPOS-[A-Za-z0-9._-]+\.apk)/g,
+        targetUrl,
+      );
+
+      if (updatedDoc !== rawDoc) {
+        fs.writeFileSync(DOC_FILE, updatedDoc, 'utf8');
+        console.log(`[sync-apk-link] Updated APK link -> ${targetUrl} (from ${source})`);
+      } else {
+        console.log(`[sync-apk-link] APK link up to date (${targetUrl})`);
+      }
     }
 
     if (fs.existsSync(APK_HELPER_FILE)) {

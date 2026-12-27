@@ -157,6 +157,7 @@ async function startServer() {
       url.startsWith('/node_modules') ||
       url.startsWith('/public') ||
       url.startsWith('/docs/images') ||
+      url.startsWith('/docs/og') ||
       url.startsWith('/favicon') ||
       url.startsWith('/.well-known') ||
       url === '/robots.txt' ||

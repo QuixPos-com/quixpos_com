@@ -606,7 +606,7 @@ export function AccountRoute() {
                       </button>
                     </div>
                     <p style={{ marginTop: '0.85rem', marginBottom: 0 }}>
-                      <Link class="acc-btn secondary" href="/docs/downloads-releases">
+                      <Link class="acc-btn secondary" href="/docs/systemvoraussetzungen-und-installation">
                         Downloads &amp; Installationsanleitung →
                       </Link>
                     </p>

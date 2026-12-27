@@ -1,0 +1,68 @@
+---
+id: applets-skills-und-timer
+title: Applets, Skills und geplante Assistenten-Timer
+description: Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte…
+---
+
+# Applets, Skills und geplante Assistenten-Timer
+
+[badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
+
+> [!NOTE]
+> Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten **Applets** (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 eingebauten **Skills** (Wissens- und Ablaufanleitungen für den KI-Assistenten), die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter **Einstellungen → Assistent Timer**.
+
+## 1. Applets (`applets/*.applet.js`)
+
+**Applets** sind kompakte, wiederverwendbare JavaScript-Programme im [VFS-Arbeitsbereich](/docs/ki-assistent-webchat-und-vfs) Ihres Unternehmens. Sie laufen sicher in einer vom Server isolierten Sandbox mit Speicher- und Zeitbegrenzung, greifen automatisch authentifiziert auf die Daten Ihres aktuellen Mandanten zu und liefern strukturierte Tabellen (CSV), Excel-Dateien (`ExcelJS`), PDFs (`PDFDocument`) oder direkte Aktionen. Applets können auch an bestimmte Seiten in QuixPOS Mgmt angepinnt werden.
+
+### Die 6 mitgelieferten Standard-Applets
+
+| Applet-Datei | Funktion & typischer Einsatz |
+| :--- | :--- |
+| **`ArticleEAN.applet.js`** | *Barcode recherchieren und im Artikel speichern* — wird direkt auf einer Artikel-Detailseite gestartet, recherchiert online den passenden Barcode samt Prüfziffer und ergänzt fehlende EANs am Artikel. |
+| **`article-catalogue.applet.js`** | *Artikelkatalog* — durchläuft den Kategoriebaum und erstellt eine flache Artikelliste mit SKU, Name, Nettopreis, Steuersatz und Bestandsverfolgung (filterbar nach Suchbegriff und bestandsgeführten Artikeln). |
+| **`article-lookup.applet.js`** | *Artikel-Schnellabfrage* — gibt sämtliche Felder einer eingegebenen SKU kompakt als Schlüssel-Wert-Tabelle aus. |
+| **`category-inventory.applet.js`** | *Kategorie-Übersicht* — listet jede Kategorie mit Tiefe im Baum, Artikelanzahl und Anzahl der Unterkategorien auf (sortierbar nach Artikelzahl, Name oder Tiefe). |
+| **`delivery-register.applet.js`** | *Wareneingangs-Register* — wertet Lieferungen in einem Datumszeitraum (`dateFrom` / `dateTo`) mit Lieferant, Positionsanzahl und Netto-Summe aus. |
+| **`order-revenue-by-month.applet.js`** | *Monatsumsatz* — gruppiert Aufträge nach Kalendermonat (`YYYY-MM`) mit Auftragszahl, Positionen und Netto-Umsatz. |
+
+## 2. Skills (`skills/<name>/SKILL.md`)
+
+**Skills** sind strukturierte Arbeitsanleitungen im VFS, die der [KI-Assistent](/docs/ki-assistent-webchat-und-vfs) bedarfsgerecht lädt, um komplexe Aufgaben fehlerfrei und nach festen Regeln auszuführen. Sie können eigene Skills anlegen (oder vom Assistenten schreiben lassen); folgende **7 Standard-Skills** bringt jedes Unternehmen von Haus aus mit:
+
+1. **`system-workflows`** — Vollständige Geschäftsregeln, Statusübergänge und Lösch-/Buchungsschutz von QuixPOS.
+2. **`process-incoming-product-and-invoices`** — Rechnungen/Lieferscheine auslesen, VPE korrekt bestimmen und in den persistenten [Wareneingangs-Entwurf](/docs/wareneingang-und-belegscan) schreiben.
+3. **`article-image-edit`** — Artikelbilder gezielt mit Backup im VFS bearbeiten oder Hintergrund entfernen.
+4. **`image-search-inspect-present`** — Effiziente Online-Bildsuche, Sichtprüfung und Auswahl passender Produktfotos.
+5. **`applet`** — Anleitung zum Erstellen, Prüfen und Anpinnen eigener Applets.
+6. **`exceljs`** — Erstellung, Bearbeitung und Formatierung von Excel- (`.xlsx`) und CSV-Tabellen im VFS.
+7. **`pdfkit`** — Erstellung formatierter PDF-Berichte, Kataloge und Dokumente im VFS.
+
+### Standard-Applets oder Standard-Skills wiederherstellen
+Falls mitgelieferte Dateien versehentlich geändert oder gelöscht wurden, stellen Administratoren sie unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) mit einem Klick über **Standard-Skills wiederherstellen** bzw. **Beispiel-Applets wiederherstellen** wieder auf den aktuellen Werkszustand her *(bestehende gleichnamige Dateien werden dabei überschrieben)*.
+
+## 3. Geplante Assistenten-Timer (`Einstellungen → Assistent Timer`)
+
+Der KI-Assistent kann zeitgesteuerte Hintergrund-Aufgaben (Cron-Jobs) für Ihr Unternehmen einrichten — z. B. tägliche Bestandsprüfungen, wöchentliche Umsatzberichte per Telegram oder wiederkehrende Datenpflege:
+
+- **Voraussetzung auf dem Server:** Auf dem Windows-Server ist `SUBAGENT_SCHEDULE_ENABLED=true` standardmäßig aktiviert.
+- **Übersicht im Tab `Assistent Timer`:** Jede Karte zeigt Bezeichnung, **Cron-Zeitplan** (z. B. `0 8 * * 1`), maximale Schrittanzahl (`Max. X Schritte`), zugewiesene Skills, den hinterlegten Prompt sowie die letzte Notiz des Assistenten (`lastagentnote`) — lange Prompts und Notizen lassen sich ausklappen.
+- **Timer löschen:** Über das Papierkorb-Symbol an der jeweiligen Karte stoppen und entfernen Sie einen geplanten Timer dauerhaft (nach Sicherheitsabfrage *„Assistent Timer löschen?“*).
+
+## Ansichten aus der Oberfläche
+
+![Standard-Applets im VFS-Ordner applets/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applets-expanded.avif)
+
+![Ausgeführtes Applet mit Eingabeformular, Ergebnistabelle und CSV-Export](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applet-executed.avif)
+
+![Standard-Skills im VFS-Ordner skills/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-skills-expanded.avif)
+
+![Einstellungen → Assistent Timer mit geplantem Cron-Job](/docs/images/kb/mgmt/02-settings-dialog/settings-assistent-timer-populated.avif)
+
+## Verwandte Themen
+
+- [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Interaktive Nutzung des Assistenten und des VFS
+- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Wiederherstellungs-Schaltflächen für Standard-Skills und Beispiel-Applets
+- [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Ergebnisse geplanter Timer direkt per Telegram empfangen
+- [Statistiken und Umsatzauswertungen](/docs/statistiken-und-auswertungen) — Integrierte Diagramme ergänzend zu Auswertungs-Applets
+- [Konfigurationsdatei dashrust.env und wichtige Server-Parameter](/docs/konfiguration-dashrust-env) — Server-Schalter `SUBAGENT_SCHEDULE_ENABLED`

@@ -1,0 +1,64 @@
+---
+id: artikelbilder-und-hintergrundgenerierung
+title: Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung
+description: Dieses Dokument zeigt, wie Sie in QuixPOS Mgmt Produktfotos für Artikel und Kategorien hochladen, aus der Zwischenablage einfügen, per Websuche finden…
+---
+
+# Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung
+
+[badge:QuixPOS Mgmt:default] [badge:Android-App (QuixPOS):default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
+
+> [!NOTE]
+> Dieses Dokument zeigt, wie Sie in QuixPOS Mgmt Produktfotos für Artikel und Kategorien hochladen, aus der Zwischenablage einfügen, per Websuche finden, umsortieren, freistellen (Hintergrund entfernen) und mit dem KI-Assistenten bearbeiten. Zudem erklärt es den **Matrix**-Dialog zur automatischen Mosaik- und KI-Hintergrund-Generierung inklusive Hintergrundfarbe (`matrixmodebackgroundcolor`) und Verhalten bei Inhaltsfilter-Ablehnungen (HTTP 422).
+
+## Bilder-Dialog öffnen und Bilder hinzufügen
+
+Klicken Sie in einer Artikel-Detailansicht auf die Foto-Kachel (oder beim Bearbeiten einer Kategorie auf das Kategoriebild), um den **Bilder-Dialog** zu öffnen. Artikel und Kategorien unterstützen **mehrere Bilder** (in der Android-Kasse wechseln mehrere Produktbilder auf einer Kachel sanft per Crossfading):
+
+- **Bild hochladen:** Wählen Sie eine oder mehrere Bilddateien von Ihrem Computer bzw. Tablet. Die Bilder werden bereits im Browser platzsparend in das moderne **AVIF**-Format umgewandelt und zusätzlich mit einer kompakten Sofort-Vorschau (ThumbHash) versehen.
+- **Bild einfügen (Zwischenablage):** Fügt ein kopiertes Bild direkt aus der Zwischenablage ein (auch beim Teilen eines Fotos aus einer anderen Android-App in den Lesezeichen-Browser von QuixPOS).
+- **Neues Suchen:** Startet die integrierte Bildsuche (über den konfigurierten Suchdienst) anhand des Artikelnamens, der Marke oder der EAN und übernimmt ausgewählte Treffer mit einem Klick.
+- **Reihenfolge ändern:** Ziehen Sie Bilder per Drag-and-Drop an die gewünschte Position; das erste Bild dient als Hauptbild in Listen, Kategorien und an der Kasse.
+- **Bild löschen:** Entfernt die Bildverknüpfung von diesem Artikel (die eigentliche Bilddatei wird erst vom Server gelöscht, wenn kein anderer Artikel oder keine Kategorie mehr auf dieses Bild verweist).
+
+## Hintergrund entfernen und im KI-Chat bearbeiten
+
+Direkt an jedem Bild im Bilder-Dialog stehen zwei Bearbeitungsfunktionen bereit:
+
+1. **Hintergrund entfernen:** Stellt das Produktmotiv automatisch frei und ersetzt das Bild durch den freigestellten Ausschnitt (transparent auf Schachbrett-Vorschau).
+2. **Im Chat bearbeiten:** Übergibt genau dieses Bild (samt Artikelnummer und Bildnummer) an den [KI-Assistenten (Webchat)](/docs/ki-assistent-webchat-und-vfs), sodass Sie per Textanweisung Änderungen vornehmen lassen können (z. B. Licht anpassen, Hintergrund weiß setzen, Objekt zentrieren). Der Assistent legt dabei standardmäßig eine Sicherungskopie im VFS-Ordner `images/` ab, bevor er das Bild aktualisiert.
+
+## Matrix-Mosaik & KI-Hintergrundgenerierung (`Matrix`)
+
+Die Schaltfläche **Matrix** im Bilder-Dialog erzeugt automatisch ein professionelles Übersichtsbild (Collage/Mosaik) aus zugehörigen Einzelbildern:
+
+- **Verfügbar für:**
+  - **Kategorien** — wählbare Bildquellen: **Unterkategorien**, **Vater- & Solo-Artikel** oder **Varianten- & Solo-Artikel**.
+  - **Artikel** (Vaterartikel und Stücklisten) — wählbare Bildquellen: **Varianten** bzw. **Stücklisten-Komponenten**.
+- **Layout-Optionen im Matrix-Dialog:**
+  - **Kacheln pro kurzer Seite:** `1` bis `8`, **Anzahl der Bilder:** `1` bis `20` (Schnellauswahl `1, 2, 3, 4, 5, 6, 8`), maximale Rasterseite `64`.
+  - **Seitenverhältnis:** Symmetrische Auswahl von Hochformat (`1:8`) über Quadrat (`1:1`) bis Querformat (`8:1`) — es werden nur exakt ganzzahlige Raster angeboten.
+  - **Hintergrundfarbe (`backgroundColor`):** Wählen Sie eine Vorgabe, einen beliebigen Hex-Farbwert (`#RRGGBB` oder `#RGB`), **`transparent`** oder belassen Sie den Unternehmens-Standard.
+
+### Unternehmensweite Standard-Hintergrundfarbe & KI-Bildmodell
+- Die Standardfarbe für Matrix-Mosaike wird unter **Einstellungen → Einstellungen** über den Schlüssel **`matrixmodebackgroundcolor`** festgelegt (Standard: **`#ffffff`** = Weiß; erlaubt sind `#RRGGBB`, `#RGB`, `transparent` oder leer für `#ffffff`).
+- Wird im Matrix-Dialog eine feste Farbe (z. B. `#ffffff`) gewählt und ist ein OpenRouter-API-Schlüssel hinterlegt, generiert der Server das Mosaik mit harmonischem Hintergrund über das konfigurierte Bildmodell.
+- **Automatischer Fallback & Inhaltsfilter (HTTP 422):** Lehnt das primäre Bildmodell eine Anfrage wegen seiner Inhaltsrichtlinien ab, versucht der Server **automatisch einmalig** das konfigurierte Fallback-Modell (`modelslugimagefallback`, Standard `qwen/qwen-image-2.1-turbo`). Schlägt auch dieser Versuch fehl, erscheint ein klarer Hinweis wegen einer Inhaltsrichtlinien-Verletzung (`CONTENT_POLICY_VIOLATION` / HTTP `422`) — Details zur Behebung siehe [Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot](/docs/ki-bildgenerierung-und-telegram-fehler).
+
+## Ansichten aus der Oberfläche
+
+![Bilder-Dialog am Artikel mit hochgeladenen Fotos (Sortieren, Hintergrund entfernen, Im Chat bearbeiten)](/docs/images/kb/mgmt/06-article-detail/dialog-article-photos-populated.avif)
+
+![Integrierte Online-Bildsuche direkt am Artikel](/docs/images/kb/mgmt/06-article-detail/dialog-article-image-search.avif)
+
+![Kategoriebilder-Dialog mit Matrix-Mosaik-Schaltfläche](/docs/images/kb/mgmt/04-categories/dialog-category-photos.avif)
+
+![Matrix-Dialog für Kachelmosaike mit Bildquellen, Seitenverhältnis und Hintergrundfarbe](/docs/images/kb/mgmt/06-article-detail/dialog-category-matrix.avif)
+
+## Verwandte Themen
+
+- [Artikel anlegen, Stammdaten pflegen und Artikel löschen](/docs/artikel-anlegen-und-stammdaten) — Foto-Kachel in der Artikel-Detailansicht
+- [Kategorien, Sortimentsbaum und POS-Kategorie-Freigabe](/docs/kategorien-und-sortimentsbaum) — Kategoriebilder pflegen und an die Kasse synchronisieren
+- [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Voraussetzungen und API-Guthaben für KI-Bildbearbeitung
+- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Wo `matrixmodebackgroundcolor` und KI-Schlüssel konfiguriert werden
+- [Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot](/docs/ki-bildgenerierung-und-telegram-fehler) — Umgang mit Inhaltsfilter-Fehlern (422) und fehlendem Guthaben
