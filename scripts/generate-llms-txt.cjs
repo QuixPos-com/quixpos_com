@@ -350,9 +350,10 @@ function build() {
 
   indexLines.push('## Video Walkthroughs');
   indexLines.push('');
-  indexLines.push(`- [Server Installation Walkthrough (1:19)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
-  indexLines.push(`- [POS Pairing & TSE Setup (1:54)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
-  indexLines.push(`- [AI Assistant & Live Sale (1:46)](${SITE_URL}/infographics/clip03-ai-assistant-sale.mp4): Video walkthrough showing the backend AI assistant creating categories/articles (including barcode, image, and price lookup) and completing a POS sale.`);
+  indexLines.push(`- [Server Installation Walkthrough (1:19)](${SITE_URL}/video/installation): Video walkthrough of installing and configuring the QuixPOS on-premise server (MP4: ${SITE_URL}/infographics/clip01-installation.mp4).`);
+  indexLines.push(`- [POS Pairing & TSE Setup (1:54)](${SITE_URL}/video/pairing-tse): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration (MP4: ${SITE_URL}/infographics/clip02-pairing-tse.mp4).`);
+  indexLines.push(`- [AI Assistant & Live Sale (1:46)](${SITE_URL}/video/ki-verkauf): Video walkthrough showing the backend AI assistant creating categories/articles (including barcode, image, and price lookup) and completing a POS sale (MP4: ${SITE_URL}/infographics/clip03-ai-assistant-sale.mp4).`);
+  indexLines.push(`- [Telegram Bot & AI Assistant (2:49)](${SITE_URL}/video/telegram): Video walkthrough showing Android POS installation with built-in server, Telegram bot setup via BotFather, creating articles with price, deposit, and images via Telegram chat, and completing a live POS sale (YouTube: https://www.youtube.com/watch?v=_Ut-nn5AgjE).`);
   indexLines.push('');
 
   indexLines.push('## Direct Downloads');
@@ -413,9 +414,10 @@ function build() {
   fullLines.push('');
   fullLines.push('## Video Walkthroughs');
   fullLines.push('');
-  fullLines.push(`- [Server Installation Walkthrough (1:19)](${SITE_URL}/infographics/clip01-installation.mp4): Video walkthrough of installing and configuring the QuixPOS on-premise server.`);
-  fullLines.push(`- [POS Pairing & TSE Setup (1:54)](${SITE_URL}/infographics/clip02-pairing-tse.mp4): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration.`);
-  fullLines.push(`- [AI Assistant & Live Sale (1:46)](${SITE_URL}/infographics/clip03-ai-assistant-sale.mp4): Video walkthrough showing the backend AI assistant creating categories/articles (including barcode, image, and price lookup) and completing a POS sale.`);
+  fullLines.push(`- [Server Installation Walkthrough (1:19)](${SITE_URL}/video/installation): Video walkthrough of installing and configuring the QuixPOS on-premise server (MP4: ${SITE_URL}/infographics/clip01-installation.mp4).`);
+  fullLines.push(`- [POS Pairing & TSE Setup (1:54)](${SITE_URL}/video/pairing-tse): Video walkthrough showing PIN-based POS terminal pairing and TSE configuration (MP4: ${SITE_URL}/infographics/clip02-pairing-tse.mp4).`);
+  fullLines.push(`- [AI Assistant & Live Sale (1:46)](${SITE_URL}/video/ki-verkauf): Video walkthrough showing the backend AI assistant creating categories/articles (including barcode, image, and price lookup) and completing a POS sale (MP4: ${SITE_URL}/infographics/clip03-ai-assistant-sale.mp4).`);
+  fullLines.push(`- [Telegram Bot & AI Assistant (2:49)](${SITE_URL}/video/telegram): Video walkthrough showing Android POS installation with built-in server, Telegram bot setup via BotFather, creating articles with price, deposit, and images via Telegram chat, and completing a live POS sale (YouTube: https://www.youtube.com/watch?v=_Ut-nn5AgjE).`);
   fullLines.push('');
   fullLines.push('---');
   fullLines.push('');

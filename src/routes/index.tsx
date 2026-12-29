@@ -10,9 +10,15 @@ import {
   isChristmasChestSeason,
 } from '../components/HeroCarousel'
 import { Pos } from '../components/PosText'
-import { Link } from '../components/Router'
+import { Link, navigate } from '../components/Router'
 import { SiteFooter } from '../components/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader'
+import {
+  HERO_VIDEOS,
+  extractVideoSlugFromPath,
+  findHeroVideoIndexBySlug,
+} from '../videos'
+import type { RouteComponentProps } from './routeMap'
 
 const INFOGRAPHICS = [
   {
@@ -24,27 +30,6 @@ const INFOGRAPHICS = [
     alt: 'Software-Architektur von QuixPOS',
   },
 ]
-
-const HERO_VIDEOS = [
-  {
-    src: '/infographics/clip01-installation.mp4',
-    title: 'Installation',
-    duration: '1:19',
-    alt: 'Video: QuixPOS Server-Installation',
-  },
-  {
-    src: '/infographics/clip02-pairing-tse.mp4',
-    title: 'Pairing & TSE',
-    duration: '1:54',
-    alt: 'Video: QuixPOS Kassen-Pairing & TSE einrichten',
-  },
-  {
-    src: '/infographics/clip03-ai-assistant-sale.mp4',
-    title: 'KI & Verkauf',
-    duration: '1:46',
-    alt: 'Video: QuixPOS KI-Assistent & Verkauf',
-  },
-] as const
 
 const OTHER_SERVER_DOWNLOADS = [
   {
@@ -89,14 +74,23 @@ interface IndexRouteState {
 const WHEEL_NAV_COOLDOWN_MS = 320
 const LIGHTBOX_SWIPE_THRESHOLD_PX = 48
 
-export class IndexRoute extends Component<object, IndexRouteState> {
-  state: IndexRouteState = {
-    zoom: null,
-    christmas: false,
-    moreDownloadsOpen: false,
-    apkUrl: FALLBACK_ANDROID_APK_URL,
-    apkFile: FALLBACK_ANDROID_APK_FILE,
-    apkResolved: false,
+function resolveVideoIndexFromProps(props: RouteComponentProps): number {
+  const slug = props.params?.videoId ?? extractVideoSlugFromPath(props.currentPath)
+  return findHeroVideoIndexBySlug(slug)
+}
+
+export class IndexRoute extends Component<RouteComponentProps, IndexRouteState> {
+  constructor(props: RouteComponentProps) {
+    super(props)
+    const videoIndex = resolveVideoIndexFromProps(props)
+    this.state = {
+      zoom: videoIndex >= 0 ? { group: 'videos', index: videoIndex } : null,
+      christmas: false,
+      moreDownloadsOpen: false,
+      apkUrl: FALLBACK_ANDROID_APK_URL,
+      apkFile: FALLBACK_ANDROID_APK_FILE,
+      apkResolved: false,
+    }
   }
 
   private isMountedFlag = false
@@ -111,35 +105,51 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   private lightboxStartX = 0
   private lightboxStartY = 0
   private lightboxSwiped = false
+  private initialSeekApplied = false
 
   private getZoomItems(group: ZoomGroup) {
     if (group === 'hero') {
       return getHeroSlides(this.state.christmas).map((s) => ({
         kind: 'image' as const,
+        embed: false,
         src: s.webp,
         avif: s.avif,
+        poster: undefined,
+        chaptersVtt: undefined,
         alt: s.alt,
         label: s.label,
         transparent: true,
+        width: undefined,
+        height: undefined,
       }))
     }
     if (group === 'videos') {
       return HERO_VIDEOS.map((v) => ({
         kind: 'video' as const,
+        embed: Boolean(v.embed),
         src: v.src,
         avif: undefined,
+        poster: v.poster,
+        chaptersVtt: v.chaptersVtt,
         alt: v.alt,
         label: v.title,
         transparent: false,
+        width: v.width,
+        height: v.height,
       }))
     }
     return INFOGRAPHICS.map((img) => ({
       kind: 'image' as const,
+      embed: false,
       src: img.src,
       avif: undefined,
+      poster: undefined,
+      chaptersVtt: undefined,
       alt: img.alt,
       label: img.alt,
       transparent: false,
+      width: undefined,
+      height: undefined,
     }))
   }
 
@@ -151,6 +161,8 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     const wrapped = ((nextIndex % count) + count) % count
     if (zoom.group === 'hero') {
       this.carouselRef.current?.goTo(wrapped)
+    } else if (zoom.group === 'videos') {
+      navigate(HERO_VIDEOS[wrapped].route, true, false)
     }
     this.setState({ zoom: { group: zoom.group, index: wrapped } })
   }
@@ -162,7 +174,12 @@ export class IndexRoute extends Component<object, IndexRouteState> {
   }
 
   private closeZoom = () => {
+    const shouldLeaveVideoRoute =
+      this.state.zoom?.group === 'videos' && resolveVideoIndexFromProps(this.props) >= 0
     this.setState({ zoom: null })
+    if (shouldLeaveVideoRoute) {
+      navigate('/', false, false)
+    }
   }
 
   private onKeyDown = (e: KeyboardEvent) => {
@@ -259,6 +276,18 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     }
   }
 
+  private onVideoLoadedMetadata = (e: Event) => {
+    if (this.initialSeekApplied || typeof window === 'undefined') return
+    this.initialSeekApplied = true
+    const raw = new URLSearchParams(window.location.search).get('t')
+    if (!raw) return
+    const sec = Number(raw)
+    const video = e.currentTarget as HTMLVideoElement | null
+    if (video && Number.isFinite(sec) && sec > 0 && sec < video.duration) {
+      video.currentTime = sec
+    }
+  }
+
   private onVideoEnded = () => {
     const { zoom } = this.state
     if (zoom?.group === 'videos' && zoom.index < HERO_VIDEOS.length - 1) {
@@ -266,22 +295,8 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     }
   }
 
-  componentDidUpdate(_: object, prev: IndexRouteState) {
-    if (typeof document === 'undefined' || prev.zoom === this.state.zoom) return
-    if (
-      prev.zoom?.group === 'videos' &&
-      this.state.zoom?.group === 'videos' &&
-      prev.zoom.index !== this.state.zoom.index
-    ) {
-      const video = this.videoRef.current
-      if (video) {
-        video.load()
-        void video.play().catch(() => {})
-      }
-    }
-    const open = this.state.zoom !== null
-    const wasOpen = prev.zoom !== null
-    if (open === wasOpen) return
+  private applyLightboxScrollLock(open: boolean) {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return
     const body = document.body.style
     if (open) {
       // Compensate the vanishing scrollbar so the page underneath doesn't shift.
@@ -298,12 +313,52 @@ export class IndexRoute extends Component<object, IndexRouteState> {
     }
   }
 
+  componentDidUpdate(prevProps: RouteComponentProps, prev: IndexRouteState) {
+    if (
+      prevProps.currentPath !== this.props.currentPath ||
+      prevProps.params?.videoId !== this.props.params?.videoId
+    ) {
+      const routeVideoIndex = resolveVideoIndexFromProps(this.props)
+      if (routeVideoIndex >= 0) {
+        if (this.state.zoom?.group !== 'videos' || this.state.zoom.index !== routeVideoIndex) {
+          this.setState({ zoom: { group: 'videos', index: routeVideoIndex } })
+          return
+        }
+      } else if (this.state.zoom?.group === 'videos') {
+        this.setState({ zoom: null })
+        return
+      }
+    }
+
+    if (typeof document === 'undefined' || prev.zoom === this.state.zoom) return
+    if (
+      prev.zoom?.group === 'videos' &&
+      this.state.zoom?.group === 'videos' &&
+      prev.zoom.index !== this.state.zoom.index
+    ) {
+      const video = this.videoRef.current
+      if (video) {
+        if (!HERO_VIDEOS[prev.zoom.index]?.embed) {
+          video.load()
+        }
+        void video.play().catch(() => {})
+      }
+    }
+    const open = this.state.zoom !== null
+    const wasOpen = prev.zoom !== null
+    if (open === wasOpen) return
+    this.applyLightboxScrollLock(open)
+  }
+
   private observer: IntersectionObserver | null = null
 
   componentDidMount() {
     this.isMountedFlag = true
     if (isChristmasChestSeason()) {
       this.setState({ christmas: true })
+    }
+    if (this.state.zoom !== null) {
+      this.applyLightboxScrollLock(true)
     }
     window.addEventListener('keydown', this.onKeyDown)
     document.addEventListener('pointerdown', this.onDocumentPointerDown)
@@ -536,12 +591,19 @@ export class IndexRoute extends Component<object, IndexRouteState> {
               </div>
               <div class="hero-videos" aria-label="Einführungsvideos">
                 {HERO_VIDEOS.map((video, index) => (
-                  <button
-                    key={video.src}
-                    type="button"
+                  <a
+                    key={video.slug}
+                    href={video.route}
                     class="hero-video-btn"
                     aria-label={`${video.alt} abspielen (${video.duration})`}
-                    onClick={() => this.setState({ zoom: { group: 'videos', index } })}
+                    onClick={(e) => {
+                      if (e.button !== 0 || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey) {
+                        return
+                      }
+                      e.preventDefault()
+                      this.setState({ zoom: { group: 'videos', index } })
+                      navigate(video.route, false, false)
+                    }}
                   >
                     <svg
                       class="hero-video-icon"
@@ -567,7 +629,7 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                     </svg>
                     <span>{video.title}</span>
                     <span class="hero-video-duration">{video.duration}</span>
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -736,17 +798,56 @@ export class IndexRoute extends Component<object, IndexRouteState> {
                 onClick={(e) => e.stopPropagation()}
               >
                 {isVideo ? (
-                  <video
-                    ref={this.videoRef}
-                    class="lightbox-video"
-                    src={current.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    aria-label={current.alt}
-                    onEnded={this.onVideoEnded}
-                  />
+                  current.embed ? (() => {
+                    let embedSrc = current.src
+                    if (typeof window !== 'undefined') {
+                      const rawT = new URLSearchParams(window.location.search).get('t')
+                      const sec = rawT ? Math.floor(Number(rawT)) : 0
+                      if (Number.isFinite(sec) && sec > 0) {
+                        embedSrc = `${embedSrc}${embedSrc.includes('?') ? '&' : '?'}start=${sec}`
+                      }
+                    }
+                    return (
+                      <iframe
+                        key={embedSrc}
+                        class="lightbox-iframe"
+                        width={current.width}
+                        height={current.height}
+                        src={embedSrc}
+                        title={current.alt}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    )
+                  })() : (
+                    <video
+                      ref={this.videoRef}
+                      class="lightbox-video"
+                      src={current.src}
+                      poster={current.poster}
+                      width={current.width}
+                      height={current.height}
+                      controls
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                      aria-label={current.alt}
+                      onLoadedMetadata={this.onVideoLoadedMetadata}
+                      onEnded={this.onVideoEnded}
+                    >
+                      {current.chaptersVtt && (
+                        <track
+                          key={current.chaptersVtt}
+                          kind="chapters"
+                          src={current.chaptersVtt}
+                          srcLang="de"
+                          label="Kapitel"
+                          default
+                        />
+                      )}
+                    </video>
+                  )
                 ) : current.avif ? (
                   <picture class="lightbox-picture">
                     <source type="image/avif" srcSet={current.avif} />

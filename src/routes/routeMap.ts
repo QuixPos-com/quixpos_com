@@ -30,6 +30,8 @@ export interface RouteDefinition {
 
 export const ROUTE_DEFINITIONS: readonly RouteDefinition[] = [
   { path: '/', id: 'index' },
+  { path: '/video/:videoId', id: 'index' },
+  { path: '/videos/:videoId', id: 'index' },
   { path: '/preise', id: 'preise' },
   { path: '/pricing', id: 'preise' },
   { path: '/bugs', id: 'bugs' },

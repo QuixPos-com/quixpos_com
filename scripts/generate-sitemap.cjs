@@ -151,6 +151,58 @@ function build() {
         },
       ],
     },
+    {
+      loc: `${SITE_URL}/video/installation`,
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/video/og/installation.jpg`,
+          title: 'QuixPOS Server-Installation (Video)',
+          caption: 'Vorschaubild: QuixPOS Server-Installation (Video, 1:19)',
+        },
+      ],
+    },
+    {
+      loc: `${SITE_URL}/video/pairing-tse`,
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/video/og/pairing-tse.jpg`,
+          title: 'Kassen-Pairing & TSE einrichten (Video)',
+          caption: 'Vorschaubild: QuixPOS Kassen-Pairing & TSE einrichten (Video, 1:54)',
+        },
+      ],
+    },
+    {
+      loc: `${SITE_URL}/video/ki-verkauf`,
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/video/og/ki-verkauf.jpg`,
+          title: 'KI-Assistent & Verkauf am POS (Video)',
+          caption: 'Vorschaubild: QuixPOS KI-Assistent & Verkauf (Video, 1:46)',
+        },
+      ],
+    },
+    {
+      loc: `${SITE_URL}/video/telegram`,
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/video/og/telegram.jpg`,
+          title: 'Telegram-Bot & KI-Assistent (Video)',
+          caption: 'Vorschaubild: QuixPOS Telegram-Bot & KI-Assistent (Video, 2:49)',
+        },
+      ],
+    },
     { loc: `${SITE_URL}/preise`, priority: '0.9', changefreq: 'monthly', lastmod: headDate, images: [] },
     {
       loc: `${SITE_URL}/docs`,

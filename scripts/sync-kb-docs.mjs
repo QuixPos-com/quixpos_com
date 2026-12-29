@@ -34,7 +34,21 @@ const OG_OUT = path.join(ROOT, 'public', 'docs', 'og')
 const OG_CACHE_FILE = path.join(ROOT, '.cache', 'docs-og-cache.json')
 const LOGO_SVG_PATH = path.join(ROOT, 'public', 'quixpos-logo-chromatic.svg')
 
-const OG_DESIGN_VERSION = 'v2'
+const OG_DESIGN_VERSION = 'v3'
+
+const SHORT_CATEGORY_LABELS = {
+  'erste-schritte': 'Erste Schritte',
+  'android-kasse-betrieb': 'Android-Kasse',
+  'android-hardware-druck-tse': 'Hardware & TSE',
+  'android-zahlungen-sumup': 'SumUp & Zahlung',
+  'android-einstellungen-sync': 'Sync & Backups',
+  'windows-server-installation': 'Windows-Server',
+  'verwaltung-artikel-katalog': 'Artikel & Katalog',
+  'verwaltung-lager-einkauf': 'Lager & Einkauf',
+  'verwaltung-verkauf-kunden': 'Verkauf & Kunden',
+  'verwaltung-einstellungen-ki': 'Mgmt & KI',
+  'fehlerbehebung-faq': 'Fehlerbehebung',
+}
 
 const args = process.argv.slice(2)
 function getArg(flag) {
@@ -45,6 +59,7 @@ function getArg(flag) {
 const isOptional = args.includes('--optional')
 const forceCleanImages = args.includes('--clean-images')
 const forceCleanOg = args.includes('--clean-og')
+const ogOnly = args.includes('--og-only')
 
 const kbCandidates = [
   getArg('--kb'),
@@ -55,7 +70,7 @@ const kbCandidates = [
 
 const KB_ROOT = kbCandidates.find((p) => fs.existsSync(path.join(p, '_meta', 'TAXONOMY.json')))
 
-if (!KB_ROOT) {
+if (!KB_ROOT && !ogOnly) {
   if (isOptional && fs.existsSync(CONTENT_OUT) && fs.existsSync(SEO_DATA_OUT)) {
     console.log('[sync-kb-docs] Knowledge base directory not found; keeping existing generated docs.')
     process.exit(0)
@@ -808,8 +823,7 @@ function transformKbDoc({
   const canonicalPath = isRoot ? '/docs' : `/docs/${pageId}`
   const seoTitle = buildSeoTitle(sanitizeFrontmatterValue(title), isRoot)
 
-  const preferredShot =
-    pageScreenshots.find((s) => !path.basename(s.url).startsWith('dialog-')) || pageScreenshots[0]
+  const preferredShot = pickPreferredShot(pageScreenshots)
 
   return {
     markdownFileContent: fmLines.join('\n'),
@@ -848,163 +862,244 @@ function transformKbDoc({
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Branded 1200x630 Open Graph / Twitter Card Generator (JPEG via sharp)
-   Matches public/og-image.png visual identity + embeds real UI screenshot!
-   --------------------------------------------------------------------------- */
-function wrapText(text, maxCharsPerLine, maxLines) {
-  const words = String(text).split(/\s+/).filter(Boolean)
-  const lines = []
-  let current = ''
+function pickPreferredShot(screenshots) {
+  if (!Array.isArray(screenshots) || screenshots.length === 0) return null
+  const isDialog = (s) => path.basename(s.url).startsWith('dialog-')
+  const isBigEnough = (s) => (s.width || 0) >= 500
+  return (
+    screenshots.find((s) => !isDialog(s) && isBigEnough(s)) ||
+    screenshots.find((s) => isBigEnough(s)) ||
+    screenshots.find((s) => !isDialog(s)) ||
+    screenshots[0]
+  )
+}
 
-  for (const word of words) {
-    if (!current) {
-      current = word
+/* ---------------------------------------------------------------------------
+   Flat 1200x630 Open Graph / Twitter Card Generator (JPEG via sharp)
+   Pure flat #0b1220, zero gradients, large typography, large embedded photo.
+   --------------------------------------------------------------------------- */
+function tokenizeForWrap(text, maxCharsPerLine) {
+  const rawWords = String(text).split(/\s+/).filter(Boolean)
+  const tokens = []
+  for (const word of rawWords) {
+    if (word.length <= maxCharsPerLine) {
+      tokens.push({ text: word, joinNoSpace: false })
       continue
     }
-    if ((current + ' ' + word).length <= maxCharsPerLine) {
-      current += ' ' + word
+    // Split long German compound / slash words on '-' or '/' keeping the separator attached
+    const parts = word.split(/(?<=[-/])/).filter(Boolean)
+    if (parts.length > 1) {
+      parts.forEach((p, idx) => {
+        if (p.length <= maxCharsPerLine) {
+          tokens.push({ text: p, joinNoSpace: idx > 0 })
+        } else {
+          for (let i = 0; i < p.length; i += maxCharsPerLine - 1) {
+            const chunk = p.slice(i, i + maxCharsPerLine - 1)
+            const more = i + maxCharsPerLine - 1 < p.length
+            tokens.push({ text: more ? chunk + '-' : chunk, joinNoSpace: idx > 0 && i === 0 })
+          }
+        }
+      })
+    } else {
+      for (let i = 0; i < word.length; i += maxCharsPerLine - 1) {
+        const chunk = word.slice(i, i + maxCharsPerLine - 1)
+        const more = i + maxCharsPerLine - 1 < word.length
+        tokens.push({ text: more ? chunk + '-' : chunk, joinNoSpace: false })
+      }
+    }
+  }
+  return tokens
+}
+
+function wrapText(text, maxCharsPerLine, maxLines) {
+  const tokens = tokenizeForWrap(text, maxCharsPerLine)
+  const lines = []
+  let current = ''
+  let consumedCount = 0
+
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i]
+    if (!current) {
+      current = tok.text
+      consumedCount = i + 1
+      continue
+    }
+    const sep = tok.joinNoSpace ? '' : ' '
+    if (current.length + sep.length + tok.text.length <= maxCharsPerLine) {
+      current += sep + tok.text
+      consumedCount = i + 1
     } else {
       lines.push(current)
-      current = word
-      if (lines.length === maxLines - 1) break
+      if (lines.length === maxLines) {
+        current = ''
+        break
+      }
+      current = tok.text
+      consumedCount = i + 1
     }
   }
   if (current && lines.length < maxLines) {
     lines.push(current)
   }
 
-  // Add ellipsis if words remain beyond maxLines
-  const consumed = lines.join(' ').split(/\s+/).length
-  if (consumed < words.length && lines.length > 0) {
+  // Add ellipsis if tokens remain beyond maxLines, trimming dangling conjunctions/punctuation
+  if (consumedCount < tokens.length && lines.length > 0) {
     let last = lines[lines.length - 1]
     if (last.length > maxCharsPerLine - 1) {
       last = last.slice(0, maxCharsPerLine - 1).replace(/\s+\S*$/, '')
     }
-    lines[lines.length - 1] = last.replace(/[,;:\-–—]+$/, '') + '…'
+    last = last
+      .replace(/[,;:\-–—/(]+$/, '')
+      .replace(/\s+(?:&|und|oder|per|für|mit|von|im|in|am|an|der|die|das|den|dem|des|ein|eine|einen|einem|sowie|als|zu|zum|zur)$/i, '')
+      .replace(/[,;:\-–—/(]+$/, '')
+      .trim()
+    lines[lines.length - 1] = last + '…'
   }
   return lines
 }
 
-function buildOgCardSvg({ seo, hasShot, logoInnerPaths }) {
+function computeShotLayout(origW, origH) {
+  const margin = 24
+  const maxRight = 1200 - margin // 1176
+  const maxH = 630 - margin * 2 // 582
+
+  // Tall vertical screenshots (e.g. 1280x2400 chat drawer crops):
+  // take the content-rich top portion and fill almost the full card height
+  if (origH > origW * 1.2) {
+    const cropH = Math.min(origH, Math.round(origW * 1.12))
+    const boxH = maxH
+    const boxW = Math.min(560, Math.max(460, Math.round((boxH * origW) / cropH)))
+    return {
+      crop: { left: 0, top: 0, width: origW, height: cropH },
+      boxX: maxRight - boxW,
+      boxY: Math.round((630 - boxH) / 2),
+      boxW,
+      boxH,
+    }
+  }
+
+  // Mild portrait / near-square screenshots: full height
+  if (origH > origW) {
+    const boxH = maxH
+    const boxW = Math.min(620, Math.round((boxH * origW) / origH))
+    return {
+      crop: null,
+      boxX: maxRight - boxW,
+      boxY: Math.round((630 - boxH) / 2),
+      boxW,
+      boxH,
+    }
+  }
+
+  // Landscape screenshots (16:10, 16:9, 4:3): huge right-hand preview, zero clipping
+  const maxW = 768
+  const aspect = origW / origH
+  let boxW = maxW
+  let boxH = Math.round(boxW / aspect)
+  if (boxH > maxH) {
+    boxH = maxH
+    boxW = Math.round(boxH * aspect)
+  }
+  return {
+    crop: null,
+    boxX: maxRight - boxW,
+    boxY: Math.round((630 - boxH) / 2),
+    boxW,
+    boxH,
+  }
+}
+
+function buildOgCardSvg({ seo, shotLayout, logoInnerPaths }) {
   const title = seo.title
-  const categoryLabel =
+  const shortCat =
     seo.kind === 'hub'
-      ? 'WISSENSDATENBANK · 11 BEREICHE · 86 THEMEN'
-      : seo.categoryTitle.toUpperCase()
-  const urlPath = `quixpos.com${seo.canonicalPath}`
+      ? 'Dokumentation'
+      : SHORT_CATEGORY_LABELS[seo.categoryId] || seo.categoryTitle
 
-  // Left text column geometry depends on whether a right-hand screenshot is composited
-  const leftX = 56
-  const titleMaxChars = hasShot ? 29 : 36
-  const titleFontSize = hasShot ? (title.length > 52 ? 31 : title.length > 36 ? 35 : 40) : title.length > 50 ? 38 : 44
+  const leftX = 36
+  const rightStart = shotLayout ? shotLayout.boxX : 684
+  const colWidth = rightStart - leftX - 30
+
+  // Dynamic large title sizing based on available left column width & title length
+  let titleFontSize
+  if (colWidth >= 540) {
+    titleFontSize = title.length > 56 ? 40 : title.length > 36 ? 44 : 50
+  } else {
+    titleFontSize = title.length > 60 ? 32 : title.length > 42 ? 36 : title.length > 26 ? 40 : 46
+  }
+  const titleCharsPerLine = Math.max(13, Math.floor(colWidth / (titleFontSize * 0.58)))
+  const titleLines = wrapText(title, titleCharsPerLine, 4)
   const titleLineHeight = Math.round(titleFontSize * 1.18)
-  const titleLines = wrapText(title, titleMaxChars, 3)
 
-  const descMaxChars = hasShot ? 50 : 60
-  const descLines = wrapText(seo.seoDescription, descMaxChars, 4)
+  const descFontSize = colWidth >= 540 ? 25 : 22
+  const descCharsPerLine = Math.max(20, Math.floor(colWidth / (descFontSize * 0.55)))
+  const descMaxLines = titleLines.length >= 4 ? 3 : 4
+  const descLines = wrapText(seo.seoDescription, descCharsPerLine, descMaxLines)
+  const descLineHeight = Math.round(descFontSize * 1.35)
 
-  const titleStartY = 190
-  const descStartY = titleStartY + titleLines.length * titleLineHeight + 22
+  const titleStartY = titleLines.length >= 4 ? 168 : 188
+  const descStartY = titleStartY + titleLines.length * titleLineHeight + 24
 
-  // Scope pill text (strip parentheticals so badges stay concise and never truncate)
-  const cleanScope = seo.appliesTo.map((s) => s.replace(/\s*\([^)]+\)/g, '').trim()).filter(Boolean)
-  const scopeItems =
-    cleanScope.length > 0
-      ? cleanScope.slice(0, 3)
-      : seo.kind === 'hub'
-        ? ['Android-Kasse', 'Windows-Server', 'QuixPOS Mgmt']
-        : [`ca. ${seo.readingMinutes} Min. Lesezeit`]
-  const scopeText = scopeItems.join('  ·  ')
-
-  // Right-side panel: crisp 16:10 full-frame screenshot window (no left/right cropping!) or editorial TOC
   let rightPanelSvg = ''
-  if (hasShot) {
-    const captionLines = wrapText(seo.primaryShotCaption || seo.title, 54, 2)
+  if (shotLayout) {
+    const { boxX, boxY, boxW, boxH } = shotLayout
     rightPanelSvg = `
-      <rect x="642" y="88" width="508" height="444" rx="18" fill="#0b1e24" stroke="#2dd4a8" stroke-opacity="0.38" stroke-width="1.5"/>
-      <circle cx="668" cy="112" r="5" fill="#2dd4a8" fill-opacity="0.8"/>
-      <circle cx="686" cy="112" r="5" fill="#64748b" fill-opacity="0.6"/>
-      <circle cx="704" cy="112" r="5" fill="#64748b" fill-opacity="0.6"/>
-      <text x="1130" y="117" text-anchor="end" font-family="Lato, DejaVu Sans, sans-serif" font-size="13" font-weight="600" fill="#8eb4be">Original-Ansicht</text>
-      <line x1="642" y1="132" x2="1150" y2="132" stroke="#2dd4a8" stroke-opacity="0.18" stroke-width="1"/>
-      <rect x="656" y="144" width="480" height="312" rx="10" fill="#071317"/>
-      <text x="662" y="484" font-family="Lato, DejaVu Sans, sans-serif" font-size="14" font-weight="500" fill="#a8cad3">
-        ${captionLines
-          .map((l, idx) => `<tspan x="662" dy="${idx === 0 ? 0 : 20}">${escapeXml(l)}</tspan>`)
-          .join('')}
-      </text>
+      <rect x="${boxX - 2}" y="${boxY - 2}" width="${boxW + 4}" height="${boxH + 4}" rx="16" fill="none" stroke="#243247" stroke-width="2"/>
     `
   } else {
     const highlights = (seo.h2Headings.length > 0 ? seo.h2Headings : seo.tags).slice(0, 5)
     const bulletItems = highlights
       .map((h, idx) => {
-        const y = 172 + idx * 66
-        const shortH = wrapText(h, 30, 2)
+        const y = 118 + idx * 92
+        const shortH = wrapText(h, 28, 2)
         const tspans = shortH
-          .map((l, li) => `<tspan x="814" dy="${li === 0 ? 0 : 22}">${escapeXml(l)}</tspan>`)
+          .map((l, li) => `<tspan x="738" dy="${li === 0 ? 0 : 30}">${escapeXml(l)}</tspan>`)
           .join('')
         return `
-          <circle cx="798" cy="${y - 6}" r="4.5" fill="#2dd4a8"/>
-          <text x="814" y="${y}" font-family="Lato, DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#d9ece8">${tspans}</text>
+          <rect x="712" y="${y - 14}" width="10" height="10" rx="2" fill="#2dd4a8"/>
+          <text x="738" y="${y}" font-family="Lato, DejaVu Sans, sans-serif" font-size="24" font-weight="600" fill="#e2e8f0">${tspans}</text>
         `
       })
       .join('')
     rightPanelSvg = `
-      <rect x="764" y="64" width="382" height="498" rx="18" fill="#0b1f25" stroke="#2dd4a8" stroke-opacity="0.28" stroke-width="1.5"/>
-      <text x="794" y="114" font-family="Lato, DejaVu Sans, sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#2dd4a8">THEMEN IN DIESEM ARTIKEL</text>
-      <line x1="794" y1="130" x2="1116" y2="130" stroke="#2dd4a8" stroke-opacity="0.2" stroke-width="1"/>
+      <rect x="684" y="24" width="492" height="582" rx="16" fill="#111c2e" stroke="#243247" stroke-width="2"/>
       ${bulletItems}
-      <text x="794" y="534" font-family="Lato, DejaVu Sans, sans-serif" font-size="15" font-weight="600" fill="#89adb7">Lesezeit: ca. ${seo.readingMinutes} Min.</text>
     `
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
     <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#051317"/>
-        <stop offset="55%" stop-color="#071b21"/>
-        <stop offset="100%" stop-color="#0b282b"/>
-      </linearGradient>
-      <radialGradient id="glow" cx="0.82" cy="0.18" r="0.55">
-        <stop offset="0%" stop-color="#2dd4a8" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#2dd4a8" stop-opacity="0"/>
-      </radialGradient>
+      <clipPath id="left-col"><rect x="0" y="0" width="${rightStart - 16}" height="630"/></clipPath>
     </defs>
 
-    <rect width="1200" height="630" fill="url(#bg)"/>
-    <rect width="1200" height="630" fill="url(#glow)"/>
-    <rect x="0" y="0" width="1200" height="7" fill="#2dd4a8"/>
+    <!-- Pure flat background (no gradients) -->
+    <rect width="1200" height="630" fill="#0b1220"/>
 
-    <!-- Top Brand Header -->
-    <g transform="translate(${leftX}, 48) scale(0.18)">
-      ${logoInnerPaths}
+    <g clip-path="url(#left-col)">
+      <!-- Brand header -->
+      <g transform="translate(${leftX}, 40) scale(0.20)">
+        ${logoInnerPaths}
+      </g>
+      <text x="${leftX + 64}" y="76" font-family="Lato, DejaVu Sans, sans-serif" font-size="34" font-weight="800" fill="#ffffff">QuixPOS</text>
+      <text x="${leftX + 218}" y="76" font-family="Lato, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#2dd4a8">Docs</text>
+
+      <!-- Headline -->
+      <text x="${leftX}" y="${titleStartY}" font-family="Lato, DejaVu Sans, sans-serif" font-size="${titleFontSize}" font-weight="800" fill="#ffffff">
+        ${titleLines
+          .map((l, idx) => `<tspan x="${leftX}" dy="${idx === 0 ? 0 : titleLineHeight}">${escapeXml(l)}</tspan>`)
+          .join('')}
+      </text>
+
+      <!-- Description -->
+      <text x="${leftX}" y="${descStartY}" font-family="Lato, DejaVu Sans, sans-serif" font-size="${descFontSize}" font-weight="400" fill="#cbd5e1">
+        ${descLines
+          .map((l, idx) => `<tspan x="${leftX}" dy="${idx === 0 ? 0 : descLineHeight}">${escapeXml(l)}</tspan>`)
+          .join('')}
+      </text>
+
+      <!-- Flat category label -->
+      <text x="${leftX}" y="582" font-family="Lato, DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#2dd4a8">${escapeXml(shortCat)}</text>
     </g>
-    <text x="${leftX + 58}" y="79" font-family="Lato, DejaVu Sans, sans-serif" font-size="28" font-weight="800" fill="#ffffff">QuixPOS</text>
-    <rect x="${leftX + 186}" y="55" width="132" height="30" rx="15" fill="#2dd4a8" fill-opacity="0.16" stroke="#2dd4a8" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="${leftX + 252}" y="75" text-anchor="middle" font-family="Lato, DejaVu Sans, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#5ce8c0">HANDBUCH</text>
-
-    <!-- Category Label -->
-    <text x="${leftX}" y="142" font-family="Lato, DejaVu Sans, sans-serif" font-size="15" font-weight="700" letter-spacing="0.7" fill="#2dd4a8">${escapeXml(wrapText(categoryLabel, hasShot ? 52 : 64, 1)[0] || '')}</text>
-
-    <!-- Main Headline -->
-    <text x="${leftX}" y="${titleStartY}" font-family="Lato, DejaVu Sans, sans-serif" font-size="${titleFontSize}" font-weight="800" fill="#ffffff">
-      ${titleLines
-        .map((l, idx) => `<tspan x="${leftX}" dy="${idx === 0 ? 0 : titleLineHeight}">${escapeXml(l)}</tspan>`)
-        .join('')}
-    </text>
-
-    <!-- Concise Description -->
-    <text x="${leftX}" y="${descStartY}" font-family="Lato, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#bdd3d9">
-      ${descLines
-        .map((l, idx) => `<tspan x="${leftX}" dy="${idx === 0 ? 0 : 27}">${escapeXml(l)}</tspan>`)
-        .join('')}
-    </text>
-
-    <!-- Bottom Divider & Footer -->
-    <line x1="${leftX}" y1="518" x2="${hasShot ? 606 : 720}" y2="518" stroke="#2dd4a8" stroke-opacity="0.35" stroke-width="2"/>
-    <text x="${leftX}" y="550" font-family="Lato, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#43d7aa">${escapeXml(wrapText(scopeText, hasShot ? 52 : 68, 1)[0] || '')}</text>
-    <text x="${leftX}" y="582" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#7fa3ad">${escapeXml(urlPath.length > 56 ? urlPath.slice(0, 55) + '…' : urlPath)}</text>
 
     ${rightPanelSvg}
   </svg>`
@@ -1081,9 +1176,6 @@ async function generateOgCards(allSeoRecords) {
 
   if (pending.length > 0) {
     const logoInnerPaths = loadLogoInnerPaths()
-    const roundedMask = Buffer.from(
-      '<svg width="480" height="312"><rect x="0" y="0" width="480" height="312" rx="10" ry="10" fill="#fff"/></svg>',
-    )
 
     const concurrency = Math.max(
       2,
@@ -1095,17 +1187,34 @@ async function generateOgCards(allSeoRecords) {
       while (cursor < pending.length) {
         const { seo, destAbs } = pending[cursor++]
         const hasShot = Boolean(seo.primaryShotSrcAbs && fs.existsSync(seo.primaryShotSrcAbs))
-        const svgBuf = Buffer.from(buildOgCardSvg({ seo, hasShot, logoInnerPaths }))
+        let shotLayout = null
 
         if (hasShot) {
-          const shotBuf = await sharp(seo.primaryShotSrcAbs)
-            .resize(480, 312, { fit: 'contain', background: { r: 7, g: 19, b: 23, alpha: 1 } })
-            .composite([{ input: roundedMask, blend: 'dest-in' }])
+          const meta = await sharp(seo.primaryShotSrcAbs).metadata()
+          const origW = meta.width || 1920
+          const origH = meta.height || 1200
+          shotLayout = computeShotLayout(origW, origH)
+        }
+
+        const svgBuf = Buffer.from(buildOgCardSvg({ seo, shotLayout, logoInnerPaths }))
+
+        if (shotLayout) {
+          const { crop, boxX, boxY, boxW, boxH } = shotLayout
+          const maskSvg = Buffer.from(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="${boxW}" height="${boxH}"><rect width="${boxW}" height="${boxH}" rx="14" ry="14" fill="#fff"/></svg>`,
+          )
+          let pipeline = sharp(seo.primaryShotSrcAbs)
+          if (crop) {
+            pipeline = pipeline.extract(crop)
+          }
+          const shotBuf = await pipeline
+            .resize(boxW, boxH, { fit: 'cover', position: 'top' })
+            .composite([{ input: maskSvg, blend: 'dest-in' }])
             .png()
             .toBuffer()
 
           await sharp(svgBuf)
-            .composite([{ input: shotBuf, left: 656, top: 144 }])
+            .composite([{ input: shotBuf, left: boxX, top: boxY }])
             .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' })
             .toFile(destAbs)
         } else {
@@ -1221,10 +1330,60 @@ async function convertImages(imageTasks) {
   return { total: imageTasks.size, converted: pending.length, removedStale }
 }
 
+async function runOgOnlyFromManifest() {
+  const startMs = Date.now()
+  if (!fs.existsSync(SEO_DATA_OUT)) {
+    console.error('[sync-kb-docs] Error: docs-seo.generated.json not found.')
+    process.exit(1)
+  }
+  const manifest = JSON.parse(fs.readFileSync(SEO_DATA_OUT, 'utf8'))
+  const records = Object.values(manifest.pages || {})
+  const areaFirstShot = new Map()
+
+  for (const rec of records) {
+    const shot = pickPreferredShot(rec.screenshots)
+    if (shot) {
+      const abs = path.join(ROOT, 'public', shot.url.replace(/^\/+/, ''))
+      if (fs.existsSync(abs)) {
+        rec.primaryShotSrcAbs = abs
+        rec.primaryShotCaption = shot.caption || ''
+        if (!areaFirstShot.has(rec.categoryId)) {
+          areaFirstShot.set(rec.categoryId, { srcAbs: abs, caption: shot.caption || '' })
+        }
+      }
+    }
+  }
+
+  for (const rec of records) {
+    if (!rec.primaryShotSrcAbs && rec.kind === 'collection' && areaFirstShot.has(rec.categoryId)) {
+      const rep = areaFirstShot.get(rec.categoryId)
+      rec.primaryShotSrcAbs = rep.srcAbs
+      rec.primaryShotCaption = rep.caption
+    }
+  }
+
+  const hub = records.find((r) => r.kind === 'hub')
+  const heroPosShot = path.join(IMAGES_OUT, 'android', 'pos-idle.avif')
+  if (hub && !hub.primaryShotSrcAbs && fs.existsSync(heroPosShot)) {
+    hub.primaryShotSrcAbs = heroPosShot
+    hub.primaryShotCaption = 'QuixPOS Android-Kasse & QuixPOS Mgmt'
+  }
+
+  const ogStats = await generateOgCards(records)
+  const elapsed = ((Date.now() - startMs) / 1000).toFixed(2)
+  console.log(
+    `[sync-kb-docs] OG-only: regenerated ${ogStats.generated}/${ogStats.total} cards (${ogStats.removedStale} stale removed) in ${elapsed}s`,
+  )
+}
+
 /* ---------------------------------------------------------------------------
    Main Entry Point
    --------------------------------------------------------------------------- */
 async function main() {
+  if (ogOnly) {
+    await runOgOnlyFromManifest()
+    return
+  }
   const startMs = Date.now()
   const taxonomyPath = path.join(KB_ROOT, '_meta', 'TAXONOMY.json')
   const taxonomy = JSON.parse(fs.readFileSync(taxonomyPath, 'utf8'))

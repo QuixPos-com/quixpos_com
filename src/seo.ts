@@ -1,3 +1,10 @@
+import {
+  HERO_VIDEOS,
+  extractVideoSlugFromPath,
+  findHeroVideoIndexBySlug,
+  type HeroVideo,
+} from './videos'
+
 export const SITE_URL = 'https://quixpos.com'
 export const SITE_NAME = 'QuixPOS'
 export const SITE_DOMAIN = 'quixpos.com'
@@ -99,6 +106,15 @@ export interface TwitterLabelPair {
   data: string
 }
 
+export interface VideoMeta {
+  url: string
+  secureUrl: string
+  type: string
+  width: number
+  height: number
+  durationSeconds?: number
+}
+
 export interface PageMeta {
   title: string
   description: string
@@ -107,8 +123,9 @@ export interface PageMeta {
   robots: string
   author?: string
   keywords?: string[]
-  ogType: 'website' | 'article'
+  ogType: 'website' | 'article' | 'video.other'
   image: SocialImageMeta
+  video?: VideoMeta
   article?: ArticleMeta
   twitterLabels?: TwitterLabelPair[]
   prevUrl?: string
@@ -278,7 +295,7 @@ function breadcrumbNode(items: Array<{ name: string; url: string }>): Record<str
 function buildDocPageMeta(doc: GeneratedDocSeoRecord): PageMeta {
   const canonicalUrl = `${SITE_URL}${doc.canonicalPath}`
   const socialImage: SocialImageMeta = {
-    url: `${SITE_URL}${doc.ogImage}`,
+    url: `${SITE_URL}${doc.ogImage}?v=3`,
     type: 'image/jpeg',
     width: 1200,
     height: 630,
@@ -569,8 +586,142 @@ function serializeJsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, '\\u003c')
 }
 
+function buildVideoPageMeta(video: HeroVideo, index: number): PageMeta {
+  const canonicalUrl = `${SITE_URL}${video.route}`
+  const ogImageUrl = `${SITE_URL}${video.ogImage}`
+  const posterUrl = `${SITE_URL}${video.poster}`
+  const socialImage: SocialImageMeta = {
+    url: ogImageUrl,
+    type: 'image/jpeg',
+    width: 1200,
+    height: 630,
+    alt: video.ogImageAlt,
+  }
+
+  const videoUrl = video.embed ? video.embedUrl || video.src : `${SITE_URL}${video.src}`
+  const videoMeta: VideoMeta = {
+    url: videoUrl,
+    secureUrl: videoUrl,
+    type: video.embed ? 'text/html' : 'video/mp4',
+    width: video.embed ? 1280 : video.width,
+    height: video.embed ? 720 : video.height,
+    durationSeconds: video.durationSeconds,
+  }
+
+  const prevUrl = index > 0 ? `${SITE_URL}${HERO_VIDEOS[index - 1].route}` : undefined
+  const nextUrl =
+    index < HERO_VIDEOS.length - 1 ? `${SITE_URL}${HERO_VIDEOS[index + 1].route}` : undefined
+
+  const primaryImageObject: Record<string, unknown> = {
+    '@type': 'ImageObject',
+    url: ogImageUrl,
+    contentUrl: ogImageUrl,
+    encodingFormat: 'image/jpeg',
+    width: 1200,
+    height: 630,
+    caption: video.ogImageAlt,
+    representativeOfPage: true,
+  }
+
+  const videoObject: Record<string, unknown> = {
+    '@type': 'VideoObject',
+    '@id': `${canonicalUrl}#video`,
+    name: video.heading,
+    description: video.description,
+    thumbnailUrl: [ogImageUrl, posterUrl],
+    uploadDate: video.uploadDate,
+    duration: video.durationIso,
+    inLanguage: 'de-DE',
+    url: canonicalUrl,
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': SOFTWARE_ID },
+  }
+
+  if (video.embed) {
+    videoObject.embedUrl = video.embedUrl || video.src
+    if (video.watchUrl) {
+      videoObject.sameAs = video.watchUrl
+    }
+  } else {
+    videoObject.contentUrl = `${SITE_URL}${video.src}`
+    videoObject.encodingFormat = 'video/mp4'
+    videoObject.width = video.width
+    videoObject.height = video.height
+  }
+
+  if (video.chapters && video.chapters.length > 0) {
+    videoObject.hasPart = video.chapters.map((chapter) => ({
+      '@type': 'Clip',
+      name: chapter.name,
+      startOffset: chapter.startOffset,
+      endOffset: chapter.endOffset,
+      url: `${canonicalUrl}?t=${chapter.startOffset}`,
+    }))
+  }
+
+  return {
+    title: video.seoTitle,
+    description: video.description,
+    canonicalUrl,
+    robots: INDEXABLE_ROBOTS,
+    author: SITE_AUTHOR,
+    keywords: [...video.keywords],
+    ogType: 'video.other',
+    image: socialImage,
+    video: videoMeta,
+    twitterLabels: [
+      { label: 'Dauer', data: video.duration },
+      { label: 'Video', data: `${index + 1} von ${HERO_VIDEOS.length}` },
+    ],
+    prevUrl,
+    nextUrl,
+    hreflangDe: true,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organizationNode(),
+        websiteNode(),
+        softwareApplicationNode(),
+        {
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: video.seoTitle,
+          description: video.description,
+          inLanguage: 'de-DE',
+          isPartOf: { '@id': WEBSITE_ID },
+          primaryImageOfPage: primaryImageObject,
+          mainEntity: { '@id': `${canonicalUrl}#video` },
+        },
+        videoObject,
+        breadcrumbNode([
+          { name: 'Startseite', url: `${SITE_URL}/` },
+          { name: video.heading, url: canonicalUrl },
+        ]),
+      ],
+    },
+  }
+}
+
 export function getPageMeta(url: string): PageMeta {
   const cleanUrl = normalizePath(url)
+
+  const videoSlug = extractVideoSlugFromPath(cleanUrl)
+  if (videoSlug) {
+    const idx = findHeroVideoIndexBySlug(videoSlug)
+    if (idx >= 0) {
+      return buildVideoPageMeta(HERO_VIDEOS[idx], idx)
+    }
+    return {
+      title: 'Video nicht gefunden – QuixPOS',
+      description: 'Das angeforderte Video konnte nicht gefunden werden.',
+      canonicalUrl: `${SITE_URL}${cleanUrl}`,
+      robots: 'noindex, nofollow',
+      ogType: 'website',
+      image: DEFAULT_SOCIAL_IMAGE,
+    }
+  }
 
   if (cleanUrl === '/') {
     const canonicalUrl = `${SITE_URL}/`
@@ -918,6 +1069,7 @@ export function buildHeadTags(meta: PageMeta): string {
     keywords,
     ogType,
     image,
+    video,
     article,
     twitterLabels,
     prevUrl,
@@ -968,6 +1120,21 @@ export function buildHeadTags(meta: PageMeta): string {
     `<meta property="og:image:height" content="${image.height}" />`,
     `<meta property="og:image:alt" content="${escapeHtmlAttr(image.alt)}" />`,
   )
+
+  // Open Graph Video tags (og:video*)
+  if (video) {
+    tags.push(
+      `<meta property="og:video" content="${escapeHtmlAttr(video.url)}" />`,
+      `<meta property="og:video:url" content="${escapeHtmlAttr(video.url)}" />`,
+      `<meta property="og:video:secure_url" content="${escapeHtmlAttr(video.secureUrl)}" />`,
+      `<meta property="og:video:type" content="${escapeHtmlAttr(video.type)}" />`,
+      `<meta property="og:video:width" content="${video.width}" />`,
+      `<meta property="og:video:height" content="${video.height}" />`,
+    )
+    if (video.durationSeconds !== undefined) {
+      tags.push(`<meta property="video:duration" content="${video.durationSeconds}" />`)
+    }
+  }
 
   // Open Graph Article namespace (article:*)
   if (ogType === 'article' && article) {
@@ -1099,6 +1266,27 @@ export function applyClientMeta(url: string): void {
   upsertMeta('property', 'og:image:width', String(meta.image.width))
   upsertMeta('property', 'og:image:height', String(meta.image.height))
   upsertMeta('property', 'og:image:alt', meta.image.alt)
+
+  // Open Graph Video tags
+  removeMeta('property', 'og:video')
+  removeMeta('property', 'og:video:url')
+  removeMeta('property', 'og:video:secure_url')
+  removeMeta('property', 'og:video:type')
+  removeMeta('property', 'og:video:width')
+  removeMeta('property', 'og:video:height')
+  removeMeta('property', 'video:duration')
+
+  if (meta.video) {
+    upsertMeta('property', 'og:video', meta.video.url)
+    upsertMeta('property', 'og:video:url', meta.video.url)
+    upsertMeta('property', 'og:video:secure_url', meta.video.secureUrl)
+    upsertMeta('property', 'og:video:type', meta.video.type)
+    upsertMeta('property', 'og:video:width', String(meta.video.width))
+    upsertMeta('property', 'og:video:height', String(meta.video.height))
+    if (meta.video.durationSeconds !== undefined) {
+      upsertMeta('property', 'video:duration', String(meta.video.durationSeconds))
+    }
+  }
 
   // Open Graph Article namespace
   removeMeta('property', 'article:published_time')

@@ -4,6 +4,7 @@ import { findPageById, getAllPages } from './docs/docs-data'
 import docsSeoManifest from './docs/docs-seo.generated.json'
 import { getServerRouteComponent } from './routes/registry.server'
 import { resolveRouteEntry } from './routes/routeMap'
+import { HERO_VIDEOS } from './videos'
 import {
   buildHeadTags,
   getPageMeta,
@@ -40,6 +41,7 @@ export function getRoutes(): string[] {
   const pages = getAllPages()
   const routes = [
     '/',
+    ...HERO_VIDEOS.map((v) => v.route),
     '/preise',
     '/bugs',
     '/docs',

@@ -481,6 +481,7 @@ h3 .pos-sc,
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(11, 18, 32, 0.05);
   transition:
@@ -1241,7 +1242,20 @@ h3 .pos-sc,
 .lightbox-video {
   display: block;
   width: min(86vw, 1200px);
+  height: auto;
   max-height: 80vh;
+  border-radius: 14px;
+  background: #0b1220;
+  box-shadow: 0 28px 64px rgba(11, 18, 32, 0.55);
+  outline: none;
+}
+
+.lightbox-iframe {
+  display: block;
+  width: min(86vw, 1200px, calc(80vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
   border-radius: 14px;
   background: #0b1220;
   box-shadow: 0 28px 64px rgba(11, 18, 32, 0.55);
@@ -1357,6 +1371,13 @@ h3 .pos-sc,
 .lightbox-video-tabs {
   gap: 0.35rem;
   padding: 0.3rem;
+  max-width: calc(100vw - 1.5rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.lightbox-video-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .lightbox-video-tab {
@@ -1368,6 +1389,8 @@ h3 .pos-sc,
   font-size: 0.82rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   transition:
     background 0.2s var(--ease),
