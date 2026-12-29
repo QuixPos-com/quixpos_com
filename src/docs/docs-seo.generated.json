@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-29",
   "pages": {
     "uebersicht": {
       "id": "uebersicht",
@@ -2248,7 +2248,7 @@
       "wordCount": 561,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "ogImage": "/docs/og/android-zahlungen-sumup.jpg",
       "ogImageAlt": "Android-Kasse: Kartenzahlungen mit SumUp – QuixPOS Dokumentation",
       "screenshots": [],
@@ -2400,7 +2400,7 @@
       "wordCount": 1404,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "ogImage": "/docs/og/sumup-einrichtung-und-zugangsdaten.jpg",
       "ogImageAlt": "SumUp einrichten: Zugangsdaten, API-Key und Webhooks – QuixPOS Dokumentation",
       "screenshots": [
@@ -2684,7 +2684,7 @@
       "wordCount": 922,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "ogImage": "/docs/og/android-einstellungen-sync.jpg",
       "ogImageAlt": "Android-Kasse: Einstellungen, Synchronisation & Backups – QuixPOS Dokumentation",
       "screenshots": [],
@@ -3243,7 +3243,7 @@
       "wordCount": 1196,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "ogImage": "/docs/og/email-und-s3-backups.jpg",
       "ogImageAlt": "E-Mail-Versand (SMTP) und automatische S3-Backups – QuixPOS Dokumentation",
       "screenshots": [
@@ -3315,7 +3315,7 @@
       "wordCount": 1165,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-28",
       "ogImage": "/docs/og/einstellungen-import-export-qr.jpg",
       "ogImageAlt": "Einstellungen per QR-Code oder Datei exportieren und importieren – QuixPOS Dokumentation",
       "screenshots": [
@@ -4899,7 +4899,7 @@
         "Hintergrund entfernen und im KI-Chat bearbeiten",
         "Matrix-Mosaik & KI-Hintergrundgenerierung (Matrix)"
       ],
-      "wordCount": 640,
+      "wordCount": 723,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4919,6 +4919,18 @@
           "height": 1200
         },
         {
+          "url": "/docs/images/kb/promo/crops/crop-01-hero-photo-search.avif",
+          "caption": "KI-Bildpipeline im Chat-Drawer: Online-Bildersuche, visuelle Qualitätsbewertung und freigestelltes 1024×1024-AVIF-Titelbild direkt als Inline-Vorschau",
+          "width": 1280,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/04-vfs-generated-image-split.avif",
+          "caption": "VFS-Split-View neben dem KI-Chat: Direktvorschau des erzeugten Produktfotos images/led-pro-100-titelbild.avif",
+          "width": 3840,
+          "height": 2400
+        },
+        {
           "url": "/docs/images/kb/mgmt/04-categories/dialog-category-photos.avif",
           "caption": "Kategoriebilder-Dialog mit Matrix-Mosaik-Schaltfläche zum Erzeugen eines Übersichtsbilds",
           "width": 1920,
@@ -4934,6 +4946,8 @@
       "relatedIds": [
         "artikel-anlegen-und-stammdaten",
         "kategorien-und-sortimentsbaum",
+        "ki-praxisbeispiele-und-workflows",
+        "ki-werkzeuge-architektur-und-technik",
         "ki-assistent-webchat-und-vfs",
         "einstellungen-dialog-und-rechte",
         "ki-bildgenerierung-und-telegram-fehler"
@@ -5296,7 +5310,7 @@
         "Umgang mit Entwürfen",
         "Wichtig: Speichern ≠ Bestand einbuchen"
       ],
-      "wordCount": 569,
+      "wordCount": 634,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5322,6 +5336,18 @@
           "height": 1200
         },
         {
+          "url": "/docs/images/kb/promo/crops/crop-02-invoice-delivery-draft.avif",
+          "caption": "KI-Chat (Detailausschnitt): Ausgelesene Lieferantenrechnung RE-2026-4418 als Positionstabelle mit Summen und direkter Schaltfläche „Entwurf“",
+          "width": 1280,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/06-delivery-draft-live-form.avif",
+          "caption": "Nach Klick auf „Entwurf“ im KI-Chat: Lieferung → Neu öffnet sich fertig synchronisiert mit den erkannten Rechnungspositionen",
+          "width": 3840,
+          "height": 2400
+        },
+        {
           "url": "/docs/images/kb/mgmt/08-deliveries-suppliers/dialog-delivery-article-search.avif",
           "caption": "Artikelsuche zur Zuordnung bestehender Artikel innerhalb des Wareneingangs",
           "width": 1920,
@@ -5332,6 +5358,7 @@
         "wareneingang-buchen-und-retouren",
         "lieferanten-und-ek-konditionen",
         "lager-und-bestandsfuehrung",
+        "ki-praxisbeispiele-und-workflows",
         "ki-assistent-webchat-und-vfs",
         "telegram-bot"
       ],
@@ -5837,7 +5864,7 @@
         "Aufträge verwalten, PDFs erzeugen und Kassen-Aufträge erkennen",
         "Löschschutz bei Angeboten und Aufträgen (409)"
       ],
-      "wordCount": 648,
+      "wordCount": 722,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5869,6 +5896,12 @@
           "height": 1200
         },
         {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/13-multi-turn-quote-created.avif",
+          "caption": "Zweistufiger Angebotsdialog im KI-Chat: Bestandsprüfung für MIC-COND-1 und direkte Anlage von Angebot ANG-2026-0142 inkl. 5 % Projektrabatt",
+          "width": 3840,
+          "height": 2400
+        },
+        {
           "url": "/docs/images/kb/mgmt/10-quotes-orders/quote-detail.avif",
           "caption": "Detailansicht eines Kundenangebots mit Margenübersicht und der Aktion „Bestellung erstellen“",
           "width": 1920,
@@ -5894,6 +5927,7 @@
         }
       ],
       "relatedIds": [
+        "ki-praxisbeispiele-und-workflows",
         "auslieferung-und-versandstatus",
         "zahlungen-und-konten",
         "kundenretouren",
@@ -6411,8 +6445,8 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 612,
-      "readingMinutes": 3,
+      "wordCount": 761,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/verwaltung-einstellungen-ki.jpg",
@@ -6467,6 +6501,18 @@
           "url": "/docs/ki-assistent-webchat-und-vfs"
         },
         {
+          "id": "ki-praxisbeispiele-und-workflows",
+          "title": "KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows",
+          "description": "Dieses Praxishandbuch zeigt anhand realer deutscher Beispiel-Dialoge und hochauflösender Bildschirmfotos, wie der KI-Assistent in QuixPOS Mgmt und Telegram…",
+          "url": "/docs/ki-praxisbeispiele-und-workflows"
+        },
+        {
+          "id": "ki-werkzeuge-architektur-und-technik",
+          "title": "KI-Werkzeuge, Modelle, Kontext & technische Details",
+          "description": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten…",
+          "url": "/docs/ki-werkzeuge-architektur-und-technik"
+        },
+        {
           "id": "applets-skills-und-timer",
           "title": "Applets, Skills und geplante Assistenten-Timer",
           "description": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte…",
@@ -6519,7 +6565,7 @@
         "Welcher Tab standardmäßig geöffnet wird",
         "Alle Konfigurationsschlüssel im Tab Einstellungen"
       ],
-      "wordCount": 626,
+      "wordCount": 709,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6558,6 +6604,7 @@
         }
       ],
       "relatedIds": [
+        "ki-werkzeuge-architektur-und-technik",
         "unternehmen-und-mitglieder",
         "pos-terminals-verwalten",
         "drucker-und-drucker-agent",
@@ -6909,24 +6956,36 @@
         "Datei-Arbeitsbereich (VFS — Virtual Filesystem)",
         "API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 634,
-      "readingMinutes": 3,
+      "wordCount": 830,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
       "ogImageAlt": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-streaming-result.avif",
-          "caption": "KI-Assistent (Webchat) mit Antwort, Token-Anzeige und Kompaktieren",
-          "width": 1920,
-          "height": 1200
+          "url": "/docs/images/kb/promo/crops/crop-04-weekly-executive-hero.avif",
+          "caption": "Wochenbericht-Gesamtübersicht im KI-Chat: 4 parallele Werkzeugwellen, inline eingebettetes AVIF-Titelbild, KPI-Tabelle und Telegram-Team-Info",
+          "width": 1280,
+          "height": 2400
         },
         {
           "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-opened-from-article-desc.avif",
           "caption": "Direktstart des Chat-Drawers aus einer Artikel-Detailseite (Tab „Beschreibung“) mit vorausgefüllter SKU-Referenz",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/09-ask-user-prompt-active.avif",
+          "caption": "Interaktive Rückfrage (AskUserPrompt) im Chat-Drawer mit anklickbaren Optionen zur geführten Auswahl",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/10-guided-article-navigation.avif",
+          "caption": "Nach Auswahl einer Option: Automatische Benutzerführung zur Artikel-Detailseite LED-PRO-100 samt Nachbestell-Tabelle im Chat",
+          "width": 3840,
+          "height": 2400
         },
         {
           "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-mention-autocomplete.avif",
@@ -6939,6 +6998,18 @@
           "caption": "Webchat mit Anhänge-Tray für vorgemerkte Bilder oder Dokumente im Eingabefeld",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/14-usage-context-popover.avif",
+          "caption": "Anklickbares Kontext-Popover im Verbrauchs-Chip mit detaillierter Schätzung für den nächsten Modellaufruf",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif",
+          "caption": "Neu angelegte komprimierte Konversation mit Hinweis „Komprimierter Kontext“ nach Klick auf Compact",
+          "width": 3840,
+          "height": 2400
         },
         {
           "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-model-settings.avif",
@@ -6959,10 +7030,10 @@
           "height": 1200
         },
         {
-          "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-text-editor-md.avif",
-          "caption": "Integrierter VFS-Text- und Markdown-Editor zum direkten Bearbeiten und Speichern neben dem KI-Chat",
-          "width": 1920,
-          "height": 1200
+          "url": "/docs/images/kb/promo/desktop-1920x1200/20-vfs-knowledge-editor-split.avif",
+          "caption": "VFS-Split-View neben dem KI-Chat: Direktes Öffnen und Bearbeiten der vom Assistenten erzeugten Checkliste notizen/lieferanten-aufnahme.md",
+          "width": 3840,
+          "height": 2400
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-api-guthaben.avif",
@@ -6972,6 +7043,8 @@
         }
       ],
       "relatedIds": [
+        "ki-praxisbeispiele-und-workflows",
+        "ki-werkzeuge-architektur-und-technik",
         "applets-skills-und-timer",
         "telegram-bot",
         "artikelbilder-und-hintergrundgenerierung",
@@ -6981,6 +7054,343 @@
       "howToSteps": [],
       "faqItems": [],
       "prevId": "backups-import-export-und-vfs",
+      "nextId": "ki-praxisbeispiele-und-workflows",
+      "collectionItems": []
+    },
+    "ki-praxisbeispiele-und-workflows": {
+      "id": "ki-praxisbeispiele-und-workflows",
+      "kind": "article",
+      "canonicalPath": "/docs/ki-praxisbeispiele-und-workflows",
+      "title": "KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows",
+      "seoTitle": "KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows – QuixPOS Docs",
+      "seoDescription": "Dieses Praxishandbuch zeigt anhand realer deutscher Beispiel-Dialoge und hochauflösender Bildschirmfotos, wie der KI-Assistent in QuixPOS Mgmt und Telegram…",
+      "socialDescription": "Dieses Praxishandbuch zeigt anhand realer deutscher Beispiel-Dialoge und hochauflösender Bildschirmfotos, wie der KI-Assistent in QuixPOS Mgmt und Telegram im Tagesgeschäft arbeitet: Produktfotos…",
+      "abstract": "Dieses Praxishandbuch zeigt anhand realer deutscher Beispiel-Dialoge und hochauflösender Bildschirmfotos, wie der KI-Assistent in QuixPOS Mgmt und Telegram im Tagesgeschäft arbeitet: Produktfotos über die Online-Bildersuche finden, visuell prüfen und freistellen, Lieferantenrechnungen (PDF) direkt in den Wareneingangs-Entwurf übernehmen, Marktpreise und Margen kalkulieren, interaktive Rückfragen und Benutzerführung nutzen, Auswertungs-Applets starten, mehrstufige Kundenangebote anlegen, Unterassistenten (Subagenten) delegieren, geplante Montags-Timer einrichten, Telegram-Medien versenden sowie den KI-Assistenten auf Desktop, Tablet und Smartphone bedienen.",
+      "categoryId": "verwaltung-einstellungen-ki",
+      "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
+      "appliesTo": [
+        "QuixPOS Mgmt",
+        "Windows-Server (quixPosServer)",
+        "Eingebetteter Android-Server"
+      ],
+      "tags": [
+        "QuixPOS Mgmt",
+        "KI-Assistent",
+        "Telegram-Bot",
+        "MCP",
+        "Drucker-Agent",
+        "Windows-Server",
+        "Eingebetteter Android-Server",
+        "Praxis",
+        "Interaktionsbeispiele",
+        "Workflows"
+      ],
+      "h2Headings": [
+        "Ausgangslage: Arbeiten direkt auf Ihrem echten Artikel- und Auftragsbestand",
+        "1. Produktfotos suchen, visuell prüfen und als Titelbild freistellen",
+        "2. Lieferantenrechnung (PDF) direkt in den Wareneingangs-Entwurf übernehmen",
+        "3. Marktpreis-, Wettbewerbs- und Margenanalyse mit EAN-Prüfung",
+        "4. Interaktive Rückfragen (ask_user) und direkte Benutzerführung (set_user_route)",
+        "5. Kennzahlen und Auswertungen über die Codesandbox & Applets"
+      ],
+      "wordCount": 1418,
+      "readingMinutes": 7,
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "ogImage": "/docs/og/ki-praxisbeispiele-und-workflows.jpg",
+      "ogImageAlt": "KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows – QuixPOS Dokumentation",
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/00-catalog-studio-photos.avif",
+          "caption": "Artikelliste in QuixPOS Mgmt mit gepflegten Studio-Produktfotos, Beständen, Kategorien und Bruttopreisen als Grundlage für KI-Workflows",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/23-orders-overview-populated.avif",
+          "caption": "Auftragsübersicht unter Auftrag → Auftrag mit bestehenden Kundenbestellungen und Summen",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/crops/crop-01-hero-photo-search.avif",
+          "caption": "KI-Chat (Detailausschnitt): Produktfoto-Recherche, Qualitätsvergleich und direkt eingebettete AVIF-Vorschau in der Antwortblase",
+          "width": 1280,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/01-hero-photo-search-inline.avif",
+          "caption": "Vollbildansicht in QuixPOS Mgmt mit geöffnetem Chat-Drawer nach Abschluss der Produktfoto-Suche und Freistellung",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/02-photo-search-tool-popover.avif",
+          "caption": "Geöffnetes Denkprozess-Popover (lila Symbol) im Chat-Drawer zur transparenten Einsicht in die Planung der Bildersuche",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/04-vfs-generated-image-split.avif",
+          "caption": "VFS-Split-View neben dem KI-Chat: Direktvorschau der erzeugten Datei images/led-pro-100-titelbild.avif auf transparentem Raster",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/crops/crop-02-invoice-delivery-draft.avif",
+          "caption": "KI-Chat (Detailausschnitt): Ausgelesene Rechnungspositionen als Tabelle, Summenprüfung und direkte Schaltfläche „Entwurf“",
+          "width": 1280,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/05-invoice-to-delivery-draft-chat.avif",
+          "caption": "Chat-Ansicht nach vollständiger Übernahme der Lieferantenrechnung RE-2026-4418 in den Wareneingangs-Entwurf",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/06-delivery-draft-live-form.avif",
+          "caption": "Nach Klick auf „Entwurf“ (grün bestätigt): QuixPOS Mgmt öffnet Lieferung → Neu synchronisiert mit den vom KI-Assistenten erfassten Positionen",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/crops/crop-03-market-price-analysis.avif",
+          "caption": "KI-Chat (Detailausschnitt): Strukturierte Marktpreis-Tabelle mit Händlervergleich, EAN-Prüfung und konkreter Preisempfehlung",
+          "width": 1280,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/07-market-price-analysis.avif",
+          "caption": "Vollbildansicht der Marktpreis- und Margenanalyse für den Studiomonitor MON-ACT-5 im Chat-Drawer",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/08-reasoning-popover.avif",
+          "caption": "Geöffnetes Denkprozess-Popover (Reasoning) zur Nachvollziehbarkeit der kalkulierten Median- und Preisempfehlung",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/09-ask-user-prompt-active.avif",
+          "caption": "Interaktive Rückfrage (AskUserPrompt) im Chat-Drawer: Der Lauf pausiert sauber und bietet anklickbare Auswahloptionen sowie eine freie Eingabe",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/10-guided-article-navigation.avif",
+          "caption": "Nach Auswahl der Option: Automatische Benutzerführung zur Artikel-Detailseite LED-PRO-100 mit konkreter Nachbestell-Tabelle im Chat",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/11-quickjs-applet-analytics.avif",
+          "caption": "Auswertung von Kategoriebestand, Monatsumsatz, Lagerwert und Handelsspanne über die isolierte Codesandbox im KI-Chat",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/12-vfs-applets-split.avif",
+          "caption": "VFS-Split-View mit geöffnetem Ordner applets/ (alle 6 Standard-Applets) direkt neben der Auswertungs-Konversation",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/13-multi-turn-quote-created.avif",
+          "caption": "Zweistufiger Angebotsdialog im KI-Chat: Erst Bestands- und Beschreibungsprüfung, dann direkte Anlage von Angebot ANG-2026-0142",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/14-usage-context-popover.avif",
+          "caption": "Anklickbares Kontext-Popover im Verbrauchs-Chip mit detaillierter Schätzung für den nächsten Modellaufruf",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif",
+          "caption": "Neu erzeugte, komprimierte Konversation mit Kennzeichnung „Komprimierter Kontext“ nach Klick auf Compact",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/16-subagent-parent-scorecard.avif",
+          "caption": "Haupt-Konversation nach Abschluss einer delegierten Sortimentsprüfung mit kompakter Ergebnistabelle",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/17-conversation-dropdown-clean.avif",
+          "caption": "Konversations-Dropdown in der Kopfzeile: Saubere Übersicht aller deutschen Gespräche mit eingerückter Subagent-Kindkonversation (↳)",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/18-subagent-child-view.avif",
+          "caption": "Geöffnete Subagent-Kindkonversation mit eigener Statusleiste „Subagent-Konversation“, Rücksprung „← Hauptchat“ und den einzeln ausgeführten Prüfwerkzeugen",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/19-scheduled-automation-chat.avif",
+          "caption": "Einrichtung einer wöchentlichen Lagerbestands-Prüfung (Montag 08:00 Uhr, Cron 0 8 * * 1) direkt per Sprachbefehl im Chat",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/20-vfs-knowledge-editor-split.avif",
+          "caption": "VFS-Split-View mit dem vom KI-Assistenten erzeugten Dokument notizen/lieferanten-aufnahme.md direkt im integrierten Markdown-Editor",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/21-telegram-bot-assistant.avif",
+          "caption": "Schreibgeschützte Ansicht einer Telegram-Konversation im Chat-Drawer: Blaues Telegram-Symbol, direkt gesendetes Artikel-Produktfoto, angehängte Checkliste und alle grünen Werkzeugsymbole",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/crops/crop-04-weekly-executive-hero.avif",
+          "caption": "KI-Chat (Detailausschnitt): Wochenbericht-Gesamtübersicht über 4 parallele Werkzeugwellen mit eingebettetem AVIF-Titelbild, KPI-Tabelle und Telegram-Team-Benachrichtigung",
+          "width": 1280,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/22-weekly-executive-hero.avif",
+          "caption": "Vollbildansicht des abgeschlossenen Wochenberichts in QuixPOS Mgmt über 12 aufeinander abgestimmte Werkzeugaufrufe",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1440x900/hero-photo-search-1440.avif",
+          "caption": "Laptop-Ansicht (1440×900): Produktfoto-Suche mit inline gerendertem Titelbild neben der Artikelliste",
+          "width": 2880,
+          "height": 1800
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1440x900/vfs-split-1440.avif",
+          "caption": "Laptop-Ansicht (1440×900) mit geöffnetem VFS-Split-View zur parallelen Dateiverwaltung",
+          "width": 2880,
+          "height": 1800
+        },
+        {
+          "url": "/docs/images/kb/promo/tablet-1024x768/hero-photo-search-tablet.avif",
+          "caption": "Tablet-Ansicht im Querformat (1024×768) mit vollständig nutzbarem KI-Chat-Drawer",
+          "width": 2048,
+          "height": 1536
+        },
+        {
+          "url": "/docs/images/kb/promo/mobile-390x844/hero-photo-search-mobile.avif",
+          "caption": "Smartphone-Ansicht (390×844): Vollflächiger KI-Chat mit eingebettetem Produktfoto und Ergebnistabelle",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/promo/mobile-390x844/ask-user-mobile.avif",
+          "caption": "Smartphone-Ansicht (390×844): Interaktive Rückfrage (AskUserPrompt) mit gut tippbaren Schaltflächen",
+          "width": 780,
+          "height": 1688
+        }
+      ],
+      "relatedIds": [
+        "ki-werkzeuge-architektur-und-technik",
+        "ki-assistent-webchat-und-vfs",
+        "applets-skills-und-timer",
+        "telegram-bot",
+        "wareneingang-und-belegscan",
+        "artikelbilder-und-hintergrundgenerierung"
+      ],
+      "howToSteps": [],
+      "faqItems": [],
+      "prevId": "ki-assistent-webchat-und-vfs",
+      "nextId": "ki-werkzeuge-architektur-und-technik",
+      "collectionItems": []
+    },
+    "ki-werkzeuge-architektur-und-technik": {
+      "id": "ki-werkzeuge-architektur-und-technik",
+      "kind": "article",
+      "canonicalPath": "/docs/ki-werkzeuge-architektur-und-technik",
+      "title": "KI-Werkzeuge, Modelle, Kontext & technische Details",
+      "seoTitle": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Docs",
+      "seoDescription": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten…",
+      "socialDescription": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat…",
+      "abstract": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole und Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (openrouter.apibaseurl, serper.apibaseurl, tavily.apibaseurl, telegram.apibaseurl, modelslugtranscribe) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (errors/llm-error-*.json).",
+      "categoryId": "verwaltung-einstellungen-ki",
+      "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
+      "appliesTo": [
+        "QuixPOS Mgmt",
+        "Windows-Server (quixPosServer)",
+        "Eingebetteter Android-Server"
+      ],
+      "tags": [
+        "QuixPOS Mgmt",
+        "KI-Assistent",
+        "Telegram-Bot",
+        "MCP",
+        "Drucker-Agent",
+        "Windows-Server",
+        "Eingebetteter Android-Server",
+        "KI-Werkzeuge",
+        "Modelle",
+        "Kontext"
+      ],
+      "h2Headings": [
+        "1. Visuelle Elemente im Chat-Drawer richtig lesen",
+        "2. Vollständige Referenz aller 29 KI-Werkzeuge",
+        "3. Technische Architektur, Grenzwerte & Schutzmechanismen",
+        "4. Modell-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
+        "5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (errors/)"
+      ],
+      "wordCount": 1857,
+      "readingMinutes": 9,
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "ogImage": "/docs/og/ki-werkzeuge-architektur-und-technik.jpg",
+      "ogImageAlt": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Dokumentation",
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/08-reasoning-popover.avif",
+          "caption": "Denkprozess-Popover (lila Symbol) im Chat-Drawer beim Überprüfen der geplanten Werkzeugschritte",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/14-usage-context-popover.avif",
+          "caption": "Anklickbares Kontext-Popover im Verbrauchs-Chip mit Aufschlüsselung von Prompt, sichtbarer Antwort und Gesamt-Kontext",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/12-vfs-applets-split.avif",
+          "caption": "VFS-Split-View mit den 6 Standard-Applets neben einer laufenden Auswertung über die isolierte Codesandbox",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/18-subagent-child-view.avif",
+          "caption": "Geöffnete Subagent-Kindkonversation mit eigener Kopfzeile „Subagent-Konversation“ und direktem Rücksprung zum Hauptchat",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif",
+          "caption": "Neu angelegte Konversation nach dem Kompaktieren mit Hinweis „Komprimierter Kontext“",
+          "width": 3840,
+          "height": 2400
+        }
+      ],
+      "relatedIds": [
+        "ki-praxisbeispiele-und-workflows",
+        "ki-assistent-webchat-und-vfs",
+        "applets-skills-und-timer",
+        "telegram-bot",
+        "einstellungen-dialog-und-rechte",
+        "ki-bildgenerierung-und-telegram-fehler"
+      ],
+      "howToSteps": [],
+      "faqItems": [],
+      "prevId": "ki-praxisbeispiele-und-workflows",
       "nextId": "applets-skills-und-timer",
       "collectionItems": []
     },
@@ -7017,13 +7427,25 @@
         "2. Skills (skills/<name>/SKILL.md)",
         "3. Geplante Assistenten-Timer (Einstellungen → Assistent Timer)"
       ],
-      "wordCount": 589,
-      "readingMinutes": 3,
+      "wordCount": 736,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/applets-skills-und-timer.jpg",
       "ogImageAlt": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Dokumentation",
       "screenshots": [
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/11-quickjs-applet-analytics.avif",
+          "caption": "Auswertung von Kategoriebestand, Monatsumsatz und Handelsspanne über Auswertungs-Applets direkt im KI-Chat",
+          "width": 3840,
+          "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/12-vfs-applets-split.avif",
+          "caption": "VFS-Split-View mit den 6 Standard-Applets neben dem KI-Chat",
+          "width": 3840,
+          "height": 2400
+        },
         {
           "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applets-expanded.avif",
           "caption": "Die 6 mitgelieferten Standard-Applets im VFS-Ordner applets/",
@@ -7055,6 +7477,12 @@
           "height": 1200
         },
         {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/19-scheduled-automation-chat.avif",
+          "caption": "Einrichtung einer wöchentlichen Lagerbestands-Prüfung (Montag 08:00 Uhr, Cron 0 8 * * 1) direkt im KI-Chat",
+          "width": 3840,
+          "height": 2400
+        },
+        {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-assistent-timer-populated.avif",
           "caption": "Einstellungen → Assistent Timer mit geplantem Cron-Job, Schrittlimit, Skills und Prompt",
           "width": 1920,
@@ -7062,6 +7490,8 @@
         }
       ],
       "relatedIds": [
+        "ki-praxisbeispiele-und-workflows",
+        "ki-werkzeuge-architektur-und-technik",
         "ki-assistent-webchat-und-vfs",
         "einstellungen-dialog-und-rechte",
         "telegram-bot",
@@ -7070,7 +7500,7 @@
       ],
       "howToSteps": [],
       "faqItems": [],
-      "prevId": "ki-assistent-webchat-und-vfs",
+      "prevId": "ki-werkzeuge-architektur-und-technik",
       "nextId": "telegram-bot",
       "collectionItems": []
     },
@@ -7104,10 +7534,10 @@
         "Schritt 1: Telegram-Bot anlegen und in QuixPOS hinterlegen",
         "Schritt 2: Berechtigte Chat-IDs freischalten (Einstellungen → Mitglieder)",
         "Nutzung im Alltag: Text, Sprache, Fotos und Dokumente",
-        "Steuerung per Befehle und Inline-Schaltflächen",
+        "Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 549,
+      "wordCount": 690,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -7125,9 +7555,17 @@
           "caption": "Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder mit @BotFather-Anleitung und freigegebenen Chat-IDs",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/promo/desktop-1920x1200/21-telegram-bot-assistant.avif",
+          "caption": "Schreibgeschützte Ansicht einer Telegram-Konversation direkt im Chat-Drawer von QuixPOS Mgmt: Gesendetes Artikel-Produktfoto, angehängte Checkliste und grüne Werkzeugsymbole",
+          "width": 3840,
+          "height": 2400
         }
       ],
       "relatedIds": [
+        "ki-praxisbeispiele-und-workflows",
+        "ki-werkzeuge-architektur-und-technik",
         "ki-assistent-webchat-und-vfs",
         "unternehmen-und-mitglieder",
         "wareneingang-und-belegscan",
@@ -8198,7 +8636,7 @@
         "2. KI-Bildbearbeitung & Matrix-Mosaik-Generierung",
         "3. Telegram-Bot-Probleme"
       ],
-      "wordCount": 585,
+      "wordCount": 714,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -8225,6 +8663,8 @@
         }
       ],
       "relatedIds": [
+        "ki-werkzeuge-architektur-und-technik",
+        "ki-praxisbeispiele-und-workflows",
         "ki-assistent-webchat-und-vfs",
         "telegram-bot",
         "artikelbilder-und-hintergrundgenerierung",
@@ -8244,6 +8684,14 @@
         {
           "question": "Wie behebe ich: KI-Chat friert ein oder arbeitet ewig an einer Aufgabe?",
           "answer": "Ursache: Langlaufendes Werkzeug, Timeout oder veraltete App-Version beim eingebetteten Server. Lösung: Auf Abbrechen klicken — der Server bricht KI-Stream, Skripte und Unteragenten sauber ab und setzt den Chat wieder auf bereit. Prüfen Sie auf Android zudem, ob der eingebettete Server auf dem aktuellen Stand ist (ausgehendes HTTPS wurde im Dez.-2026-Update behoben)."
+        },
+        {
+          "question": "Wie behebe ich: Upstream-Fehler des KI-Anbieters (HTTP 400 / 429 / 5xx)?",
+          "answer": "Ursache: Ungültiges Modell, Rate-Limit, vorübergehende Anbieterstörung oder falsch gesetzte BYOK-Endpunkt-URL (openrouter.apibaseurl). Lösung: 1) Das rote Fehlerbanner im Chat nennt direkt den Pfad des automatisch gespeicherten, bereinigten Fehlerprotokolls im VFS unter errors/llm-error-<Zeitstempel>-….json (API-Schlüssel und Tokens werden darin automatisch geschwärzt).<br>2) Öffnen Sie die Datei im VFS-Split-View zur Diagnose oder senden Sie sie an den Support.<br>3) Falls openrouter.apibaseurl, serper.apibaseurl, tavily.apibaseurl oder telegram.apibaseurl gesetzt ist, prüfen Sie Erreichbarkeit und Pfad (diese greifen nur bei eigenem keys.*)."
+        },
+        {
+          "question": "Wie behebe ich: Sprachaufnahme im Chat oder Telegram-Sprachnachricht schlägt fehl?",
+          "answer": "Ursache: Ungültiges Transkriptionsmodell oder fehlender OpenRouter-Zugang. Lösung: Prüfen Sie unter Einstellungen → Einstellungen den Schlüssel modelslugtranscribe (Standard: microsoft/mai-transcribe-2.5) sowie keys.openrouter bzw. das API-Guthaben."
         },
         {
           "question": "Wie behebe ich: Standard-Skills oder Beispiel-Applets fehlen oder wurden kaputt editiert?",
@@ -8272,10 +8720,6 @@
         {
           "question": "Wie behebe ich: Bot hängt bei einer Antwort oder soll korrigiert werden?",
           "answer": "Ursache: Langlaufender Tool-Aufruf oder missverstandene Folgefrage. Lösung: Während der Verarbeitung auf ✖ Cancel tippen; nach einer Antwort auf ↩ Continue from here tippen, um den Verlauf exakt zu diesem Punkt zurückzuspulen, oder /reset bzw. /new senden."
-        },
-        {
-          "question": "Wie behebe ich: Ergebnis im Telegram-Chat weicht von mehrstufigen Webchat-Workflows ab?",
-          "answer": "Ursache: Im Telegram-Modus stehen keine parallelen Unteragenten (subagent) zur Verfügung. Lösung: Normales Verhalten: Telegram führt alle Schritte sequentiell mit den Bot-Werkzeugen aus; sehr umfangreiche Multi-Step-Jobs bei Bedarf im Webchat starten."
         }
       ],
       "prevId": "verwaltung-login-und-sichtbarkeit",

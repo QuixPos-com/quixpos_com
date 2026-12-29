@@ -55,11 +55,18 @@ Im Tab **Einstellungen** pflegen Administratoren die zehn unternehmensbezogenen 
 | `keys.tavily` | **Tavily API-Key** | Schlüssel für Web-Recherche durch den KI-Assistenten |
 | `keys.serper` | **Serper API-Key** | Schlüssel für Online-Bildsuche (Artikel, Marken, Merkmale) und Preisrecherche |
 | `keys.telegram` | **Telegram Bot-Key** | Bot-Token von `@BotFather` für den [Telegram-Bot](/docs/telegram-bot) |
-| `modelslugimage` | **Modellslug Bild** | Standard: **`meta/muse-image`** (primäres KI-Bildmodell) |
+| `modelslugimage` | **Modellslug Bild** | Standard: **`meta/muse-image-2`** (primäres KI-Bildmodell) |
 | `modelslugimagefallback` | **Modellslug Bild (Fallback)** | Standard: **`qwen/qwen-image-2.1-turbo`** (automatischer Ersatz bei Inhaltsfilter-Ablehnung) |
 | `modelslugremovebg` | **Modellslug Hintergrund entfernen** | Standard: **`recraft/remove-background`** (Hintergrundfreistellung) |
+| `modelslugtranscribe` | **Transkriptionsmodell** | Standard: **`microsoft/mai-transcribe-2.5`** (Sprachdiktat im Webchat & Telegram-Sprachnachrichten) |
 | `systemprompt-prefix` | **Prä Prompt** | Mehrzeiliger Zusatztext, der dem KI-Systemprompt vorangestellt wird |
 | `systemprompt-suffix` | **Post Prompt** | Mehrzeiliger Zusatztext, der am Ende des KI-Systemprompts angehängt wird |
+
+### Erweiterte KI-Modell- und BYOK-Endpunktschlüssel
+
+Über die Unternehmens-Einstellungen stehen Administratoren zusätzlich gezielte Modell- und Basis-URL-Schlüssel zur Verfügung — Details und Sicherheitsregeln finden Sie unter [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik):
+- **Sprachmodell & Reasoning:** `modelslug` (Standard `openai/gpt-6-luna`), `modelslugflag` (`floor`/`nitro`, Standard `floor`), `default-model` und `modelreasoning` (Standard `medium`).
+- **Eigene API-Basis-URLs (nur im BYOK-Modus mit eigenem `keys.*`):** `openrouter.apibaseurl`, `serper.apibaseurl`, `tavily.apibaseurl` und `telegram.apibaseurl` (z. B. für Firmen-Gateways, Proxies oder lokale Offline-Simulatoren).
 
 ![Einstellungen → Einstellungen: Alle 10 Konfigurationsschlüssel für Theme, API-Keys, Bildmodelle und Prompts](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif)
 
@@ -71,6 +78,7 @@ Darüber hinaus stehen im Tab **Einstellungen** (nur für Administratoren) die b
 
 ## Verwandte Themen
 
+- [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) — Vollständige Referenz aller KI-Modellschlüssel, BYOK-Endpunkte und 29 Werkzeuge
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — Tabs `Unternehmen` und `Mitglieder`
 - [POS-Terminals anlegen, koppeln, Kategorien freigeben und entkoppeln](/docs/pos-terminals-verwalten) — Tab `POS Terminal`
 - [Drucker und Drucker-Agent (inkl. Kopplung mit Android-Druckerfreigabe)](/docs/drucker-und-drucker-agent) — Tabs `Drucker` und `Drucker-Agent`

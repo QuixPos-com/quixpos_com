@@ -13,7 +13,11 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 
 ## 1. Applets (`applets/*.applet.js`)
 
-**Applets** sind kompakte, wiederverwendbare JavaScript-Programme im [VFS-Arbeitsbereich](/docs/ki-assistent-webchat-und-vfs) Ihres Unternehmens. Sie laufen sicher in einer vom Server isolierten Sandbox mit Speicher- und Zeitbegrenzung, greifen automatisch authentifiziert auf die Daten Ihres aktuellen Mandanten zu und liefern strukturierte Tabellen (CSV), Excel-Dateien (`ExcelJS`), PDFs (`PDFDocument`) oder direkte Aktionen. Applets können auch an bestimmte Seiten in QuixPOS Mgmt angepinnt werden.
+**Applets** sind kompakte, wiederverwendbare JavaScript-Programme im [VFS-Arbeitsbereich](/docs/ki-assistent-webchat-und-vfs) Ihres Unternehmens. Sie laufen sicher in einer vom Server isolierten Sandbox mit Speicher- und Zeitbegrenzung (`1–600 s`, Standard `60 s`, max. `20.000` Zeichen Standardausgabe), greifen automatisch authentifiziert über `fetch("/api/...")` auf die Daten Ihres aktuellen Mandanten zu und liefern strukturierte Tabellen (CSV), Excel-Dateien (`ExcelJS`), PDFs (`PDFDocument`) oder direkte Aktionen. Zudem können `.applet.js`-Dateien über `subagent(...)` eigene isolierte Unteragenten starten (Tiefe `1`, pausiert dabei den Applet-Timeout; `5–600 s`, Standard `300 s`). Applets können auch an bestimmte Seiten in QuixPOS Mgmt angepinnt oder direkt vom KI-Assistenten im Chat ausgeführt werden.
+
+![Auswertung von Kategoriebestand, Monatsumsatz und Handelsspanne über Auswertungs-Applets direkt im KI-Chat](/docs/images/kb/promo/desktop-1920x1200/11-quickjs-applet-analytics.avif)
+
+![VFS-Split-View mit den 6 Standard-Applets neben dem KI-Chat](/docs/images/kb/promo/desktop-1920x1200/12-vfs-applets-split.avif)
 
 ![Die 6 mitgelieferten Standard-Applets im VFS-Ordner applets/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-applets-expanded.avif)
 
@@ -56,13 +60,18 @@ Falls mitgelieferte Dateien versehentlich geändert oder gelöscht wurden, stell
 Der KI-Assistent kann zeitgesteuerte Hintergrund-Aufgaben (Cron-Jobs) für Ihr Unternehmen einrichten — z. B. tägliche Bestandsprüfungen, wöchentliche Umsatzberichte per Telegram oder wiederkehrende Datenpflege:
 
 - **Voraussetzung auf dem Server:** Auf dem Windows-Server ist `SUBAGENT_SCHEDULE_ENABLED=true` standardmäßig aktiviert.
-- **Übersicht im Tab `Assistent Timer`:** Jede Karte zeigt Bezeichnung, **Cron-Zeitplan** (z. B. `0 8 * * 1`), maximale Schrittanzahl (`Max. X Schritte`), zugewiesene Skills, den hinterlegten Prompt sowie die letzte Notiz des Assistenten (`lastagentnote`) — lange Prompts und Notizen lassen sich ausklappen.
-- **Timer löschen:** Über das Papierkorb-Symbol an der jeweiligen Karte stoppen und entfernen Sie einen geplanten Timer dauerhaft (nach Sicherheitsabfrage *„Assistent Timer löschen?“*).
+- **Zeitzone & Ausführungsbudget:** Alle 5-stelligen Cron-Ausdrücke werden strikt in lokaler deutscher Zeit (**`Europe/Berlin`**, MEZ/MESZ — nicht UTC) ausgewertet (z. B. `0 8 * * 1` = jeden Montag um 08:00 Uhr Berliner Zeit). Pro geplantem Lauf stehen standardmäßig **`15` Iterationen** zur Verfügung (pro Timer konfigurierbar).
+- **Übersicht im Tab `Assistent Timer`:** Jede Karte zeigt Bezeichnung, **Cron-Zeitplan**, maximale Schrittanzahl (`Max. X Schritte`), zugewiesene Skills, den hinterlegten Prompt sowie die letzte Notiz des Assistenten (`lastagentnote`) — lange Prompts und Notizen lassen sich ausklappen.
+- **Timer per Chat anlegen oder löschen:** Sie können neue Timer direkt im Gespräch über das Werkzeug `scheduled_prompts` anlegen lassen oder bestehende Timer über das Papierkorb-Symbol an der jeweiligen Karte dauerhaft entfernen (nach Sicherheitsabfrage *„Assistent Timer löschen?“*).
+
+![Einrichtung einer wöchentlichen Lagerbestands-Prüfung (Montag 08:00 Uhr, Cron 0 8 * * 1) direkt im KI-Chat](/docs/images/kb/promo/desktop-1920x1200/19-scheduled-automation-chat.avif)
 
 ![Einstellungen → Assistent Timer mit geplantem Cron-Job, Schrittlimit, Skills und Prompt](/docs/images/kb/mgmt/02-settings-dialog/settings-assistent-timer-populated.avif)
 
 ## Verwandte Themen
 
+- [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows) — Praxisbeispiele für Auswertungs-Applets, Subagenten und geplante Montags-Timer
+- [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) — Sandbox-Limits, `subagent()`-Aufrufe in Applets und Referenz aller 29 Werkzeuge
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Interaktive Nutzung des Assistenten und des VFS
 - [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Wiederherstellungs-Schaltflächen für Standard-Skills und Beispiel-Applets
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Ergebnisse geplanter Timer direkt per Telegram empfangen

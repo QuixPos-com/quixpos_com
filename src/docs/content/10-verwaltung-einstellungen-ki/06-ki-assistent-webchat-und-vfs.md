@@ -25,17 +25,24 @@ Für Web- und Bildrecherchen durch den Assistenten sind zusätzlich optional **T
 
 ### Vollzugriff auf Ihr ERP im Mandantenkontext
 
-Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen und kann Artikel suchen, Bilder bearbeiten, Lieferantenrechnungen auslesen und direkt in den [Wareneingangs-Entwurf](/docs/wareneingang-und-belegscan) eintragen, Excel-/PDF-Auswertungen im VFS erzeugen, Ihre aktuelle Seite in QuixPOS Mgmt öffnen oder Rückfragen über interaktive Auswahlfelder stellen. Auf Detailseiten (z. B. im Tab **Beschreibung** eines Artikels) lässt sich der Chat-Drawer zudem direkt mit vorausgefülltem Artikelkontext öffnen.
+Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen und kann über bis zu **29 Werkzeuge** Artikel suchen, Produktfotos recherchieren und bearbeiten, Lieferantenrechnungen auslesen und direkt in den [Wareneingangs-Entwurf](/docs/wareneingang-und-belegscan) eintragen, Marktpreise und Margen berechnen, Excel-/PDF-Auswertungen im VFS erzeugen, Ihre aktuelle Seite in QuixPOS Mgmt öffnen (`set_user_route`) oder Rückfragen über interaktive Auswahlfelder (`ask_user`) stellen. Auf Detailseiten (z. B. im Tab **Beschreibung** eines Artikels) lässt sich der Chat-Drawer zudem direkt mit vorausgefülltem Artikelkontext öffnen.
 
-![KI-Assistent (Webchat) mit Antwort, Token-Anzeige und Kompaktieren](/docs/images/kb/mgmt/13-chat-drawer/chat-streaming-result.avif)
+![Wochenbericht-Gesamtübersicht im KI-Chat: 4 parallele Werkzeugwellen, inline eingebettetes AVIF-Titelbild, KPI-Tabelle und Telegram-Team-Info](/docs/images/kb/promo/crops/crop-04-weekly-executive-hero.avif)
 
 ![Direktstart des Chat-Drawers aus einer Artikel-Detailseite (Tab „Beschreibung“) mit vorausgefüllter SKU-Referenz](/docs/images/kb/mgmt/13-chat-drawer/chat-opened-from-article-desc.avif)
 
+![Interaktive Rückfrage (AskUserPrompt) im Chat-Drawer mit anklickbaren Optionen zur geführten Auswahl](/docs/images/kb/promo/desktop-1920x1200/09-ask-user-prompt-active.avif)
+
+![Nach Auswahl einer Option: Automatische Benutzerführung zur Artikel-Detailseite LED-PRO-100 samt Nachbestell-Tabelle im Chat](/docs/images/kb/promo/desktop-1920x1200/10-guided-article-navigation.avif)
+
+> [!TIP]
+> **Praxistipp:** Über 30 weitere reale Interaktionsbeispiele (Produktfoto-Suche, Rechnungs-Entwurf, Marktpreisanalyse, Subagenten und mobile Ansichten) finden Sie unter [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows). Alle technischen Parameter, Limits und Modellschlüssel sind unter [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) dokumentiert.
+
 ### `@`-Erwähnungen, Anhänge und Sprachaufnahme
 
-- **`@`-Erwähnungen:** Tippen Sie `@`, um direkt Artikel, Dateien aus dem VFS oder andere Objekte als Kontext anzupinnen.
+- **`@`- und `§`-Erwähnungen:** Tippen Sie `@`, um direkt Dateien aus dem VFS anzupinnen, oder `§`, um gezielt eines der KI-Werkzeuge über seinen deutschen Namen anzusprechen (z. B. `§Artikelsuche`, `§Bildersuche`, `§[Datei bearbeiten]`).
 - **Anhänge & Dokumente:** Ziehen Sie PDFs, Bilder, CSV- oder Excel-Dateien direkt in das Eingabefeld (Vorschau-Tray für vorgemerkte Anhänge; hochgeladene Dateien landen strukturiert im VFS unter `attachments/`).
-- **Sprachaufnahme:** Über das Mikrofon-Symbol diktieren Sie Anfragen per Sprache; der Server transkribiert die Aufnahme automatisch.
+- **Sprachaufnahme:** Über das Mikrofon-Symbol diktieren Sie Anfragen per Sprache; der Server transkribiert die Aufnahme automatisch über das konfigurierte Transkriptionsmodell (`modelslugtranscribe`, Standard `microsoft/mai-transcribe-2.5`).
 
 ![Kontext-Auswahl über @-Erwähnungen für Dateien und Werkzeuge im Chat-Eingabefeld](/docs/images/kb/mgmt/13-chat-drawer/chat-mention-autocomplete.avif)
 
@@ -46,7 +53,11 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 - Wählen Sie im oberen Einstellungsbalken das gewünschte Sprachmodell, starten Sie neue Unterhaltungen oder wechseln Sie zwischen gespeicherten Konversationen.
 - **Laufende Antwort abbrechen:** Klicken Sie während einer laufenden Generierung oder Werkzeugausführung auf **Abbrechen** — der Server bricht KI-Stream, Unteragenten und laufende Skripte sauber ab, hält den Gesprächsverlauf konsistent und rechnet nur bis dahin verbrauchte Tokens ab.
 - **Unterhaltung verzweigen (Fork):** Über das Verzweigen-Symbol ab einer früheren Benutzer-Nachricht erstellen Sie eine neue unabhängige Kopie des Gesprächs bis genau zu diesem Punkt (sogar während die ursprüngliche Konversation weiter unten noch arbeitet), um alternative Wege auszuprobieren.
-- **Kompaktieren:** Sehr lange Unterhaltungen lassen sich zusammenfassen, um Kontext zu sparen.
+- **Kompaktieren & Kontext-Inspektion:** Klicken Sie im Verbrauchs-Chip auf **`Kontext: ~…`**, um die detaillierte Token-Prognose für den nächsten Aufruf anzuzeigen, oder auf **`Compact`**, um lange Unterhaltungen sauber in eine frische Konversation mit kompaktem Projektstand zu überführen.
+
+![Anklickbares Kontext-Popover im Verbrauchs-Chip mit detaillierter Schätzung für den nächsten Modellaufruf](/docs/images/kb/promo/desktop-1920x1200/14-usage-context-popover.avif)
+
+![Neu angelegte komprimierte Konversation mit Hinweis „Komprimierter Kontext“ nach Klick auf Compact](/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif)
 
 ![Modellauswahl und Konversationseinstellungen im oberen Bereich des Chat-Drawers](/docs/images/kb/mgmt/13-chat-drawer/chat-model-settings.avif)
 
@@ -59,13 +70,14 @@ Jedes Unternehmen besitzt einen eigenen, streng isolierten **Datei-Arbeitsbereic
   - `skills/<name>/SKILL.md` — [Skills](/docs/applets-skills-und-timer) (bleiben beim Aufräumen des Arbeitsbereichs standardmäßig geschützt)
   - `applets/*.applet.js` — ausführbare [Applets](/docs/applets-skills-und-timer)
   - `attachments/` — hochgeladene Rechnungen, PDFs und Telegram-Dokumente
-  - `images/` — z. B. Sicherungskopien vor KI-Bildbearbeitungen
+  - `images/` — heruntergeladene Bildkandidaten (`search_images`), erzeugte AVIF-Titelbilder (`edit_image`) und Sicherungskopien vor Bildbearbeitungen
+  - `errors/` — automatisch angelegte, bereinigte Fehlerprotokolle (`errors/llm-error-*.json`, sensible API-Schlüssel werden automatisch geschwärzt) bei Upstream-Fehlern
   - Schreibgeschützte virtuelle Ansichten für Bilder und Datenbank-Abfragen
-- Über die VFS-Ansicht in QuixPOS Mgmt können Sie Dateien durchsuchen, hoch- und herunterladen, umbenennen, direkt im integrierten Editor ansehen bzw. bearbeiten oder über [Einstellungen → Backups](/docs/backups-import-export-und-vfs) ältere Stände wiederherstellen.
+- Über die VFS-Ansicht in QuixPOS Mgmt können Sie Dateien durchsuchen, hoch- und herunterladen, umbenennen, direkt im integrierten Editor oder Bildbetrachter ansehen bzw. bearbeiten oder über [Einstellungen → Backups](/docs/backups-import-export-und-vfs) ältere Stände wiederherstellen.
 
 ![Datei-Arbeitsbereich (VFS Explorer) mit mandantenspezifischen Ordnern und Dateien](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-explorer.avif)
 
-![Integrierter VFS-Text- und Markdown-Editor zum direkten Bearbeiten und Speichern neben dem KI-Chat](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-text-editor-md.avif)
+![VFS-Split-View neben dem KI-Chat: Direktes Öffnen und Bearbeiten der vom Assistenten erzeugten Checkliste notizen/lieferanten-aufnahme.md](/docs/images/kb/promo/desktop-1920x1200/20-vfs-knowledge-editor-split.avif)
 
 ## API-Guthaben überwachen (`Einstellungen → API-Guthaben`)
 
@@ -78,6 +90,8 @@ Im Tab **API-Guthaben** sehen Sie:
 
 ## Verwandte Themen
 
+- [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows) — Über 30 visuelle Praxisbeispiele zu Bildersuche, Rechnungs-Entwurf, Marktpreisen, Subagenten und Telegram
+- [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) — Vollständige Referenz aller 29 Werkzeuge, Sandbox-Limits, Modellschlüssel und BYOK-Endpunkte
 - [Applets, Skills und geplante Assistenten-Timer](/docs/applets-skills-und-timer) — Wiederverwendbare Skripte, Anleitungen und automatische Cron-Timer
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Denselben KI-Assistenten mobil über Telegram bedienen
 - [Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung](/docs/artikelbilder-und-hintergrundgenerierung) — Artikelbilder direkt per Klick im KI-Chat bearbeiten

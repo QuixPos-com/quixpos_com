@@ -32,9 +32,13 @@ description: Dieses Dokument beschreibt die Erfassung neuer Wareneingänge unter
 
 - Ziehen Sie die PDF-Rechnung oder den Lieferschein des Lieferanten in den Anhangbereich oder wählen Sie die Datei über **Datei hochladen** aus.
 - Die Seiten werden direkt im Browser gerendert und lassen sich seitenweise inspizieren und auslesen (OCR / automatische Positionserfassung; eine erneute Analyse aktualisiert die extrahierten Daten). Der ausgelesene Text lässt sich direkt im integrierten Betrachter innerhalb von **Neue Lieferung** prüfen, kopieren oder herunterladen.
-- Alternativ können Sie eine Lieferantenrechnung auch im [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs) oder über den [Telegram-Bot](/docs/telegram-bot) anhängen: Der Assistent füllt direkt den **persistenten Wareneingangs-Entwurf** des Unternehmens, der beim Öffnen von **Lieferung → Neu** automatisch geladen wird.
+- Alternativ können Sie eine Lieferantenrechnung auch im [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs) oder über den [Telegram-Bot](/docs/telegram-bot) anhängen: Der Assistent liest das Dokument mit `pdf_read`, gleicht die Artikelnummern ab und füllt über `draft_delivery_manifest` direkt den **persistenten Wareneingangs-Entwurf** des Unternehmens. Mit einem Klick auf die direkt im Chat eingeblendete Schaltfläche **Entwurf** öffnet QuixPOS Mgmt **Lieferung → Neu** automatisch synchronisiert mit allen erkannten Positionen.
 
 ![Integrierte PDF- und OCR-Textvorschau direkt in „Neue Lieferung“ zum Prüfen ausgelesener Rechnungspositionen](/docs/images/kb/mgmt/kb-extra/delivery-pdf-viewer.avif)
+
+![KI-Chat (Detailausschnitt): Ausgelesene Lieferantenrechnung RE-2026-4418 als Positionstabelle mit Summen und direkter Schaltfläche „Entwurf“](/docs/images/kb/promo/crops/crop-02-invoice-delivery-draft.avif)
+
+![Nach Klick auf „Entwurf“ im KI-Chat: Lieferung → Neu öffnet sich fertig synchronisiert mit den erkannten Rechnungspositionen](/docs/images/kb/promo/desktop-1920x1200/06-delivery-draft-live-form.avif)
 
 ### 3. Positionen prüfen und Artikeln zuordnen
 
@@ -64,5 +68,6 @@ Das Speichern unter **Lieferung → Neu** dokumentiert zunächst den Wareneingan
 - [Wareneingang einbuchen und Lieferantenretouren](/docs/wareneingang-buchen-und-retouren) — Gespeicherten Wareneingang ins Lager buchen und Rücksendungen an Lieferanten abwickeln
 - [Lieferanten verwalten und Artikel-Lieferanten-Konditionen (VPE/EK)](/docs/lieferanten-und-ek-konditionen) — Lieferantenstamm und VPE-Logik (`pu`) verstehen
 - [Lagerorte, Bestandsverfolgung und manuelle Bestandskorrekturen](/docs/lager-und-bestandsfuehrung) — Bestandsverfolgung und Ziellager für Wareneingänge
+- [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows) — Vollständiger PDF-zu-Wareneingang-Workflow mit dem KI-Assistenten
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Lieferantenrechnungen automatisch vom KI-Assistenten vorerfassen lassen
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — PDF-Rechnungen direkt per Telegram als Entwurf einreichen

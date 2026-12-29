@@ -37,6 +37,12 @@ Fügen Sie über **Artikel suchen** oder direkt in der Positionstabelle **Artike
 
 Speichern Sie das Angebot anschließend über **Speichern**. Es erhält automatisch eine eindeutige Belegnummer aus dem [Nummernkreis `quote`](/docs/nummernkreise).
 
+### Angebote direkt im KI-Chat kalkulieren und anlegen
+
+Alternativ können Sie Artikelbestand, Verkaufspreis und Kundenangebot mehrstufig im [KI-Assistenten](/docs/ki-assistent-webchat-und-vfs) erstellen lassen: Der Assistent prüft verfügbare Bestände, berechnet Rabatte und Steuern über den integrierten `Netto-Brutto Rechner` und speichert das Angebot unmittelbar im Mandanten (inkl. Echtzeit-Anzeige unter **Auftrag → Angebot**).
+
+![Zweistufiger Angebotsdialog im KI-Chat: Bestandsprüfung für MIC-COND-1 und direkte Anlage von Angebot ANG-2026-0142 inkl. 5 % Projektrabatt](/docs/images/kb/promo/desktop-1920x1200/13-multi-turn-quote-created.avif)
+
 ## Angebot in Auftrag (Bestellung) umwandeln
 
 Sobald der Kunde das Angebot annimmt, wandeln Sie es direkt in der Detailansicht des Angebots über **Bestellung erstellen** in einen **Auftrag** um:
@@ -73,6 +79,7 @@ In der Detailansicht eines Auftrags bündelt QuixPOS Mgmt alle weiteren Schritte
 
 ## Verwandte Themen
 
+- [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows) — Angebote und Marktpreisanalysen direkt im KI-Chat durchführen
 - [Auslieferungen, Versandstatus, Bestandsbuchung und Storno](/docs/auslieferung-und-versandstatus) — Aufträge in einem oder zwei Schritten versenden und Bestände abbuchen
 - [Konten verwalten sowie Zahlungen buchen und stornieren](/docs/zahlungen-und-konten) — Zahlungseingänge auf Aufträgen erfassen
 - [Kundenretouren erfassen, einbuchen und erstatten](/docs/kundenretouren) — Rücksendungen und Gutschriften zu Aufträgen abwickeln

@@ -32,8 +32,12 @@ Klicken Sie in einer Artikel-Detailansicht auf die Foto-Kachel (oder beim Bearbe
 
 Direkt an jedem Bild im Bilder-Dialog stehen zwei Bearbeitungsfunktionen bereit:
 
-1. **Hintergrund entfernen:** Stellt das Produktmotiv automatisch frei und ersetzt das Bild durch den freigestellten Ausschnitt (transparent auf Schachbrett-Vorschau).
-2. **Im Chat bearbeiten:** Übergibt genau dieses Bild (samt Artikelnummer und Bildnummer) an den [KI-Assistenten (Webchat)](/docs/ki-assistent-webchat-und-vfs), sodass Sie per Textanweisung Änderungen vornehmen lassen können (z. B. Licht anpassen, Hintergrund weiß setzen, Objekt zentrieren). Der Assistent legt dabei standardmäßig eine Sicherungskopie im VFS-Ordner `images/` ab, bevor er das Bild aktualisiert.
+1. **Hintergrund entfernen:** Stellt das Produktmotiv automatisch frei (`modelslugremovebg`, Standard `recraft/remove-background`) und ersetzt das Bild durch den freigestellten Ausschnitt (transparent auf Schachbrett-Vorschau).
+2. **Im Chat bearbeiten & KI-Bildpipeline:** Übergibt genau dieses Bild (samt Artikelnummer und Bildnummer) an den [KI-Assistenten (Webchat)](/docs/ki-assistent-webchat-und-vfs), sodass Sie per Textanweisung Änderungen vornehmen lassen können (z. B. Licht anpassen, Hintergrund weiß setzen, Objekt zentrieren). Darüber hinaus beherrscht der KI-Assistent eine vollständige vierstufige Bildpipeline aus **Online-Bildersuche (`search_images`)**, **Vision-Qualitätsprüfung (`analyze_image`, 1–9 Bilder inkl. Zoom-Raster)**, **KI-Freistellung (`edit_image`, AVIF mit `width + height <= 2500`)** und direkter Vorschau im Chat sowie im VFS-Split-View. Der Assistent legt dabei standardmäßig eine Sicherungskopie im VFS-Ordner `images/` ab, bevor er das Bild aktualisiert.
+
+![KI-Bildpipeline im Chat-Drawer: Online-Bildersuche, visuelle Qualitätsbewertung und freigestelltes 1024×1024-AVIF-Titelbild direkt als Inline-Vorschau](/docs/images/kb/promo/crops/crop-01-hero-photo-search.avif)
+
+![VFS-Split-View neben dem KI-Chat: Direktvorschau des erzeugten Produktfotos images/led-pro-100-titelbild.avif](/docs/images/kb/promo/desktop-1920x1200/04-vfs-generated-image-split.avif)
 
 ## Matrix-Mosaik & KI-Hintergrundgenerierung (`Matrix`)
 
@@ -61,6 +65,8 @@ Die Schaltfläche **Matrix** im Bilder-Dialog erzeugt automatisch ein profession
 
 - [Artikel anlegen, Stammdaten pflegen und Artikel löschen](/docs/artikel-anlegen-und-stammdaten) — Foto-Kachel in der Artikel-Detailansicht
 - [Kategorien, Sortimentsbaum und POS-Kategorie-Freigabe](/docs/kategorien-und-sortimentsbaum) — Kategoriebilder pflegen und an die Kasse synchronisieren
+- [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows) — Vollständiger Bildsuch- und Freistellungs-Workflow Schritt für Schritt
+- [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) — Details zu `search_images`, `analyze_image`, `edit_image` und Bildmodell-Schlüsseln
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Voraussetzungen und API-Guthaben für KI-Bildbearbeitung
 - [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Wo `matrixmodebackgroundcolor` und KI-Schlüssel konfiguriert werden
 - [Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot](/docs/ki-bildgenerierung-und-telegram-fehler) — Umgang mit Inhaltsfilter-Fehlern (422) und fehlendem Guthaben
