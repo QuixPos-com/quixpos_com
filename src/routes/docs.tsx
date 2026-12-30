@@ -78,13 +78,18 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
       const allPages = getAllPages()
       const activeId = nextId || (allPages.length > 0 ? allPages[0].id : 'uebersicht')
       const match = findPageById(activeId)
-      if (match && this.state.collapsedCategories.has(match.category.id)) {
-        this.setState((prev) => {
-          const nextSet = new Set(prev.collapsedCategories)
+      const hasShotHash =
+        typeof window !== 'undefined' && window.location.hash.startsWith('#shot-')
+      this.setState((prev) => {
+        const nextSet = new Set(prev.collapsedCategories)
+        if (match && nextSet.has(match.category.id)) {
           nextSet.delete(match.category.id)
-          return { collapsedCategories: nextSet }
-        })
-      }
+        }
+        return {
+          collapsedCategories: nextSet,
+          ...(hasShotHash ? {} : { lightboxIndex: null }),
+        }
+      })
     }
   }
 
@@ -112,16 +117,36 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
     this.setState({ isMobileSidebarOpen: false })
   }
 
-  handleOpenLightbox = (items: LightboxItem[], startIndex: number) => {
+  private syncUrlShotHash(anchor: string | null) {
+    if (typeof window === 'undefined') return
+    const base = `${window.location.pathname}${window.location.search}`
+    if (anchor) {
+      const targetHash = `#${anchor}`
+      if (window.location.hash !== targetHash) {
+        window.history.replaceState(window.history.state, '', `${base}${targetHash}`)
+      }
+    } else if (window.location.hash.startsWith('#shot-')) {
+      window.history.replaceState(window.history.state, '', base)
+    }
+  }
+
+  handleOpenLightbox = (items: LightboxItem[], startIndex: number, fromHash = false) => {
     this.setState({ lightboxItems: items, lightboxIndex: startIndex })
+    if (!fromHash) {
+      this.syncUrlShotHash(items[startIndex]?.anchor || null)
+    }
   }
 
   handleChangeLightboxIndex = (nextIndex: number) => {
     this.setState({ lightboxIndex: nextIndex })
+    this.syncUrlShotHash(this.state.lightboxItems[nextIndex]?.anchor || null)
   }
 
-  handleCloseLightbox = () => {
+  handleCloseLightbox = (fromHash = false) => {
     this.setState({ lightboxIndex: null })
+    if (!fromHash) {
+      this.syncUrlShotHash(null)
+    }
   }
 
   render() {
@@ -212,7 +237,9 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
               category={match.category}
               prev={match.prev}
               next={match.next}
+              isLightboxOpen={lightboxIndex !== null}
               onOpenLightbox={this.handleOpenLightbox}
+              onCloseLightbox={this.handleCloseLightbox}
             />
           ) : (
             <main id="docs-content-pane" class="docs-content-pane">

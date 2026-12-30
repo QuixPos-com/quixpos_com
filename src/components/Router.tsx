@@ -32,14 +32,24 @@ let activeRouterInstance: Router | null = null
 export function navigate(to: string, replace = false, scrollToTop = false) {
   if (typeof window === 'undefined') return
 
+  const prevPath = stripQueryAndHash(window.location.pathname)
+  const prevHash = window.location.hash
+
   if (replace) {
     window.history.replaceState({}, '', to)
   } else {
     window.history.pushState({}, '', to)
   }
 
+  const nextPath = stripQueryAndHash(window.location.pathname)
+  const nextHash = window.location.hash
+
   if (activeRouterInstance) {
     activeRouterInstance.handlePathChange(to, scrollToTop)
+  }
+
+  if (prevPath === nextPath && prevHash !== nextHash) {
+    window.dispatchEvent(new Event('hashchange'))
   }
 }
 
@@ -135,7 +145,7 @@ export class Router extends Component<RouterProps, RouterState> {
   private commitPath(cleanPath: string, scrollToTop: boolean) {
     this.setState({ currentPath: cleanPath }, () => {
       applyClientMeta(cleanPath)
-      if (scrollToTop && typeof window !== 'undefined') {
+      if (scrollToTop && typeof window !== 'undefined' && !window.location.hash) {
         window.scrollTo(0, 0)
       }
       if (this.props.onChange) {

@@ -894,6 +894,10 @@
 }
 
 .docs-figure.is-kb-shot .docs-figcaption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-top: 0.65rem;
   padding: 0 0.25rem 0.15rem 0.25rem;
   font-style: normal;
@@ -902,6 +906,53 @@
   color: var(--docs-text-secondary);
   text-align: left;
   line-height: 1.45;
+}
+
+.docs-figure[id] {
+  scroll-margin-top: 84px;
+}
+
+.docs-figcaption-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.docs-figcaption-anchor-only {
+  justify-content: flex-end;
+}
+
+.docs-shot-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  border-radius: 6px;
+  color: var(--docs-text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.docs-shot-anchor:hover,
+.docs-shot-anchor:focus-visible {
+  color: var(--docs-accent);
+  background: var(--docs-accent-dim-md);
+}
+
+@media (hover: hover) {
+  .docs-shot-anchor {
+    opacity: 0;
+  }
+
+  .docs-figure:hover .docs-shot-anchor,
+  .docs-figure:focus-within .docs-shot-anchor,
+  .docs-shot-anchor:focus-visible {
+    opacity: 1;
+  }
 }
 
 .docs-figure.is-standalone .docs-img-wrapper {
@@ -1035,11 +1086,21 @@
 }
 
 .docs-figcaption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.45rem;
   margin-top: 0.7rem;
   font-size: 0.85rem;
   color: var(--docs-text-muted);
   text-align: center;
   font-style: italic;
+}
+
+.docs-figure.is-kb-shot .docs-figcaption {
+  justify-content: space-between;
+  font-style: normal;
+  text-align: left;
 }
 
 /* ── Native Lightbox Modal (<dialog closedby="any">) ── */
@@ -1119,6 +1180,63 @@ dialog.docs-lightbox-dialog::backdrop {
   background: var(--docs-accent-dim-md);
   border-color: var(--docs-border-glow);
   color: var(--docs-accent);
+}
+
+.docs-lightbox-copy-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.docs-lightbox-copy-btn {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+}
+
+.docs-lightbox-copy-btn[data-copied] {
+  border-color: var(--docs-accent);
+  color: var(--docs-accent);
+  background: var(--docs-accent-dim-md);
+}
+
+.docs-lightbox-copy-btn[data-failed] {
+  border-color: #c83e3e;
+  color: #c83e3e;
+}
+
+.docs-lightbox-copy-tip {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  padding: 0.26rem 0.62rem;
+  border-radius: 999px;
+  background: var(--docs-accent, #0f766e);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 20;
+}
+
+.docs-lightbox-copy-btn[data-copied] + .docs-lightbox-copy-tip {
+  opacity: 1;
+}
+
+.docs-lightbox-copy-btn[data-failed] + .docs-lightbox-copy-tip {
+  background: #c83e3e;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-shot-anchor,
+  .docs-lightbox-copy-tip {
+    transition: none;
+  }
 }
 
 .docs-lightbox-close-btn {

@@ -61,6 +61,28 @@ function slugify(text: string, usedIds: Set<string>): string {
   return id
 }
 
+function makeShotAnchor(cleanUrl: string, usedIds: Set<string>): string {
+  const rawFile = (cleanUrl.split('?')[0].split('#')[0].split('/').pop() || 'screenshot')
+    .replace(/\.[a-z0-9]+$/i, '')
+  const stem =
+    rawFile
+      .toLowerCase()
+      .replace(/ä/g, 'ae')
+      .replace(/ö/g, 'oe')
+      .replace(/ü/g, 'ue')
+      .replace(/ß/g, 'ss')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'screenshot'
+  const base = `shot-${stem}`
+  let id = base
+  let n = 2
+  while (usedIds.has(id)) {
+    id = `${base}-${n++}`
+  }
+  usedIds.add(id)
+  return id
+}
+
 function splitTableRow(line: string): string[] {
   let trimmed = line.trim()
   if (trimmed.startsWith('|')) trimmed = trimmed.slice(1)
@@ -99,6 +121,7 @@ function renderImageFigure(
   rawUrl: string,
   rawAttrs?: string,
   isFirstImage = false,
+  usedIds: Set<string> = new Set(),
 ): { html: string; isKb: boolean } {
   let cleanUrl = rawUrl.trim()
   let cleanCaption = rawCaption.trim()
@@ -171,18 +194,21 @@ function renderImageFigure(
       : 'docs-figure is-standalone'
 
   const loadingAttr = isFirstImage ? 'fetchpriority="high"' : 'loading="lazy"'
+  const anchorId = makeShotAnchor(cleanUrl, usedIds)
+  const anchorLabel = `Direktlink zur vergrößerten Ansicht: ${cleanCaption || filename}`
+  const anchorLinkHtml = `<a href="#${escapeHtml(anchorId)}" class="docs-shot-anchor" data-shot-anchor-link="${escapeHtml(anchorId)}" aria-label="${escapeHtml(anchorLabel)}" title="Direktlink zur vergrößerten Ansicht">#</a>`
 
   const html = `
-    <figure class="${figureClass}"${isPosMultiImage ? ` data-figure-container data-image-name="${escapeHtml(filename)}"` : ''}>
+    <figure id="${escapeHtml(anchorId)}" class="${figureClass}"${isPosMultiImage ? ` data-figure-container data-image-name="${escapeHtml(filename)}"` : ''}>
       ${deviceSwitcherHtml}
-      <button type="button" class="docs-img-wrapper"${styleWrapper} data-lightbox-src="${escapeHtml(cleanUrl)}" data-caption="${escapeHtml(cleanCaption)}" aria-label="Ansicht vergrößern: ${escapeHtml(cleanCaption || filename)}">
+      <button type="button" class="docs-img-wrapper"${styleWrapper} data-lightbox-src="${escapeHtml(cleanUrl)}" data-lightbox-anchor="${escapeHtml(anchorId)}" data-caption="${escapeHtml(cleanCaption)}" aria-label="Ansicht vergrößern: ${escapeHtml(cleanCaption || filename)}">
         <img src="${escapeHtml(cleanUrl)}" alt="${escapeHtml(cleanCaption)}" ${loadingAttr} decoding="async" class="docs-img" />
         <span class="docs-img-overlay" aria-hidden="true">
           <span class="zoom-icon">🔍</span>
           <span class="zoom-text">Vergrößern</span>
         </span>
       </button>
-      ${cleanCaption ? `<figcaption class="docs-figcaption"${styleCaption}>${escapeHtml(cleanCaption)}</figcaption>` : ''}
+      ${cleanCaption ? `<figcaption class="docs-figcaption"${styleCaption}><span class="docs-figcaption-text">${escapeHtml(cleanCaption)}</span>${anchorLinkHtml}</figcaption>` : `<figcaption class="docs-figcaption docs-figcaption-anchor-only"${styleCaption}>${anchorLinkHtml}</figcaption>`}
     </figure>
   `
 
@@ -197,7 +223,7 @@ function formatEmphasis(escaped: string): string {
   return s
 }
 
-function formatInline(raw: string): string {
+function formatInline(raw: string, usedIds: Set<string> = new Set()): string {
   const tokens: string[] = []
   const pushToken = (html: string) => {
     const idx = tokens.length
@@ -214,7 +240,7 @@ function formatInline(raw: string): string {
 
   // 2. Protect inline images
   text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)(?:\{([^}]+)\})?/g, (_, cap, url, attrs) => {
-    return pushToken(renderImageFigure(cap, url, attrs).html)
+    return pushToken(renderImageFigure(cap, url, attrs, false, usedIds).html)
   })
 
   // 3. Protect keyboard badges
@@ -256,7 +282,7 @@ function formatInline(raw: string): string {
   return applyPosSmallCapsToHtml(text)
 }
 
-function parseList(lines: string[], startIdx: number): { html: string; nextIndex: number } {
+function parseList(lines: string[], startIdx: number, usedIds: Set<string>): { html: string; nextIndex: number } {
   const firstMatch = /^(\s*)([-*+]|\d+\.)\s+(.*)$/.exec(lines[startIdx])!
   const baseIndent = firstMatch[1].length
   const isOrdered = /\d+\./.test(firstMatch[2])
@@ -291,7 +317,7 @@ function parseList(lines: string[], startIdx: number): { html: string; nextIndex
     if (indent === baseIndent && itemOrdered !== isOrdered) break
 
     if (indent > baseIndent) {
-      const nested = parseList(lines, i)
+      const nested = parseList(lines, i, usedIds)
       if (items.length > 0) {
         items[items.length - 1] = items[items.length - 1].replace(/<\/li>$/, `\n${nested.html}</li>`)
       }
@@ -309,7 +335,7 @@ function parseList(lines: string[], startIdx: number): { html: string; nextIndex
       rawContent = rawContent.slice(4)
     }
 
-    let itemHtml = `${prefixHtml}${formatInline(rawContent)}`
+    let itemHtml = `${prefixHtml}${formatInline(rawContent, usedIds)}`
     i++
 
     while (i < lines.length) {
@@ -318,7 +344,7 @@ function parseList(lines: string[], startIdx: number): { html: string; nextIndex
       const nm = /^(\s*)([-*+]|\d+\.)\s+/.exec(next)
       if (nm) {
         if (nm[1].length > baseIndent) {
-          const nested = parseList(lines, i)
+          const nested = parseList(lines, i, usedIds)
           itemHtml += `\n${nested.html}`
           i = nested.nextIndex
           continue
@@ -327,7 +353,7 @@ function parseList(lines: string[], startIdx: number): { html: string; nextIndex
       }
       const leadSpaces = (next.match(/^(\s*)/) || ['', ''])[1].length
       if (leadSpaces > baseIndent) {
-        itemHtml += ' ' + formatInline(next.trim())
+        itemHtml += ' ' + formatInline(next.trim(), usedIds)
         i++
       } else {
         break
@@ -429,7 +455,7 @@ export function renderMarkdown(markdown: string): RenderResult {
         i++
       }
 
-      const innerHtml = bqLines.map((l) => formatInline(l)).join('<br/>')
+      const innerHtml = bqLines.map((l) => formatInline(l, usedIds)).join('<br/>')
       if (blockquoteType === 'quote') {
         output.push(`<blockquote><p>${innerHtml}</p></blockquote>`)
       } else {
@@ -464,9 +490,9 @@ export function renderMarkdown(markdown: string): RenderResult {
         i++
       }
 
-      const thead = `<thead><tr>${headers.map((h) => `<th scope="col">${formatInline(h)}</th>`).join('')}</tr></thead>`
+      const thead = `<thead><tr>${headers.map((h) => `<th scope="col">${formatInline(h, usedIds)}</th>`).join('')}</tr></thead>`
       const tbody = `<tbody>${rows
-        .map((r) => `<tr>${headers.map((_, idx) => `<td>${formatInline(r[idx] ?? '')}</td>`).join('')}</tr>`)
+        .map((r) => `<tr>${headers.map((_, idx) => `<td>${formatInline(r[idx] ?? '', usedIds)}</td>`).join('')}</tr>`)
         .join('')}</tbody>`
 
       output.push(
@@ -494,7 +520,7 @@ export function renderMarkdown(markdown: string): RenderResult {
       output.push(`
         <h${level} id="${escapeHtml(id)}" class="heading-${level}">
           <a href="#${escapeHtml(id)}" class="anchor-link" aria-hidden="true">#</a>
-          <span>${formatInline(title)}</span>
+          <span>${formatInline(title, usedIds)}</span>
         </h${level}>
       `)
       i++
@@ -518,7 +544,7 @@ export function renderMarkdown(markdown: string): RenderResult {
         }
         const im = singleImgRe.exec(t)
         if (!im) break
-        figures.push(renderImageFigure(im[1], im[2], im[3], renderedImgCount === 0))
+        figures.push(renderImageFigure(im[1], im[2], im[3], renderedImgCount === 0, usedIds))
         renderedImgCount++
         i++
       }
@@ -533,7 +559,7 @@ export function renderMarkdown(markdown: string): RenderResult {
 
     // Nested unordered / ordered lists
     if (/^(\s*)([-*+]|\d+\.)\s+/.test(rawLine)) {
-      const { html, nextIndex } = parseList(lines, i)
+      const { html, nextIndex } = parseList(lines, i, usedIds)
       output.push(html)
       i = nextIndex
       continue
@@ -541,13 +567,13 @@ export function renderMarkdown(markdown: string): RenderResult {
 
     // Badge row line (`[badge:...] [badge:...]`)
     if (/^(?:\[badge:[^\]]+\]\s*)+$/.test(trimmed)) {
-      output.push(`<div class="docs-badge-row">${formatInline(trimmed)}</div>`)
+      output.push(`<div class="docs-badge-row">${formatInline(trimmed, usedIds)}</div>`)
       i++
       continue
     }
 
     // Regular paragraph
-    output.push(`<p class="docs-paragraph">${formatInline(trimmed)}</p>`)
+    output.push(`<p class="docs-paragraph">${formatInline(trimmed, usedIds)}</p>`)
     i++
   }
 

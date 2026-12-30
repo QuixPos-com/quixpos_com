@@ -3,6 +3,7 @@ import { Component, createRef } from 'preact'
 export interface LightboxItem {
   src: string
   caption: string
+  anchor?: string
 }
 
 export interface DocsLightboxProps {
@@ -12,28 +13,75 @@ export interface DocsLightboxProps {
   onClose: () => void
 }
 
-export class DocsLightbox extends Component<DocsLightboxProps> {
+interface DocsLightboxState {
+  copyStatus: 'idle' | 'copied' | 'failed'
+  copyAnnouncement: string
+}
+
+let lastCopyAnnouncement = ''
+
+function legacyCopyText(text: string): boolean {
+  if (typeof document === 'undefined') return false
+  const previousFocus = document.activeElement as HTMLElement | null
+  const field = document.createElement('textarea')
+  field.value = text
+  field.setAttribute('readonly', '')
+  field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0'
+  document.body.append(field)
+  field.select()
+  try {
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    field.remove()
+    previousFocus?.focus?.({ preventScroll: true })
+  }
+}
+
+export class DocsLightbox extends Component<DocsLightboxProps, DocsLightboxState> {
   private dialogRef = createRef<HTMLDialogElement>()
+  private copyTimer: number | null = null
+  private pressedOutside = false
+
+  state: DocsLightboxState = {
+    copyStatus: 'idle',
+    copyAnnouncement: '',
+  }
 
   componentDidMount() {
     this.syncDialogState()
     const dialog = this.dialogRef.current
     if (dialog && typeof window !== 'undefined' && !('closedBy' in HTMLDialogElement.prototype)) {
-      dialog.addEventListener('click', this.handleSafariBackdropClick)
+      dialog.addEventListener('pointerdown', this.handleFallbackPointerDown)
+      dialog.addEventListener('pointerup', this.handleFallbackPointerUp)
     }
   }
 
   componentWillUnmount() {
+    this.clearCopyFeedback()
     const dialog = this.dialogRef.current
     if (dialog) {
-      dialog.removeEventListener('click', this.handleSafariBackdropClick)
+      dialog.removeEventListener('pointerdown', this.handleFallbackPointerDown)
+      dialog.removeEventListener('pointerup', this.handleFallbackPointerUp)
       if (dialog.open) dialog.close()
     }
   }
 
   componentDidUpdate(prevProps: DocsLightboxProps) {
     if (prevProps.activeIndex !== this.props.activeIndex) {
+      this.clearCopyFeedback()
       this.syncDialogState()
+    }
+  }
+
+  private clearCopyFeedback() {
+    if (this.copyTimer !== null && typeof window !== 'undefined') {
+      window.clearTimeout(this.copyTimer)
+      this.copyTimer = null
+    }
+    if (this.state.copyStatus !== 'idle' || this.state.copyAnnouncement) {
+      this.setState({ copyStatus: 'idle', copyAnnouncement: '' })
     }
   }
 
@@ -48,16 +96,28 @@ export class DocsLightbox extends Component<DocsLightboxProps> {
     }
   }
 
-  private handleSafariBackdropClick = (event: MouseEvent) => {
-    const dialog = this.dialogRef.current
-    if (!dialog || event.target !== dialog) return
+  private isPointerOutsideDialog(event: PointerEvent, dialog: HTMLDialogElement): boolean {
     const rect = dialog.getBoundingClientRect()
-    const inside =
-      rect.top <= event.clientY &&
-      event.clientY <= rect.top + rect.height &&
-      rect.left <= event.clientX &&
-      event.clientX <= rect.left + rect.width
-    if (!inside) {
+    return (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+  }
+
+  private handleFallbackPointerDown = (event: PointerEvent) => {
+    const dialog = this.dialogRef.current
+    if (!dialog) return
+    this.pressedOutside = this.isPointerOutsideDialog(event, dialog)
+  }
+
+  private handleFallbackPointerUp = (event: PointerEvent) => {
+    const dialog = this.dialogRef.current
+    if (!dialog) return
+    const shouldClose = this.pressedOutside && this.isPointerOutsideDialog(event, dialog)
+    this.pressedOutside = false
+    if (shouldClose && dialog.open) {
       dialog.close()
     }
   }
@@ -80,8 +140,50 @@ export class DocsLightbox extends Component<DocsLightboxProps> {
     }
   }
 
+  private handleCopyLink = async () => {
+    if (typeof window === 'undefined') return
+    const { items, activeIndex } = this.props
+    const current = activeIndex !== null ? items[activeIndex] ?? null : null
+    if (!current?.anchor) return
+
+    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${current.anchor}`
+    let ok = false
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        ok = true
+      } else {
+        ok = legacyCopyText(url)
+      }
+    } catch {
+      ok = legacyCopyText(url)
+    }
+
+    if (this.copyTimer !== null) {
+      window.clearTimeout(this.copyTimer)
+      this.copyTimer = null
+    }
+    let msg = ok ? 'Link kopiert' : 'Kopieren fehlgeschlagen'
+    if (msg === lastCopyAnnouncement) {
+      msg += '\u00A0'
+    }
+    lastCopyAnnouncement = msg
+
+    this.setState({ copyStatus: ok ? 'copied' : 'failed', copyAnnouncement: '' }, () => {
+      window.requestAnimationFrame(() => {
+        this.setState({ copyAnnouncement: msg })
+      })
+    })
+
+    this.copyTimer = window.setTimeout(() => {
+      this.copyTimer = null
+      this.setState({ copyStatus: 'idle', copyAnnouncement: '' })
+    }, 2200)
+  }
+
   render() {
     const { items, activeIndex, onChangeIndex } = this.props
+    const { copyStatus, copyAnnouncement } = this.state
     const current = activeIndex !== null ? items[activeIndex] ?? null : null
     const multi = items.length > 1
 
@@ -101,6 +203,23 @@ export class DocsLightbox extends Component<DocsLightboxProps> {
                 {activeIndex! + 1} / {items.length}
               </span>
               <div class="docs-lightbox-controls">
+                {current.anchor ? (
+                  <span class="docs-lightbox-copy-wrap">
+                    <button
+                      type="button"
+                      class="docs-lightbox-btn docs-lightbox-copy-btn"
+                      onClick={() => void this.handleCopyLink()}
+                      data-copied={copyStatus === 'copied' ? '' : undefined}
+                      data-failed={copyStatus === 'failed' ? '' : undefined}
+                    >
+                      <span aria-hidden="true">{copyStatus === 'copied' ? '✓' : '#'}</span>
+                      <span>Link kopieren</span>
+                    </button>
+                    <span class="docs-lightbox-copy-tip" role="status">
+                      {copyAnnouncement}
+                    </span>
+                  </span>
+                ) : null}
                 <a
                   class="docs-lightbox-btn"
                   href={current.src}

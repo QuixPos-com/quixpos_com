@@ -25,7 +25,9 @@ export interface DocsArticleProps {
   category: DocCategory
   prev?: DocPage
   next?: DocPage
-  onOpenLightbox: (items: LightboxItem[], startIndex: number) => void
+  isLightboxOpen: boolean
+  onOpenLightbox: (items: LightboxItem[], startIndex: number, fromHash?: boolean) => void
+  onCloseLightbox: (fromHash?: boolean) => void
 }
 
 export interface DocsArticleState {
@@ -44,18 +46,88 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
   componentDidMount() {
     this.updateAllFigures()
     void this.resolvePosApkLinks()
+    this.syncLightboxFromHash()
+    if (typeof window !== 'undefined') {
+      window.addEventListener('hashchange', this.handleHashChange)
+    }
+  }
+
+  componentWillUnmount() {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('hashchange', this.handleHashChange)
+    }
   }
 
   componentDidUpdate(prevProps: DocsArticleProps, prevState: DocsArticleState) {
     if (prevProps.page.id !== this.props.page.id) {
       this.updateAllFigures()
       void this.resolvePosApkLinks()
+      this.syncLightboxFromHash()
     } else if (
       prevState.preferredDevice !== this.state.preferredDevice ||
       prevState.preferredOrientation !== this.state.preferredOrientation
     ) {
       this.updateAllFigures()
     }
+  }
+
+  private collectLightboxEntries(): Array<{ el: HTMLElement; item: LightboxItem }> {
+    const root = this.containerRef.current
+    if (!root) return []
+    const triggers = Array.from(root.querySelectorAll<HTMLElement>('[data-lightbox-src]'))
+    return triggers
+      .map((el) => ({
+        el,
+        item: {
+          src: el.getAttribute('data-lightbox-src') || '',
+          caption: el.getAttribute('data-caption') || '',
+          anchor: el.getAttribute('data-lightbox-anchor') || undefined,
+        },
+      }))
+      .filter((entry) => Boolean(entry.item.src))
+  }
+
+  private openByAnchor(anchor: string, fromHash: boolean): boolean {
+    const entries = this.collectLightboxEntries()
+    const idx = entries.findIndex((entry) => entry.item.anchor === anchor)
+    if (idx < 0) return false
+    const fig = entries[idx].el.closest('figure')
+    fig?.scrollIntoView({ block: 'center', behavior: 'auto' })
+    this.props.onOpenLightbox(
+      entries.map((e) => e.item),
+      idx,
+      fromHash,
+    )
+    return true
+  }
+
+  private syncLightboxFromHash() {
+    if (typeof window === 'undefined') return
+    const rawHash = window.location.hash.replace(/^#/, '')
+    if (!rawHash) {
+      if (this.props.isLightboxOpen) {
+        this.props.onCloseLightbox(true)
+      }
+      return
+    }
+    let anchor = rawHash
+    try {
+      anchor = decodeURIComponent(rawHash)
+    } catch {
+      // keep rawHash
+    }
+    if (anchor.startsWith('shot-')) {
+      const opened = this.openByAnchor(anchor, true)
+      if (!opened && this.props.isLightboxOpen) {
+        this.props.onCloseLightbox(true)
+      }
+    } else if (this.props.isLightboxOpen) {
+      this.props.onCloseLightbox(true)
+    }
+  }
+
+  private handleHashChange = () => {
+    this.syncLightboxFromHash()
   }
 
   private async resolvePosApkLinks() {
@@ -142,22 +214,27 @@ export class DocsArticle extends Component<DocsArticleProps, DocsArticleState> {
       return
     }
 
+    const shotAnchorLink = target.closest<HTMLAnchorElement>('[data-shot-anchor-link]')
+    if (shotAnchorLink) {
+      const anchor = shotAnchorLink.getAttribute('data-shot-anchor-link')
+      if (anchor) {
+        e.preventDefault()
+        this.openByAnchor(anchor, false)
+      }
+      return
+    }
+
     const lightboxTrigger = target.closest<HTMLElement>('[data-lightbox-src]')
     if (lightboxTrigger && this.containerRef.current) {
       e.preventDefault()
-      const triggers = Array.from(
-        this.containerRef.current.querySelectorAll<HTMLElement>('[data-lightbox-src]'),
-      )
-      const items: LightboxItem[] = triggers
-        .map((el) => ({
-          src: el.getAttribute('data-lightbox-src') || '',
-          caption: el.getAttribute('data-caption') || '',
-        }))
-        .filter((it) => Boolean(it.src))
-
-      const clickedIdx = triggers.indexOf(lightboxTrigger)
-      if (items.length > 0) {
-        this.props.onOpenLightbox(items, clickedIdx >= 0 ? clickedIdx : 0)
+      const entries = this.collectLightboxEntries()
+      const clickedIdx = entries.findIndex((entry) => entry.el === lightboxTrigger)
+      if (entries.length > 0) {
+        this.props.onOpenLightbox(
+          entries.map((entry) => entry.item),
+          clickedIdx >= 0 ? clickedIdx : 0,
+          false,
+        )
       }
     }
   }
