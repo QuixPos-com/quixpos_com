@@ -1,10 +1,10 @@
-.account-page { min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+.account-page { min-height: 100vh; min-height: 100dvh; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
 .account-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; }
 .account-user { display: flex; align-items: center; gap: .75rem; }
 .account-user img { border-radius: 50%; }
 .account-main { max-width: 640px; margin: 0 auto; padding: 1rem 1.5rem 4rem; }
 .account-main h1 { font-family: var(--font-display); }
-.acc-card { background: var(--mist); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.acc-card { background: var(--mist); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; min-width: 0; overflow-wrap: break-word; }
 .acc-card label { display: block; font-weight: 600; margin-bottom: .35rem; }
 .acc-card input { width: 100%; box-sizing: border-box; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
 .acc-btn { background: var(--teal); color: #fff; border: 0; border-radius: 10px; padding: .65rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; }
@@ -29,6 +29,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
+  max-width: 100%;
   background: #ffffff;
   color: #1f2937;
   border: 1px solid #d1d5db;
@@ -114,6 +115,7 @@
 
 .acc-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -143,6 +145,8 @@
 
 .acc-license-code {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.55rem 0.85rem;
   border-radius: 8px;
   background: var(--paper);
@@ -155,7 +159,7 @@
 
 .acc-plan-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
   margin-bottom: 1.25rem;
 }
@@ -217,9 +221,15 @@
   min-height: 160px;
 }
 
+@media (max-width: 620px) {
+  .account-main {
+    padding: 1rem 1rem 3rem;
+  }
+}
+
 @media (max-width: 560px) {
   .acc-plan-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .acc-checkout-head {
     flex-direction: column;
@@ -233,9 +243,6 @@
   }
   .account-user span {
     display: none;
-  }
-  .account-main {
-    padding: 1rem 1rem 3rem;
   }
   .acc-card {
     padding: 1rem;
@@ -251,9 +258,10 @@
 
 
 /* Rechnungsadresse */
-.acc-billing { border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem 0.4rem; margin: 1rem 0; background: #fff; }
+.acc-billing { min-width: 0; min-inline-size: 0; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem 0.4rem; margin: 1rem 0; background: #fff; }
 .acc-billing legend { font-weight: 700; padding: 0 0.35rem; }
-.acc-billing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.85rem; }
+.acc-billing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 0.85rem; }
+.acc-field { min-width: 0; }
 .acc-field.span-2 { grid-column: span 2; }
 .acc-field label { font-size: 0.88rem; }
 .acc-optional { font-weight: 400; color: var(--ink-soft); }
@@ -262,6 +270,7 @@
 
 /* Rechnungen */
 .acc-invoice-wrap { overflow-x: auto; margin-top: 0.75rem; }
+.acc-invoice-wrap:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
 .acc-invoices { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 .acc-invoices th, .acc-invoices td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .acc-invoices th { font-size: 0.8rem; color: var(--ink-soft); font-weight: 600; }
@@ -272,7 +281,7 @@
 .acc-invoice-links a { font-weight: 600; color: var(--teal-deep); margin-right: 0.7rem; }
 
 @media (max-width: 560px) {
-  .acc-billing-grid { grid-template-columns: 1fr; }
+  .acc-billing-grid { grid-template-columns: minmax(0, 1fr); }
   .acc-field.span-2 { grid-column: auto; }
 }
 .acc-address { font-style: normal; display: flex; flex-direction: column; gap: 0.1rem; margin-top: 0.6rem; }

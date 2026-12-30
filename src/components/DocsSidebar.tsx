@@ -49,6 +49,16 @@ export class DocsSidebar extends Component<DocsSidebarProps> {
               aria-label="Dokumentation durchsuchen"
             />
           </div>
+          {onSelectPage ? (
+            <button
+              type="button"
+              class="docs-sidebar-close"
+              aria-label="Menü schließen"
+              onClick={onSelectPage}
+            >
+              ×
+            </button>
+          ) : null}
         </div>
 
         <nav id="docs-tree-nav" class="docs-tree-nav" aria-label="Dokumentations-Baum">

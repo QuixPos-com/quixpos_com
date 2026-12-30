@@ -896,7 +896,7 @@ export function AccountRoute() {
               <section class="acc-card">
                 <h2>Rechnungen</h2>
 
-                <div class="acc-invoice-wrap">
+                <div class="acc-invoice-wrap" tabIndex={0} role="region" aria-label="Rechnungen">
                     <table class="acc-invoices">
                       <thead>
                         <tr>

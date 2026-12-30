@@ -140,7 +140,12 @@ export function PreiseRoute() {
           <h2 class="pricing-matrix-heading" id="matrix-heading">
             Versionsvergleich
           </h2>
-          <div class="pricing-matrix-wrap">
+          <div
+            class="pricing-matrix-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Versionsvergleich"
+          >
             <table class="pricing-matrix">
               <thead>
                 <tr>

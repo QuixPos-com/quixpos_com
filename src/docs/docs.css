@@ -83,6 +83,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--docs-bg);
   color: var(--docs-text-main);
   font-family: var(--font-body);
@@ -102,6 +103,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.65rem 1rem;
   padding: 0.85rem 1.5rem;
   background: var(--docs-header-bg);
   backdrop-filter: blur(16px);
@@ -113,6 +115,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  min-width: 0;
 }
 
 .docs-sidebar-toggle {
@@ -165,6 +168,7 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
+  min-width: 0;
 }
 
 .docs-header-bugs {
@@ -236,9 +240,11 @@
   display: flex;
   flex: 1;
   width: 100%;
+  min-width: 0;
   max-width: 1560px;
   margin: 0 auto;
   min-height: calc(100vh - 64px);
+  min-height: calc(100dvh - 64px);
 }
 
 /* ── Sidebar Tree ── */
@@ -272,6 +278,9 @@
   padding: 1rem 1rem 0.75rem 1rem;
   position: sticky;
   top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   background: rgba(247, 250, 252, 0.96);
   backdrop-filter: blur(10px);
   z-index: 5;
@@ -282,6 +291,30 @@
   position: relative;
   display: flex;
   align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.docs-sidebar-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--docs-border);
+  border-radius: var(--docs-radius-sm);
+  background: #ffffff;
+  color: var(--docs-text-strong);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.docs-sidebar-close:hover {
+  border-color: var(--docs-border-glow);
+  color: var(--docs-accent);
 }
 
 .docs-search-icon {
@@ -469,17 +502,22 @@
 .docs-article {
   line-height: 1.72;
   color: var(--docs-text-body);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .docs-article h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.65rem, 4.5vw, 2.4rem);
   font-weight: 800;
   color: var(--docs-text-strong);
   margin-top: 0;
   margin-bottom: 1.15rem;
   line-height: 1.18;
   letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .docs-article h2 {
@@ -788,8 +826,10 @@
 
 .device-switch-group {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem 0.5rem;
+  max-width: 100%;
 }
 
 .device-switch-label {
@@ -802,6 +842,8 @@
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
   background: var(--docs-segment-bg);
   padding: 3px;
   border-radius: 8px;
@@ -852,14 +894,14 @@
 
 .docs-figure.is-portrait .docs-img-wrapper {
   width: 33.333%;
-  max-width: 33.333%;
-  min-width: 240px;
+  max-width: 100%;
+  min-width: min(240px, 100%);
   margin: 0 auto;
 }
 
 .docs-figure.is-portrait .docs-figcaption {
-  max-width: 33.333%;
-  min-width: 240px;
+  max-width: 100%;
+  min-width: min(240px, 100%);
   margin: 0.75rem auto 0 auto;
 }
 
@@ -1112,7 +1154,9 @@ dialog.docs-lightbox-dialog {
   background: var(--docs-surface);
   color: var(--docs-text-main);
   max-width: min(94vw, 1360px);
+  max-width: min(94dvw, 1360px);
   max-height: 92vh;
+  max-height: 92dvh;
   width: fit-content;
   box-shadow: var(--docs-shadow-lg);
 }
@@ -1133,13 +1177,15 @@ dialog.docs-lightbox-dialog::backdrop {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   max-height: 92vh;
+  max-height: 92dvh;
 }
 
 .docs-lightbox-topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 0.75rem;
   padding: 0.7rem 1rem;
   border-bottom: 1px solid var(--docs-border);
   background: var(--docs-surface);
@@ -1155,8 +1201,9 @@ dialog.docs-lightbox-dialog::backdrop {
 .docs-lightbox-controls,
 .docs-lightbox-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .docs-lightbox-btn {
@@ -1257,6 +1304,7 @@ dialog.docs-lightbox-dialog::backdrop {
 .docs-lightbox-img {
   max-width: 100%;
   max-height: calc(92vh - 9.5rem);
+  max-height: calc(92dvh - 9.5rem);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1301,6 +1349,8 @@ dialog.docs-lightbox-dialog::backdrop {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .docs-bug-banner-text strong {
@@ -1396,31 +1446,67 @@ dialog.docs-lightbox-dialog::backdrop {
 }
 
 @media (max-width: 860px) {
+  .docs-header {
+    flex-wrap: wrap;
+    padding: 0.65rem 1rem;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .docs-header-left {
+    gap: 0.6rem;
+  }
+
+  .docs-header-right {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
   .docs-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .docs-sidebar-close {
     display: inline-flex;
   }
 
   .docs-sidebar {
     position: fixed;
-    top: 64px;
-    left: -320px;
+    top: 0;
+    left: 0;
     bottom: 0;
-    z-index: 90;
+    width: min(320px, 86dvw);
+    min-width: 0;
+    max-width: 86dvw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 120;
     background: var(--mist, #f7fafc);
-    transition: left 0.25s var(--ease, ease);
+    transform: translateX(-100%);
+    visibility: hidden;
+    overscroll-behavior: contain;
+    transition:
+      transform 0.25s var(--ease, ease),
+      visibility 0s linear 0.25s;
     box-shadow: 10px 0 32px rgba(11, 18, 32, 0.16);
   }
 
   .docs-sidebar.open {
-    left: 0;
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform 0.25s var(--ease, ease),
+      visibility 0s linear 0s;
   }
 
   .docs-sidebar-backdrop {
     position: fixed;
-    inset: 64px 0 0 0;
+    inset: 0;
     background: rgba(11, 18, 32, 0.45);
     backdrop-filter: blur(4px);
-    z-index: 85;
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 115;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease;
@@ -1447,9 +1533,62 @@ dialog.docs-lightbox-dialog::backdrop {
 }
 
 @media (max-width: 600px) {
-  .docs-header-bugs {
-    padding: 0.35rem 0.65rem;
+  .docs-header {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .docs-logo {
+    font-size: 1.05rem;
+    gap: 0.45rem;
+  }
+
+  .docs-header-bugs,
+  .docs-back-btn,
+  .docs-header-cta {
+    padding: 0.34rem 0.6rem;
     font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .docs-content-pane {
+    padding: 1.25rem 1rem 3rem 1rem;
+  }
+
+  .docs-article h1 {
+    font-size: clamp(1.5rem, 6.5vw, 1.9rem);
+  }
+
+  .docs-article h2 {
+    font-size: 1.3rem;
+  }
+
+  .docs-figure.is-portrait .docs-img-wrapper,
+  .docs-figure.is-portrait .docs-figcaption {
+    width: min(280px, 100%);
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .device-btn {
+    padding: 0.25rem 0.48rem;
+    font-size: 0.74rem;
+  }
+
+  .docs-lightbox-topbar {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .docs-lightbox-btn {
+    padding: 0.34rem 0.58rem;
+    font-size: 0.78rem;
+  }
+
+  .docs-lightbox-footer {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .mermaid-block {
+    padding: 1rem 0.75rem;
   }
 }
 
@@ -1459,12 +1598,13 @@ dialog.docs-lightbox-dialog::backdrop {
 .mermaid-block {
   margin: 2rem 0;
   padding: 2rem 1.5rem;
+  max-width: 100%;
   background: var(--docs-surface);
   border: 1px solid var(--docs-border);
   border-radius: var(--docs-radius-md);
   overflow-x: auto;
   display: flex;
-  justify-content: center;
+  justify-content: safe center;
   align-items: center;
   box-shadow: var(--docs-shadow-sm);
 }

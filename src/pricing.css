@@ -1,5 +1,6 @@
 .pricing-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -46,7 +47,7 @@
 /* —— 3 Tier Cards —— */
 .pricing-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-bottom: 3.5rem;
 }
@@ -55,6 +56,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 1.75rem 1.6rem;
   border-radius: var(--radius);
   background: var(--mist);
@@ -295,6 +297,11 @@
   overflow-x: auto;
 }
 
+.pricing-matrix-wrap:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
 .pricing-matrix {
   width: 100%;
   min-width: 600px;
@@ -395,7 +402,7 @@
 
 @media (min-width: 900px) {
   .pricing-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
   }
 
@@ -415,9 +422,21 @@
     padding: 1.35rem 1.25rem;
   }
 
+  .pricing-matrix {
+    min-width: 520px;
+    font-size: 0.88rem;
+  }
+
   .pricing-matrix th,
   .pricing-matrix td {
-    padding: 0.9rem 0.85rem;
+    padding: 0.75rem 0.65rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .pricing-card-btn,
+  .pricing-tier-os {
+    white-space: normal;
   }
 }
 

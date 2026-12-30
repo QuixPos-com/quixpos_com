@@ -1,5 +1,6 @@
 .bugs-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -67,8 +68,12 @@
 
 .bugs-form-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
+}
+
+.bugs-field {
+  min-width: 0;
 }
 
 .bugs-field label {
@@ -147,6 +152,7 @@
 
 .bugs-list-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -218,9 +224,10 @@
 
 .bug-item-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .bug-item-heading {
@@ -283,8 +290,9 @@
 
 .bug-progress {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem 0.45rem;
   font-size: 0.76rem;
   font-weight: 600;
   color: var(--ink-soft);
@@ -319,6 +327,8 @@
 .bug-tag {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.14rem 0.52rem;
   border-radius: 6px;
   background: rgba(11, 18, 32, 0.06);
@@ -391,7 +401,7 @@
 
 .bug-admin-row {
   display: grid;
-  grid-template-columns: 165px 1fr auto;
+  grid-template-columns: 165px minmax(0, 1fr) auto;
   gap: 0.5rem;
   align-items: center;
 }
@@ -402,7 +412,7 @@
   }
 
   .bugs-form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .bug-date {
@@ -411,6 +421,6 @@
   }
 
   .bug-admin-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

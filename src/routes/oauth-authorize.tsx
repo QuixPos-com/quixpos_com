@@ -276,7 +276,7 @@ export function OAuthAuthorizeRoute() {
                   style={{ borderRadius: '50%' }}
                 />
               )}
-              <div>
+              <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                 <div style={{ fontWeight: 600 }}>{user.email}</div>
                 <div class="hint" style={{ margin: 0 }}>
                   Übermittelte Daten: E-Mail-Adresse, Profilbild & Benutzer-ID ({ctx.params.scope})
