@@ -9,7 +9,7 @@ description: Unter Windows aktiviert der MSI-Installer standardmäßig die Passw
 [badge:Windows-Server (quixPosServer):default] [badge:QuixPOS Mgmt:default]
 
 > [!NOTE]
-> Unter Windows aktiviert der MSI-Installer standardmäßig die Passwort-Authentifizierung (`PASSWORD_AUTH_ENABLED=true`) und erzeugt kryptografisch sichere Geheimschlüssel (`JWT_SECRET` und `PASSWORD_PEPPER`) in `dashrust.env`. Dieses Dokument beschreibt die Einrichtung des initialen Admin-Kontos (im MSI-Setup, über den Tray-Monitor oder per `msiexec`), Passwortregeln und Brute-Force-Schutz, das Anlegen weiterer Benutzer in QuixPOS Mgmt, die optionale Kombination mit Google SSO sowie das Zurücksetzen vergessener Passwörter über die Server-Befehlszeile.
+> Unter Windows aktiviert der MSI-Installer standardmäßig die Passwort-Authentifizierung (`PASSWORD_AUTH_ENABLED=true`) und erzeugt kryptografisch sichere Geheimschlüssel (`JWT_SECRET` und `PASSWORD_PEPPER`) in `dashrust.env`. Dieses Dokument beschreibt die Einrichtung des initialen Admin-Kontos (im MSI-Setup, über den Tray-Monitor oder per `msiexec`), Passwortregeln und Brute-Force-Schutz, das Anlegen weiterer Benutzer sowie die **Selbstregistrierung per 6-stelliger Einladungs-PIN** (**Mit PIN registrieren**), die optionale Kombination mit Google SSO sowie das Zurücksetzen vergessener Passwörter über die Server-Befehlszeile.
 
 ## Verfügbare Anmeldeverfahren am Windows-Server
 
@@ -65,7 +65,18 @@ Beim jedem Dienststart prüft `quixPosServer`, ob sowohl `PASSWORD_AUTH_INITIAL_
 
 1. Öffnen Sie in QuixPOS Mgmt **Einstellungen → Mitglieder**.
 2. Nutzen Sie den Bereich **Passwort-Benutzer anlegen**: Tragen Sie **E-Mail**, **Passwort** (8–1024 Zeichen) und die gewünschte Rolle (`user` oder `admin`) ein.
-3. Das Konto wird sofort angelegt und dem aktuellen Unternehmen zugewiesen. Weitere Details zu Rollen und Einladungen finden Sie unter [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder).
+3. Das Konto wird sofort angelegt und dem aktuellen Unternehmen zugewiesen. Weitere Details zu Rollen, Einladungs-PINs und Einladungen finden Sie unter [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder).
+
+### Selbstregistrierung per 6-stelliger Einladungs-PIN (`Mit PIN registrieren`)
+
+Statt ein vorläufiges Passwort für neue Mitarbeiter festzulegen, können Administratoren unter **Einstellungen → Mitglieder → Einladungs-PINs** eine einmalige **6-stellige Einladungs-PIN** mit Ziel **`Passwort-Konto`** und gewünschter Rolle erzeugen und weitergeben:
+
+1. Auf der Anmeldeseite **QuixPOS — Management Interface Login** wechselt der Mitarbeiter vom Tab **Anmelden** auf **`Mit PIN registrieren`** (*„Erstellen Sie mit Ihrer E-Mail-Adresse und einer 6-stelligen Einladungs-PIN ein neues Passwort-Konto.“*).
+2. Der Mitarbeiter gibt seine **`E-Mail`**, die **`Einladungs-PIN`** (*6-stellige PIN von Ihrem Administrator*) und sein selbst gewähltes **`Passwort`** (*Mindestens 8 Zeichen (Leerzeichen bleiben erhalten)*) ein und klickt auf **`Konto erstellen`**.
+3. Das neue Konto wird angelegt, dem Unternehmen direkt mit der in der PIN hinterlegten Rolle zugewiesen und sofort angemeldet.
+4. **Sicherheit & Einmalverwendung:** Jede PIN wird bei der Einlösung atomar verbraucht. Ungültige oder bereits benutzte PINs lehnt der Server mit *„Ungültige oder bereits verwendete Einladungs-PIN.“* ab; wiederholte Fehlversuche werden per Rate-Limit (`HTTP 429`) gebremst.
+
+![Anmeldeseite im Tab „Mit PIN registrieren“ für die Selbstregistrierung eines neuen Passwort-Kontos per 6-stelliger Einladungs-PIN](/docs/images/kb/mgmt/kb-extra/login-register-pin.avif)
 
 ### Eigenes Passwort ändern
 

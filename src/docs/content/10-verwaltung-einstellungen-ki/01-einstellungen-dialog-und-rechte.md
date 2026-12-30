@@ -20,7 +20,7 @@ Den zentralen **Einstellungen**-Dialog öffnen Sie in QuixPOS Mgmt über das Ben
 | 1 | **Gesundheit** | Server-Status und Latenzüberwachung | Ausgeblendet bei **eingebettetem Android-Server** und im **VHost-Betrieb** |
 | 2 | **Unternehmen** | Firmenname, Standardsprache (`Deutsch`/`English`), Regel- & ermäßigter Steuersatz | Alle sehen Werte; Änderung nur für **Administratoren** |
 | 3 | **API-Guthaben** | Guthabenstand, Verbrauchshistorie und monatliche Aufladung für KI/Dienste | Für alle Mitglieder sichtbar |
-| 4 | **Einstellungen** | API-Schlüssel (OpenRouter, Tavily, Serper, Telegram), KI-Bildmodelle, Prompts, VFS-Standard-Wiederherstellung | Alle sehen Übersicht; Speichern & Wiederherstellen nur für **Administratoren** |
+| 4 | **Einstellungen** | API-Schlüssel & Basis-URLs (OpenRouter, Serper, Telegram), KI-Bild- & Transkriptionsmodelle, Prompts, VFS-Standard-Wiederherstellung | Alle sehen Übersicht; Speichern & Wiederherstellen nur für **Administratoren** |
 | 5 | **Assistent Timer** | Geplante wiederkehrende Aufgaben des KI-Assistenten (Cron-Timer) | Anzeige & Löschen für Mitglieder |
 | 6 | **Nummernkreise** | Präfix, Stellenzahl und nächste Nummer aller Belegtypen | Alle sehen Tabelle; Bearbeiten nur für **Administratoren** |
 | 7 | **Versand** | DHL-Paket-DE-Geschäftskundenkonto verbinden, testen und trennen | Alle sehen Status; Einrichten/Trennen nur für **Administratoren** |
@@ -29,7 +29,7 @@ Den zentralen **Einstellungen**-Dialog öffnen Sie in QuixPOS Mgmt über das Ben
 | 10 | **Import/Export** | Mandanten-ZIP-Export, fortsetzbarer ZIP-Import und Unternehmen löschen | Export/Import/Löschen nur für **Administratoren** |
 | 11 | **Backups** | Automatische Server-Backups (stündlich/täglich/monatlich) & VFS-Dateiwiederherstellung | **Nur für Administratoren** sichtbar; ausgeblendet im **VHost-Betrieb** |
 | 12 | **POS Terminal** | Android-Kassen anlegen, PIN koppeln, Artikel-Sync-Filter & Drucker je Terminal | Alle sehen Liste; Anlegen/Ändern/Entkoppeln nur für **Administratoren** |
-| 13 | **Mitglieder** | Unternehmensmitglieder, Passwort-Benutzer, Einladungen & Telegram Chat-IDs | **Nur für Administratoren** sichtbar |
+| 13 | **Mitglieder** | Unternehmensmitglieder, Passwort-Benutzer, Einladungs-PINs, Auto-Einladungen & Telegram Chat-IDs | **Nur für Administratoren** sichtbar |
 | 14 | **Sicherheit & MCP** | Eigenes Passwort ändern, MCP-Server-URL kopieren & OAuth-Clients widerrufen | Für jeden angemeldeten Benutzer verfügbar |
 
 ![Einstellungen-Dialog im dunklen Shell-Design mit allen 14 Registerkarten für Administratoren](/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif)
@@ -46,29 +46,31 @@ Den zentralen **Einstellungen**-Dialog öffnen Sie in QuixPOS Mgmt über das Ben
 
 ## Alle Konfigurationsschlüssel im Tab `Einstellungen`
 
-Im Tab **Einstellungen** pflegen Administratoren die zehn unternehmensbezogenen Konfigurationsschlüssel (je Zeile einzeln speicherbar) sowie zwei Wiederherstellungs-Aktionen:
+Im Tab **Einstellungen** pflegen Administratoren die **13** sichtbaren unternehmensbezogenen Konfigurationsschlüssel sowie zwei Wiederherstellungs-Aktionen. Die Beschriftungen **OpenRouter**, **Serper** und **Telegram** sind direkt als Links zur jeweiligen API-Key-Seite (`openrouter.ai`, `serper.dev`) bzw. zu `@BotFather` anklickbar; das Speichern-Symbol einer Zeile erscheint erst, sobald dort ungespeicherte Änderungen vorliegen:
 
 | Schlüssel (`key`) | Anzeige in der Oberfläche | Standardwert / Zweck |
 | :--- | :--- | :--- |
 | `ui.theme` | **UI-Theme** | Farbliche Oberflächeneinstellung für das Unternehmen |
-| `keys.openrouter` | **OpenRouter API-Key** | Schlüssel für [KI-Webchat](/docs/ki-assistent-webchat-und-vfs), Bildgenerierung und Telegram-KI |
-| `keys.tavily` | **Tavily API-Key** | Schlüssel für Web-Recherche durch den KI-Assistenten |
-| `keys.serper` | **Serper API-Key** | Schlüssel für Online-Bildsuche (Artikel, Marken, Merkmale) und Preisrecherche |
+| `keys.openrouter` | **OpenRouter API-Key** | Schlüssel für [KI-Webchat](/docs/ki-assistent-webchat-und-vfs), Bildgenerierung, Transkription und Telegram-KI |
+| `openrouter.apibaseurl` | **OpenRouter API-Basis-URL** | Standard: `https://openrouter.ai/api/v1` — optionaler eigener Endpunkt (greift nur bei eigenem `keys.openrouter`) |
+| `keys.serper` | **Serper API-Key** | Schlüssel für Websuche, Online-Bildsuche (Artikel, Marken, Merkmale) und Preisrecherche |
+| `serper.apibaseurl` | **Serper API-Basis-URL** | Standard: `https://google.serper.dev` — optionaler eigener Endpunkt (greift nur bei eigenem `keys.serper`) |
 | `keys.telegram` | **Telegram Bot-Key** | Bot-Token von `@BotFather` für den [Telegram-Bot](/docs/telegram-bot) |
+| `telegram.apibaseurl` | **Telegram API-Basis-URL** | Standard: `https://api.telegram.org` — optionaler eigener Bot-API-Endpunkt (greift nur bei eigenem `keys.telegram`) |
 | `modelslugimage` | **Modellslug Bild** | Standard: **`meta/muse-image-2`** (primäres KI-Bildmodell) |
 | `modelslugimagefallback` | **Modellslug Bild (Fallback)** | Standard: **`qwen/qwen-image-2.1-turbo`** (automatischer Ersatz bei Inhaltsfilter-Ablehnung) |
 | `modelslugremovebg` | **Modellslug Hintergrund entfernen** | Standard: **`recraft/remove-background`** (Hintergrundfreistellung) |
-| `modelslugtranscribe` | **Transkriptionsmodell** | Standard: **`microsoft/mai-transcribe-2.5`** (Sprachdiktat im Webchat & Telegram-Sprachnachrichten) |
+| `modelslugtranscribe` | **Modellslug Transkription** | Standard: **`microsoft/mai-transcribe-2.5`** (Sprachdiktat im Webchat & Telegram-Sprachnachrichten) |
 | `systemprompt-prefix` | **Prä Prompt** | Mehrzeiliger Zusatztext, der dem KI-Systemprompt vorangestellt wird |
 | `systemprompt-suffix` | **Post Prompt** | Mehrzeiliger Zusatztext, der am Ende des KI-Systemprompts angehängt wird |
 
 ### Erweiterte KI-Modell- und BYOK-Endpunktschlüssel
 
-Über die Unternehmens-Einstellungen stehen Administratoren zusätzlich gezielte Modell- und Basis-URL-Schlüssel zur Verfügung — Details und Sicherheitsregeln finden Sie unter [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik):
-- **Sprachmodell & Reasoning:** `modelslug` (Standard `openai/gpt-6-luna`), `modelslugflag` (`floor`/`nitro`, Standard `floor`), `default-model` und `modelreasoning` (Standard `medium`).
-- **Eigene API-Basis-URLs (nur im BYOK-Modus mit eigenem `keys.*`):** `openrouter.apibaseurl`, `serper.apibaseurl`, `tavily.apibaseurl` und `telegram.apibaseurl` (z. B. für Firmen-Gateways, Proxies oder lokale Offline-Simulatoren).
+Über die Unternehmens-Einstellungen stehen Administratoren zusätzlich gezielte Sprachmodell-Schlüssel zur Verfügung — Details und Sicherheitsregeln finden Sie unter [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik):
+- **Sprachmodell & Reasoning:** `modelslug` (Standard **`tencent/hy4.1-flash`** / *HY 4.1 Flash (Standard)*), `modelslugflag` (`floor`/`nitro`, Standard `floor`), `default-model` und `modelreasoning` (Standard `medium`).
+- **BYOK-Basis-URLs:** `openrouter.apibaseurl`, `serper.apibaseurl` und `telegram.apibaseurl` lassen sich direkt im Tab **Einstellungen** pflegen (z. B. für Firmen-Gateways, Proxies oder lokale Offline-Simulatoren) und greifen aus Sicherheitsgründen **nur bei eigenem `keys.*`**. *(Hinweis: Die älteren optionalen Schlüssel `keys.tavily` / `tavily.apibaseurl` werden in der Oberfläche ausgeblendet, da Web-, Bild- und Preissuche standardmäßig über **Serper** laufen.)*
 
-![Einstellungen → Einstellungen: Alle 10 Konfigurationsschlüssel für Theme, API-Keys, Bildmodelle und Prompts](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif)
+![Einstellungen → Einstellungen: Alle 13 sichtbaren Konfigurationsschlüssel inkl. API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Bild- & Transkriptionsmodellen sowie Prompts](/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif)
 
 Darüber hinaus stehen im Tab **Einstellungen** (nur für Administratoren) die beiden Schaltflächen **Standard-Skills wiederherstellen** und **Beispiel-Applets wiederherstellen** bereit, um die mitgelieferten VFS-Vorlagen auf den Werkstand zurückzusetzen.
 

@@ -9,7 +9,7 @@ description: Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: S
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab **Unternehmen**, den Wechsel zwischen mehreren Unternehmen, das Anlegen neuer **Passwort-Benutzer**, das Hinzufügen bestehender Konten, **Auto-Einladungen** per E-Mail, Rollen (**Benutzer** vs. **Administrator**) sowie den Schutz des letzten Administrators im Tab **Mitglieder**.
+> Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab **Unternehmen**, den Wechsel zwischen mehreren Unternehmen, das Anlegen neuer **Passwort-Benutzer**, **Einmal-Einladungs-PINs** für neue Passwort-Konten und **Telegram-Chats**, das Hinzufügen bestehender Konten, **Auto-Einladungen** per E-Mail, Rollen (**Benutzer** vs. **Administrator**) sowie den Schutz des letzten Administrators im Tab **Mitglieder**.
 
 ## 1. Unternehmensdaten pflegen (`Einstellungen → Unternehmen`)
 
@@ -29,9 +29,9 @@ QuixPOS ist vollständig mandantenfähig — alle Artikel, Kategorien, Bestände
 
 ![Benutzermenü in der Kopfleiste für Mandantenwechsel, neues Unternehmen und Einstellungen](/docs/images/kb/mgmt/01-auth-shell/user-menu-open.avif)
 
-## 3. Mitglieder, Passwort-Benutzer & Einladungen (`Einstellungen → Mitglieder`)
+## 3. Mitglieder, Passwort-Benutzer, Einladungs-PINs & Telegram (`Einstellungen → Mitglieder`)
 
-Der Tab **Mitglieder** ist ausschließlich für **Administratoren** sichtbar und deckt vier Bereiche ab:
+Der Tab **Mitglieder** ist ausschließlich für **Administratoren** sichtbar und deckt fünf Bereiche ab:
 
 ![Einstellungen → Mitglieder mit bestehenden Mitgliedern, Passwort-Benutzer-Formular, Einladungen und Telegram-Chats](/docs/images/kb/mgmt/02-settings-dialog/settings-mitglieder-populated.avif)
 
@@ -52,8 +52,19 @@ Auf dem **Windows-Server** und dem **eingebetteten Android-Server** ist die Pass
 - Ideal für Google-Anmeldung oder Benutzer, die sich erst später registrieren: Sie hinterlegen E-Mail-Adresse und gewünschte Rolle (`Benutzer` / `Administrator`).
 - Sobald sich die Person erstmals anmeldet, wird sie automatisch in das Unternehmen mit der vorgegebenen Rolle aufgenommen. Offene Einladungen können jederzeit wieder gelöscht werden.
 
-### D. Freigegebene Telegram Chat-IDs
-- Im selben Tab **Mitglieder** tragen Administratoren autorisierte **Telegram Chat-IDs** samt Anzeigenamen und Rolle (`Benutzer` oder `Administrator`) ein — Details zur Nutzung finden Sie unter [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot).
+### D. Einladungs-PINs (für Passwort-Konten & Telegram)
+Im Abschnitt **Einladungs-PINs** (*„Einmalige 6-stellige PINs für neue Passwort-Konten oder zur Autorisierung eines Telegram-Chats. Jede PIN wird nach der Einlösung automatisch verbraucht.“*) erstellen Administratoren ohne Umwege über Vorab-Passwörter oder manuelle Chat-IDs zeitlich unbefristete Einmal-PINs:
+- **Ziel:**
+  - **`Passwort-Konto`** *(sichtbar, sobald die Passwort-Anmeldung am Server aktiv ist)* — der neue Mitarbeiter registriert sich damit selbst auf der Login-Seite im Tab **Mit PIN registrieren** (siehe [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth)).
+  - **`Telegram`** — der Mitarbeiter öffnet den zugehörigen Telegram-Deep-Link (`https://t.me/<bot>?start=<pin>`) oder sendet die 6-stellige PIN direkt an den Firmen-Bot, um seinen Chat automatisch freizuschalten (siehe [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot)).
+- **Rolle:** `Benutzer` oder `Administrator`.
+- **Bedeutung / Notiz (optional):** Freitextfeld (max. 200 Zeichen), z. B. Name oder Filiale des Mitarbeiters. Bei Telegram-PINs übernimmt QuixPOS diese Notiz bei der Einlösung direkt als Anzeigenamen des autorisierten Telegram-Chats.
+- **Verwalten & Weitergeben:** Nach Klick auf **`PIN erstellen`** erscheint die aktive 6-stellige PIN in der Liste mit Symbolen zum **Kopieren**, **Löschen** (solange uneingelöst) sowie bei Telegram-PINs zusätzlich einem **Deep-Link-Symbol** zum direkten Kopieren des Bot-Startlinks. Sobald eine PIN eingelöst wurde, wird sie atomar verbraucht und aus der aktiven Liste entfernt.
+
+![Einstellungen → Mitglieder: Abschnitt „Einladungs-PINs“ mit aktiven Einmal-PINs für Passwort-Konto und Telegram samt Kopier- und Deep-Link-Symbolen](/docs/images/kb/mgmt/kb-extra/settings-mitglieder-invite-pins.avif)
+
+### E. Freigegebene Telegram Chat-IDs
+- Im Abschnitt **Telegram** sehen Administratoren alle bereits autorisierten **Telegram Chat-IDs** (egal ob manuell oder per Telegram-Einladungs-PIN hinzugefügt) samt Anzeigenamen und Rolle (`Benutzer` oder `Administrator`) und können bei Bedarf auch weiterhin Chat-IDs direkt eintragen oder entfernen — Details zur Nutzung finden Sie unter [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot).
 
 ## Verwandte Themen
 

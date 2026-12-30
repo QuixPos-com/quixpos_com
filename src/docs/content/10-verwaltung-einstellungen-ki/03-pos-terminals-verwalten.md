@@ -9,7 +9,7 @@ description: Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kass
 [badge:QuixPOS Mgmt:default] [badge:Android-App (QuixPOS):default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter **Einstellungen → POS Terminal** in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige Kopplungs-PIN anzeigen, Wurzelkategorie, Standard-Kundengruppe und die 5 Artikel-Sync-Filter konfigurieren, freigegebene Drucker des Terminals steuern sowie Terminals sicher entkoppeln oder löschen.
+> Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter **Einstellungen → POS Terminal** in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige Kopplungs-PIN anzeigen, Wurzelkategorie, automatische Aktivierung neuer Kategorien (**Neue Kategorien automatisch aktivieren**), Standard-Kundengruppe und die 5 Artikel-Sync-Filter konfigurieren, freigegebene Drucker des Terminals steuern sowie Terminals sicher entkoppeln oder löschen.
 
 ## Wo Sie POS-Terminals verwalten
 
@@ -33,11 +33,14 @@ An jeder Terminal-Karte lassen sich folgende Optionen gezielt steuern:
 | :--- | :--- |
 | **Aktiviert (`enabled`)** | Deaktiviert ein Terminal vorübergehend. Das Abschalten trennt sofort aktive Echtzeitverbindungen (`/v1/events`), leert den Kundendisplay-Zustand und entfernt temporäre Druckerfreigaben. |
 | **Wurzelkategorie** | Bestimmt die Start-Kategorie der Kasse (Standard: Unternehmens-Wurzelkategorie; kann auf eine Filial-Unterkategorie eingeschränkt werden). |
+| **Neue Kategorien automatisch aktivieren** (`category_auto_add`) | **Standardmäßig aktiv.** Ist dieser Schalter aktiviert, werden neu angelegte Kategorien unterhalb der Wurzelkategorie automatisch für dieses Terminal freigeschaltet, ohne dass sie manuell nachgepflegt werden müssen. Deaktivieren Sie den Schalter für Kassen mit streng kuratiertem Sortiment. |
 | **Artikel in Wurzelkategorie synchronisieren** | Legt fest, ob direkt in der Startkategorie liegende Artikel (neben Unterkategorien) an die Kasse gesendet werden. |
 | **Standard-Kundengruppe** | Bestimmt, welche [Kundengruppen-Preise](/docs/preise-steuern-und-staffelpreise) standardmäßig für Laufkundschaft an dieser Kasse gelten. |
 | **Freigegebene Kategorien** | Einzelne Kategorien schalten Sie komfortabel direkt unter [Artikel → Kategorieen](/docs/kategorien-und-sortimentsbaum) pro Terminal ein oder aus. |
 | **Reihenfolge / Sortierung** | Über Pfeile oder Sortiernummer ordnen Sie die Terminals in der Oberfläche und in Statistik-Filtern. |
 | **Freigegebene Terminal-Drucker** | Zeigt alle Bondrucker und ZPL-Etikettendrucker an, die dieses Android-Tablet über die [Hintergrund-Druckerfreigabe](/docs/druckerfreigabe-hintergrunddienst) gemeldet hat — inklusive Online-Status, Testdruck, Aktivieren/Deaktivieren und Reihenfolge. |
+
+![Einstellungen → POS Terminal: Terminal-Karte mit dem Schalter „Neue Kategorien automatisch aktivieren“](/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-auto-add.avif)
 
 ![POS-Terminal-Karte mit angeschlossenen, über die Android-Druckerfreigabe gemeldeten Bondruckern und ZPL-Druckern samt Testdruck](/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-printers.avif)
 

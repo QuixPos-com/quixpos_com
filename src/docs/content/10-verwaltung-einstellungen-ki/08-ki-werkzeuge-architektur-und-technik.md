@@ -9,7 +9,7 @@ description: Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tool
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses technische Referenzdokument erklärt alle **29 Werkzeuge (Tools)** des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole und Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (`openrouter.apibaseurl`, `serper.apibaseurl`, `tavily.apibaseurl`, `telegram.apibaseurl`, `modelslugtranscribe`) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (`errors/llm-error-*.json`).
+> Dieses technische Referenzdokument erklärt alle **29 Werkzeuge (Tools)** des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole, vollständige Kosten- und Kontext-Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (`openrouter.apibaseurl`, `serper.apibaseurl`, `telegram.apibaseurl`, `modelslugtranscribe`) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (`errors/llm-error-*.json`).
 
 ## 1. Visuelle Elemente im Chat-Drawer richtig lesen
 
@@ -23,7 +23,7 @@ description: Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tool
 | **Lila Gehirn-Symbol (Denkprozess / Reasoning)** | Zeigt bei Modellen mit aktiviertem Reasoning den internen Gedankengang. Ein Klick öffnet das scrollbare **Denkprozess-Popover**. |
 | **Schaltfläche `Entwurf`** | Erscheint direkt neben erfolgreichen Aufrufen von `draft_delivery_manifest` (außer beim Leeren) und öffnet [Lieferung → Neu](/docs/wareneingang-und-belegscan) synchronisiert mit dem persistenten Entwurf. |
 | **Inline-Bilder (`images/*.avif`)** | Im VFS gespeicherte Produkt- und Prüfbilder werden direkt in der Antwortblase samt Auflösung (`px`), Dateigröße und MIME-Typ gerendert. |
-| **Verbrauchs- & Kontext-Chip** | Zeigt kumulierte Prompt- und Antwort-Tokens, geschätzte API-Kosten (`$`), eine anklickbare **Kontext-Vorschau** (`Kontext: ~N`) für den nächsten Aufruf sowie die Schaltfläche **`Compact`**. |
+| **Verbrauchs- & Kontext-Chip** | Zeigt kumulierte Prompt- und Antwort-Tokens, vollständige API-Gesamtkosten (`$` — inkl. LLM-Tokens, Bildanalyse `analyze_image`, Bildbearbeitung `edit_image`, Serper-Aufrufe à `0,001 $`/Credit, Webchat-Sprachtranskription & Telegram-Medien), eine anklickbare **Kontext-Vorschau** (`Kontext: ~N`) für den nächsten Aufruf sowie die Schaltfläche **`Compact`**. |
 
 ![Denkprozess-Popover (lila Symbol) im Chat-Drawer beim Überprüfen der geplanten Werkzeugschritte](/docs/images/kb/promo/desktop-1920x1200/08-reasoning-popover.avif)
 
@@ -120,18 +120,18 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
 
 ### Kontext-Kompaktierung, Parallele Werkzeugaufrufe & Verzweigen (Fork)
 - **Parallele Werkzeugwellen:** Ruft ein Sprachmodell mehrere Werkzeuge in einer einzigen Antwort parallel auf, führt der Server sie gebündelt aus und bewahrt die komplette parallele Aufrufgruppe unverändert in der Gesprächshistorie auf, damit Folgerunden den exakten Verlauf sehen.
-- **Kompaktieren (`compact`):** Über die Schaltfläche **Compact** (im Webchat sowie als **`🗜 Compact`** in Telegram) — oder autonom durch das Modell selbst (begrenzt auf maximal **`3` autonome Verdichtungen** hintereinander) — wird der wesentliche Projektstand in eine neue Konversation übernommen, sodass lange Arbeitssitzungen schnell und kostengünstig bleiben.
+- **Kompaktieren (`compact`):** Über die Schaltfläche **Compact** (im Webchat sowie als **`🗜 Komprimieren`** bzw. `/compact` in Telegram) — oder autonom durch das Modell selbst (begrenzt auf maximal **`3` autonome Verdichtungen** hintereinander) — wird der wesentliche Projektstand in eine neue Konversation übernommen, sodass lange Arbeitssitzungen schnell und kostengünstig bleiben.
 - **Verzweigen (Fork):** Beim Hovern über eine Benutzer-Nachricht erzeugt die Fork-Schaltfläche eine unabhängige Kopie bis exakt vor diese Nachricht — selbst dann, wenn die Ursprungskonversation noch aktiv arbeitet.
 
 ![Neu angelegte Konversation nach dem Kompaktieren mit Hinweis „Komprimierter Kontext“](/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif)
 
 ## 4. Modell-, Transkriptions- & BYOK-Endpunkt-Konfiguration
 
-Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.tavily`, `keys.telegram`) kennt QuixPOS folgende verifizierte Unternehmens-Einstellungen (gepflegt unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) bzw. über die Einstellungs-API):
+Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) kennt QuixPOS folgende verifizierte Unternehmens-Einstellungen (gepflegt unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) bzw. über die Einstellungs-API):
 
 | Schlüssel (`key`) | Standardwert | Funktion |
 | :--- | :--- | :--- |
-| `modelslug` | **`openai/gpt-6-luna`** | Standard-Sprachmodell für BYOK-Mandanten (wenn kein `default-model` gesetzt ist) |
+| `modelslug` | **`tencent/hy4.1-flash`** | Standard-Sprachmodell (**HY 4.1 Flash (Standard)**; weitere Schnellauswahl-Presets im Chat-Drawer: **`openai/gpt-6.2-sol`** / *GPT-6.2 Sol* und **`google/gemini-helium`** / *Gemini Helium*) |
 | `modelslugflag` | **`floor`** | OpenRouter-Routing-Flag (`floor` für kosteneffizientes Routing oder `nitro` für maximale Geschwindigkeit) |
 | `default-model` | *(leer)* | Optionaler direkter Modell-Override inkl. Flag |
 | `modelreasoning` | **`medium`** | Reasoning-Stufe für Denkprozess-Modelle |
@@ -139,13 +139,15 @@ Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.tavily`, `key
 | `modelslugimagefallback` | **`qwen/qwen-image-2.1-turbo`** | Automatisches Ausweich-Bildmodell bei Inhaltsfilter-Ablehnungen (HTTP `422`) |
 | `modelslugremovebg` | **`recraft/remove-background`** | Modell für die automatische Hintergrundfreistellung |
 | `modelslugtranscribe` | **`microsoft/mai-transcribe-2.5`** | Sprach-zu-Text-Modell für Mikrofon-Diktate im Webchat und Telegram-Sprachnachrichten |
-| `openrouter.apibaseurl` | *(OpenRouter Standard)* | Optionaler eigener OpenAI-/OpenRouter-kompatibler Endpunkt (z. B. Firmen-Gateway, Proxy oder lokaler Test-Simulator) — greift **nur bei eigenem `keys.openrouter`** |
-| `serper.apibaseurl` | *(Serper Standard)* | Optionaler eigener Endpunkt für Bild-, Web- und Preissuche — greift **nur bei eigenem `keys.serper`** |
-| `tavily.apibaseurl` | *(Tavily Standard)* | Optionaler eigener Endpunkt für Tavily-Websuchen — greift **nur bei eigenem `keys.tavily`** |
-| `telegram.apibaseurl` | *(Telegram Standard)* | Optionaler eigener Bot-API-Endpunkt (z. B. selbst gehosteter lokaler Telegram Bot API Server) — greift **nur bei eigenem `keys.telegram`** |
+| `openrouter.apibaseurl` | `https://openrouter.ai/api/v1` | Optionaler eigener OpenAI-/OpenRouter-kompatibler Endpunkt (z. B. Firmen-Gateway, Proxy oder lokaler Test-Simulator) — greift **nur bei eigenem `keys.openrouter`** |
+| `serper.apibaseurl` | `https://google.serper.dev` | Optionaler eigener Endpunkt für Bild-, Web- und Preissuche — greift **nur bei eigenem `keys.serper`** |
+| `telegram.apibaseurl` | `https://api.telegram.org` | Optionaler eigener Bot-API-Endpunkt (z. B. selbst gehosteter lokaler Telegram Bot API Server) — greift **nur bei eigenem `keys.telegram`** |
+| `tavily.apibaseurl` *(ausgeblendet)* | *(Tavily Standard)* | Optionaler Legacy-/API-Endpunkt für `keys.tavily` (in der Oberfläche ausgeblendet, da Standard-Web-, Bild- und Preissuche über Serper erfolgen) |
 
 > [!IMPORTANT]
 > **Sicherheitshinweis (BYOK-Endpunkte):** Eigene `*.apibaseurl`-Werte werden ausschließlich berücksichtigt, wenn das Unternehmen seinen eigenen API-Schlüssel (`keys.*`) hinterlegt hat. Bei Nutzung zentraler Dienst-Credits bleiben stets die offiziellen, vom Server vorgegebenen Endpunkte aktiv, sodass niemals Server-Zugangsdaten an fremde Adressen umgeleitet werden können.
+
+> **Vollständige Kostenabrechnung & Anzeige:** Sowohl der Verbrauchs-Chip im Webchat als auch die eigene **`Kosten: $…`**-Zeile in Telegram erfassen sämtliche kostenpflichtigen Modell- und Werkzeugaufrufe einer Konversation zusammenhängend — einschließlich OpenRouter-LLM-Tokens, Vision-Analysen (`analyze_image`), KI-Bildbearbeitung (`edit_image`), Serper-Recherchen (`search_images`, `web_search`, `search_web_price`, `url_get` zu je `0,001 $` pro Credit), Telegram-Medien sowie Webchat-Sprachtranskription.
 
 ## 5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (`errors/`)
 

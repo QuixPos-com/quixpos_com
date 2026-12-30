@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2026-12-30",
   "pages": {
     "uebersicht": {
       "id": "uebersicht",
@@ -35,7 +35,7 @@
       "wordCount": 736,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/uebersicht.jpg",
       "ogImageAlt": "QuixPOS Dokumentation – Handbuch für Android-Kasse, Windows-Server & QuixPOS Mgmt",
       "screenshots": [],
@@ -3454,7 +3454,7 @@
         "Betrieb"
       ],
       "h2Headings": [],
-      "wordCount": 759,
+      "wordCount": 765,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3809,7 +3809,7 @@
       "seoTitle": "Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung – QuixPOS Docs",
       "seoDescription": "Unter Windows aktiviert der MSI-Installer standardmäßig die Passwort-Authentifizierung (PASSWORD_AUTH_ENABLED=true) und erzeugt kryptografisch sichere…",
       "socialDescription": "Unter Windows aktiviert der MSI-Installer standardmäßig die Passwort-Authentifizierung (PASSWORD_AUTH_ENABLED=true) und erzeugt kryptografisch sichere Geheimschlüssel (JWT_SECRET und…",
-      "abstract": "Unter Windows aktiviert der MSI-Installer standardmäßig die Passwort-Authentifizierung (PASSWORD_AUTH_ENABLED=true) und erzeugt kryptografisch sichere Geheimschlüssel (JWT_SECRET und PASSWORD_PEPPER) in dashrust.env. Dieses Dokument beschreibt die Einrichtung des initialen Admin-Kontos (im MSI-Setup, über den Tray-Monitor oder per msiexec), Passwortregeln und Brute-Force-Schutz, das Anlegen weiterer Benutzer in QuixPOS Mgmt, die optionale Kombination mit Google SSO sowie das Zurücksetzen vergessener Passwörter über die Server-Befehlszeile.",
+      "abstract": "Unter Windows aktiviert der MSI-Installer standardmäßig die Passwort-Authentifizierung (PASSWORD_AUTH_ENABLED=true) und erzeugt kryptografisch sichere Geheimschlüssel (JWT_SECRET und PASSWORD_PEPPER) in dashrust.env. Dieses Dokument beschreibt die Einrichtung des initialen Admin-Kontos (im MSI-Setup, über den Tray-Monitor oder per msiexec), Passwortregeln und Brute-Force-Schutz, das Anlegen weiterer Benutzer sowie die Selbstregistrierung per 6-stelliger Einladungs-PIN (Mit PIN registrieren), die optionale Kombination mit Google SSO sowie das Zurücksetzen vergessener Passwörter über die Server-Befehlszeile.",
       "categoryId": "windows-server-installation",
       "categoryTitle": "Windows-Server (quixPosServer): Installation & Betrieb",
       "appliesTo": [
@@ -3836,7 +3836,7 @@
         "Benutzerverwaltung und Passwort-Reset über die Befehlszeile (Notfallhilfe)",
         "Google SSO zusätzlich einrichten"
       ],
-      "wordCount": 1165,
+      "wordCount": 1335,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3860,6 +3860,12 @@
           "caption": "Tray-Dialog „QuixPOS Server — Password Auth Settings“ zur Einrichtung des initialen Admin-Kontos und zur Bereinigung von PASSWORD_AUTH_INITIAL_PASSWORD",
           "width": 610,
           "height": 387
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/login-register-pin.avif",
+          "caption": "Anmeldeseite im Tab „Mit PIN registrieren“ für die Selbstregistrierung eines neuen Passwort-Kontos per 6-stelliger Einladungs-PIN",
+          "width": 1920,
+          "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password.avif",
@@ -3974,7 +3980,7 @@
         "Microsoft SQL Server (MSSQL) einrichten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1003,
+      "wordCount": 1048,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4902,7 +4908,7 @@
       "wordCount": 723,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/artikelbilder-und-hintergrundgenerierung.jpg",
       "ogImageAlt": "Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung – QuixPOS Dokumentation",
       "screenshots": [
@@ -5313,7 +5319,7 @@
       "wordCount": 634,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/wareneingang-und-belegscan.jpg",
       "ogImageAlt": "Wareneingang erfassen mit PDF-/Rechnungs-Belegscan und OCR – QuixPOS Dokumentation",
       "screenshots": [
@@ -5867,7 +5873,7 @@
       "wordCount": 722,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/angebote-und-auftraege.jpg",
       "ogImageAlt": "Angebote erstellen und in Aufträge/Bestellungen umwandeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6445,10 +6451,10 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 761,
+      "wordCount": 781,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/verwaltung-einstellungen-ki.jpg",
       "ogImageAlt": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Dokumentation",
       "screenshots": [],
@@ -6521,7 +6527,7 @@
         {
           "id": "telegram-bot",
           "title": "Telegram-Bot einrichten und im Alltag nutzen",
-          "description": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Chat-IDs unter…",
+          "description": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram +…",
           "url": "/docs/telegram-bot"
         },
         {
@@ -6565,10 +6571,10 @@
         "Welcher Tab standardmäßig geöffnet wird",
         "Alle Konfigurationsschlüssel im Tab Einstellungen"
       ],
-      "wordCount": 709,
-      "readingMinutes": 3,
+      "wordCount": 805,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/einstellungen-dialog-und-rechte.jpg",
       "ogImageAlt": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6591,8 +6597,8 @@
           "height": 1200
         },
         {
-          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif",
-          "caption": "Einstellungen → Einstellungen: Alle 10 Konfigurationsschlüssel für Theme, API-Keys, Bildmodelle und Prompts",
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif",
+          "caption": "Einstellungen → Einstellungen: Alle 13 sichtbaren Konfigurationsschlüssel inkl. API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Bild- & Transkriptionsmodellen sowie Prompts",
           "width": 1920,
           "height": 1200
         },
@@ -6625,7 +6631,7 @@
       "seoTitle": "Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung – QuixPOS Docs",
       "seoDescription": "Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab Unternehmen, den Wechsel zwischen…",
       "socialDescription": "Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab Unternehmen, den Wechsel zwischen mehreren Unternehmen, das Anlegen neuer…",
-      "abstract": "Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab Unternehmen, den Wechsel zwischen mehreren Unternehmen, das Anlegen neuer Passwort-Benutzer, das Hinzufügen bestehender Konten, Auto-Einladungen per E-Mail, Rollen (Benutzer vs. Administrator) sowie den Schutz des letzten Administrators im Tab Mitglieder.",
+      "abstract": "Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab Unternehmen, den Wechsel zwischen mehreren Unternehmen, das Anlegen neuer Passwort-Benutzer, Einmal-Einladungs-PINs für neue Passwort-Konten und Telegram-Chats, das Hinzufügen bestehender Konten, Auto-Einladungen per E-Mail, Rollen (Benutzer vs. Administrator) sowie den Schutz des letzten Administrators im Tab Mitglieder.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -6648,10 +6654,10 @@
       "h2Headings": [
         "1. Unternehmensdaten pflegen (Einstellungen → Unternehmen)",
         "2. Mehrere Unternehmen (Mandantenwechsel)",
-        "3. Mitglieder, Passwort-Benutzer & Einladungen (Einstellungen → Mitglieder)"
+        "3. Mitglieder, Passwort-Benutzer, Einladungs-PINs & Telegram (Einstellungen → Mitglieder)"
       ],
-      "wordCount": 556,
-      "readingMinutes": 3,
+      "wordCount": 776,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/unternehmen-und-mitglieder.jpg",
@@ -6672,6 +6678,12 @@
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-mitglieder-populated.avif",
           "caption": "Einstellungen → Mitglieder mit bestehenden Mitgliedern, Passwort-Benutzer-Formular, Einladungen und Telegram-Chats",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-mitglieder-invite-pins.avif",
+          "caption": "Einstellungen → Mitglieder: Abschnitt „Einladungs-PINs“ mit aktiven Einmal-PINs für Passwort-Konto und Telegram samt Kopier- und Deep-Link-Symbolen",
           "width": 1920,
           "height": 1200
         }
@@ -6697,7 +6709,7 @@
       "seoTitle": "POS-Terminals anlegen, koppeln, Kategorien freigeben und entkoppeln – QuixPOS Docs",
       "seoDescription": "Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter Einstellungen → POS Terminal in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige…",
       "socialDescription": "Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter Einstellungen → POS Terminal in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige Kopplungs-PIN anzeigen, Wurzelkategorie…",
-      "abstract": "Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter Einstellungen → POS Terminal in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige Kopplungs-PIN anzeigen, Wurzelkategorie, Standard-Kundengruppe und die 5 Artikel-Sync-Filter konfigurieren, freigegebene Drucker des Terminals steuern sowie Terminals sicher entkoppeln oder löschen.",
+      "abstract": "Dieses Dokument erklärt die zentrale Verwaltung aller Android-Kassen unter Einstellungen → POS Terminal in QuixPOS Mgmt: neues Terminal anlegen, 6-stellige Kopplungs-PIN anzeigen, Wurzelkategorie, automatische Aktivierung neuer Kategorien (Neue Kategorien automatisch aktivieren), Standard-Kundengruppe und die 5 Artikel-Sync-Filter konfigurieren, freigegebene Drucker des Terminals steuern sowie Terminals sicher entkoppeln oder löschen.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -6725,7 +6737,7 @@
         "Die 5 Artikel-Filter für den Kassen-Sync",
         "Terminal entkoppeln oder löschen"
       ],
-      "wordCount": 589,
+      "wordCount": 648,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6735,6 +6747,12 @@
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-pos-terminal-populated.avif",
           "caption": "Einstellungen → POS Terminal: Angelegte Terminals mit 6-stelliger Kopplungs-PIN, Kundengruppe und Optionen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-pos-terminal-auto-add.avif",
+          "caption": "Einstellungen → POS Terminal: Terminal-Karte mit dem Schalter „Neue Kategorien automatisch aktivieren“",
           "width": 1920,
           "height": 1200
         },
@@ -6956,10 +6974,10 @@
         "Datei-Arbeitsbereich (VFS — Virtual Filesystem)",
         "API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 830,
+      "wordCount": 904,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
       "ogImageAlt": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben – QuixPOS Dokumentation",
       "screenshots": [
@@ -7315,7 +7333,7 @@
       "seoTitle": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Docs",
       "seoDescription": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten…",
       "socialDescription": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat…",
-      "abstract": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole und Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (openrouter.apibaseurl, serper.apibaseurl, tavily.apibaseurl, telegram.apibaseurl, modelslugtranscribe) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (errors/llm-error-*.json).",
+      "abstract": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole, vollständige Kosten- und Kontext-Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (openrouter.apibaseurl, serper.apibaseurl, telegram.apibaseurl, modelslugtranscribe) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (errors/llm-error-*.json).",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -7342,7 +7360,7 @@
         "4. Modell-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
         "5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (errors/)"
       ],
-      "wordCount": 1857,
+      "wordCount": 1926,
       "readingMinutes": 9,
       "datePublished": "2026-12-29",
       "dateModified": "2026-12-29",
@@ -7430,7 +7448,7 @@
       "wordCount": 736,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/applets-skills-und-timer.jpg",
       "ogImageAlt": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Dokumentation",
       "screenshots": [
@@ -7510,9 +7528,9 @@
       "canonicalPath": "/docs/telegram-bot",
       "title": "Telegram-Bot einrichten und im Alltag nutzen",
       "seoTitle": "Telegram-Bot einrichten und im Alltag nutzen – QuixPOS Dokumentation",
-      "seoDescription": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Chat-IDs unter…",
-      "socialDescription": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Chat-IDs unter Einstellungen → Mitglieder), welche Dateitypen…",
-      "abstract": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Chat-IDs unter Einstellungen → Mitglieder), welche Dateitypen (PDF, CSV, Excel, TXT, JSON bis 20 MB), Fotos und Sprachnachrichten der Bot verarbeitet, wie die Befehle /reset und /new sowie die Inline-Schaltflächen Abbrechen (✖ Cancel) und Zurückspulen (↩ Continue from here) funktionieren und welche Besonderheiten im Telegram-Modus gelten.",
+      "seoDescription": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram +…",
+      "socialDescription": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Telegram-Einladungs-PIN / Deep-Link oder Chat-ID unter…",
+      "abstract": "Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Telegram-Einladungs-PIN / Deep-Link oder Chat-ID unter Einstellungen → Mitglieder), welche Dateitypen (PDF, CSV, Excel, TXT, JSON bis 20 MB), Fotos und Sprachnachrichten der Bot verarbeitet, wie die Befehle /reset, /new, /compact, /id und /status sowie die deutschen Inline-Schaltflächen (🔄 Zurücksetzen, 🗜 Komprimieren, ✖ Abbrechen, ↩ Hier fortfahren) funktionieren und welche Besonderheiten im Telegram-Modus gelten.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -7532,21 +7550,21 @@
       ],
       "h2Headings": [
         "Schritt 1: Telegram-Bot anlegen und in QuixPOS hinterlegen",
-        "Schritt 2: Berechtigte Chat-IDs freischalten (Einstellungen → Mitglieder)",
+        "Schritt 2: Mitarbeiter freischalten (Einstellungen → Mitglieder)",
         "Nutzung im Alltag: Text, Sprache, Fotos und Dokumente",
         "Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 690,
-      "readingMinutes": 3,
+      "wordCount": 941,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/telegram-bot.jpg",
       "ogImageAlt": "Telegram-Bot einrichten und im Alltag nutzen – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif",
-          "caption": "Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram) und OpenRouter API-Key (keys.openrouter)",
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif",
+          "caption": "Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram), Telegram API-Basis-URL und OpenRouter API-Key (keys.openrouter) mit Direktlinks zu @BotFather und OpenRouter",
           "width": 1920,
           "height": 1200
         },
@@ -7579,9 +7597,9 @@
           "text": "Erstellen Sie in Telegram über @BotFather mit /newbot einen neuen Bot und kopieren Sie den erhaltenen Bot-Token. Öffnen Sie in QuixPOS Mgmt Einstellungen → Einstellungen (Admin-Rechte erforderlich), tragen Sie den Token im Feld Telegram Bot-Key (keys.telegram) ein und speichern Sie die Zeile. Der Server startet den Bot-Abruf (Polling) automatisch im Hintergrund."
         },
         {
-          "name": "Schritt 2: Berechtigte Chat-IDs freischalten (Einstellungen → Mitglieder)",
-          "anchor": "schritt-2-berechtigte-chat-ids-freischalten-einstellungen-mitglieder",
-          "text": "Aus Sicherheitsgründen antwortet der Bot ausschließlich auf ausdrücklich freigegebene Telegram-Konten: Öffnen Sie Einstellungen → Mitglieder (nur für Administratoren sichtbar). Fügen Sie im Abschnitt Telegram die Telegram Chat-ID des Mitarbeiters hinzu, vergeben Sie einen Namen und wählen Sie die Rolle (Benutzer oder Administrator)."
+          "name": "Schritt 2: Mitarbeiter freischalten (Einstellungen → Mitglieder)",
+          "anchor": "schritt-2-mitarbeiter-freischalten-einstellungen-mitglieder",
+          "text": "Aus Sicherheitsgründen antwortet der Bot ausschließlich auf ausdrücklich freigegebene Telegram-Konten. Administratoren können Mitarbeiter unter Einstellungen → Mitglieder auf zwei Wegen autorisieren:"
         }
       ],
       "faqItems": [],
@@ -8636,10 +8654,10 @@
         "2. KI-Bildbearbeitung & Matrix-Mosaik-Generierung",
         "3. Telegram-Bot-Probleme"
       ],
-      "wordCount": 714,
-      "readingMinutes": 3,
+      "wordCount": 781,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-29",
       "ogImage": "/docs/og/ki-bildgenerierung-und-telegram-fehler.jpg",
       "ogImageAlt": "Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot – QuixPOS Dokumentation",
       "screenshots": [
@@ -8678,8 +8696,8 @@
           "answer": "Ursache: Kein keys.openrouter hinterlegt oder das API-Guthaben des Unternehmens ist aufgebraucht. Lösung: Unter Einstellungen → Einstellungen einen gültigen OpenRouter API-Key speichern oder den Kontostand unter Einstellungen → API-Guthaben prüfen."
         },
         {
-          "question": "Wie behebe ich: Websuche oder Online-Bildsuche im Chat/Dialog funktioniert nicht?",
-          "answer": "Ursache: Fehlende Such-API-Schlüssel. Lösung: Unter Einstellungen → Einstellungen keys.tavily (Websuche) und keys.serper (Bild-/Preissuche) hinterlegen."
+          "question": "Wie behebe ich: Websuche, Preissuche oder Online-Bildsuche im Chat/Dialog funktioniert nicht?",
+          "answer": "Ursache: Fehlender Such-API-Schlüssel. Lösung: Unter Einstellungen → Einstellungen keys.serper (für Web-, Bild- und Preisrecherche) hinterlegen oder prüfen, ob zentrales API-Guthaben verfügbar ist."
         },
         {
           "question": "Wie behebe ich: KI-Chat friert ein oder arbeitet ewig an einer Aufgabe?",
@@ -8687,7 +8705,7 @@
         },
         {
           "question": "Wie behebe ich: Upstream-Fehler des KI-Anbieters (HTTP 400 / 429 / 5xx)?",
-          "answer": "Ursache: Ungültiges Modell, Rate-Limit, vorübergehende Anbieterstörung oder falsch gesetzte BYOK-Endpunkt-URL (openrouter.apibaseurl). Lösung: 1) Das rote Fehlerbanner im Chat nennt direkt den Pfad des automatisch gespeicherten, bereinigten Fehlerprotokolls im VFS unter errors/llm-error-<Zeitstempel>-….json (API-Schlüssel und Tokens werden darin automatisch geschwärzt).<br>2) Öffnen Sie die Datei im VFS-Split-View zur Diagnose oder senden Sie sie an den Support.<br>3) Falls openrouter.apibaseurl, serper.apibaseurl, tavily.apibaseurl oder telegram.apibaseurl gesetzt ist, prüfen Sie Erreichbarkeit und Pfad (diese greifen nur bei eigenem keys.*)."
+          "answer": "Ursache: Ungültiges Modell, Rate-Limit, vorübergehende Anbieterstörung oder falsch gesetzte BYOK-Endpunkt-URL (openrouter.apibaseurl). Lösung: 1) Das rote Fehlerbanner im Chat nennt direkt den Pfad des automatisch gespeicherten, bereinigten Fehlerprotokolls im VFS unter errors/llm-error-<Zeitstempel>-….json (API-Schlüssel und Tokens werden darin automatisch geschwärzt).<br>2) Öffnen Sie die Datei im VFS-Split-View zur Diagnose oder senden Sie sie an den Support.<br>3) Falls openrouter.apibaseurl, serper.apibaseurl oder telegram.apibaseurl gesetzt ist, prüfen Sie Erreichbarkeit und Pfad (diese greifen nur bei eigenem keys.*)."
         },
         {
           "question": "Wie behebe ich: Sprachaufnahme im Chat oder Telegram-Sprachnachricht schlägt fehl?",
@@ -8711,15 +8729,15 @@
         },
         {
           "question": "Wie behebe ich: Bot reagiert überhaupt nicht auf Nachrichten?",
-          "answer": "Ursache: Bot-Token (keys.telegram) falsch/leer, Chat-ID noch nicht freigeschaltet oder anderer Prozess pollt denselben Token. Lösung: 1) Token unter Einstellungen → Einstellungen (keys.telegram) erneut speichern.<br>2) Eigene Telegram Chat-ID unter Einstellungen → Mitglieder eintragen.<br>3) Sicherstellen, dass derselbe Bot-Token nicht gleichzeitig auf einem zweiten Server läuft."
+          "answer": "Ursache: Bot-Token (keys.telegram) falsch/leer, Chat noch nicht freigeschaltet oder anderer Prozess pollt denselben Token. Lösung: 1) Token unter Einstellungen → Einstellungen (keys.telegram) erneut speichern.<br>2) Mitarbeiter unter Einstellungen → Mitglieder per Telegram-Einladungs-PIN / Deep-Link autorisieren oder die per /id angezeigte Telegram Chat-ID manuell eintragen.<br>3) Sicherstellen, dass derselbe Bot-Token nicht gleichzeitig auf einem zweiten Server läuft."
+        },
+        {
+          "question": "Wie behebe ich: Telegram-Einladungs-PIN abgelehnt oder „Zu viele ungültige PIN-Versuche…“?",
+          "answer": "Ursache: Einmal-PIN wurde bereits verbraucht, vertippt oder Rate-Limit wurde ausgelöst. Lösung: Jede Einladungs-PIN gilt genau einmal. Nach mehreren Fehlversuchen greift das Rate-Limit automatisch — kurz warten und vom Administrator unter Einstellungen → Mitglieder → Einladungs-PINs eine frische Telegram-PIN samt Deep-Link erstellen lassen."
         },
         {
           "question": "Wie behebe ich: Dokument wird mit Fehlermeldung abgelehnt?",
           "answer": "Ursache: Dateityp nicht erlaubt oder Datei überschreitet das 20-MB-Telegram-Limit (Document exceeds the 20 MB Telegram download limit). Lösung: Nur PDF, CSV, Excel (.xlsx/.xls/.xlsm/.xltx), TXT oder JSON bis max. 20 MB senden; größere Dateien direkt im Webchat in QuixPOS Mgmt hochladen."
-        },
-        {
-          "question": "Wie behebe ich: Bot hängt bei einer Antwort oder soll korrigiert werden?",
-          "answer": "Ursache: Langlaufender Tool-Aufruf oder missverstandene Folgefrage. Lösung: Während der Verarbeitung auf ✖ Cancel tippen; nach einer Antwort auf ↩ Continue from here tippen, um den Verlauf exakt zu diesem Punkt zurückzuspulen, oder /reset bzw. /new senden."
         }
       ],
       "prevId": "verwaltung-login-und-sichtbarkeit",

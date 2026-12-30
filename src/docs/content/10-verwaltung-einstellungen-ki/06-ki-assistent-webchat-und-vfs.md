@@ -17,11 +17,11 @@ Um den KI-Assistenten in QuixPOS Mgmt zu nutzen, muss entweder:
 - ein eigener **OpenRouter API-Key** unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) (`keys.openrouter`) hinterlegt sein, **oder**
 - der Server stellt ein zentrales Dienst-Guthaben bereit, dessen Kontostand unter **Einstellungen → API-Guthaben** verwaltet wird.
 
-Für Web- und Bildrecherchen durch den Assistenten sind zusätzlich optional **Tavily** (`keys.tavily`) und **Serper** (`keys.serper`) konfigurierbar. Über **Prä Prompt** und **Post Prompt** können Administratoren unternehmensspezifische Verhaltensregeln für jede Unterhaltung vorgeben.
+Für Web-, Bild- und Preisrecherchen durch den Assistenten ist zusätzlich optional **Serper** (`keys.serper`) konfigurierbar. Über **Prä Prompt** und **Post Prompt** können Administratoren unternehmensspezifische Verhaltensregeln für jede Unterhaltung vorgeben.
 
 ## Den KI-Webchat im Alltag bedienen
 
-Öffnen Sie die schwebende **Chat-Schaltfläche** in QuixPOS Mgmt, um die verschieb- und größenverstellbare Seitenleiste (Chat-Drawer) einzublenden.
+Öffnen Sie die schwebende **Chat-Schaltfläche** in QuixPOS Mgmt, um die verschieb- und größenverstellbare Seitenleiste (Chat-Drawer, standardmäßig komfortable **`920 px`** breit für Tabellen, Code und Split-Ansichten) einzublenden.
 
 ### Vollzugriff auf Ihr ERP im Mandantenkontext
 
@@ -50,10 +50,10 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 
 ### Modell- und Unterhaltungssteuerung
 
-- Wählen Sie im oberen Einstellungsbalken das gewünschte Sprachmodell, starten Sie neue Unterhaltungen oder wechseln Sie zwischen gespeicherten Konversationen.
+- **Modellauswahl & Konversationen:** Wählen Sie im oberen Einstellungsbalken das gewünschte Sprachmodell — standardmäßig **`HY 4.1 Flash (Standard)`** (`tencent/hy4.1-flash`), daneben stehen u. a. **`GPT-6.2 Sol`** (`openai/gpt-6.2-sol`) und **`Gemini Helium`** (`google/gemini-helium`) als Schnellauswahl bereit —, starten Sie neue Unterhaltungen oder wechseln Sie zwischen gespeicherten Webchat- und Telegram-Konversationen. Schreibgeschützte Telegram-Verläufe (blaues Telegram-Symbol) zeigen gesendete Telegram-VFS-/Artikelbilder direkt inline an und lassen sich bei Bedarf auch direkt aus dem Konversations-Dropdown löschen.
 - **Laufende Antwort abbrechen:** Klicken Sie während einer laufenden Generierung oder Werkzeugausführung auf **Abbrechen** — der Server bricht KI-Stream, Unteragenten und laufende Skripte sauber ab, hält den Gesprächsverlauf konsistent und rechnet nur bis dahin verbrauchte Tokens ab.
 - **Unterhaltung verzweigen (Fork):** Über das Verzweigen-Symbol ab einer früheren Benutzer-Nachricht erstellen Sie eine neue unabhängige Kopie des Gesprächs bis genau zu diesem Punkt (sogar während die ursprüngliche Konversation weiter unten noch arbeitet), um alternative Wege auszuprobieren.
-- **Kompaktieren & Kontext-Inspektion:** Klicken Sie im Verbrauchs-Chip auf **`Kontext: ~…`**, um die detaillierte Token-Prognose für den nächsten Aufruf anzuzeigen, oder auf **`Compact`**, um lange Unterhaltungen sauber in eine frische Konversation mit kompaktem Projektstand zu überführen.
+- **Kompaktieren, Kontext & Gesamtkosten:** Klicken Sie im Verbrauchs-Chip auf **`Kontext: ~…`**, um die detaillierte Token-Prognose für den nächsten Aufruf anzuzeigen, oder auf **`Compact`**, um lange Unterhaltungen sauber in eine frische Konversation mit kompaktem Projektstand zu überführen. Die angezeigte Kostensumme umfasst dabei sämtliche kostenpflichtigen Schritte der Konversation (OpenRouter LLM-Tokens, Bildanalyse `analyze_image`, Bildbearbeitung `edit_image`, Serper-Web-/Bild-/Preissuchen, Telegram-Medien sowie Webchat-Sprachtranskription).
 
 ![Anklickbares Kontext-Popover im Verbrauchs-Chip mit detaillierter Schätzung für den nächsten Modellaufruf](/docs/images/kb/promo/desktop-1920x1200/14-usage-context-popover.avif)
 

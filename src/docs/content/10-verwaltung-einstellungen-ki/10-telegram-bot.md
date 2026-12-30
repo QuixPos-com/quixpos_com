@@ -1,7 +1,7 @@
 ---
 id: telegram-bot
 title: Telegram-Bot einrichten und im Alltag nutzen
-description: Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram + Chat-IDs unter…
+description: Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-Telegram-Bot mit QuixPOS verbinden (keys.telegram +…
 ---
 
 # Telegram-Bot einrichten und im Alltag nutzen
@@ -9,7 +9,7 @@ description: Dieses Dokument zeigt Schritt für Schritt, wie Administratoren ein
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-**Telegram-Bot** mit QuixPOS verbinden (`keys.telegram` + Chat-IDs unter **Einstellungen → Mitglieder**), welche Dateitypen (PDF, CSV, Excel, TXT, JSON bis 20 MB), Fotos und Sprachnachrichten der Bot verarbeitet, wie die Befehle `/reset` und `/new` sowie die Inline-Schaltflächen **Abbrechen (`✖ Cancel`)** und **Zurückspulen (`↩ Continue from here`)** funktionieren und welche Besonderheiten im Telegram-Modus gelten.
+> Dieses Dokument zeigt Schritt für Schritt, wie Administratoren einen eigenen Firmen-**Telegram-Bot** mit QuixPOS verbinden (`keys.telegram` + **Telegram-Einladungs-PIN / Deep-Link** oder Chat-ID unter **Einstellungen → Mitglieder**), welche Dateitypen (PDF, CSV, Excel, TXT, JSON bis 20 MB), Fotos und Sprachnachrichten der Bot verarbeitet, wie die Befehle `/reset`, `/new`, `/compact`, `/id` und `/status` sowie die deutschen Inline-Schaltflächen (**`🔄 Zurücksetzen`**, **`🗜 Komprimieren`**, **`✖ Abbrechen`**, **`↩ Hier fortfahren`**) funktionieren und welche Besonderheiten im Telegram-Modus gelten.
 
 ## Schritt 1: Telegram-Bot anlegen und in QuixPOS hinterlegen
 
@@ -17,13 +17,22 @@ description: Dieses Dokument zeigt Schritt für Schritt, wie Administratoren ein
 2. Öffnen Sie in QuixPOS Mgmt [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) (Admin-Rechte erforderlich), tragen Sie den Token im Feld **Telegram Bot-Key** (`keys.telegram`) ein und speichern Sie die Zeile. Der Server startet den Bot-Abruf (Polling) automatisch im Hintergrund.
 3. Hinterlegen Sie unter **Einstellungen → Einstellungen** außerdem einen **OpenRouter API-Key** (`keys.openrouter`), sofern kein zentrales [API-Guthaben](/docs/ki-assistent-webchat-und-vfs) genutzt wird.
 
-![Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram) und OpenRouter API-Key (keys.openrouter)](/docs/images/kb/mgmt/02-settings-dialog/settings-einstellungen-filled.avif)
+![Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram), Telegram API-Basis-URL und OpenRouter API-Key (keys.openrouter) mit Direktlinks zu @BotFather und OpenRouter](/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif)
 
-## Schritt 2: Berechtigte Chat-IDs freischalten (`Einstellungen → Mitglieder`)
+## Schritt 2: Mitarbeiter freischalten (`Einstellungen → Mitglieder`)
 
-Aus Sicherheitsgründen antwortet der Bot **ausschließlich** auf ausdrücklich freigegebene Telegram-Konten:
-1. Öffnen Sie [Einstellungen → Mitglieder](/docs/unternehmen-und-mitglieder) (nur für Administratoren sichtbar).
-2. Fügen Sie im Abschnitt **Telegram** die **Telegram Chat-ID** des Mitarbeiters hinzu, vergeben Sie einen Namen und wählen Sie die Rolle (**Benutzer** oder **Administrator**).
+Aus Sicherheitsgründen antwortet der Bot **ausschließlich** auf ausdrücklich freigegebene Telegram-Konten. Administratoren können Mitarbeiter unter [Einstellungen → Mitglieder](/docs/unternehmen-und-mitglieder) auf **zwei Wegen** autorisieren:
+
+### Option A: Einmalige Telegram-Einladungs-PIN & Deep-Link (empfohlen)
+1. Öffnen Sie unter **Einstellungen → Mitglieder** den Abschnitt **Einladungs-PINs**.
+2. Wählen Sie als Ziel **`Telegram`**, legen Sie die gewünschte Rolle (**Benutzer** oder **Administrator**) fest, tragen Sie optional unter **Bedeutung / Notiz** den Namen des Mitarbeiters ein und klicken Sie auf **`PIN erstellen`**.
+3. Übergeben Sie dem Mitarbeiter entweder den per **Deep-Link-Symbol** kopierten Startlink (`https://t.me/<bot>?start=<pin>`) oder einfach die **6-stellige PIN**.
+4. Der Mitarbeiter öffnet den Link (`/start <pin>`) oder sendet die 6-stellige PIN direkt als Nachricht an den Bot. Der Bot prüft die PIN, verbraucht sie automatisch, trägt den Chat samt Rolle und Notiz (als Anzeigename) im Unternehmen ein und bestätigt mit **`Autorisiert!`** und der zugewiesenen Rolle (`Benutzer` bzw. `Administrator`).
+5. *Schutz gegen Ausprobieren:* Wiederholte ungültige PIN-Versuche werden automatisch gedrosselt (*„Zu viele ungültige PIN-Versuche. Bitte versuche es später erneut.“*).
+
+### Option B: Manuelle Freischaltung per Telegram Chat-ID
+1. Der Mitarbeiter sendet **`/id`** an den Bot und teilt dem Administrator seine numerische **Telegram Chat-ID** mit.
+2. Der Administrator trägt die Chat-ID im Abschnitt **Telegram** samt Namen und Rolle (**Benutzer** oder **Administrator**) ein.
 3. Jede Chat-ID kann pro Unternehmen nur einmal eingetragen werden (`409` bei Duplikat). Oben im Abschnitt zeigt QuixPOS den verbundenen Bot-Namen an.
 
 ![Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder mit @BotFather-Anleitung und freigegebenen Chat-IDs](/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif)
@@ -33,7 +42,7 @@ Aus Sicherheitsgründen antwortet der Bot **ausschließlich** auf ausdrücklich 
 Schreiben Sie dem Bot direkt in Telegram wie im [KI-Webchat](/docs/ki-assistent-webchat-und-vfs):
 
 - **Textnachrichten:** Fragen zu Beständen, Preisen, Aufträgen, Artikelsuche, Auswertungen oder Stammdatenpflege.
-- **Sprachnachrichten:** Werden automatisch über das konfigurierte Transkriptionsmodell (`modelslugtranscribe`, Standard `microsoft/mai-transcribe-2.5`) transkribiert (*„Transcribing voice message…“*), als bestätigter Text angezeigt und direkt verarbeitet.
+- **Sprachnachrichten & Live-Status:** Sprachnachrichten werden automatisch über das konfigurierte Transkriptionsmodell (`modelslugtranscribe`, Standard `microsoft/mai-transcribe-2.5`) transkribiert (*„🎙️ Sprachnachricht wird transkribiert…“*), anschließend als bestätigter Text (*„🎤 Transkribiert:“*) angezeigt und direkt verarbeitet. Während längerer Modell- und Werkzeugschritte hält der Bot zudem den Telegram-Tippstatus aktiv.
 - **Fotos & Medienversand zurück in den Chat:** Produktfotos oder abfotografierte Belege können analysiert, bearbeitet oder Artikeln zugeordnet werden. Umgekehrt sendet der Bot über die Telegram-Werkzeuge **`telegram_send_api_image`** (Artikel-/Kategoriebilder per Bild-Hash) und **`telegram_send_vfs_file`** (PDFs, Excel, CSV, Markdown oder Bilder aus dem VFS — AVIF wird dabei automatisch für die Inline-Anzeige zu JPEG konvertiert) Dateien direkt in den Telegram-Chat zurück.
 - **Dokumente (bis max. `20 MB` Telegram-Downloadlimit):**
   - Erlaubte Dateitypen: **PDF** (`.pdf`), **CSV** (`.csv`), **Excel** (`.xlsx`, `.xls`, `.xlsm`, `.xltx`), **Text** (`.txt`, `.text`) und **JSON** (`.json`) — andere Dateitypen lehnt der Bot mit einer klaren Rückmeldung ab.
@@ -43,14 +52,18 @@ Schreiben Sie dem Bot direkt in Telegram wie im [KI-Webchat](/docs/ki-assistent-
 
 ## Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige
 
-Unter jeder abgeschlossenen Bot-Antwort zeigt Telegram eine kompakte Abschlusszeile mit Token-Verbrauch, erwartetem **`Kontext:`** sowie den entstandenen **`Kosten: $…`** an. Alle Telegram-Verläufe lassen sich zudem schreibgeschützt im Konversations-Dropdown des [Webchats](/docs/ki-assistent-webchat-und-vfs) nachlesen (erkennbar am blauen Telegram-Symbol).
+Unter jeder abgeschlossenen Bot-Antwort zeigt Telegram eine kompakte Abschlusszeile mit Token-Verbrauch, erwartetem **`Kontext:`** sowie einer eigenen Zeile **`Kosten: $…`**. Darin sind sämtliche kostenpflichtigen Modell- und Werkzeugaufrufe der Runde enthalten (OpenRouter LLM-Tokens, Bildanalyse `analyze_image`, Bildbearbeitung `edit_image`, Serper-Suchen, Telegram-Medien sowie Sprachtranskription).
+
+Alle Telegram-Verläufe lassen sich zudem schreibgeschützt im Konversations-Dropdown des [Webchats](/docs/ki-assistent-webchat-und-vfs) nachlesen (erkennbar am blauen Telegram-Symbol) — inklusive direkter Inline-Vorschau gesendeter Telegram-VFS- und Artikelbilder — und bei Bedarf auch **direkt aus dem Webchat-Dropdown löschen**.
 
 | Befehl / Schaltfläche | Wirkung |
 | :--- | :--- |
-| **`/reset`**, **`/new`** oder **`🔄 Reset`** | Startet eine frische, leere Unterhaltung (entfernt vorherige Reset- und Zurückspulen-Buttons). |
-| **`🗜 Compact`** *(unter Bot-Antworten)* | Komprimiert eine lange Telegram-Unterhaltung in eine schlanke neue Sitzung, um Kontext und Kosten zu sparen. |
-| **`✖ Cancel`** *(während einer laufenden Antwort)* | Bricht eine laufende KI-Antwort, Sprachtranskription, Bildanalyse oder Dokumentspeicherung sofort kooperativ ab; die Statusmeldung ändert sich auf *„Cancelled.“* (ohne Fehlermeldung und ohne Abschluss-Statistik). |
-| **`↩ Continue from here`** *(unter Bot-Antworten)* | Spult die aktive Unterhaltung sauber genau auf diesen Gesprächspunkt zurück: alle späteren Nachrichten nach diesem Punkt werden in Telegram und in der Datenbank entfernt, sodass Sie ab dort eine korrigierte Folgefrage stellen können. |
+| **`/reset`**, **`/new`** oder **`🔄 Zurücksetzen`** | Startet eine frische, leere Unterhaltung (entfernt vorherige Zurücksetzen- und Zurückspulen-Buttons). |
+| **`/compact`** oder **`🗜 Komprimieren`** *(unter Bot-Antworten)* | Komprimiert eine lange Telegram-Unterhaltung in eine schlanke neue Sitzung, um Kontext und Kosten zu sparen. |
+| **`✖ Abbrechen`** *(während einer laufenden Antwort)* | Bricht eine laufende KI-Antwort, Sprachtranskription, Bildanalyse oder Dokumentspeicherung sofort kooperativ ab; die Statusmeldung ändert sich auf *„Abgebrochen.“* (ohne Fehlermeldung und ohne Abschluss-Statistik). |
+| **`↩ Hier fortfahren`** *(unter Bot-Antworten)* | Spult die aktive Unterhaltung sauber genau auf diesen Gesprächspunkt zurück: alle späteren Nachrichten nach diesem Punkt werden in Telegram und in der Datenbank entfernt, sodass Sie ab dort eine korrigierte Folgefrage stellen können. |
+| **`/id`** | Gibt Ihre eigene numerische Telegram Chat-ID aus (z. B. für die manuelle Freischaltung durch einen Administrator). |
+| **`/status`** | Zeigt den aktuellen Verbindungs-, Rollen- (`Administrator`, `Benutzer` oder `Nicht registriert`) und Aktivitätsstatus (`bereit` / `beschäftigt`) Ihres Telegram-Chats an. |
 
 ## Wichtige Einschränkung im Telegram-Modus
 
