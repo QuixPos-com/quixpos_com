@@ -42,8 +42,8 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 
 1. **`system-workflows`** — Vollständige Geschäftsregeln, Statusübergänge und Lösch-/Buchungsschutz von QuixPOS.
 2. **`process-incoming-product-and-invoices`** — Rechnungen/Lieferscheine auslesen, VPE korrekt bestimmen und in den persistenten [Wareneingangs-Entwurf](/docs/wareneingang-und-belegscan) schreiben.
-3. **`article-image-edit`** — Artikelbilder gezielt mit Backup im VFS bearbeiten oder Hintergrund entfernen.
-4. **`image-search-inspect-present`** — Effiziente Online-Bildsuche, Sichtprüfung und Auswahl passender Produktfotos.
+3. **`article-image-edit`** — Artikelbilder gezielt mit Backup im VFS bearbeiten: reine Format-, Zuschnitt-, Zentrierungs- und Weiß-Hintergrund-Anpassungen deterministisch über `javascript_execute` + `optimizeImage` (`fit: "contain"`, `background: "#ffffff"`), inhaltliche Bildbearbeitungen und KI-Freistellungen über `edit_image`.
+4. **`image-search-inspect-present`** — Effiziente Online-Bildsuche (`search_images` für authentische Markenprodukte oder direkt `edit_image` für neutrale Icons), gebündelte Einmal-Sichtprüfung im `analyze_image`-Raster und direkte Ergebnispräsentation.
 5. **`applet`** — Anleitung zum Erstellen, Prüfen und Anpinnen eigener Applets.
 6. **`exceljs`** — Erstellung, Bearbeitung und Formatierung von Excel- (`.xlsx`) und CSV-Tabellen im VFS.
 7. **`pdfkit`** — Erstellung formatierter PDF-Berichte, Kataloge und Dokumente im VFS.
@@ -73,7 +73,7 @@ Der KI-Assistent kann zeitgesteuerte Hintergrund-Aufgaben (Cron-Jobs) für Ihr U
 - [KI-Assistent in der Praxis: Interaktionsbeispiele & Workflows](/docs/ki-praxisbeispiele-und-workflows) — Praxisbeispiele für Auswertungs-Applets, Subagenten und geplante Montags-Timer
 - [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) — Sandbox-Limits, `subagent()`-Aufrufe in Applets und Referenz aller 29 Werkzeuge
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Interaktive Nutzung des Assistenten und des VFS
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Wiederherstellungs-Schaltflächen für Standard-Skills und Beispiel-Applets
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Wiederherstellungs-Schaltflächen für Standard-Skills und Beispiel-Applets
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Ergebnisse geplanter Timer direkt per Telegram empfangen
 - [Statistiken und Umsatzauswertungen](/docs/statistiken-und-auswertungen) — Integrierte Diagramme ergänzend zu Auswertungs-Applets
 - [Konfigurationsdatei dashrust.env und wichtige Server-Parameter](/docs/konfiguration-dashrust-env) — Server-Schalter `SUBAGENT_SCHEDULE_ENABLED`

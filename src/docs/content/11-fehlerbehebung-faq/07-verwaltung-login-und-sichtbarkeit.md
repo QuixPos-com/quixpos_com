@@ -20,7 +20,7 @@ QuixPOS Mgmt blendet einzelne Registerkarten im [Einstellungen-Dialog](/docs/ein
 | **`Mitglieder`** und **`Backups`** fehlen komplett | Ihr Benutzerkonto besitzt im aktuell gewählten Unternehmen nur die Rolle **Benutzer** (`user`), nicht **Administrator** (`admin`) | Lassen Sie sich von einem Unternehmens-Administrator unter [Einstellungen → Mitglieder](/docs/unternehmen-und-mitglieder) die Rolle **Administrator** zuweisen. |
 | **`Gesundheit`** fehlt (Dialog startet direkt auf **`Unternehmen`**) | QuixPOS Mgmt läuft gegen den **eingebetteten Android-Server** (oder im VHost-Betrieb) | Normales Verhalten: Auf dem eingebetteten Android-Server ist der Tab **Gesundheit** dauerhaft ausgeblendet. |
 | **`Gesundheit`**, **`Backups`** und **`Drucker`** fehlen gleichzeitig | Server läuft im **VHost-Betrieb** | Normales Verhalten im gehosteten VHost-Modus; lokale Drucker binden Sie stattdessen über **Drucker-Agent** oder die **Android-Druckerfreigabe** an. |
-| **Schaltflächen zum Speichern / Hinzufügen fehlen** (z. B. bei *Nummernkreise*, *Lager*, *Kundengruppen*, *Versandarten*, *Einstellungen*, *DHL*, *Import/Export*) | Ansicht ist sichtbar, aber Bearbeitungsaktionen sind für **Administratoren** reserviert (`AdminOnly`) | Mit einem Administratorkonto anmelden oder Admin-Rolle erteilen lassen. |
+| **Schaltflächen zum Speichern / Hinzufügen fehlen** (z. B. bei *Nummernkreise*, *Lager*, *Kundengruppen*, *Versandarten*, *Einstellungen*, *DHL*, *Banking (FinTS)*, *Import/Export*) | Ansicht ist sichtbar, aber Bearbeitungsaktionen sind für **Administratoren** reserviert (`AdminOnly`) | Mit einem Administratorkonto anmelden oder Admin-Rolle erteilen lassen. |
 | **Tab `Supplier` am Artikel gesperrt** | Der geöffnete Artikel ist ein **Vaterartikel** | Gewünschte **Variante (Kindartikel)** öffnen — Lieferanten liegen auf Variantenebene. |
 | **Tab `Beschreibung` am Artikel gesperrt** | Der geöffnete Artikel ist ein **Variations-Kind** | Zugehörigen **Vaterartikel** öffnen — Beschreibungen werden vom Vater vererbt. |
 
@@ -49,7 +49,8 @@ Bei der Anmeldung externer MCP-Clients über OAuth 2.1 weist eine entsprechende 
 
 ## Verwandte Themen
 
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Vollständige Matrix aller 14 Tabs und Rechte
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Vollständige Matrix aller 15 Tabs und Rechte
+- [Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten](/docs/banking-fints-konten) — Admin-Rechte zum Einrichten, Bearbeiten und Entfernen von Bankzugängen
 - [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth) — Passwort-CLI (`--list-users`, `--create-password-user`, `--set-user-password`)
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — Rollen und Passwort-Benutzer verwalten
 - [Sicherheit und MCP-Anbindungen (OAuth)](/docs/sicherheit-und-mcp) — Eigenes Passwort ändern

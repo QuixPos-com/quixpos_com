@@ -93,5 +93,5 @@ Wenn Sie einen Artikel öffnen, zeigt QuixPOS Mgmt eine Kachel-Ansicht mit folge
 - [Artikel anlegen, Stammdaten pflegen und Artikel löschen](/docs/artikel-anlegen-und-stammdaten) — Alle Kacheln und Tabs der Artikel-Detailansicht im Detail
 - [Kategorien, Sortimentsbaum und POS-Kategorie-Freigabe](/docs/kategorien-und-sortimentsbaum) — Sortiment im Kategoriebaum strukturieren und Artikel dort anlegen
 - [Website-Lesezeichen und integriertes QuixPOS Mgmt](/docs/website-lesezeichen-und-quixpos-mgmt) — QuixPOS Mgmt direkt auf dem Android-Kassentablet öffnen
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Überblick über alle Verwaltungs-Einstellungen und Berechtigungen
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Überblick über alle Verwaltungs-Einstellungen und Berechtigungen
 - [Erstinbetriebnahme nach der Windows-Server-Installation](/docs/erstinbetriebnahme-windows) — Erster Aufruf von QuixPOS Mgmt nach dem Windows-Setup

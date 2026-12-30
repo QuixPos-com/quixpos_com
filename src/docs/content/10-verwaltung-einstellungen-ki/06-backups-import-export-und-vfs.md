@@ -57,5 +57,5 @@ Alle Aktionen im Tab **Import/Export** sind **Administratoren** vorbehalten:
 - [Updates, Vorab-Backups, Deinstallation, Rollback und Datenübernahme](/docs/updates-backups-und-rollback) — Dateibasierte Backups und Rollback direkt auf dem Windows-Server
 - [E-Mail-Versand (SMTP) und automatische S3-Backups](/docs/email-und-s3-backups) — Automatische Kassen-Backups der Android-App
 - [Datenbank-Prüfung, lokales Backup, Zurücksetzen und Änderungsprotokoll](/docs/datenbank-pruefung-backup-und-reset) — Lokale Datensicherung der Android-Kasse
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Warum `Backups` nur für Administratoren sichtbar ist
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Warum `Backups` nur für Administratoren sichtbar ist
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Aufbau des VFS-Arbeitsbereichs, dessen Dateien hier wiederhergestellt werden können

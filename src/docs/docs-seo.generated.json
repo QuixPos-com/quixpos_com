@@ -32,8 +32,8 @@
         "Schnellzuordnung nach Produkt & Aufgabe",
         "Alle Themenbereiche im Überblick"
       ],
-      "wordCount": 734,
-      "readingMinutes": 3,
+      "wordCount": 741,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/uebersicht.jpg",
@@ -102,7 +102,7 @@
         {
           "id": "verwaltung-einstellungen-ki",
           "title": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
-          "description": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…",
+          "description": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…",
           "url": "/docs/verwaltung-einstellungen-ki"
         },
         {
@@ -664,8 +664,8 @@
         "KI-Assistent, Erweiterungen & Sicherheit",
         "Häufige Abkürzungen auf einen Blick"
       ],
-      "wordCount": 1363,
-      "readingMinutes": 6,
+      "wordCount": 1400,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/glossar-begriffe.jpg",
@@ -3980,7 +3980,7 @@
         "Microsoft SQL Server (MSSQL) einrichten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1048,
+      "wordCount": 1063,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -4520,8 +4520,8 @@
         "3. Stückliste (Set / Bundle / Baugruppe)",
         "4. Optionsliste (Zusatz- und Pflichtoptionen)"
       ],
-      "wordCount": 887,
-      "readingMinutes": 4,
+      "wordCount": 946,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/artikeltypen-varianten-stueckliste-optionen.jpg",
@@ -4534,8 +4534,8 @@
           "height": 1200
         },
         {
-          "url": "/docs/images/kb/mgmt/06-article-detail/article-parent-populated.avif",
-          "caption": "Fertiger Variations-Vaterartikel mit angelegten Kindvarianten (Farbe) ohne eigenen Preis und Bestand",
+          "url": "/docs/images/kb/mgmt/kb-extra/article-parent-sorted-variants.avif",
+          "caption": "Fertiger Variations-Vaterartikel mit natürlich alphanumerisch sortierten Kindvarianten (0,5g → 1g → 2g → 2,5g → 5g → 10g) unabhängig von der Anlage-Reihenfolge",
           "width": 1920,
           "height": 1200
         },
@@ -4905,8 +4905,8 @@
         "Hintergrund entfernen und im KI-Chat bearbeiten",
         "Matrix-Mosaik & KI-Hintergrundgenerierung (Matrix)"
       ],
-      "wordCount": 723,
-      "readingMinutes": 3,
+      "wordCount": 757,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-29",
       "ogImage": "/docs/og/artikelbilder-und-hintergrundgenerierung.jpg",
@@ -6216,7 +6216,7 @@
         "Zahlung entfernen / stornieren (PAYMENT_STORNO)",
         "Zahlungskonten und Löschschutz (409)"
       ],
-      "wordCount": 463,
+      "wordCount": 493,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6249,6 +6249,7 @@
         }
       ],
       "relatedIds": [
+        "banking-fints-konten",
         "angebote-und-auftraege",
         "kundenretouren",
         "buchungsjournal-und-historie",
@@ -6433,9 +6434,9 @@
       "canonicalPath": "/docs/verwaltung-einstellungen-ki",
       "title": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "seoTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Docs",
-      "seoDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…",
-      "socialDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder…",
-      "abstract": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat mit VFS und API-Guthaben, Applets/Skills/Timer, Telegram-Bot sowie Sicherheit und MCP (OAuth).",
+      "seoDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…",
+      "socialDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, Banking (FinTS…",
+      "abstract": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, Banking (FinTS 3.0), POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat mit VFS, OpenRouter-Guthabenanzeige und API-Guthaben, Applets/Skills/Timer, Telegram-Bot sowie Sicherheit und MCP (OAuth).",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [],
@@ -6451,7 +6452,7 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 769,
+      "wordCount": 849,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -6472,8 +6473,8 @@
       "collectionItems": [
         {
           "id": "einstellungen-dialog-und-rechte",
-          "title": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln",
-          "description": "Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach…",
+          "title": "Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln",
+          "description": "Dieses Dokument gibt einen vollständigen Überblick über alle 15 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt (inkl.",
           "url": "/docs/einstellungen-dialog-und-rechte"
         },
         {
@@ -6481,6 +6482,12 @@
           "title": "Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung",
           "description": "Dieses Dokument erklärt die Mandantenverwaltung in QuixPOS Mgmt: Stammdaten, Standardsprache und Steuersätze im Tab Unternehmen, den Wechsel zwischen…",
           "url": "/docs/unternehmen-und-mitglieder"
+        },
+        {
+          "id": "banking-fints-konten",
+          "title": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten",
+          "description": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder…",
+          "url": "/docs/banking-fints-konten"
         },
         {
           "id": "pos-terminals-verwalten",
@@ -6542,11 +6549,11 @@
       "id": "einstellungen-dialog-und-rechte",
       "kind": "article",
       "canonicalPath": "/docs/einstellungen-dialog-und-rechte",
-      "title": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln",
-      "seoTitle": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln – QuixPOS Docs",
-      "seoDescription": "Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach…",
-      "socialDescription": "Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach Benutzerrolle (Administrator vs.",
-      "abstract": "Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach Benutzerrolle (Administrator vs. Benutzer) und Betriebsmodus (Windows-Server vs. eingebetteter Android-Server vs. VHost/Mandanten-Betrieb) ein- oder ausgeblendet werden, und listet alle zentralen Schlüssel im Tab Einstellungen samt Standardwerten auf.",
+      "title": "Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln",
+      "seoTitle": "Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln – QuixPOS Docs",
+      "seoDescription": "Dieses Dokument gibt einen vollständigen Überblick über alle 15 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt (inkl.",
+      "socialDescription": "Dieses Dokument gibt einen vollständigen Überblick über alle 15 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt (inkl.",
+      "abstract": "Dieses Dokument gibt einen vollständigen Überblick über alle 15 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt (inkl. Banking (FinTS 3.0)), erklärt genau, welche Tabs je nach Benutzerrolle (Administrator vs. Benutzer) und Betriebsmodus (Windows-Server vs. eingebetteter Android-Server vs. VHost/Mandanten-Betrieb) ein- oder ausgeblendet werden, und listet alle zentralen Schlüssel im Tab Einstellungen samt Standardwerten und OpenRouter-Key-Guthabenanzeige auf.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -6567,20 +6574,20 @@
         "Sichtbarkeitsregeln"
       ],
       "h2Headings": [
-        "Alle 14 Tabs im Einstellungen-Dialog",
+        "Alle 15 Tabs im Einstellungen-Dialog",
         "Welcher Tab standardmäßig geöffnet wird",
         "Alle Konfigurationsschlüssel im Tab Einstellungen"
       ],
-      "wordCount": 821,
+      "wordCount": 888,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/einstellungen-dialog-und-rechte.jpg",
-      "ogImageAlt": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln – QuixPOS Dokumentation",
+      "ogImageAlt": "Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif",
-          "caption": "Einstellungen-Dialog im dunklen Shell-Design mit allen 14 Registerkarten für Administratoren",
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-15-tabs-dark.avif",
+          "caption": "Einstellungen-Dialog mit allen 15 Registerkarten für Administratoren (inkl. Banking und DB-Version 44 in der Fußzeile)",
           "width": 1920,
           "height": 1200
         },
@@ -6598,7 +6605,7 @@
         },
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif",
-          "caption": "Einstellungen → Einstellungen: Alle 14 sichtbaren Konfigurationsschlüssel inkl. API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Bild-, Vision- & Transkriptionsmodellen sowie Prompts",
+          "caption": "Einstellungen → Einstellungen: Alle 14 sichtbaren Konfigurationsschlüssel inkl. Live-OpenRouter-Key-Guthabenkarte, API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Vision-Standard google/gemma-4-31b-it sowie Prompts",
           "width": 1920,
           "height": 1200
         },
@@ -6612,6 +6619,7 @@
       "relatedIds": [
         "ki-werkzeuge-architektur-und-technik",
         "unternehmen-und-mitglieder",
+        "banking-fints-konten",
         "pos-terminals-verwalten",
         "drucker-und-drucker-agent",
         "backups-import-export-und-vfs",
@@ -6698,6 +6706,79 @@
       "howToSteps": [],
       "faqItems": [],
       "prevId": "einstellungen-dialog-und-rechte",
+      "nextId": "banking-fints-konten",
+      "collectionItems": []
+    },
+    "banking-fints-konten": {
+      "id": "banking-fints-konten",
+      "kind": "article",
+      "canonicalPath": "/docs/banking-fints-konten",
+      "title": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten",
+      "seoTitle": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten – QuixPOS Docs",
+      "seoDescription": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder…",
+      "socialDescription": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder mehrere FinTS 3.0 (PIN/TAN)-Bankkonten (mit…",
+      "abstract": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder mehrere FinTS 3.0 (PIN/TAN)-Bankkonten (mit integrierten Sparkasse-Vorlagen für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) einrichten, sicher per AES-256-GCM verschlüsselte Online-Banking-PINs speichern, TAN-Verfahren (pushTAN 2.0, chipTAN, smsTAN) und QuixPOS-Zahlungskonten verknüpfen sowie eingerichtete Bankkonten bearbeiten oder entfernen.",
+      "categoryId": "verwaltung-einstellungen-ki",
+      "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
+      "appliesTo": [
+        "QuixPOS Mgmt",
+        "Windows-Server (quixPosServer)",
+        "Eingebetteter Android-Server"
+      ],
+      "tags": [
+        "QuixPOS Mgmt",
+        "KI-Assistent",
+        "Telegram-Bot",
+        "MCP",
+        "Drucker-Agent",
+        "Windows-Server",
+        "Eingebetteter Android-Server",
+        "Banking",
+        "FinTS",
+        "Bankkonten"
+      ],
+      "h2Headings": [
+        "Überblick, Rechte und Sicherheit",
+        "Neues FinTS-Bankkonto einrichten",
+        "Statuskarten, Bearbeiten und Entfernen",
+        "Häufige Validierungs- und Fehlermeldungen"
+      ],
+      "wordCount": 823,
+      "readingMinutes": 4,
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "ogImage": "/docs/og/banking-fints-konten.jpg",
+      "ogImageAlt": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten – QuixPOS Dokumentation",
+      "screenshots": [
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-setup.avif",
+          "caption": "Einstellungen → Banking (FinTS): Einrichtungsformular mit gewählter Sparkasse-Vorlage, vorausgefüllter FinTS 3.0 Server-URL, BLZ, IBAN, pushTAN 2.0 und verknüpftem Zahlungskonto",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-connected.avif",
+          "caption": "Einstellungen → Banking (FinTS): Gespeichertes Sparkasse-Geschäftskonto mit Status „Eingerichtet“, verknüpftem Zahlungskonto sowie Schaltflächen zum Bearbeiten, Entfernen und Hinzufügen weiterer Konten",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/dialog-banking-delete-confirm.avif",
+          "caption": "Bestätigungsdialog „FinTS-Bankkonto entfernen?“ mit Hinweis auf das dauerhafte Löschen der verschlüsselt gespeicherten PIN",
+          "width": 1920,
+          "height": 1200
+        }
+      ],
+      "relatedIds": [
+        "einstellungen-dialog-und-rechte",
+        "zahlungen-und-konten",
+        "unternehmen-und-mitglieder",
+        "datenbank-sqlite-und-mssql",
+        "verwaltung-login-und-sichtbarkeit"
+      ],
+      "howToSteps": [],
+      "faqItems": [],
+      "prevId": "unternehmen-und-mitglieder",
       "nextId": "pos-terminals-verwalten",
       "collectionItems": []
     },
@@ -6778,7 +6859,7 @@
       ],
       "howToSteps": [],
       "faqItems": [],
-      "prevId": "unternehmen-und-mitglieder",
+      "prevId": "banking-fints-konten",
       "nextId": "drucker-und-drucker-agent",
       "collectionItems": []
     },
@@ -6947,8 +7028,8 @@
       "title": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben",
       "seoTitle": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben – QuixPOS Docs",
       "seoDescription": "Dieses Dokument beschreibt den integrierten KI-Assistenten (Webchat) in QuixPOS Mgmt samt Dateianhängen, @-Erwähnungen, Sprachaufnahme, laufender…",
-      "socialDescription": "Dieses Dokument beschreibt den integrierten KI-Assistenten (Webchat) in QuixPOS Mgmt samt Dateianhängen, @-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion und Konversations-Verzweigung…",
-      "abstract": "Dieses Dokument beschreibt den integrierten KI-Assistenten (Webchat) in QuixPOS Mgmt samt Dateianhängen, @-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion und Konversations-Verzweigung (Fork), erklärt den mandantenspezifischen Datei-Arbeitsbereich (VFS) und zeigt, wie Verbrauch und automatische Aufladungen im Tab API-Guthaben überwacht werden.",
+      "socialDescription": "Dieses Dokument beschreibt den integrierten KI-Assistenten (Webchat) in QuixPOS Mgmt samt Dateianhängen, @-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion, Konversations-Verzweigung (Fork)…",
+      "abstract": "Dieses Dokument beschreibt den integrierten KI-Assistenten (Webchat) in QuixPOS Mgmt samt Dateianhängen, @-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion, Konversations-Verzweigung (Fork) und automatischem OpenRouter-Guthaben-Warnbanner (< $1), erklärt den mandantenspezifischen Datei-Arbeitsbereich (VFS) und zeigt, wie OpenRouter-Key-Guthaben (Einstellungen → Einstellungen) sowie Dienst-Credits (Einstellungen → API-Guthaben) überwacht werden.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -6972,10 +7053,11 @@
         "Voraussetzungen für den KI-Assistenten",
         "Den KI-Webchat im Alltag bedienen",
         "Datei-Arbeitsbereich (VFS — Virtual Filesystem)",
-        "API-Guthaben überwachen (Einstellungen → API-Guthaben)"
+        "OpenRouter-Key-Guthaben & Warnbanner im Chat überwachen",
+        "Dienst-API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 917,
-      "readingMinutes": 4,
+      "wordCount": 1115,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
@@ -7052,6 +7134,18 @@
           "caption": "VFS-Split-View neben dem KI-Chat: Direktes Öffnen und Bearbeiten der vom Assistenten erzeugten Checkliste notizen/lieferanten-aufnahme.md",
           "width": 3840,
           "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-openrouter-low-balance.avif",
+          "caption": "Einstellungen → Einstellungen: OpenRouter Key-Info-Karte im Warnzustand „Niedriges Guthaben (< $1)“ mit Restbudget, Reset-Zeitpunkt und Verbrauchs-Aufschlüsselung",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/chat-openrouter-low-balance.avif",
+          "caption": "KI-Assistent (Chat-Drawer) mit automatischem orangefarbenem Warnbanner über dem Eingabefeld bei unter 1 USD OpenRouter-Restguthaben und Direktlink zu Einstellungen",
+          "width": 1920,
+          "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/02-settings-dialog/settings-api-guthaben.avif",
@@ -7372,8 +7466,8 @@
         "4. Modell-, Vision-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
         "5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (errors/)"
       ],
-      "wordCount": 1950,
-      "readingMinutes": 9,
+      "wordCount": 2146,
+      "readingMinutes": 10,
       "datePublished": "2026-12-29",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/ki-werkzeuge-architektur-und-technik.jpg",
@@ -7457,7 +7551,7 @@
         "2. Skills (skills/<name>/SKILL.md)",
         "3. Geplante Assistenten-Timer (Einstellungen → Assistent Timer)"
       ],
-      "wordCount": 736,
+      "wordCount": 765,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-29",
@@ -7567,7 +7661,7 @@
         "Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 1061,
+      "wordCount": 1097,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -8580,7 +8674,7 @@
         "1. Warum fehlen bestimmte Tabs im Einstellungen-Dialog?",
         "2. Anmelde- und Passwort-Probleme lösen"
       ],
-      "wordCount": 607,
+      "wordCount": 624,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -8620,6 +8714,7 @@
       ],
       "relatedIds": [
         "einstellungen-dialog-und-rechte",
+        "banking-fints-konten",
         "anmeldung-und-passwort-auth",
         "unternehmen-und-mitglieder",
         "sicherheit-und-mcp",
@@ -8640,7 +8735,7 @@
           "answer": "Ursache: Server läuft im VHost-Betrieb. Lösung: Normales Verhalten im gehosteten VHost-Modus; lokale Drucker binden Sie stattdessen über Drucker-Agent oder die Android-Druckerfreigabe an."
         },
         {
-          "question": "Wie behebe ich: Schaltflächen zum Speichern / Hinzufügen fehlen (z. B. bei Nummernkreise, Lager, Kundengruppen, Versandarten, Einstellungen, DHL, Import/Export)?",
+          "question": "Wie behebe ich: Schaltflächen zum Speichern / Hinzufügen fehlen (z. B. bei Nummernkreise, Lager, Kundengruppen, Versandarten, Einstellungen, DHL, Banking (FinTS), Import/Export)?",
           "answer": "Ursache: Ansicht ist sichtbar, aber Bearbeitungsaktionen sind für Administratoren reserviert (AdminOnly). Lösung: Mit einem Administratorkonto anmelden oder Admin-Rolle erteilen lassen."
         },
         {
@@ -8713,7 +8808,7 @@
         "2. KI-Bildbearbeitung & Matrix-Mosaik-Generierung",
         "3. Telegram-Bot-Probleme"
       ],
-      "wordCount": 825,
+      "wordCount": 847,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -8757,8 +8852,8 @@
       "howToSteps": [],
       "faqItems": [
         {
-          "question": "Wie behebe ich: KI-Chat antwortet nicht / Authentifizierungs- oder Guthabenfehler?",
-          "answer": "Ursache: Kein keys.openrouter hinterlegt oder das API-Guthaben des Unternehmens ist aufgebraucht. Lösung: Unter Einstellungen → Einstellungen einen gültigen OpenRouter API-Key speichern oder den Kontostand unter Einstellungen → API-Guthaben prüfen."
+          "question": "Wie behebe ich: KI-Chat antwortet nicht / Warnbanner „Niedriges OpenRouter Guthaben“ / ungültiger Key?",
+          "answer": "Ursache: Kein keys.openrouter hinterlegt, Key widerrufen, Key-Budget unter $1 bzw. $0 oder zentrales API-Guthaben aufgebraucht. Lösung: Unter Einstellungen → Einstellungen die OpenRouter Key-Info-Karte unter OpenRouter API-Key prüfen (per Aktualisieren-Symbol neu abfragen; zeigt Key aktiv, Niedriges Guthaben (< $1), Guthaben aufgebraucht oder ungültig/widerrufen) bzw. im Dienst-Credit-Modus Einstellungen → API-Guthaben kontrollieren."
         },
         {
           "question": "Wie behebe ich: Websuche, Preissuche oder Online-Bildsuche im Chat/Dialog funktioniert nicht?",
@@ -8774,7 +8869,7 @@
         },
         {
           "question": "Wie behebe ich: Bildanalyse (analyze_image) oder Telegram-Fotoanalyse schlägt fehl?",
-          "answer": "Ursache: Ungültiges Vision-Modell oder fehlender OpenRouter-Zugang. Lösung: Prüfen Sie unter Einstellungen → Einstellungen den Schlüssel modelslugvision (Modellslug Vision, Standard: google/gemini-helium) sowie keys.openrouter bzw. das API-Guthaben."
+          "answer": "Ursache: Ungültiges Vision-Modell oder fehlender OpenRouter-Zugang. Lösung: Prüfen Sie unter Einstellungen → Einstellungen den Schlüssel modelslugvision (Modellslug Vision, Standard: google/gemma-4-31b-it) sowie keys.openrouter bzw. das API-Guthaben."
         },
         {
           "question": "Wie behebe ich: Sprachaufnahme im Chat oder Telegram-Sprachnachricht schlägt fehl?",

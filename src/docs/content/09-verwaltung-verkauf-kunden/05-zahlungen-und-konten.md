@@ -56,11 +56,12 @@ Wenn eine Zahlung versehentlich falsch erfasst wurde, klicken Sie am Zahlungsein
 
 ## Zahlungskonten und Löschschutz (`409`)
 
-- Konten (z. B. Bankkonto, Barkasse, Zahlungsdienstleister) ordnen jede Zahlung eindeutig einem Finanzkonto zu.
+- Konten (z. B. Bankkonto, Barkasse, Zahlungsdienstleister) ordnen jede Zahlung eindeutig einem Finanzkonto zu und lassen sich optional direkt mit einem [FinTS 3.0 Bankkonto unter Einstellungen → Banking](/docs/banking-fints-konten) verknüpfen.
 - **Löschschutz:** Ein Konto kann **nicht gelöscht** werden (**HTTP `409`**), solange noch mindestens eine Zahlung auf dieses Konto verweist.
 
 ## Verwandte Themen
 
+- [Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten](/docs/banking-fints-konten) — Bankzugänge unter `Einstellungen → Banking` anlegen und mit QuixPOS-Zahlungskonten verknüpfen
 - [Angebote erstellen und in Aufträge/Bestellungen umwandeln](/docs/angebote-und-auftraege) — Zahlungen direkt an Bestellungen erfassen
 - [Kundenretouren erfassen, einbuchen und erstatten](/docs/kundenretouren) — Negative Zahlungen für Erstattungen buchen
 - [Buchungsjournal (Ledger), Artikel-Historie und globales Logbuch](/docs/buchungsjournal-und-historie) — `PAYMENT`- und `PAYMENT_STORNO`-Einträge nachvollziehen

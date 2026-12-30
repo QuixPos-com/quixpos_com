@@ -70,7 +70,7 @@ Bereits beim Anlegen eines neuen Unternehmens bietet der Einrichtungsdialog fert
 
 ## Verwandte Themen
 
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Zugriff auf den Tab `Nummernkreise` und Admin-Rechte
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Zugriff auf den Tab `Nummernkreise` und Admin-Rechte
 - [Erstinbetriebnahme nach der Windows-Server-Installation](/docs/erstinbetriebnahme-windows) — Empfohlene Nummernkreis-Konfiguration beim ersten Start
 - [Einstellungen-Übersicht, Inline-Speichern und Stammdaten](/docs/einstellungen-uebersicht-und-stammdaten) — Lokale Belegnummern der Android-Kasse unter `Basisdaten`
 - [Angebote erstellen und in Aufträge/Bestellungen umwandeln](/docs/angebote-und-auftraege) — Nutzung der Nummernkreise `quote` und `order`

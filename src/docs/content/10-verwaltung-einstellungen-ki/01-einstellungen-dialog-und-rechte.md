@@ -1,17 +1,17 @@
 ---
 id: einstellungen-dialog-und-rechte
-title: Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln
-description: Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach…
+title: Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln
+description: Dieses Dokument gibt einen vollständigen Überblick über alle 15 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt (inkl.
 ---
 
-# Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln
+# Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln
 
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument gibt einen vollständigen Überblick über alle 14 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt, erklärt genau, welche Tabs je nach Benutzerrolle (**Administrator** vs. **Benutzer**) und Betriebsmodus (**Windows-Server** vs. **eingebetteter Android-Server** vs. **VHost/Mandanten-Betrieb**) ein- oder ausgeblendet werden, und listet alle zentralen Schlüssel im Tab **Einstellungen** samt Standardwerten auf.
+> Dieses Dokument gibt einen vollständigen Überblick über alle 15 Registerkarten im Einstellungen-Dialog von QuixPOS Mgmt (inkl. **Banking (FinTS 3.0)**), erklärt genau, welche Tabs je nach Benutzerrolle (**Administrator** vs. **Benutzer**) und Betriebsmodus (**Windows-Server** vs. **eingebetteter Android-Server** vs. **VHost/Mandanten-Betrieb**) ein- oder ausgeblendet werden, und listet alle zentralen Schlüssel im Tab **Einstellungen** samt Standardwerten und OpenRouter-Key-Guthabenanzeige auf.
 
-## Alle 14 Tabs im Einstellungen-Dialog
+## Alle 15 Tabs im Einstellungen-Dialog
 
 Den zentralen **Einstellungen**-Dialog öffnen Sie in QuixPOS Mgmt über das Benutzer-/Einstellungsmenü in der Kopfleiste. Auf schmalen Bildschirmen (z. B. im Lesezeichen-Browser der Android-App) werden die Tabs automatisch als übersichtliche Navigationsliste dargestellt:
 
@@ -20,19 +20,20 @@ Den zentralen **Einstellungen**-Dialog öffnen Sie in QuixPOS Mgmt über das Ben
 | 1 | **Gesundheit** | Server-Status und Latenzüberwachung | Ausgeblendet bei **eingebettetem Android-Server** und im **VHost-Betrieb** |
 | 2 | **Unternehmen** | Firmenname, Standardsprache (`Deutsch`/`English`), Regel- & ermäßigter Steuersatz | Alle sehen Werte; Änderung nur für **Administratoren** |
 | 3 | **API-Guthaben** | Guthabenstand, Verbrauchshistorie und monatliche Aufladung für KI/Dienste | Für alle Mitglieder sichtbar |
-| 4 | **Einstellungen** | API-Schlüssel & Basis-URLs (OpenRouter, Serper, Telegram), KI-Bild-, Vision- & Transkriptionsmodelle, Prompts, VFS-Standard-Wiederherstellung | Alle sehen Übersicht; Speichern & Wiederherstellen nur für **Administratoren** |
+| 4 | **Einstellungen** | API-Schlüssel & Basis-URLs (OpenRouter inkl. Live-Guthabenkarte, Serper, Telegram), KI-Bild-, Vision- & Transkriptionsmodelle, Prompts, VFS-Standard-Wiederherstellung | Alle sehen Übersicht; Speichern & Wiederherstellen nur für **Administratoren** |
 | 5 | **Assistent Timer** | Geplante wiederkehrende Aufgaben des KI-Assistenten (Cron-Timer) | Anzeige & Löschen für Mitglieder |
 | 6 | **Nummernkreise** | Präfix, Stellenzahl und nächste Nummer aller Belegtypen | Alle sehen Tabelle; Bearbeiten nur für **Administratoren** |
 | 7 | **Versand** | DHL-Paket-DE-Geschäftskundenkonto verbinden, testen und trennen | Alle sehen Status; Einrichten/Trennen nur für **Administratoren** |
-| 8 | **Drucker** | Direkt angebundene Netzwerk-/Serverdrucker (ESC/POS / ZPL) | Ausgeblendet im **VHost-Betrieb** |
-| 9 | **Drucker-Agent** | Drucker-Agenten koppeln (QR-Code) & freigegebene Drucker verwalten | Alle sehen Status; Anlegen/Ändern nur für **Administratoren** |
-| 10 | **Import/Export** | Mandanten-ZIP-Export, fortsetzbarer ZIP-Import und Unternehmen löschen | Export/Import/Löschen nur für **Administratoren** |
-| 11 | **Backups** | Automatische Server-Backups (stündlich/täglich/monatlich) & VFS-Dateiwiederherstellung | **Nur für Administratoren** sichtbar; ausgeblendet im **VHost-Betrieb** |
-| 12 | **POS Terminal** | Android-Kassen anlegen, PIN koppeln, Artikel-Sync-Filter & Drucker je Terminal | Alle sehen Liste; Anlegen/Ändern/Entkoppeln nur für **Administratoren** |
-| 13 | **Mitglieder** | Unternehmensmitglieder, Passwort-Benutzer, Einladungs-PINs, Auto-Einladungen & Telegram Chat-IDs | **Nur für Administratoren** sichtbar |
-| 14 | **Sicherheit & MCP** | Eigenes Passwort ändern, MCP-Server-URL kopieren & OAuth-Clients widerrufen | Für jeden angemeldeten Benutzer verfügbar |
+| 8 | **Banking** | [FinTS 3.0 Bankkonten](/docs/banking-fints-konten) (z. B. Sparkasse, PIN/TAN, Zahlungskonto-Zuordnung) verwalten | Alle sehen Status; Einrichten, Bearbeiten & Entfernen nur für **Administratoren** |
+| 9 | **Drucker** | Direkt angebundene Netzwerk-/Serverdrucker (ESC/POS / ZPL) | Ausgeblendet im **VHost-Betrieb** |
+| 10 | **Drucker-Agent** | Drucker-Agenten koppeln (QR-Code) & freigegebene Drucker verwalten | Alle sehen Status; Anlegen/Ändern nur für **Administratoren** |
+| 11 | **Import/Export** | Mandanten-ZIP-Export, fortsetzbarer ZIP-Import und Unternehmen löschen | Export/Import/Löschen nur für **Administratoren** |
+| 12 | **Backups** | Automatische Server-Backups (stündlich/täglich/monatlich) & VFS-Dateiwiederherstellung | **Nur für Administratoren** sichtbar; ausgeblendet im **VHost-Betrieb** |
+| 13 | **POS Terminal** | Android-Kassen anlegen, PIN koppeln, Artikel-Sync-Filter & Drucker je Terminal | Alle sehen Liste; Anlegen/Ändern/Entkoppeln nur für **Administratoren** |
+| 14 | **Mitglieder** | Unternehmensmitglieder, Passwort-Benutzer, Einladungs-PINs, Auto-Einladungen & Telegram Chat-IDs | **Nur für Administratoren** sichtbar |
+| 15 | **Sicherheit & MCP** | Eigenes Passwort ändern, MCP-Server-URL kopieren & OAuth-Clients widerrufen | Für jeden angemeldeten Benutzer verfügbar |
 
-![Einstellungen-Dialog im dunklen Shell-Design mit allen 14 Registerkarten für Administratoren](/docs/images/kb/mgmt/15-sse-oauth-responsive/theme-dark-settings.avif)
+![Einstellungen-Dialog mit allen 15 Registerkarten für Administratoren (inkl. Banking und DB-Version 44 in der Fußzeile)](/docs/images/kb/mgmt/kb-extra/settings-15-tabs-dark.avif)
 
 ## Welcher Tab standardmäßig geöffnet wird
 
@@ -51,7 +52,7 @@ Im Tab **Einstellungen** pflegen Administratoren die **14** sichtbaren unternehm
 | Schlüssel (`key`) | Anzeige in der Oberfläche | Standardwert / Zweck |
 | :--- | :--- | :--- |
 | `ui.theme` | **UI-Theme** | Farbliche Oberflächeneinstellung für das Unternehmen |
-| `keys.openrouter` | **OpenRouter API-Key** | Schlüssel für [KI-Webchat](/docs/ki-assistent-webchat-und-vfs), Bildgenerierung, Bildanalyse, Transkription und Telegram-KI |
+| `keys.openrouter` | **OpenRouter API-Key** | Schlüssel für [KI-Webchat](/docs/ki-assistent-webchat-und-vfs), Bildgenerierung, Bildanalyse, Transkription und Telegram-KI — zeigt darunter automatisch die Live-**OpenRouter Key-Info-Karte** mit Restguthaben, Limit-Balken, Reset-Zeitpunkt und Verbrauch (`Heute / Woche / Monat / Gesamt`) |
 | `openrouter.apibaseurl` | **OpenRouter API Base-URL** | Standard: `https://openrouter.ai/api/v1` — optionaler eigener Endpunkt (greift nur bei eigenem `keys.openrouter`) |
 | `keys.serper` | **Serper API-Key** | Schlüssel für Websuche, Online-Bildsuche (Artikel, Marken, Merkmale) und Preisrecherche |
 | `serper.apibaseurl` | **Serper API Base-URL** | Standard: `https://google.serper.dev` — optionaler eigener Endpunkt (greift nur bei eigenem `keys.serper`) |
@@ -60,7 +61,7 @@ Im Tab **Einstellungen** pflegen Administratoren die **14** sichtbaren unternehm
 | `modelslugimage` | **Modellslug Bild** | Standard: **`meta/muse-image-2`** (primäres KI-Bildmodell) |
 | `modelslugimagefallback` | **Modellslug Bild (Fallback)** | Standard: **`qwen/qwen-image-2.1-turbo`** (automatischer Ersatz bei Inhaltsfilter-Ablehnung) |
 | `modelslugremovebg` | **Modellslug Hintergrund entfernen** | Standard: **`recraft/remove-background`** (Hintergrundfreistellung) |
-| `modelslugvision` | **Modellslug Vision** | Standard: **`google/gemini-helium`** (KI-Bildanalyse `analyze_image` & eingehende Telegram-Fotos) |
+| `modelslugvision` | **Modellslug Vision** | Standard: **`google/gemma-4-31b-it`** (KI-Bildanalyse `analyze_image` mit bis zu `1536 px` & eingehende Telegram-Fotos) |
 | `modelslugtranscribe` | **Modellslug Transkription** | Standard: **`microsoft/mai-transcribe-2.5`** (Sprachdiktat im Webchat & Telegram-Sprachnachrichten) |
 | `systemprompt-prefix` | **Prä Prompt** | Mehrzeiliger Zusatztext, der dem KI-Systemprompt vorangestellt wird |
 | `systemprompt-suffix` | **Post Prompt** | Mehrzeiliger Zusatztext, der am Ende des KI-Systemprompts angehängt wird |
@@ -71,7 +72,7 @@ Im Tab **Einstellungen** pflegen Administratoren die **14** sichtbaren unternehm
 - **Sprachmodell & Reasoning:** `modelslug` (Standard **`tencent/hy4.1-flash`** / *HY 4.1 Flash (Standard)*), `modelslugflag` (`floor`/`nitro`, Standard `floor`), `default-model` und `modelreasoning` (Standard `medium`).
 - **BYOK-Basis-URLs:** `openrouter.apibaseurl`, `serper.apibaseurl` und `telegram.apibaseurl` lassen sich direkt im Tab **Einstellungen** pflegen (z. B. für Firmen-Gateways, Proxies oder lokale Offline-Simulatoren) und greifen aus Sicherheitsgründen **nur bei eigenem `keys.*`**. *(Hinweis: Die älteren optionalen Schlüssel `keys.tavily` / `tavily.apibaseurl` werden in der Oberfläche ausgeblendet, da Web-, Bild- und Preissuche standardmäßig über **Serper** laufen.)*
 
-![Einstellungen → Einstellungen: Alle 14 sichtbaren Konfigurationsschlüssel inkl. API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Bild-, Vision- & Transkriptionsmodellen sowie Prompts](/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif)
+![Einstellungen → Einstellungen: Alle 14 sichtbaren Konfigurationsschlüssel inkl. Live-OpenRouter-Key-Guthabenkarte, API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Vision-Standard google/gemma-4-31b-it sowie Prompts](/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif)
 
 Darüber hinaus stehen im Tab **Einstellungen** (nur für Administratoren) die beiden Schaltflächen **Standard-Skills wiederherstellen** und **Beispiel-Applets wiederherstellen** bereit, um die mitgelieferten VFS-Vorlagen auf den Werkstand zurückzusetzen.
 
@@ -83,6 +84,7 @@ Darüber hinaus stehen im Tab **Einstellungen** (nur für Administratoren) die b
 
 - [KI-Werkzeuge, Modelle, Kontext & technische Details](/docs/ki-werkzeuge-architektur-und-technik) — Vollständige Referenz aller KI-Modellschlüssel, BYOK-Endpunkte und 29 Werkzeuge
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — Tabs `Unternehmen` und `Mitglieder`
+- [Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten](/docs/banking-fints-konten) — Tab `Banking` für FinTS 3.0 Bankzugänge
 - [POS-Terminals anlegen, koppeln, Kategorien freigeben und entkoppeln](/docs/pos-terminals-verwalten) — Tab `POS Terminal`
 - [Drucker und Drucker-Agent (inkl. Kopplung mit Android-Druckerfreigabe)](/docs/drucker-und-drucker-agent) — Tabs `Drucker` und `Drucker-Agent`
 - [Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit](/docs/backups-import-export-und-vfs) — Tabs `Backups`, `Import/Export` und `Gesundheit`

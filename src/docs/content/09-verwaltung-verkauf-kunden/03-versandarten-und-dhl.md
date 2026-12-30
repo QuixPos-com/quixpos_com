@@ -67,4 +67,4 @@ Die DHL-API-Client-Zugangsdaten des Servers müssen in der Server-Konfiguration 
 - [Versandklassen anlegen und Artikeln zuordnen](/docs/versandklassen) — Artikel-Versandklassen im Unterschied zu Versandarten (Carriers)
 - [Kundenretouren erfassen, einbuchen und erstatten](/docs/kundenretouren) — Nutzung von Retouren-Versandarten (`isReverse`)
 - [Konfigurationsdatei dashrust.env und wichtige Server-Parameter](/docs/konfiguration-dashrust-env) — Server-Umgebungsvariablen für Integrationen und Verschlüsselung
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Rechte und Zugriff auf den Tab `Versand`
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Rechte und Zugriff auf den Tab `Versand`

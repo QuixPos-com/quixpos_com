@@ -9,7 +9,7 @@ description: Dieses Dokument beschreibt den integrierten KI-Assistenten (Webchat
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument beschreibt den integrierten **KI-Assistenten (Webchat)** in QuixPOS Mgmt samt Dateianhängen, `@`-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion und Konversations-Verzweigung (Fork), erklärt den mandantenspezifischen **Datei-Arbeitsbereich (VFS)** und zeigt, wie Verbrauch und automatische Aufladungen im Tab **API-Guthaben** überwacht werden.
+> Dieses Dokument beschreibt den integrierten **KI-Assistenten (Webchat)** in QuixPOS Mgmt samt Dateianhängen, `@`-Erwähnungen, Sprachaufnahme, laufender Abbruch-Funktion, Konversations-Verzweigung (Fork) und automatischem **OpenRouter-Guthaben-Warnbanner (`< $1`)**, erklärt den mandantenspezifischen **Datei-Arbeitsbereich (VFS)** und zeigt, wie OpenRouter-Key-Guthaben (**Einstellungen → Einstellungen**) sowie Dienst-Credits (**Einstellungen → API-Guthaben**) überwacht werden.
 
 ## Voraussetzungen für den KI-Assistenten
 
@@ -41,7 +41,7 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 ### `@`-Erwähnungen, Anhänge und Sprachaufnahme
 
 - **`@`- und `§`-Erwähnungen:** Tippen Sie `@`, um direkt Dateien aus dem VFS anzupinnen, oder `§`, um gezielt eines der KI-Werkzeuge über seinen deutschen Namen anzusprechen (z. B. `§Artikelsuche`, `§Bildersuche`, `§[Datei bearbeiten]`).
-- **Anhänge & Dokumente:** Ziehen Sie PDFs, Bilder, CSV- oder Excel-Dateien direkt in das Eingabefeld (Vorschau-Tray für vorgemerkte Anhänge; hochgeladene Dateien landen strukturiert im VFS unter `attachments/`). Für die KI-Bildanalyse (`analyze_image`) nutzt der Server das konfigurierte Vision-Modell (`modelslugvision`, Standard `google/gemini-helium`).
+- **Anhänge & Dokumente:** Ziehen Sie PDFs, Bilder, CSV- oder Excel-Dateien direkt in das Eingabefeld (Vorschau-Tray für vorgemerkte Anhänge; hochgeladene Dateien landen strukturiert im VFS unter `attachments/`). Für die KI-Bildanalyse (`analyze_image`) nutzt der Server das konfigurierte Vision-Modell (`modelslugvision`, Standard **`google/gemma-4-31b-it`**, bis `1536 px` inkl. automatischem Schachbrett-Hintergrund bei Transparenz).
 - **Sprachaufnahme:** Über das Mikrofon-Symbol diktieren Sie Anfragen per Sprache; der Server transkribiert die Aufnahme automatisch über das konfigurierte Transkriptionsmodell (`modelslugtranscribe`, Standard `microsoft/mai-transcribe-2.5`).
 
 ![Kontext-Auswahl über @-Erwähnungen für Dateien und Werkzeuge im Chat-Eingabefeld](/docs/images/kb/mgmt/13-chat-drawer/chat-mention-autocomplete.avif)
@@ -79,7 +79,18 @@ Jedes Unternehmen besitzt einen eigenen, streng isolierten **Datei-Arbeitsbereic
 
 ![VFS-Split-View neben dem KI-Chat: Direktes Öffnen und Bearbeiten der vom Assistenten erzeugten Checkliste notizen/lieferanten-aufnahme.md](/docs/images/kb/promo/desktop-1920x1200/20-vfs-knowledge-editor-split.avif)
 
-## API-Guthaben überwachen (`Einstellungen → API-Guthaben`)
+## OpenRouter-Key-Guthaben & Warnbanner im Chat überwachen
+
+Nutzt Ihr Unternehmen einen eigenen **OpenRouter API-Key** (`keys.openrouter`), überwacht QuixPOS automatisch dessen Status und Restbudget über die OpenRouter-Schnittstelle (serverseitig `30 s` zwischengespeichert, manuell jederzeit aktualisierbar):
+
+- **Live-Key-Info-Karte unter `Einstellungen → Einstellungen`:** Direkt unterhalb des Felds **OpenRouter API-Key** erscheinen Status-Abzeichen (**`Key aktiv`**, orange **`Niedriges Guthaben (< $1)`**, rot **`Guthaben aufgebraucht`** oder Fehlermeldung *„OpenRouter API-Key ungültig oder widerrufen.“*), gekürzte Key-Bezeichnung, verbleibendes Budget samt Fortschrittsbalken, Reset-Zeitraum (*Täglich* / *Wöchentlich* / *Monatlich*) und Reset-Zeitpunkt, Verbrauchs-Aufschlüsselung (**Heute**, **Woche**, **Monat**, **Gesamt** sowie ggf. **BYOK**, **Free-Anfragen heute** und Ablaufdatum) und ein **Aktualisieren**-Symbol. Nach dem Speichern von `keys.openrouter` oder `openrouter.apibaseurl` wird die Karte automatisch neu geladen.
+- **Automatisches Warnbanner im KI-Chat (`< $1`):** Sinkt das verbleibende OpenRouter-Budget unter **`$1.00`**, blendet der Chat-Drawer automatisch direkt über dem Eingabefeld ein kompaktes, nicht blockierendes Warnbanner ein (**orange** bei niedrigem Guthaben, **rot** bei `$0.00` aufgebrauchtem Guthaben) — inklusive verbleibendem Betrag, Reset-Zeitpunkt und direkter **`Einstellungen`**-Schaltfläche. Das Banner wird beim Öffnen des Chat-Drawers, nach jeder abgeschlossenen Chat-Antwort sowie bei Einstellungsänderungen automatisch aktualisiert.
+
+![Einstellungen → Einstellungen: OpenRouter Key-Info-Karte im Warnzustand „Niedriges Guthaben (< $1)“ mit Restbudget, Reset-Zeitpunkt und Verbrauchs-Aufschlüsselung](/docs/images/kb/mgmt/kb-extra/settings-openrouter-low-balance.avif)
+
+![KI-Assistent (Chat-Drawer) mit automatischem orangefarbenem Warnbanner über dem Eingabefeld bei unter 1 USD OpenRouter-Restguthaben und Direktlink zu Einstellungen](/docs/images/kb/mgmt/kb-extra/chat-openrouter-low-balance.avif)
+
+## Dienst-API-Guthaben überwachen (`Einstellungen → API-Guthaben`)
 
 Im Tab **API-Guthaben** sehen Sie:
 - den aktuellen **Guthabenstand** Ihres Unternehmens,

@@ -45,7 +45,7 @@ Sofern auf Ihrem Server die [Passwort-Anmeldung](/docs/anmeldung-und-passwort-au
 ## Verwandte Themen
 
 - [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth) — Passwort-Login, Rate-Limit und Notfall-Passwort-Reset auf dem Windows-Server
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht über den Tab `Sicherheit & MCP`
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht über den Tab `Sicherheit & MCP`
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — Benutzerkonten und Rollen verwalten
 - [Netzwerk, HTTP/HTTPS-Ports, mDNS, Windows-Firewall und Reverse Proxy](/docs/netzwerk-https-mdns-und-firewall) — Sichere Netzwerkanbindung für QuixPOS Mgmt und MCP
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Interner KI-Assistent direkt in QuixPOS Mgmt

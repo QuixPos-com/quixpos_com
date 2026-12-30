@@ -40,6 +40,7 @@ Varianten bilden in QuixPOS eine **Baumstruktur**, sodass auch mehrdimensionale 
 - Benötigt zwingend ein zugewiesenes **Auswahl-Merkmal** (z. B. *Farbe* oder *Größe*) aus [Artikel → Merkmale](/docs/merkmale-attribute-und-marken).
 - Trägt gemeinsame Basisdaten wie **Marke**, **Kategorie**, **Beschreibung** und ein **Familienfoto**, die nach unten vererbt werden.
 - Darf **keine eigenen Preise, kein Gewicht, keine Versandklassen, keine Lieferanten und keine Bestandsverfolgung** besitzen und kann **nicht** direkt auf einem Kassenbon oder Auftrag gebucht werden.
+- **Natürliche alphanumerische Sortierung der Unterartikel:** In der Varianten-Kachel der Artikelansicht (sowohl am Vaterartikel als auch in der Geschwisterliste geöffneter Variations-Kinder) sortiert QuixPOS Mgmt alle Untervarianten automatisch **natürlich alphanumerisch** inklusive deutscher und englischer Dezimalzahlen — z. B. **`0,5g` → `1g` → `2g` → `2,5g` → `5g` → `10g`** statt rein alphabetisch (`10g` vor `2g`), unabhängig von der Reihenfolge der Anlage.
 - Der Vater-Status lässt sich erst dann wieder abschalten, wenn **keine Kindartikel mehr** darunter hängen.
 
 ![Artikel als Variations-Vater aktivieren und das Auswahl-Merkmal festlegen](/docs/images/kb/mgmt/06-article-detail/article-lists-parent-creator.avif)
@@ -53,7 +54,7 @@ Varianten bilden in QuixPOS eine **Baumstruktur**, sodass auch mehrdimensionale 
   - Marke und lange Produktbeschreibung werden vom Vaterartikel geerbt (die Registerkarte **Beschreibung** ist beim Kindartikel deaktiviert).
   - **Darstellung in der Android-Kasse:** Beim Tippen auf einen Vaterartikel öffnet die Kasse automatisch die Varianten-Auswahl bzw. zeigt alle Varianten im [Kundendisplay in der Kategorie-Matrix](/docs/kundendisplay-showroom-und-matrix) tabellarisch an.
 
-![Fertiger Variations-Vaterartikel mit angelegten Kindvarianten (Farbe) ohne eigenen Preis und Bestand](/docs/images/kb/mgmt/06-article-detail/article-parent-populated.avif)
+![Fertiger Variations-Vaterartikel mit natürlich alphanumerisch sortierten Kindvarianten (0,5g → 1g → 2g → 2,5g → 5g → 10g) unabhängig von der Anlage-Reihenfolge](/docs/images/kb/mgmt/kb-extra/article-parent-sorted-variants.avif)
 
 ![Geöffnetes Variations-Kind als verkaufbares Endprodukt (Tab „Beschreibung“ am Kindartikel gesperrt)](/docs/images/kb/mgmt/06-article-detail/article-child-populated.avif)
 

@@ -51,6 +51,7 @@ description: Dieses Glossar erklärt alle wichtigen Fachbegriffe, Menübezeichnu
 | **Epson-Drucker-TSE vs. Cloud-TSE** | QuixPOS unterstützt sowohl physische **Epson-TSE-Module**, die direkt in einem kompatiblen Epson-Netzwerkdrucker stecken, als auch angebundene **Cloud-TSE**-Server. |
 | **Kassen-Seriennummer (Kassen-ID)** | Eindeutige Kennung Ihrer Kasse für TSE-Signierung und Finanzamtsmeldung (einsehbar unter **Über QuixPOS** bzw. **Einstellungen → TSE**). |
 | **SumUp Solo vs. SumUp Lite/Air** | Zwei unterstützte Kartenzahlungsarten: **SumUp Solo** arbeitet über die Cloud-API per WLAN/Mobilfunk; **SumUp Lite/Air** verbindet sich per Bluetooth über das native Android-SumUp-SDK direkt mit dem Tablet. |
+| **FinTS 3.0 (Banking)** | Deutscher Online-Banking-Standard (*Financial Transaction Services*, PIN/TAN), über den Administratoren unter **QuixPOS Mgmt → Einstellungen → Banking** Sparkassen- und Bankzugänge samt AES-256-GCM verschlüsselter PIN und optionaler Zahlungskonto-Verknüpfung hinterlegen. |
 | **ESC/POS & ePOS** | Standard-Befehlssatz (`ESC/POS`) bzw. Epson-Netzwerkprotokoll (`ePOS`) für Thermobondrucker und angeschlossene Kassenschubladen. |
 | **ZPL** | *Zebra Programming Language* — Drucksprache für Etikettendrucker zur Ausgabe von Preis- und Barcode-Etiketten. |
 | **Hintergrund-Druckerfreigabe & Drucker-Agent** | Funktion, mit der an die Android-Kasse (oder einen PC) angeschlossene Bondrucker und ZPL-Etikettendrucker für **QuixPOS Mgmt** freigegeben werden, sodass Etiketten und Belege zentral aus dem Browser gedruckt werden können. |
@@ -94,6 +95,7 @@ description: Dieses Glossar erklärt alle wichtigen Fachbegriffe, Menübezeichnu
 | **EAN** | *European Article Number* — standardisierter Artikel-Barcode |
 | **EK** | Einkaufspreis (Lieferantenkondition) |
 | **ESC/POS** | Standard-Druckerbefehlssatz für Thermobondrucker |
+| **FinTS** | *Financial Transaction Services* — deutscher Online-Banking-Standard (Version 3.0, PIN/TAN) |
 | **LAN / WLAN** | Lokales kabelgebundenes bzw. drahtloses Netzwerk |
 | **mDNS** | *Multicast DNS* (Bonjour) — automatische lokale Server-Erkennung über `.local` |
 | **MSI** | *Microsoft Installer* — Installationspaket für den Windows-Server |

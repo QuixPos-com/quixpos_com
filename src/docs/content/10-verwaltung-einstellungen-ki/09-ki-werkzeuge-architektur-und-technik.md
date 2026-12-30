@@ -56,10 +56,10 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
 | Werkzeug-ID | Deutscher Name im Chat | Funktion & technische Grenzen | Verfügbar in |
 | :--- | :--- | :--- | :--- |
 | `search_images` | **Bildersuche** | Durchsucht Google Images über Serper, lädt Treffer automatisch herunter, skaliert sie verhältnistreu auf **`width + height <= 2500`** und speichert sie als AVIF im VFS-Ordner `images/`. | Webchat · Subagent · Telegram |
-| `analyze_image` | **Bildanalyse** | Analysiert **`1` bis `9` Bilder** aus dem VFS (`images/...`) oder dem Artikelbildspeicher (`image/<hash>`) über das konfigurierte Vision-Modell (`modelslugvision`, Standard `google/gemini-helium`). Unterstützt Einzelbild-Beschreibung, Mehrbild-Vergleichsraster, Einzel-Zoom und beschriftete **Zoom-Raster** desselben Bildes über normalisierte Koordinaten (`x`, `y`, `width`, `height` jeweils `0..1`). | Webchat · Subagent · Telegram |
+| `analyze_image` | **Bildanalyse** | Analysiert **`1` bis `9` Bilder** aus dem VFS (`images/...`) oder dem Artikelbildspeicher (`image/<hash>`) über das konfigurierte Vision-Modell (`modelslugvision`, Standard **`google/gemma-4-31b-it`**) mit hoher Auflösung bis **`1536 × 1536 px`** (Einzelbild `1536×1536`, Vergleichsraster `2×1` bis `3×3` auf bis zu `1536×1536`, WebP Qualität `80`). Bilder mit **Alpha-Transparenz** (`alpha < 255`) werden automatisch auf ein sichtbares hellgrau-weißes Schachbrettmuster (`#ffffff` / `#cccccc`, Kachelgröße `8–32 px`) samt Hinweis an das Vision-Modell gerendert, sodass Freistellungen exakt geprüft werden können. Unterstützt Einzelbild-Beschreibung, Mehrbild-Vergleichsraster, Einzel-Zoom und beschriftete **Zoom-Raster** desselben Bildes über normalisierte Koordinaten (`x`, `y`, `width`, `height` jeweils `0..1`). | Webchat · Subagent · Telegram |
 | `edit_image` | **Bildbearbeitung** | Generiert oder bearbeitet Bilder über das konfigurierte OpenRouter-Bildmodell (`modelslugimage`, Standard `meta/muse-image-2`) inkl. Referenzanhängen, Größenstufe und Seitenverhältnis; speichert AVIF im VFS (`width + height <= 2500`). | Webchat · Subagent · Telegram |
-| `web_search` | **Websuche** | Google-Websuche über Serper.dev (`10` Treffer pro Seite, optionaler Zeitraumfilter `day`, `week`, `month`, `year`). | Webchat · Subagent · Telegram |
-| `search_web_price` | **Preissuche** | Ruft aktuelle Händlerpreise über Google Shopping (Serper) ab. | Webchat · Subagent · Telegram |
+| `web_search` | **Websuche** | Google-Websuche über Serper.dev (`10` Treffer pro Seite, optionaler Zeitraumfilter `day`, `week`, `month`, `year`). Für Markt- und Händlerpreise bevorzugt der Assistent stattdessen gezielt `search_web_price`. | Webchat · Subagent · Telegram |
+| `search_web_price` | **Preissuche** | Ruft aktuelle Händler- und Marktpreise gezielt in einem Schritt über Google Shopping (Serper) ab (bevorzugt gegenüber wiederholten `web_search`-Aufrufen). | Webchat · Subagent · Telegram |
 | `url_get` | **Webdownload** | Lädt und extrahiert Text, Markdown und Metadaten einer Ziel-URL über Serper Scrape. | Webchat · Subagent · Telegram |
 
 ### D. Datei-Arbeitsbereich / VFS (5 Werkzeuge)
@@ -105,7 +105,7 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
   - `fs` — streng begrenzt auf relative Pfade im VFS des Mandanten (absolute Pfade und Pfadausbrüche mit `..` werden blockiert),
   - `fetch("/api/...")` — automatisch im Kontext des angemeldeten Benutzers und Mandanten authentifizierte Loopback-Abfragen,
   - `ExcelJS` & `PDFDocument` — direkte Erzeugung von Excel-Arbeitsmappen (`.xlsx`) und formatierten PDF-Dokumenten im VFS,
-  - `optimizeImage` — Bildkonvertierung, Größenanpassung und AVIF/WebP/PNG-Verarbeitung,
+  - `optimizeImage` — deterministische Bildverarbeitung (`image`: `Buffer | Uint8Array | vfsPath | svgString`, `crop`, `width`, `height`, `fit`: `"contain" | "cover" | "fill"`, `background`, `flatten`, `format`: `"webp" | "avif" | "png" | "jpeg" | "raw" | "none" | "thumbhash"`, `quality`, `speed`); liefert neben `{ data, width, height, originalWidth, originalHeight, originalFormat, format }` immer **`hasAlpha`** zurück. Mit `background` / `flatten` werden transparente Bereiche auf eine feste Farbe zusammengeführt und in Kombination mit `fit: "contain"` sowie `width` + `height` exakt zentriert auf eine opake Zielgröße (z. B. `1200×1200` auf `#ffffff`) eingebettet — ganz ohne generative KI (`edit_image`),
   - `crypto` — WebCrypto-Funktionen (z. B. SHA-256),
   - `subagent({ task, skills?, maxIterations?, conversationId?, model?, timeoutMs? })` — ausschließlich innerhalb von `.applet.js`-Dateien verfügbar; pausiert den Applet-Timeout während der Subagent arbeitet (`timeoutMs`: `5 s` bis `600 s`, Standard `300 s`).
 
@@ -138,7 +138,7 @@ Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) ke
 | `modelslugimage` | **`meta/muse-image-2`** | Primäres KI-Bildmodell für `edit_image` und Matrix-Hintergründe |
 | `modelslugimagefallback` | **`qwen/qwen-image-2.1-turbo`** | Automatisches Ausweich-Bildmodell bei Inhaltsfilter-Ablehnungen (HTTP `422`) |
 | `modelslugremovebg` | **`recraft/remove-background`** | Modell für die automatische Hintergrundfreistellung |
-| `modelslugvision` | **`google/gemini-helium`** | Vision-Modell für Bildanalyse (`analyze_image`) und eingehende Telegram-Fotos *(im zentralen Dienst-Credit-Modus über `OPENROUTER_SERVICE_VISION_MODEL` konfigurierbar)* |
+| `modelslugvision` | **`google/gemma-4-31b-it`** | Vision-Modell für Bildanalyse (`analyze_image` bis `1536 px` inkl. Alpha-Schachbrett-Rendering) und eingehende Telegram-Fotos *(im zentralen Dienst-Credit-Modus über `OPENROUTER_SERVICE_VISION_MODEL` konfigurierbar)* |
 | `modelslugtranscribe` | **`microsoft/mai-transcribe-2.5`** | Sprach-zu-Text-Modell für Mikrofon-Diktate im Webchat und Telegram-Sprachnachrichten |
 | `openrouter.apibaseurl` | `https://openrouter.ai/api/v1` | Optionaler eigener OpenAI-/OpenRouter-kompatibler Endpunkt (z. B. Firmen-Gateway, Proxy oder lokaler Test-Simulator) — greift **nur bei eigenem `keys.openrouter`** |
 | `serper.apibaseurl` | `https://google.serper.dev` | Optionaler eigener Endpunkt für Bild-, Web- und Preissuche — greift **nur bei eigenem `keys.serper`** |
@@ -147,6 +147,8 @@ Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) ke
 
 > [!IMPORTANT]
 > **Sicherheitshinweis (BYOK-Endpunkte):** Eigene `*.apibaseurl`-Werte werden ausschließlich berücksichtigt, wenn das Unternehmen seinen eigenen API-Schlüssel (`keys.*`) hinterlegt hat. Bei Nutzung zentraler Dienst-Credits bleiben stets die offiziellen, vom Server vorgegebenen Endpunkte aktiv, sodass niemals Server-Zugangsdaten an fremde Adressen umgeleitet werden können.
+
+> **OpenRouter-Key-Guthabenprüfung (`GET /api/company/openrouter/key`):** Bei hinterlegtem `keys.openrouter` fragt der Server (serverseitig `30 s` zwischengespeichert, per `?refresh=1` erzwingbar) OpenRouters `/auth/key` ab und zeigt Restguthaben, Limit, Reset-Zyklus und Verbrauch direkt in der **OpenRouter Key-Info-Karte** unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) an. Liegt das verbleibende Guthaben unter **`$1`**, blendet der Chat-Drawer automatisch das Warnbanner über dem Eingabefeld ein.
 
 > **Vollständige Kostenabrechnung & Anzeige:** Sowohl der Verbrauchs-Chip im Webchat als auch die eigene **`Kosten: $…`**-Zeile in Telegram erfassen sämtliche kostenpflichtigen Modell- und Werkzeugaufrufe einer Konversation zusammenhängend — einschließlich OpenRouter-LLM-Tokens, Vision-Analysen (`analyze_image`), KI-Bildbearbeitung (`edit_image`), Serper-Recherchen (`search_images`, `web_search`, `search_web_price`, `url_get` zu je `0,001 $` pro Credit), Telegram-Medien sowie Webchat-Sprachtranskription.
 
@@ -162,5 +164,5 @@ Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) ke
 - [KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben](/docs/ki-assistent-webchat-und-vfs) — Bedienung des Chat-Drawers, Anhänge, Sprachaufnahme und API-Guthaben
 - [Applets, Skills und geplante Assistenten-Timer](/docs/applets-skills-und-timer) — Die 6 Standard-Applets, 7 Standard-Skills und Cron-Timer im Detail
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Telegram-Medienwerkzeuge, `Kosten:`-Anzeige und Steuerbefehle
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht aller Konfigurationsschlüssel und Sichtbarkeitsregeln
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht aller Konfigurationsschlüssel und Sichtbarkeitsregeln
 - [Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot](/docs/ki-bildgenerierung-und-telegram-fehler) — Diagnose von `errors/llm-error-*.json`, HTTP `422` und Telegram-Fehlern

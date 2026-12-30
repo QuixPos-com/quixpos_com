@@ -68,7 +68,7 @@ Im Abschnitt **Einladungs-PINs** (*„Einmalige 6-stellige PINs für neue Passwo
 
 ## Verwandte Themen
 
-- [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht aller Tabs und Admin-Einschränkungen
+- [Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht aller Tabs und Admin-Einschränkungen
 - [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth) — Erstes Admin-Konto auf dem Windows-Server einrichten
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Freigegebene Chat-IDs mit dem Firmen-Bot koppeln
 - [Sicherheit und MCP-Anbindungen (OAuth)](/docs/sicherheit-und-mcp) — Eigenes Passwort ändern
