@@ -32,8 +32,8 @@
         "Schnellzuordnung nach Produkt & Aufgabe",
         "Alle Themenbereiche im Überblick"
       ],
-      "wordCount": 736,
-      "readingMinutes": 4,
+      "wordCount": 734,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-29",
       "ogImage": "/docs/og/uebersicht.jpg",
@@ -132,7 +132,7 @@
         "Einrichtung"
       ],
       "h2Headings": [],
-      "wordCount": 623,
+      "wordCount": 633,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -168,7 +168,7 @@
         {
           "id": "erstinbetriebnahme-android",
           "title": "Erstinbetriebnahme der QuixPOS Android-App",
-          "description": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: von den Basisdaten und…",
+          "description": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: vom automatischen…",
           "url": "/docs/erstinbetriebnahme-android"
         },
         {
@@ -345,9 +345,9 @@
       "canonicalPath": "/docs/erstinbetriebnahme-android",
       "title": "Erstinbetriebnahme der QuixPOS Android-App",
       "seoTitle": "Erstinbetriebnahme der QuixPOS Android-App – QuixPOS Dokumentation",
-      "seoDescription": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: von den Basisdaten und…",
-      "socialDescription": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: von den Basisdaten und Belegnummern über die Anbindung an den…",
-      "abstract": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: von den Basisdaten und Belegnummern über die Anbindung an den eingebetteten Android-Server (Internen Server verwenden) oder die Kopplung mit einem separaten Windows-Server per mDNS und 6-stelligem Kopplungscode bis hin zu Admin-PIN, Bondrucker, TSE, SumUp und dem ersten Testverkauf.",
+      "seoDescription": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: vom automatischen…",
+      "socialDescription": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: vom automatischen Einrichtungsdialog beim Erststart (Willkommen bei…",
+      "abstract": "Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: vom automatischen Einrichtungsdialog beim Erststart (Willkommen bei QuixPOS inkl. internem Server, Admin-Einladungs-PIN und optionaler Demo-TSE) über Basisdaten und Belegnummern, den eingebetteten Android-Server (Internen Server verwenden) oder die Kopplung mit einem separaten Windows-Server per mDNS und 6-stelligem Kopplungscode bis hin zu Admin-PIN, Bondrucker, TSE, SumUp und dem ersten Testverkauf.",
       "categoryId": "erste-schritte",
       "categoryTitle": "Erste Schritte & Überblick",
       "appliesTo": [
@@ -366,15 +366,15 @@
         "Erstinbetriebnahme"
       ],
       "h2Headings": [
-        "Voraussetzungen und erster Start",
+        "Voraussetzungen und Einrichtungsdialog beim Erststart („Willkommen bei QuixPOS“)",
         "Schritt 1: Basisdaten und Nummernkreise festlegen",
         "Schritt 2: Datenquelle einrichten (Server-Anbindung)",
         "Schritt 3: Admin-PIN, Drucker, TSE und Zahlungsmittel einrichten",
         "Schritt 4: Ersten Funktionscheck durchführen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1275,
-      "readingMinutes": 6,
+      "wordCount": 1406,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/erstinbetriebnahme-android.jpg",
@@ -896,7 +896,7 @@
         "Varianten, Optionslisten und Stücklisten",
         "Artikel- und Kategorieinformationen per langem Drücken (1,5 Sekunden)"
       ],
-      "wordCount": 1305,
+      "wordCount": 1334,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1061,7 +1061,7 @@
         "Glatter Betrag (Summe glätten)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1096,
+      "wordCount": 1121,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2793,7 +2793,7 @@
       "wordCount": 1322,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/einstellungen-uebersicht-und-stammdaten.jpg",
       "ogImageAlt": "Einstellungen-Übersicht, Inline-Speichern und Stammdaten – QuixPOS Dokumentation",
       "screenshots": [
@@ -2954,7 +2954,7 @@
         "Live-Statuskarte „Interner Server – Infos“ und Bedienung",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1229,
+      "wordCount": 1299,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3836,7 +3836,7 @@
         "Benutzerverwaltung und Passwort-Reset über die Befehlszeile (Notfallhilfe)",
         "Google SSO zusätzlich einrichten"
       ],
-      "wordCount": 1335,
+      "wordCount": 1333,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -3885,7 +3885,7 @@
         "konfiguration-dashrust-env",
         "erstinbetriebnahme-windows",
         "unternehmen-und-mitglieder",
-        "sicherheit-mcp-und-oeffentlicher-katalog",
+        "sicherheit-und-mcp",
         "verwaltung-login-und-sichtbarkeit"
       ],
       "howToSteps": [],
@@ -4620,7 +4620,7 @@
         "Kategorien löschen und Sicherheitsregeln",
         "Zusammenspiel mit der Android-Kasse"
       ],
-      "wordCount": 720,
+      "wordCount": 716,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6435,7 +6435,7 @@
       "seoTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Docs",
       "seoDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…",
       "socialDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder…",
-      "abstract": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat mit VFS und API-Guthaben, Applets/Skills/Timer, Telegram-Bot sowie Sicherheit, MCP (OAuth) und öffentlicher Katalog.",
+      "abstract": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 14 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat mit VFS und API-Guthaben, Applets/Skills/Timer, Telegram-Bot sowie Sicherheit und MCP (OAuth).",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [],
@@ -6451,7 +6451,7 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 782,
+      "wordCount": 769,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -6531,10 +6531,10 @@
           "url": "/docs/telegram-bot"
         },
         {
-          "id": "sicherheit-mcp-und-oeffentlicher-katalog",
-          "title": "Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog",
+          "id": "sicherheit-und-mcp",
+          "title": "Sicherheit und MCP-Anbindungen (OAuth)",
           "description": "Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & MCP in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder…",
-          "url": "/docs/sicherheit-mcp-und-oeffentlicher-katalog"
+          "url": "/docs/sicherheit-und-mcp"
         }
       ]
     },
@@ -6656,7 +6656,7 @@
         "2. Mehrere Unternehmen (Mandantenwechsel)",
         "3. Mitglieder, Passwort-Benutzer, Einladungs-PINs & Telegram (Einstellungen → Mitglieder)"
       ],
-      "wordCount": 776,
+      "wordCount": 774,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -6692,7 +6692,7 @@
         "einstellungen-dialog-und-rechte",
         "anmeldung-und-passwort-auth",
         "telegram-bot",
-        "sicherheit-mcp-und-oeffentlicher-katalog",
+        "sicherheit-und-mcp",
         "verwaltung-login-und-sichtbarkeit"
       ],
       "howToSteps": [],
@@ -7604,18 +7604,18 @@
       ],
       "faqItems": [],
       "prevId": "applets-skills-und-timer",
-      "nextId": "sicherheit-mcp-und-oeffentlicher-katalog",
+      "nextId": "sicherheit-und-mcp",
       "collectionItems": []
     },
-    "sicherheit-mcp-und-oeffentlicher-katalog": {
-      "id": "sicherheit-mcp-und-oeffentlicher-katalog",
+    "sicherheit-und-mcp": {
+      "id": "sicherheit-und-mcp",
       "kind": "article",
-      "canonicalPath": "/docs/sicherheit-mcp-und-oeffentlicher-katalog",
-      "title": "Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog",
-      "seoTitle": "Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog – QuixPOS Docs",
+      "canonicalPath": "/docs/sicherheit-und-mcp",
+      "title": "Sicherheit und MCP-Anbindungen (OAuth)",
+      "seoTitle": "Sicherheit und MCP-Anbindungen (OAuth) – QuixPOS Dokumentation",
       "seoDescription": "Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & MCP in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder…",
       "socialDescription": "Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & MCP in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder andere MCP-Clients) per OAuth 2.1 + PKCE…",
-      "abstract": "Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & MCP in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder andere MCP-Clients) per OAuth 2.1 + PKCE ohne manuelles Token über <Server-URL>/mcp anbinden, aktive MCP-Freigaben prüfen und widerrufen sowie den optionalen schreibgeschützten öffentlichen Katalog (/public/<companyId>/…) verstehen.",
+      "abstract": "Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & MCP in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder andere MCP-Clients) per OAuth 2.1 + PKCE ohne manuelles Token über <Server-URL>/mcp anbinden sowie aktive MCP-Freigaben prüfen und widerrufen.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -7638,15 +7638,14 @@
       "h2Headings": [
         "1. Eigenes Passwort ändern (Einstellungen → Sicherheit & MCP)",
         "2. Externe KI-Tools über MCP verbinden (OAuth 2.1 / PKCE)",
-        "3. Öffentlicher Katalog (schreibgeschützte Produktabfrage)",
         "Sicherheitshinweis für Windows-Server im LAN / Internet"
       ],
-      "wordCount": 520,
+      "wordCount": 438,
       "readingMinutes": 2,
-      "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
-      "ogImage": "/docs/og/sicherheit-mcp-und-oeffentlicher-katalog.jpg",
-      "ogImageAlt": "Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog – QuixPOS Dokumentation",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "ogImage": "/docs/og/sicherheit-und-mcp.jpg",
+      "ogImageAlt": "Sicherheit und MCP-Anbindungen (OAuth) – QuixPOS Dokumentation",
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/01-auth-shell/dialog-change-password-ready.avif",
@@ -7725,7 +7724,7 @@
       ],
       "howToSteps": [],
       "faqItems": [],
-      "prevId": "sicherheit-mcp-und-oeffentlicher-katalog",
+      "prevId": "sicherheit-und-mcp",
       "nextId": "android-sync-und-verbindungsfehler",
       "collectionItems": [
         {
@@ -8521,7 +8520,7 @@
         "1. Warum fehlen bestimmte Tabs im Einstellungen-Dialog?",
         "2. Anmelde- und Passwort-Probleme lösen"
       ],
-      "wordCount": 609,
+      "wordCount": 607,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -8563,7 +8562,7 @@
         "einstellungen-dialog-und-rechte",
         "anmeldung-und-passwort-auth",
         "unternehmen-und-mitglieder",
-        "sicherheit-mcp-und-oeffentlicher-katalog",
+        "sicherheit-und-mcp",
         "erstinbetriebnahme-windows"
       ],
       "howToSteps": [],

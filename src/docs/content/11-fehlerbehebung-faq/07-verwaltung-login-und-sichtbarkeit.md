@@ -52,5 +52,5 @@ Bei der Anmeldung externer MCP-Clients über OAuth 2.1 weist eine entsprechende 
 - [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Vollständige Matrix aller 14 Tabs und Rechte
 - [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth) — Passwort-CLI (`--list-users`, `--create-password-user`, `--set-user-password`)
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — Rollen und Passwort-Benutzer verwalten
-- [Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog](/docs/sicherheit-mcp-und-oeffentlicher-katalog) — Eigenes Passwort ändern
+- [Sicherheit und MCP-Anbindungen (OAuth)](/docs/sicherheit-und-mcp) — Eigenes Passwort ändern
 - [Erstinbetriebnahme nach der Windows-Server-Installation](/docs/erstinbetriebnahme-windows) — Erster Login nach der Installation

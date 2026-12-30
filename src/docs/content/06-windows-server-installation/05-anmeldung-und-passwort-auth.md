@@ -146,5 +146,5 @@ Wenn sich Benutzer zusätzlich mit einem Google-Konto anmelden sollen:
 - [Konfigurationsdatei dashrust.env und wichtige Server-Parameter](/docs/konfiguration-dashrust-env) — alle Sicherheits- und Authentifizierungsvariablen (`JWT_SECRET`, `PASSWORD_PEPPER`, `GOOGLE_CLIENT_ID`)
 - [Erstinbetriebnahme nach der Windows-Server-Installation](/docs/erstinbetriebnahme-windows) — erste Anmeldung und Anlegen des ersten Unternehmens
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — weitere Benutzer und Rollen in QuixPOS Mgmt verwalten
-- [Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog](/docs/sicherheit-mcp-und-oeffentlicher-katalog) — Sicherheits-Tab und Passwortänderung in QuixPOS Mgmt
+- [Sicherheit und MCP-Anbindungen (OAuth)](/docs/sicherheit-und-mcp) — Sicherheits-Tab und Passwortänderung in QuixPOS Mgmt
 - [Fehlerbehebung: Anmeldung, Passwort-Login und fehlende Einstellungs-Tabs](/docs/verwaltung-login-und-sichtbarkeit) — gezielte Lösungen bei Login-Fehlern und Berechtigungsproblemen

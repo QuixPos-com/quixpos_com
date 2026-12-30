@@ -1,7 +1,7 @@
 ---
 id: erstinbetriebnahme-android
 title: Erstinbetriebnahme der QuixPOS Android-App
-description: Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: von den Basisdaten und…
+description: Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: vom automatischen…
 ---
 
 # Erstinbetriebnahme der QuixPOS Android-App
@@ -9,13 +9,16 @@ description: Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette
 [badge:Android-App (QuixPOS):default] [badge:Eingebetteter Android-Server:default] [badge:QuixPOS Mgmt:default]
 
 > [!NOTE]
-> Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: von den Basisdaten und Belegnummern über die Anbindung an den eingebetteten Android-Server (**Internen Server verwenden**) oder die Kopplung mit einem separaten Windows-Server per mDNS und 6-stelligem Kopplungscode bis hin zu Admin-PIN, Bondrucker, TSE, SumUp und dem ersten Testverkauf.
+> Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette Erstinbetriebnahme der QuixPOS Android-App auf Ihrem Tablet: vom automatischen Einrichtungsdialog beim Erststart (**Willkommen bei QuixPOS** inkl. internem Server, **Admin-Einladungs-PIN** und optionaler **Demo-TSE**) über Basisdaten und Belegnummern, den eingebetteten Android-Server (**Internen Server verwenden**) oder die Kopplung mit einem separaten Windows-Server per mDNS und 6-stelligem Kopplungscode bis hin zu Admin-PIN, Bondrucker, TSE, SumUp und dem ersten Testverkauf.
 
-## Voraussetzungen und erster Start
+## Voraussetzungen und Einrichtungsdialog beim Erststart („Willkommen bei QuixPOS“)
 
 - Ein Android-Tablet (für den Kassenbetrieb empfohlen im Querformat) mit installierter QuixPOS Android-App.
 - **Wichtig:** Die native Android-App startet immer mit einer sauberen, leeren Datenbank — ein automatischer Demo-Modus wird auf Android nicht aktiviert.
-- Beim ersten Start prüft QuixPOS automatisch die Struktur der lokalen Datenbank und fordert (je nach Android-Version) die **Berechtigung für das lokale Netzwerk** an. Erlauben Sie diesen Zugriff, damit mDNS-Serversuche, lokale Drucker und Netzwerk-TSE zuverlässig funktionieren.
+- Beim ersten Start prüft QuixPOS automatisch die Struktur der lokalen Datenbank, fordert (je nach Android-Version) die **Berechtigung für das lokale Netzwerk** an (erlauben Sie diesen Zugriff für mDNS, Netzwerkdrucker und Netzwerk-TSE) und zeigt den Einrichtungsdialog **Willkommen bei QuixPOS**:
+  - **Internen Server verwenden:** Aktiviert optional in einem Schritt den eingebetteten QuixPOS-Server auf dem Tablet samt **Vollem Netzwerk-Modus** (`0.0.0.0`) und mDNS (`quixposserver.local`), legt das Unternehmen unter dem eingegebenen **Firmennamen** an und zeigt im Anschluss den Dialog **Admin-Einladungs-PIN** mit einer **einmaligen 6-stelligen Admin-PIN** (**PIN kopieren**) sowie den kopierbaren **Server-Adressen im Netzwerk** (`https://quixposserver.local:8443` / `https://<LAN-IP>:8443`). Damit können Sie direkt im Browser am PC oder Tablet über **Mit PIN registrieren** ein eigenes Admin-Passwortkonto anlegen.
+  - **Demo-TSE verwenden:** Konfiguriert auf Wunsch sofort die Sandbox-Cloud-TSE (`tse.quixpos.com:20001`) mit automatisch erzeugter Demo-Seriennummer für unverbindliche Tests. *(Für den produktiven Ladenbetrieb ausgeschaltet lassen und eine echte TSE einrichten!)*
+  - Tippen Sie auf **Mit internem Server starten** (bzw. **Weiter**, wenn Sie stattdessen später einen separaten Windows-Server koppeln möchten).
 - Die Einstellungen erreichen Sie jederzeit über das **Zahnrad-Symbol** links in der oberen App-Leiste. Dort stehen zwölf Bereiche bereit: `Basisdaten`, `Barcodes`, `Admin`, `E-Mail`, `Synchronisation`, `Drucker`, `SumUp`, `TSE`, `Oberfläche`, `Kundendisplay`, `Website-Lesezeichen` und `Import / Export`.
 - **Bedienhinweis (Inline-Speichern):** In allen Einstellungsformularen erscheint neben jedem geänderten Textfeld automatisch eine eigene Schaltfläche **Speichern** (alternativ per Bestätigungstaste auf der Tastatur). Schalter werden sofort ohne zusätzlichen Klick übernommen.
 

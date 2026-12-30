@@ -1,15 +1,15 @@
 ---
-id: sicherheit-mcp-und-oeffentlicher-katalog
-title: Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog
+id: sicherheit-und-mcp
+title: Sicherheit und MCP-Anbindungen (OAuth)
 description: Dieses Dokument beschreibt den Tab Einstellungen → Sicherheit & MCP in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder…
 ---
 
-# Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog
+# Sicherheit und MCP-Anbindungen (OAuth)
 
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument beschreibt den Tab **Einstellungen → Sicherheit & MCP** in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder andere MCP-Clients) per OAuth 2.1 + PKCE ohne manuelles Token über `<Server-URL>/mcp` anbinden, aktive MCP-Freigaben prüfen und widerrufen sowie den optionalen schreibgeschützten **öffentlichen Katalog** (`/public/<companyId>/…`) verstehen.
+> Dieses Dokument beschreibt den Tab **Einstellungen → Sicherheit & MCP** in QuixPOS Mgmt: eigenes Passwort ändern, externe KI-Clients (wie VS Code / Copilot oder andere MCP-Clients) per OAuth 2.1 + PKCE ohne manuelles Token über `<Server-URL>/mcp` anbinden sowie aktive MCP-Freigaben prüfen und widerrufen.
 
 ## 1. Eigenes Passwort ändern (`Einstellungen → Sicherheit & MCP`)
 
@@ -37,20 +37,10 @@ Sofern auf Ihrem Server die [Passwort-Anmeldung](/docs/anmeldung-und-passwort-au
 
 ![Widerrufen-Bestätigungsdialog für einen aktiven MCP-Client](/docs/images/kb/mgmt/15-sse-oauth-responsive/dialog-mcp-revoke-confirm.avif)
 
-## 3. Öffentlicher Katalog (schreibgeschützte Produktabfrage)
-
-Zusätzlich zu den geschützten ERP- und POS-Bereichen bietet der Server schreibgeschützte öffentliche Katalog-Endpunkte ohne Login-Cookie, über die eine Website oder ein externes Schaufenster Kategorien und Artikel eines Unternehmens abrufen kann:
-
-- **Kategorien:** `GET /api/public/<companyId>/categories`
-- **Artikelliste (mit Suche & Kategoriefilter, max. 200 Treffer je Abruf):** `GET /api/public/<companyId>/articles`
-- **Artikeldetail:** `GET /api/public/<companyId>/articles/<sku>`
-
-Dabei werden die Daten mit kurzem Cache (`max-age=60`) bereitgestellt und enthalten keine vertraulichen internen Einkaufs-, Kunden- oder Buchungsdaten.
-
 ## Sicherheitshinweis für Windows-Server im LAN / Internet
 
 - Standardmäßig lauscht der Windows-Server im lokalen privaten Netzwerk (`HOST=0.0.0.0`, HTTP `4208`, selbstsigniertes HTTPS `8443`).
-- Wenn Sie QuixPOS Mgmt, MCP oder den öffentlichen Katalog über das **Internet** erreichbar machen möchten, stellen Sie immer einen **Reverse Proxy mit vertrauenswürdigem TLS-Zertifikat** (z. B. Caddy, nginx, IIS ARR oder Traefik) davor — siehe [Netzwerk, HTTP/HTTPS-Ports, mDNS, Windows-Firewall und Reverse Proxy](/docs/netzwerk-https-mdns-und-firewall).
+- Wenn Sie QuixPOS Mgmt oder MCP über das **Internet** erreichbar machen möchten, stellen Sie immer einen **Reverse Proxy mit vertrauenswürdigem TLS-Zertifikat** (z. B. Caddy, nginx, IIS ARR oder Traefik) davor — siehe [Netzwerk, HTTP/HTTPS-Ports, mDNS, Windows-Firewall und Reverse Proxy](/docs/netzwerk-https-mdns-und-firewall).
 
 ## Verwandte Themen
 

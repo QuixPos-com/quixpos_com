@@ -41,7 +41,7 @@ description: Dieses Dokument beschreibt die Pflege des hierarchischen Kategorieb
 
 ![Dialog „Kategorie bearbeiten“ zum Umbenennen einer bestehenden Kategorie](/docs/images/kb/mgmt/04-categories/dialog-category-rename.avif)
 
-- **Beschreibung, SEO und Bilder:** Über **Beschreibung & SEO** pflegen Sie die SEO-Kurzbeschreibung, den URL-Slug (für den [öffentlichen Katalog](/docs/sicherheit-mcp-und-oeffentlicher-katalog)) sowie eine ausführliche HTML-Beschreibung mit Vorschau; über **Bilder** verwalten Sie Kategoriebilder inklusive [Mosaik-/Matrix-Generierung](/docs/artikelbilder-und-hintergrundgenerierung).
+- **Beschreibung, SEO und Bilder:** Über **Beschreibung & SEO** pflegen Sie die SEO-Kurzbeschreibung, den URL-Slug sowie eine ausführliche HTML-Beschreibung mit Vorschau; über **Bilder** verwalten Sie Kategoriebilder inklusive [Mosaik-/Matrix-Generierung](/docs/artikelbilder-und-hintergrundgenerierung).
 
 ![Dialog „Beschreibung & SEO“ zur Pflege von SEO-Kurztext und ausführlicher Kategoriebeschreibung](/docs/images/kb/mgmt/04-categories/dialog-category-description.avif)
 

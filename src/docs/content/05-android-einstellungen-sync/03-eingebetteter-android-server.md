@@ -13,7 +13,7 @@ description: Die QuixPOS Android-App enthält einen vollwertigen, optional zusch
 
 ## Wo Sie die Funktion finden / Voraussetzungen
 
-Sie finden die Steuerung ganz oben unter **Einstellungen → Synchronisation** im Abschnitt **Internen Server verwenden**.
+Sie finden die Steuerung entweder direkt beim allerersten App-Start im Einrichtungsdialog **Willkommen bei QuixPOS** (Schalter **Internen Server verwenden** + **Firmenname** → **Mit internem Server starten**) oder jederzeit nachträglich ganz oben unter **Einstellungen → Synchronisation** im Abschnitt **Internen Server verwenden**.
 
 **Voraussetzungen & Plattformhinweise:**
 
@@ -63,7 +63,8 @@ Standardmäßig ist der eingebettete Server nur lokal auf demselben Tablet errei
 Auf dem eingebetteten Android-Server ist die E-Mail-/Passwort-Authentifizierung standardmäßig aktiviert (mit dauerhaft gespeicherten 256-Bit-Sicherheitsschlüsseln im geschützten App-Verzeichnis, sodass Konten und Sitzungen jeden Neustart überstehen):
 
 - Auf dem Tablet selbst meldet sich der integrierte **QuixPOS Mgmt**-Tab automatisch als lokaler Administrator `local@pos.quixpos` an.
-- Möchten Sie von einem PC oder einem anderen Tablet im WLAN über **Voller Netzwerk-Modus** auf QuixPOS Mgmt zugreifen, legen Sie zunächst im lokalen QuixPOS Mgmt unter **Einstellungen → Mitglieder** ein Benutzer- oder Administratorkonto mit Passwort an (siehe [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) und [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth)).
+- **Schnellstart per Admin-Einladungs-PIN:** Aktivieren Sie den internen Server über den Erststart-Dialog **Willkommen bei QuixPOS**, schaltet QuixPOS automatisch den **Vollen Netzwerk-Modus** mit mDNS (`quixposserver.local`) ein und erzeugt sofort eine **einmalige 6-stellige Admin-Einladungs-PIN** (Dialog **Admin-Einladungs-PIN** mit **PIN kopieren** und **Server-Adresse im Netzwerk**). Öffnen Sie eine der angezeigten Adressen im Browser am PC oder Tablet und erstellen Sie über **Mit PIN registrieren** direkt Ihr eigenes E-Mail-/Passwort-Konto.
+- Nachträglich können Sie im lokalen QuixPOS Mgmt unter **Einstellungen → Mitglieder** jederzeit weitere Einladungs-PINs einsehen, neu erstellen oder Benutzerkonten direkt anlegen (siehe [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) und [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth)).
 
 ## Live-Statuskarte „Interner Server – Infos“ und Bedienung
 

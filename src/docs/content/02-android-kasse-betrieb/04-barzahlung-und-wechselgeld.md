@@ -21,7 +21,7 @@ description: Barzahlungen wickeln Sie in QuixPOS über den Dialog Kassieren Bar 
 
 Im Dialog **Kassieren Bar** stehen die drei Betragszeilen untereinander — jeweils mit eigenem Symbol und klarer Ausrichtung:
 
-- **Fälliger Betrag:** Gesamtsumme des Belegs.
+- **Fälliger Betrag:** Gesamtsumme des Belegs. Ein Tipp auf die Zeile **Fälliger Betrag** setzt das Feld **Gegeben** jederzeit direkt wieder auf den exakten fälligen Betrag zurück (*„Gegeben auf fälligen Betrag zurücksetzen“*).
 - **Gegeben:** Vom Kunden erhaltener Betrag. Beim Öffnen ist dieses Feld automatisch mit dem exakten fälligen Betrag vorbelegt (bei negativer Retourensumme mit `0,00 €`), sodass passendes Geld sofort ohne Tippen abgeschlossen werden kann.
 - **Zurück:** Das errechnete Wechselgeld (wird farblich hervorgehoben, sobald Rückgeld fällig ist; zeigt `—`, wenn **Gegeben** noch unter dem fälligen Betrag liegt).
 

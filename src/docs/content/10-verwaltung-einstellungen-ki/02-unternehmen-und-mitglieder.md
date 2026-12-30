@@ -46,7 +46,7 @@ Auf dem **Windows-Server** und dem **eingebetteten Android-Server** ist die Pass
 - **Passwort:** **`8` bis `1024` Zeichen** (Leerzeichen am Anfang/Ende bleiben erhalten, sodass auch Passphrasen funktionieren).
 - **Rolle:** `Benutzer` oder `Administrator`.
 - Existiert bereits ein Konto mit dieser E-Mail (`409`), fügen Sie es stattdessen oben unter **Mitglieder** hinzu.
-- Jeder Passwort-Benutzer kann sein eigenes Passwort später jederzeit unter [Einstellungen → Sicherheit & MCP](/docs/sicherheit-mcp-und-oeffentlicher-katalog) ändern.
+- Jeder Passwort-Benutzer kann sein eigenes Passwort später jederzeit unter [Einstellungen → Sicherheit & MCP](/docs/sicherheit-und-mcp) ändern.
 
 ### C. Auto-Einladungen (`Einladungen`)
 - Ideal für Google-Anmeldung oder Benutzer, die sich erst später registrieren: Sie hinterlegen E-Mail-Adresse und gewünschte Rolle (`Benutzer` / `Administrator`).
@@ -71,5 +71,5 @@ Im Abschnitt **Einladungs-PINs** (*„Einmalige 6-stellige PINs für neue Passwo
 - [Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln](/docs/einstellungen-dialog-und-rechte) — Übersicht aller Tabs und Admin-Einschränkungen
 - [Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung](/docs/anmeldung-und-passwort-auth) — Erstes Admin-Konto auf dem Windows-Server einrichten
 - [Telegram-Bot einrichten und im Alltag nutzen](/docs/telegram-bot) — Freigegebene Chat-IDs mit dem Firmen-Bot koppeln
-- [Sicherheit, MCP-Anbindungen (OAuth) und öffentlicher Katalog](/docs/sicherheit-mcp-und-oeffentlicher-katalog) — Eigenes Passwort ändern
+- [Sicherheit und MCP-Anbindungen (OAuth)](/docs/sicherheit-und-mcp) — Eigenes Passwort ändern
 - [Fehlerbehebung: Anmeldung, Passwort-Login und fehlende Einstellungs-Tabs](/docs/verwaltung-login-und-sichtbarkeit) — Hilfe bei fehlenden Admin-Rechten oder Login-Problemen
