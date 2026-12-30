@@ -385,7 +385,7 @@ export class IndexRoute extends Component<RouteComponentProps, IndexRouteState> 
           }
         }
       },
-      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
+      { threshold: 0.02, rootMargin: '0px 0px -2% 0px' },
     )
 
     targets.forEach((el) => this.observer?.observe(el))
