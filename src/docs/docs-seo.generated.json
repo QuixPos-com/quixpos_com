@@ -2790,7 +2790,7 @@
         "Stammdaten unter „Basisdaten“ pflegen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1323,
+      "wordCount": 1322,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2798,8 +2798,8 @@
       "ogImageAlt": "Einstellungen-Übersicht, Inline-Speichern und Stammdaten – QuixPOS Dokumentation",
       "screenshots": [
         {
-          "url": "/docs/images/kb/android/dialog-status-info.avif",
-          "caption": "Kassenoberfläche mit Zahnrad-Symbol und Standortname („Demo Shop“) in der oberen App-Leiste sowie geöffnetem Info-Dialog",
+          "url": "/docs/images/kb/android/pos-idle.avif",
+          "caption": "Kassenoberfläche mit Zahnrad-Symbol (Einstellungen) und Standortname („Demo Shop“) links in der oberen App-Leiste",
           "width": 2800,
           "height": 1752
         },

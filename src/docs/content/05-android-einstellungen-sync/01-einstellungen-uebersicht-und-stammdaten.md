@@ -23,7 +23,7 @@ Sie öffnen die Einstellungen jederzeit über das **Zahnrad-Symbol** (**Einstell
 - **Querformat und breite Tablets:** Links steht die feste Navigationsleiste mit allen zwölf Bereichen, rechts das zugehörige Einstellungsformular.
 - **Schmales Hochformat (Smartphone):** Zuerst erscheint die Liste aller zwölf Bereiche. Nach dem Antippen eines Bereichs öffnet sich das jeweilige Formular; der **Zurück**-Pfeil oben links führt wieder zur Bereichsliste zurück und ein weiteres Antippen zurück zur Kassenoberfläche.
 
-![Kassenoberfläche mit Zahnrad-Symbol und Standortname („Demo Shop“) in der oberen App-Leiste sowie geöffnetem Info-Dialog](/docs/images/kb/android/dialog-status-info.avif)
+![Kassenoberfläche mit Zahnrad-Symbol (Einstellungen) und Standortname („Demo Shop“) links in der oberen App-Leiste](/docs/images/kb/android/pos-idle.avif)
 
 ## Alle 12 Einstellungsbereiche im Überblick
 
