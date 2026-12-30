@@ -121,6 +121,10 @@ Umfangreiche Prüfaufgaben wie eine komplette Sortimentsprüfung über Artikelst
 
 Alle über den [Telegram-Bot](/docs/telegram-bot) geführten Gespräche lassen sich schreibgeschützt direkt im **Konversation**-Menü von QuixPOS Mgmt mit blauem Telegram-Symbol einsehen — einschließlich gesendeter Artikelbilder (`telegram_send_api_image`) und VFS-Dokumente (`telegram_send_vfs_file`). Im Webchat lassen sich außerdem komplexe **Mehrwellen-Gesamtübersichten** starten, die in einem Durchgang Unternehmensdaten, Lagerbestände, Umsatzstatistik, Marktpreise, Bildersuche, Vision-Prüfung, Bildaufbereitung, Deckungsbeitrag und eine abschließende Telegram-Teamnachricht kombinieren.
 
+![Telegram-App auf dem Smartphone: Direkt vom Bot gesendetes Artikel-Produktfoto (LED-PRO-100), angehängte Checkliste (wareneingang.md), eigene Kostenzeile und deutsche Inline-Buttons](/docs/images/kb/telegram/tg-03-stock-photo-document.avif)
+
+![Telegram-Sprachnachricht im Lageralltag: automatische Transkription (🎤 Transkribiert:) und direkte Serper-Marktpreisabfrage für MON-ACT-5](/docs/images/kb/telegram/tg-07-voice-transcription.avif)
+
 ![Schreibgeschützte Ansicht einer Telegram-Konversation im Chat-Drawer: Blaues Telegram-Symbol, direkt gesendetes Artikel-Produktfoto, angehängte Checkliste und alle grünen Werkzeugsymbole](/docs/images/kb/promo/desktop-1920x1200/21-telegram-bot-assistant.avif)
 
 ![KI-Chat (Detailausschnitt): Wochenbericht-Gesamtübersicht über 4 parallele Werkzeugwellen mit eingebettetem AVIF-Titelbild, KPI-Tabelle und Telegram-Team-Benachrichtigung](/docs/images/kb/promo/crops/crop-04-weekly-executive-hero.avif)

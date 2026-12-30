@@ -132,7 +132,10 @@ function renderImageFigure(
 
   const filename = cleanUrl.split('/').pop() || ''
   const isKbImage = cleanUrl.startsWith('/docs/images/kb/')
-  const isWindowShot = cleanUrl.startsWith('/docs/images/kb/windows/')
+  const isWindowShot =
+    cleanUrl.startsWith('/docs/images/kb/windows/') ||
+    (cleanUrl.startsWith('/docs/images/kb/telegram/') && !filename.startsWith('tg-09-')) ||
+    cleanUrl.startsWith('/docs/images/kb/promo/mobile-390x844/')
   const isPosMultiImage = !isKbImage && cleanUrl.includes('/docs/images/') && !filename.startsWith('quixpos-')
 
   const deviceSwitcherHtml = isPosMultiImage

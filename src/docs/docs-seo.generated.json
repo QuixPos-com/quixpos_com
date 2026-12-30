@@ -35,7 +35,7 @@
       "wordCount": 734,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/uebersicht.jpg",
       "ogImageAlt": "QuixPOS Dokumentation – Handbuch für Android-Kasse, Windows-Server & QuixPOS Mgmt",
       "screenshots": [],
@@ -135,7 +135,7 @@
       "wordCount": 633,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/erste-schritte.jpg",
       "ogImageAlt": "Erste Schritte & Überblick – QuixPOS Dokumentation",
       "screenshots": [],
@@ -376,7 +376,7 @@
       "wordCount": 1406,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/erstinbetriebnahme-android.jpg",
       "ogImageAlt": "Erstinbetriebnahme der QuixPOS Android-App – QuixPOS Dokumentation",
       "screenshots": [
@@ -899,7 +899,7 @@
       "wordCount": 1334,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/katalog-suche-und-varianten.jpg",
       "ogImageAlt": "Katalog, Artikelsuche, Barcode-Scan und Varianten – QuixPOS Dokumentation",
       "screenshots": [
@@ -1064,7 +1064,7 @@
       "wordCount": 1121,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/barzahlung-und-wechselgeld.jpg",
       "ogImageAlt": "Barzahlung, Wechselgeld und Glatter Betrag – QuixPOS Dokumentation",
       "screenshots": [
@@ -2957,7 +2957,7 @@
       "wordCount": 1299,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/eingebetteter-android-server.jpg",
       "ogImageAlt": "Eingebetteter Android-Server (internes quixPosServer-Backend) – QuixPOS Dokumentation",
       "screenshots": [
@@ -4623,7 +4623,7 @@
       "wordCount": 716,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/kategorien-und-sortimentsbaum.jpg",
       "ogImageAlt": "Kategorien, Sortimentsbaum und POS-Kategorie-Freigabe – QuixPOS Dokumentation",
       "screenshots": [
@@ -7111,7 +7111,7 @@
         "4. Interaktive Rückfragen (ask_user) und direkte Benutzerführung (set_user_route)",
         "5. Kennzahlen und Auswertungen über die Codesandbox & Applets"
       ],
-      "wordCount": 1418,
+      "wordCount": 1447,
       "readingMinutes": 7,
       "datePublished": "2026-12-29",
       "dateModified": "2026-12-29",
@@ -7261,6 +7261,18 @@
           "caption": "VFS-Split-View mit dem vom KI-Assistenten erzeugten Dokument notizen/lieferanten-aufnahme.md direkt im integrierten Markdown-Editor",
           "width": 3840,
           "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-03-stock-photo-document.avif",
+          "caption": "Telegram-App auf dem Smartphone: Direkt vom Bot gesendetes Artikel-Produktfoto (LED-PRO-100), angehängte Checkliste (wareneingang.md), eigene Kostenzeile und deutsche Inline-Buttons",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-07-voice-transcription.avif",
+          "caption": "Telegram-Sprachnachricht im Lageralltag: automatische Transkription (🎤 Transkribiert:) und direkte Serper-Marktpreisabfrage für MON-ACT-5",
+          "width": 780,
+          "height": 1688
         },
         {
           "url": "/docs/images/kb/promo/desktop-1920x1200/21-telegram-bot-assistant.avif",
@@ -7555,7 +7567,7 @@
         "Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 953,
+      "wordCount": 1061,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -7563,10 +7575,22 @@
       "ogImageAlt": "Telegram-Bot einrichten und im Alltag nutzen – QuixPOS Dokumentation",
       "screenshots": [
         {
+          "url": "/docs/images/kb/telegram/tg-01-botfather-newbot.avif",
+          "caption": "Neuen Firmen-Bot über @BotFather anlegen (/newbot): Name, Benutzername, kopierbarer Bot-Token und direkter t.me-Link",
+          "width": 780,
+          "height": 1688
+        },
+        {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif",
           "caption": "Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram), Telegram API-Basis-URL und OpenRouter API-Key (keys.openrouter) mit Direktlinks zu @BotFather und OpenRouter",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-02-invite-pin-auth.avif",
+          "caption": "Freischaltung direkt im Telegram-Chat per Einmal-Einladungs-PIN (/start <pin>): sofortige Bestätigung mit Rolle Administrator und anschließender /status-Prüfung",
+          "width": 780,
+          "height": 1688
         },
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif",
@@ -7575,10 +7599,46 @@
           "height": 1200
         },
         {
-          "url": "/docs/images/kb/promo/desktop-1920x1200/21-telegram-bot-assistant.avif",
-          "caption": "Schreibgeschützte Ansicht einer Telegram-Konversation direkt im Chat-Drawer von QuixPOS Mgmt: Gesendetes Artikel-Produktfoto, angehängte Checkliste und grüne Werkzeugsymbole",
+          "url": "/docs/images/kb/telegram/tg-03-stock-photo-document.avif",
+          "caption": "Telegram-Bot im Einsatz (Hell): Direkt gesendetes Produktfoto (LED-PRO-100), angehängte Checkliste (wareneingang.md), Antworttext, eigene Kostenzeile und deutsche Inline-Buttons",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-04-stock-photo-dark.avif",
+          "caption": "Dieselbe Telegram-Bot-Konversation im dunklen Nachtmodus mit Inline-Produktfoto, Dokumentkarte und Kostenübersicht",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-05-pdf-invoice-draft.avif",
+          "caption": "Eingehende PDF-Lieferantenrechnung im Telegram-Chat: automatische Ablage unter attachments/ und vollständige Übernahme in den Wareneingangs-Entwurf",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-07-voice-transcription.avif",
+          "caption": "Sprachnachricht im Telegram-Chat: automatische Transkription (🎤 Transkribiert:) und direkte Serper-Marktpreisabfrage für MON-ACT-5",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-09-webchat-telegram-preview.avif",
+          "caption": "Schreibgeschützte Ansicht derselben Telegram-Konversation direkt im Chat-Drawer von QuixPOS Mgmt mit Inline-Produktfoto, Dokumentkarte und Lösch-Symbol",
           "width": 3840,
           "height": 2400
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-08-live-status-cancel.avif",
+          "caption": "Aktive Statusmeldung in Telegram mit Tipp-Anzeige (typing …) und Schaltfläche „✖ Abbrechen“ zum sofortigen kooperativen Abbruch",
+          "width": 780,
+          "height": 1688
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-06-photo-vision-and-rewind.avif",
+          "caption": "Produktfoto-Erkennung über das Vision-Modell (modelslugvision) sowie Inline-Schaltfläche „↩ Hier fortfahren“ zum Zurückspulen auf eine frühere Antwort",
+          "width": 780,
+          "height": 1688
         }
       ],
       "relatedIds": [
@@ -8523,7 +8583,7 @@
       "wordCount": 607,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/verwaltung-login-und-sichtbarkeit.jpg",
       "ogImageAlt": "Fehlerbehebung: Anmeldung, Passwort-Login und fehlende Einstellungs-Tabs – QuixPOS Dokumentation",
       "screenshots": [
@@ -8653,7 +8713,7 @@
         "2. KI-Bildbearbeitung & Matrix-Mosaik-Generierung",
         "3. Telegram-Bot-Probleme"
       ],
-      "wordCount": 809,
+      "wordCount": 825,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -8671,6 +8731,12 @@
           "caption": "Matrix-Dialog: Bei HTTP-422-Ablehnungen „transparent“ als Hintergrundfarbe wählen, um das Mosaik lokal ohne KI-Bildmodell zu erzeugen",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/telegram/tg-08-live-status-cancel.avif",
+          "caption": "Aktive Statusmeldung in Telegram mit Schaltfläche „✖ Abbrechen“, um hängende oder unerwünschte Antworten sofort kooperativ zu stoppen",
+          "width": 780,
+          "height": 1688
         },
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif",

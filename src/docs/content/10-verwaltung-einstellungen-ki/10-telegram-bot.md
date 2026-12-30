@@ -17,6 +17,8 @@ description: Dieses Dokument zeigt Schritt für Schritt, wie Administratoren ein
 2. Öffnen Sie in QuixPOS Mgmt [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) (Admin-Rechte erforderlich), tragen Sie den Token im Feld **Telegram Bot-Key** (`keys.telegram`) ein und speichern Sie die Zeile. Der Server startet den Bot-Abruf (Polling) automatisch im Hintergrund.
 3. Hinterlegen Sie unter **Einstellungen → Einstellungen** außerdem einen **OpenRouter API-Key** (`keys.openrouter`), sofern kein zentrales [API-Guthaben](/docs/ki-assistent-webchat-und-vfs) genutzt wird.
 
+![Neuen Firmen-Bot über @BotFather anlegen (/newbot): Name, Benutzername, kopierbarer Bot-Token und direkter t.me-Link](/docs/images/kb/telegram/tg-01-botfather-newbot.avif)
+
 ![Einstellungen → Einstellungen: Felder für Telegram Bot-Key (keys.telegram), Telegram API-Basis-URL und OpenRouter API-Key (keys.openrouter) mit Direktlinks zu @BotFather und OpenRouter](/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif)
 
 ## Schritt 2: Mitarbeiter freischalten (`Einstellungen → Mitglieder`)
@@ -35,6 +37,8 @@ Aus Sicherheitsgründen antwortet der Bot **ausschließlich** auf ausdrücklich 
 2. Der Administrator trägt die Chat-ID im Abschnitt **Telegram** samt Namen und Rolle (**Benutzer** oder **Administrator**) ein.
 3. Jede Chat-ID kann pro Unternehmen nur einmal eingetragen werden (`409` bei Duplikat). Oben im Abschnitt zeigt QuixPOS den verbundenen Bot-Namen an.
 
+![Freischaltung direkt im Telegram-Chat per Einmal-Einladungs-PIN (/start <pin>): sofortige Bestätigung mit Rolle Administrator und anschließender /status-Prüfung](/docs/images/kb/telegram/tg-02-invite-pin-auth.avif)
+
 ![Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder mit @BotFather-Anleitung und freigegebenen Chat-IDs](/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif)
 
 ## Nutzung im Alltag: Text, Sprache, Fotos und Dokumente
@@ -48,7 +52,15 @@ Schreiben Sie dem Bot direkt in Telegram wie im [KI-Webchat](/docs/ki-assistent-
   - Erlaubte Dateitypen: **PDF** (`.pdf`), **CSV** (`.csv`), **Excel** (`.xlsx`, `.xls`, `.xlsm`, `.xltx`), **Text** (`.txt`, `.text`) und **JSON** (`.json`) — andere Dateitypen lehnt der Bot mit einer klaren Rückmeldung ab.
   - Eingehende Dokumente werden automatisch im VFS Ihres Unternehmens unter **`attachments/`** gespeichert (bei Namensgleichheit mit `_2`, `_3`, … durchnummeriert) und stehen sofort auch in QuixPOS Mgmt (z. B. für [Wareneingangs-Entwürfe](/docs/wareneingang-und-belegscan)) bereit.
 
-![Schreibgeschützte Ansicht einer Telegram-Konversation direkt im Chat-Drawer von QuixPOS Mgmt: Gesendetes Artikel-Produktfoto, angehängte Checkliste und grüne Werkzeugsymbole](/docs/images/kb/promo/desktop-1920x1200/21-telegram-bot-assistant.avif)
+![Telegram-Bot im Einsatz (Hell): Direkt gesendetes Produktfoto (LED-PRO-100), angehängte Checkliste (wareneingang.md), Antworttext, eigene Kostenzeile und deutsche Inline-Buttons](/docs/images/kb/telegram/tg-03-stock-photo-document.avif)
+
+![Dieselbe Telegram-Bot-Konversation im dunklen Nachtmodus mit Inline-Produktfoto, Dokumentkarte und Kostenübersicht](/docs/images/kb/telegram/tg-04-stock-photo-dark.avif)
+
+![Eingehende PDF-Lieferantenrechnung im Telegram-Chat: automatische Ablage unter attachments/ und vollständige Übernahme in den Wareneingangs-Entwurf](/docs/images/kb/telegram/tg-05-pdf-invoice-draft.avif)
+
+![Sprachnachricht im Telegram-Chat: automatische Transkription (🎤 Transkribiert:) und direkte Serper-Marktpreisabfrage für MON-ACT-5](/docs/images/kb/telegram/tg-07-voice-transcription.avif)
+
+![Schreibgeschützte Ansicht derselben Telegram-Konversation direkt im Chat-Drawer von QuixPOS Mgmt mit Inline-Produktfoto, Dokumentkarte und Lösch-Symbol](/docs/images/kb/telegram/tg-09-webchat-telegram-preview.avif)
 
 ## Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige
 
@@ -64,6 +76,10 @@ Alle Telegram-Verläufe lassen sich zudem schreibgeschützt im Konversations-Dro
 | **`↩ Hier fortfahren`** *(unter Bot-Antworten)* | Spult die aktive Unterhaltung sauber genau auf diesen Gesprächspunkt zurück: alle späteren Nachrichten nach diesem Punkt werden in Telegram und in der Datenbank entfernt, sodass Sie ab dort eine korrigierte Folgefrage stellen können. |
 | **`/id`** | Gibt Ihre eigene numerische Telegram Chat-ID aus (z. B. für die manuelle Freischaltung durch einen Administrator). |
 | **`/status`** | Zeigt den aktuellen Verbindungs-, Rollen- (`Administrator`, `Benutzer` oder `Nicht registriert`) und Aktivitätsstatus (`bereit` / `beschäftigt`) Ihres Telegram-Chats an. |
+
+![Aktive Statusmeldung in Telegram mit Tipp-Anzeige (typing …) und Schaltfläche „✖ Abbrechen“ zum sofortigen kooperativen Abbruch](/docs/images/kb/telegram/tg-08-live-status-cancel.avif)
+
+![Produktfoto-Erkennung über das Vision-Modell (modelslugvision) sowie Inline-Schaltfläche „↩ Hier fortfahren“ zum Zurückspulen auf eine frühere Antwort](/docs/images/kb/telegram/tg-06-photo-vision-and-rewind.avif)
 
 ## Wichtige Einschränkung im Telegram-Modus
 

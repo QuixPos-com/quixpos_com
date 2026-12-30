@@ -45,6 +45,8 @@ description: Dieses Dokument löst typische Probleme beim KI-Assistenten in Quix
 | **Bot hängt bei einer Antwort oder soll korrigiert werden** | Langlaufender Tool-Aufruf oder missverstandene Folgefrage | Während der Verarbeitung auf **`✖ Abbrechen`** tippen; nach einer Antwort auf **`↩ Hier fortfahren`** tippen, um den Verlauf exakt zu diesem Punkt zurückzuspulen, auf **`🗜 Komprimieren`** (`/compact`) zum Verdichten tippen oder **`🔄 Zurücksetzen`** (`/reset` / `/new`) senden. |
 | **Ergebnis im Telegram-Chat weicht von mehrstufigen Webchat-Workflows ab** | Im Telegram-Modus stehen keine parallelen Unteragenten (`subagent`) zur Verfügung | Normales Verhalten: Telegram führt alle Schritte sequentiell mit den Bot-Werkzeugen aus; sehr umfangreiche Multi-Step-Jobs bei Bedarf im Webchat starten. |
 
+![Aktive Statusmeldung in Telegram mit Schaltfläche „✖ Abbrechen“, um hängende oder unerwünschte Antworten sofort kooperativ zu stoppen](/docs/images/kb/telegram/tg-08-live-status-cancel.avif)
+
 ![Abschnitt „Telegram Chats“ unter Einstellungen → Mitglieder: BotFather-Einrichtungshinweis prüfen und autorisierte Chat-IDs freischalten](/docs/images/kb/mgmt/kb-extra/settings-telegram-members.avif)
 
 ## Verwandte Themen
