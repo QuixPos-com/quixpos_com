@@ -9,7 +9,7 @@ description: Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tool
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses technische Referenzdokument erklärt alle **29 Werkzeuge (Tools)** des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole, vollständige Kosten- und Kontext-Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (`openrouter.apibaseurl`, `serper.apibaseurl`, `telegram.apibaseurl`, `modelslugtranscribe`) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (`errors/llm-error-*.json`).
+> Dieses technische Referenzdokument erklärt alle **29 Werkzeuge (Tools)** des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole, vollständige Kosten- und Kontext-Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (`openrouter.apibaseurl`, `serper.apibaseurl`, `telegram.apibaseurl`, `modelslugvision`, `modelslugtranscribe`) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (`errors/llm-error-*.json`).
 
 ## 1. Visuelle Elemente im Chat-Drawer richtig lesen
 
@@ -56,7 +56,7 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
 | Werkzeug-ID | Deutscher Name im Chat | Funktion & technische Grenzen | Verfügbar in |
 | :--- | :--- | :--- | :--- |
 | `search_images` | **Bildersuche** | Durchsucht Google Images über Serper, lädt Treffer automatisch herunter, skaliert sie verhältnistreu auf **`width + height <= 2500`** und speichert sie als AVIF im VFS-Ordner `images/`. | Webchat · Subagent · Telegram |
-| `analyze_image` | **Bildanalyse** | Analysiert **`1` bis `9` Bilder** aus dem VFS (`images/...`) oder dem Artikelbildspeicher (`image/<hash>`). Unterstützt Einzelbild-Beschreibung, Mehrbild-Vergleichsraster, Einzel-Zoom und beschriftete **Zoom-Raster** desselben Bildes über normalisierte Koordinaten (`x`, `y`, `width`, `height` jeweils `0..1`). | Webchat · Subagent · Telegram |
+| `analyze_image` | **Bildanalyse** | Analysiert **`1` bis `9` Bilder** aus dem VFS (`images/...`) oder dem Artikelbildspeicher (`image/<hash>`) über das konfigurierte Vision-Modell (`modelslugvision`, Standard `google/gemini-helium`). Unterstützt Einzelbild-Beschreibung, Mehrbild-Vergleichsraster, Einzel-Zoom und beschriftete **Zoom-Raster** desselben Bildes über normalisierte Koordinaten (`x`, `y`, `width`, `height` jeweils `0..1`). | Webchat · Subagent · Telegram |
 | `edit_image` | **Bildbearbeitung** | Generiert oder bearbeitet Bilder über das konfigurierte OpenRouter-Bildmodell (`modelslugimage`, Standard `meta/muse-image-2`) inkl. Referenzanhängen, Größenstufe und Seitenverhältnis; speichert AVIF im VFS (`width + height <= 2500`). | Webchat · Subagent · Telegram |
 | `web_search` | **Websuche** | Google-Websuche über Serper.dev (`10` Treffer pro Seite, optionaler Zeitraumfilter `day`, `week`, `month`, `year`). | Webchat · Subagent · Telegram |
 | `search_web_price` | **Preissuche** | Ruft aktuelle Händlerpreise über Google Shopping (Serper) ab. | Webchat · Subagent · Telegram |
@@ -125,7 +125,7 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
 
 ![Neu angelegte Konversation nach dem Kompaktieren mit Hinweis „Komprimierter Kontext“](/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif)
 
-## 4. Modell-, Transkriptions- & BYOK-Endpunkt-Konfiguration
+## 4. Modell-, Vision-, Transkriptions- & BYOK-Endpunkt-Konfiguration
 
 Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) kennt QuixPOS folgende verifizierte Unternehmens-Einstellungen (gepflegt unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) bzw. über die Einstellungs-API):
 
@@ -138,6 +138,7 @@ Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) ke
 | `modelslugimage` | **`meta/muse-image-2`** | Primäres KI-Bildmodell für `edit_image` und Matrix-Hintergründe |
 | `modelslugimagefallback` | **`qwen/qwen-image-2.1-turbo`** | Automatisches Ausweich-Bildmodell bei Inhaltsfilter-Ablehnungen (HTTP `422`) |
 | `modelslugremovebg` | **`recraft/remove-background`** | Modell für die automatische Hintergrundfreistellung |
+| `modelslugvision` | **`google/gemini-helium`** | Vision-Modell für Bildanalyse (`analyze_image`) und eingehende Telegram-Fotos *(im zentralen Dienst-Credit-Modus über `OPENROUTER_SERVICE_VISION_MODEL` konfigurierbar)* |
 | `modelslugtranscribe` | **`microsoft/mai-transcribe-2.5`** | Sprach-zu-Text-Modell für Mikrofon-Diktate im Webchat und Telegram-Sprachnachrichten |
 | `openrouter.apibaseurl` | `https://openrouter.ai/api/v1` | Optionaler eigener OpenAI-/OpenRouter-kompatibler Endpunkt (z. B. Firmen-Gateway, Proxy oder lokaler Test-Simulator) — greift **nur bei eigenem `keys.openrouter`** |
 | `serper.apibaseurl` | `https://google.serper.dev` | Optionaler eigener Endpunkt für Bild-, Web- und Preissuche — greift **nur bei eigenem `keys.serper`** |

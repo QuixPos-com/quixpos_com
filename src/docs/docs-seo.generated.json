@@ -3457,7 +3457,7 @@
       "wordCount": 765,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/windows-server-installation.jpg",
       "ogImageAlt": "Windows-Server (quixPosServer): Installation & Betrieb – QuixPOS Dokumentation",
       "screenshots": [],
@@ -3839,7 +3839,7 @@
       "wordCount": 1335,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/anmeldung-und-passwort-auth.jpg",
       "ogImageAlt": "Anmeldung, initiales Admin-Konto und Passwort-Authentifizierung – QuixPOS Dokumentation",
       "screenshots": [
@@ -3983,7 +3983,7 @@
       "wordCount": 1048,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/datenbank-sqlite-und-mssql.jpg",
       "ogImageAlt": "Datenbank-Betrieb: SQLite (Standard), MSSQL und Windows-Defender-Ausnahmen – QuixPOS Dokumentation",
       "screenshots": [
@@ -4135,7 +4135,7 @@
       "wordCount": 1084,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/windows-dienst-cli-und-diagnose.jpg",
       "ogImageAlt": "Windows-Dienst, Befehlszeile (CLI), Protokolle und Ereignisanzeige – QuixPOS Dokumentation",
       "screenshots": [
@@ -6451,10 +6451,10 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 781,
+      "wordCount": 782,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/verwaltung-einstellungen-ki.jpg",
       "ogImageAlt": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Dokumentation",
       "screenshots": [],
@@ -6571,10 +6571,10 @@
         "Welcher Tab standardmäßig geöffnet wird",
         "Alle Konfigurationsschlüssel im Tab Einstellungen"
       ],
-      "wordCount": 805,
+      "wordCount": 821,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/einstellungen-dialog-und-rechte.jpg",
       "ogImageAlt": "Einstellungen-Dialog: Alle 14 Tabs und Sichtbarkeitsregeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6598,7 +6598,7 @@
         },
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-einstellungen-keys.avif",
-          "caption": "Einstellungen → Einstellungen: Alle 13 sichtbaren Konfigurationsschlüssel inkl. API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Bild- & Transkriptionsmodellen sowie Prompts",
+          "caption": "Einstellungen → Einstellungen: Alle 14 sichtbaren Konfigurationsschlüssel inkl. API-Basis-URLs, Direktlinks zu OpenRouter/Serper/Telegram, Bild-, Vision- & Transkriptionsmodellen sowie Prompts",
           "width": 1920,
           "height": 1200
         },
@@ -6659,7 +6659,7 @@
       "wordCount": 776,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/unternehmen-und-mitglieder.jpg",
       "ogImageAlt": "Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung – QuixPOS Dokumentation",
       "screenshots": [
@@ -6740,7 +6740,7 @@
       "wordCount": 648,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/pos-terminals-verwalten.jpg",
       "ogImageAlt": "POS-Terminals anlegen, koppeln, Kategorien freigeben und entkoppeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6974,10 +6974,10 @@
         "Datei-Arbeitsbereich (VFS — Virtual Filesystem)",
         "API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 904,
+      "wordCount": 917,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
       "ogImageAlt": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben – QuixPOS Dokumentation",
       "screenshots": [
@@ -7333,7 +7333,7 @@
       "seoTitle": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Docs",
       "seoDescription": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten…",
       "socialDescription": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat…",
-      "abstract": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole, vollständige Kosten- und Kontext-Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (openrouter.apibaseurl, serper.apibaseurl, telegram.apibaseurl, modelslugtranscribe) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (errors/llm-error-*.json).",
+      "abstract": "Dieses technische Referenzdokument erklärt alle 29 Werkzeuge (Tools) des QuixPOS KI-Assistenten mit ihren deutschen Bezeichnungen, Parametern, Grenzwerten und Kanal-Verfügbarkeiten (Webchat, Subagent, Telegram), beschreibt die visuellen Statussymbole, vollständige Kosten- und Kontext-Popovers im Chat-Drawer, die Architektur von Subagenten, Kontext-Kompaktierung und isolierter Codesandbox, listet sämtliche KI-Modell- und BYOK-Endpunktschlüssel (openrouter.apibaseurl, serper.apibaseurl, telegram.apibaseurl, modelslugvision, modelslugtranscribe) auf und erläutert Datenschutz, Mandantenisolation sowie automatische Fehlerprotokolle (errors/llm-error-*.json).",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -7357,13 +7357,13 @@
         "1. Visuelle Elemente im Chat-Drawer richtig lesen",
         "2. Vollständige Referenz aller 29 KI-Werkzeuge",
         "3. Technische Architektur, Grenzwerte & Schutzmechanismen",
-        "4. Modell-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
+        "4. Modell-, Vision-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
         "5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (errors/)"
       ],
-      "wordCount": 1926,
+      "wordCount": 1950,
       "readingMinutes": 9,
       "datePublished": "2026-12-29",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/ki-werkzeuge-architektur-und-technik.jpg",
       "ogImageAlt": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Dokumentation",
       "screenshots": [
@@ -7555,10 +7555,10 @@
         "Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 941,
-      "readingMinutes": 4,
+      "wordCount": 953,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/telegram-bot.jpg",
       "ogImageAlt": "Telegram-Bot einrichten und im Alltag nutzen – QuixPOS Dokumentation",
       "screenshots": [
@@ -8654,10 +8654,10 @@
         "2. KI-Bildbearbeitung & Matrix-Mosaik-Generierung",
         "3. Telegram-Bot-Probleme"
       ],
-      "wordCount": 781,
+      "wordCount": 809,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/ki-bildgenerierung-und-telegram-fehler.jpg",
       "ogImageAlt": "Fehlerbehebung: KI-Chat, Bildgenerierung (422) und Telegram-Bot – QuixPOS Dokumentation",
       "screenshots": [
@@ -8708,6 +8708,10 @@
           "answer": "Ursache: Ungültiges Modell, Rate-Limit, vorübergehende Anbieterstörung oder falsch gesetzte BYOK-Endpunkt-URL (openrouter.apibaseurl). Lösung: 1) Das rote Fehlerbanner im Chat nennt direkt den Pfad des automatisch gespeicherten, bereinigten Fehlerprotokolls im VFS unter errors/llm-error-<Zeitstempel>-….json (API-Schlüssel und Tokens werden darin automatisch geschwärzt).<br>2) Öffnen Sie die Datei im VFS-Split-View zur Diagnose oder senden Sie sie an den Support.<br>3) Falls openrouter.apibaseurl, serper.apibaseurl oder telegram.apibaseurl gesetzt ist, prüfen Sie Erreichbarkeit und Pfad (diese greifen nur bei eigenem keys.*)."
         },
         {
+          "question": "Wie behebe ich: Bildanalyse (analyze_image) oder Telegram-Fotoanalyse schlägt fehl?",
+          "answer": "Ursache: Ungültiges Vision-Modell oder fehlender OpenRouter-Zugang. Lösung: Prüfen Sie unter Einstellungen → Einstellungen den Schlüssel modelslugvision (Modellslug Vision, Standard: google/gemini-helium) sowie keys.openrouter bzw. das API-Guthaben."
+        },
+        {
           "question": "Wie behebe ich: Sprachaufnahme im Chat oder Telegram-Sprachnachricht schlägt fehl?",
           "answer": "Ursache: Ungültiges Transkriptionsmodell oder fehlender OpenRouter-Zugang. Lösung: Prüfen Sie unter Einstellungen → Einstellungen den Schlüssel modelslugtranscribe (Standard: microsoft/mai-transcribe-2.5) sowie keys.openrouter bzw. das API-Guthaben."
         },
@@ -8734,10 +8738,6 @@
         {
           "question": "Wie behebe ich: Telegram-Einladungs-PIN abgelehnt oder „Zu viele ungültige PIN-Versuche…“?",
           "answer": "Ursache: Einmal-PIN wurde bereits verbraucht, vertippt oder Rate-Limit wurde ausgelöst. Lösung: Jede Einladungs-PIN gilt genau einmal. Nach mehreren Fehlversuchen greift das Rate-Limit automatisch — kurz warten und vom Administrator unter Einstellungen → Mitglieder → Einladungs-PINs eine frische Telegram-PIN samt Deep-Link erstellen lassen."
-        },
-        {
-          "question": "Wie behebe ich: Dokument wird mit Fehlermeldung abgelehnt?",
-          "answer": "Ursache: Dateityp nicht erlaubt oder Datei überschreitet das 20-MB-Telegram-Limit (Document exceeds the 20 MB Telegram download limit). Lösung: Nur PDF, CSV, Excel (.xlsx/.xls/.xlsm/.xltx), TXT oder JSON bis max. 20 MB senden; größere Dateien direkt im Webchat in QuixPOS Mgmt hochladen."
         }
       ],
       "prevId": "verwaltung-login-und-sichtbarkeit",

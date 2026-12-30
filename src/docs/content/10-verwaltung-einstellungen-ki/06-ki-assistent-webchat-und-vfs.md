@@ -41,7 +41,7 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 ### `@`-Erwähnungen, Anhänge und Sprachaufnahme
 
 - **`@`- und `§`-Erwähnungen:** Tippen Sie `@`, um direkt Dateien aus dem VFS anzupinnen, oder `§`, um gezielt eines der KI-Werkzeuge über seinen deutschen Namen anzusprechen (z. B. `§Artikelsuche`, `§Bildersuche`, `§[Datei bearbeiten]`).
-- **Anhänge & Dokumente:** Ziehen Sie PDFs, Bilder, CSV- oder Excel-Dateien direkt in das Eingabefeld (Vorschau-Tray für vorgemerkte Anhänge; hochgeladene Dateien landen strukturiert im VFS unter `attachments/`).
+- **Anhänge & Dokumente:** Ziehen Sie PDFs, Bilder, CSV- oder Excel-Dateien direkt in das Eingabefeld (Vorschau-Tray für vorgemerkte Anhänge; hochgeladene Dateien landen strukturiert im VFS unter `attachments/`). Für die KI-Bildanalyse (`analyze_image`) nutzt der Server das konfigurierte Vision-Modell (`modelslugvision`, Standard `google/gemini-helium`).
 - **Sprachaufnahme:** Über das Mikrofon-Symbol diktieren Sie Anfragen per Sprache; der Server transkribiert die Aufnahme automatisch über das konfigurierte Transkriptionsmodell (`modelslugtranscribe`, Standard `microsoft/mai-transcribe-2.5`).
 
 ![Kontext-Auswahl über @-Erwähnungen für Dateien und Werkzeuge im Chat-Eingabefeld](/docs/images/kb/mgmt/13-chat-drawer/chat-mention-autocomplete.avif)
