@@ -19,7 +19,7 @@ QuixPOS Mgmt öffnet sich im Browser (unter Windows standardmäßig unter `http:
 | :--- | :--- | :--- |
 | **Artikel** | `Liste`, `Tabelle`, `Kategorieen`, `Lager`, `Marken`, `Versandklassen`, `Vorlagen`, `Merkmale` | Sortiment, Stammdaten, Kategorien, Bestände, Marken, Versandklassen, Etikettenvorlagen und Merkmale |
 | **Lieferung** | `Liste`, `Neu`, `Lieferanten` | Wareneingänge, PDF-/Rechnungs-Belegscan und Lieferantenverzeichnis |
-| **Auftrag** | `Auftrag`, `Angebot`, `Ausliefern`, `Retoure`, `Zahlungen`, `Versandarten` | Angebote, Bestellungen, Versand, Kundenretouren, Zahlungsjournal und Versanddienstleister |
+| **Auftrag** | `Auftrag`, `Angebot`, `Ausliefern`, `Retoure`, `Zahlungen`, `Konten`, `Versandarten` | Angebote, Bestellungen, Versand, Kundenretouren, Zahlungsjournal, Zahlungskonten und Versanddienstleister |
 | **Kunde** | `Liste`, `neu`, `Gruppen` | Kundenkartei, neue Kunden anlegen und Kundengruppen |
 | **Infos** | `Artikel-Historie`, `Logbuch`, `Journal`, `Statistik` | Änderungsverläufe, unveränderliches Buchungsjournal und Auswertungen |
 

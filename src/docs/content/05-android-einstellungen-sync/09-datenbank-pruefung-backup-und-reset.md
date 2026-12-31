@@ -15,7 +15,7 @@ description: Unter Einstellungen → Import / Export prüfen Sie die aktuelle Da
 
 - **Datenbank-Werkzeuge & Version:** **Einstellungen → Import / Export**
 - **Über QuixPOS (Android):** Tippen Sie in der Artikelansicht auf die **Logo-Kachel** links oben (im Web öffnet derselbe Tipp den Dialog **Demo-Modus**).
-- **In-App-Changelog (3 Kanäle):** Erreichbar über **Einstellungen → Admin → Changelog ansehen** sowie über den **Info**-Dialog auf der Kassenoberfläche, sobald ein Update verfügbar ist.
+- **In-App-Changelog (3 Direkt-APK-Kanäle):** Bei der Direkt-APK-Ausgabe erreichbar über **Einstellungen → Admin → Changelog ansehen** sowie über den **Info**-Dialog auf der Kassenoberfläche, sobald ein Update verfügbar ist (in der Google-Play-Store-Ausgabe erfolgen Updates ausschließlich über Google Play; das vollständige Änderungsprotokoll bleibt jederzeit über **Über QuixPOS → Changelog ansehen** abrufbar).
 
 ## Datenbankversion und automatische Schema-Upgrades
 
@@ -74,8 +74,8 @@ Tippen Sie im Katalog auf die **Logo-Kachel** links oben, öffnet sich **Über Q
 - **Kassen-Seriennummer:** die in den TSE-Einstellungen hinterlegte Kassen-ID (markier- und kopierbar)
 - **Build-ID:** die exakt installierte App-Version / Build-Kennung (markier- und kopierbar – wichtig für Support-Anfragen)
 
-### Zweisprachiges 3-Kanal-Changelog direkt in der App
-Das In-App-**Changelog** erreichen Sie unter **Einstellungen → Admin → Changelog ansehen** sowie über den **Info**-Dialog (bei verfügbarem Update zeigt der **Info**-Dialog zusätzlich direkt bis zu 6 **Neuigkeiten** als Vorschau an; ein Tipp darauf öffnet den vollen Dialog):
+### Zweisprachiges Changelog & 5-Kanal-Versionsmodell
+QuixPOS verwendet für alle Kandidaten- und Produktiv-Releases feste semantische Versionsnummern (`MAJOR.MINOR.PATCH`, z. B. `0.0.1`) über **fünf Release-Kanäle**: **Direkt-APK** (`Release` + `pos.quixpos.com`, `Candidate`, `Snapshot` + Demo-Web-Apps `posdemo.quixpos.com` / `posdemo2.quixpos.com`) sowie **Google Play Store** (`play-release` und `play-candidate`). Das In-App-**Changelog** erreichen Sie in der Direkt-APK-Ausgabe unter **Einstellungen → Admin → Changelog ansehen** sowie über den **Info**-Dialog (bei verfügbarem Update zeigt der **Info**-Dialog zusätzlich direkt bis zu 6 **Neuigkeiten** als Vorschau an; ein Tipp darauf öffnet den vollen Dialog); in der Google-Play-Ausgabe rufen Sie das Änderungsprotokoll jederzeit über **Über QuixPOS → Changelog ansehen** im Browser auf:
 
 - **Vergleich aller 3 Kanäle:** Wechseln Sie oben per Auswahlleiste zwischen **Release**, **Candidate** und **Snapshot**.
 - **Änderungszähler & Status:** QuixPOS vergleicht Ihre **installierte Build-ID** mit dem jeweiligen Kanal und zeigt **+N** (neue verfügbare Änderungen), **−N** (Ihr Build ist dem Kanal voraus) oder **Aktuell** (`✓`) an.

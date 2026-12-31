@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2026-12-31",
   "pages": {
     "uebersicht": {
       "id": "uebersicht",
@@ -32,7 +32,7 @@
         "Schnellzuordnung nach Produkt & Aufgabe",
         "Alle Themenbereiche im Überblick"
       ],
-      "wordCount": 741,
+      "wordCount": 765,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -96,7 +96,7 @@
         {
           "id": "verwaltung-verkauf-kunden",
           "title": "QuixPOS Mgmt: Verkauf, Versand & Kunden",
-          "description": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln, Auslieferungen mit…",
+          "description": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln (inkl.",
           "url": "/docs/verwaltung-verkauf-kunden"
         },
         {
@@ -373,13 +373,25 @@
         "Schritt 4: Ersten Funktionscheck durchführen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1406,
+      "wordCount": 1462,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/erstinbetriebnahme-android.jpg",
       "ogImageAlt": "Erstinbetriebnahme der QuixPOS Android-App – QuixPOS Dokumentation",
       "screenshots": [
+        {
+          "url": "/docs/images/kb/android/first-open-android-enabled.avif",
+          "caption": "Einrichtungsdialog „Willkommen bei QuixPOS“ beim Erststart mit aktiviertem internem Server, Firmenname und optionaler Demo-TSE",
+          "width": 2800,
+          "height": 1752
+        },
+        {
+          "url": "/docs/images/kb/android/first-open-android-pin.avif",
+          "caption": "Dialog „Admin-Einladungs-PIN“ nach Einrichtung des internen Servers mit einmaliger 6-stelliger PIN und kopierbaren LAN-Adressen",
+          "width": 2800,
+          "height": 1752
+        },
         {
           "url": "/docs/images/kb/android/settings-baseinfo.avif",
           "caption": "Einstellungen → Basisdaten mit Sprache, Firma, Standortname, Adresse, Währung und Steuernummer",
@@ -664,10 +676,10 @@
         "KI-Assistent, Erweiterungen & Sicherheit",
         "Häufige Abkürzungen auf einen Blick"
       ],
-      "wordCount": 1400,
+      "wordCount": 1427,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/glossar-begriffe.jpg",
       "ogImageAlt": "Glossar: Wichtige QuixPOS-Begriffe und Abkürzungen – QuixPOS Dokumentation",
       "screenshots": [],
@@ -896,8 +908,8 @@
         "Varianten, Optionslisten und Stücklisten",
         "Artikel- und Kategorieinformationen per langem Drücken (1,5 Sekunden)"
       ],
-      "wordCount": 1334,
-      "readingMinutes": 6,
+      "wordCount": 1383,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/katalog-suche-und-varianten.jpg",
@@ -2681,7 +2693,7 @@
         "Backups"
       ],
       "h2Headings": [],
-      "wordCount": 922,
+      "wordCount": 931,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-28",
@@ -2954,7 +2966,7 @@
         "Live-Statuskarte „Interner Server – Infos“ und Bedienung",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1299,
+      "wordCount": 1351,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -3066,7 +3078,7 @@
       "seoTitle": "Admin-Schutz und PIN-Sperre – QuixPOS Dokumentation",
       "seoDescription": "Unter Einstellungen → Admin legen Sie eine numerische Admin-PIN fest und bestimmen, welche Kassenfunktionen – Kunde anlegen, Ausliefern auf Rechnung und…",
       "socialDescription": "Unter Einstellungen → Admin legen Sie eine numerische Admin-PIN fest und bestimmen, welche Kassenfunktionen – Kunde anlegen, Ausliefern auf Rechnung und Einstellungen – nur im freigeschalteten…",
-      "abstract": "Unter Einstellungen → Admin legen Sie eine numerische Admin-PIN fest und bestimmen, welche Kassenfunktionen – Kunde anlegen, Ausliefern auf Rechnung und Einstellungen – nur im freigeschalteten Admin-Modus erlaubt sind. Dieselbe Admin-PIN schützt außerdem das Aktivieren und Verlassen des passiven Kundendisplay-Modus. Zusätzlich verwalten Sie auf Android im Bereich Admin den Update-Kanal (Release, Candidate, Snapshot) sowie den direkten Zugriff auf das In-App-Changelog.",
+      "abstract": "Unter Einstellungen → Admin legen Sie eine numerische Admin-PIN fest und bestimmen, welche Kassenfunktionen – Kunde anlegen, Ausliefern auf Rechnung und Einstellungen – nur im freigeschalteten Admin-Modus erlaubt sind. Dieselbe Admin-PIN schützt außerdem das Aktivieren und Verlassen des passiven Kundendisplay-Modus. Bei der Direkt-APK-Ausgabe (pos.quixpos.com) verwalten Sie unter Admin zusätzlich den Update-Kanal (Release, Candidate, Snapshot) sowie den Zugriff auf das In-App-Changelog (in der Google-Play-Store-Ausgabe erfolgen Updates ausschließlich über Google Play).",
       "categoryId": "android-einstellungen-sync",
       "categoryTitle": "Android-Kasse: Einstellungen, Synchronisation & Backups",
       "appliesTo": [
@@ -3087,11 +3099,11 @@
         "Admin-PIN einrichten, ändern oder entfernen",
         "Geschützte Aktionen festlegen",
         "Bedienung im Kassenalltag: Benutzer-Modus vs. Admin-Modus",
-        "App-Updates und Update-Kanäle (nur Android)",
+        "App-Updates und Update-Kanäle (Direkt-APK vs. Google Play Store)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 929,
-      "readingMinutes": 4,
+      "wordCount": 1018,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/admin-schutz-und-pin.jpg",
@@ -3391,7 +3403,7 @@
         "Automatische Datenbank-Prüfung beim App-Start & „Datenbank gesperrt“",
         "Über QuixPOS, 3-Kanal-Changelog und Fehlerberichte"
       ],
-      "wordCount": 1275,
+      "wordCount": 1346,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3926,7 +3938,7 @@
         "Zeitzone und Protokollierung",
         "Backups, Hintergrunddienste und optionale Integrationen"
       ],
-      "wordCount": 1106,
+      "wordCount": 1141,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3980,7 +3992,7 @@
         "Microsoft SQL Server (MSSQL) einrichten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1063,
+      "wordCount": 1079,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -4301,10 +4313,10 @@
         "Aufbau der Artikel-Detailansicht",
         "Wichtige Hinweise"
       ],
-      "wordCount": 774,
+      "wordCount": 776,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/navigation-und-artikeluebersicht.jpg",
       "ogImageAlt": "Navigation in QuixPOS Mgmt, Artikelliste und Tabellenansicht – QuixPOS Dokumentation",
       "screenshots": [
@@ -4403,7 +4415,7 @@
         "Zwei Artikel zusammenführen (Vereinen)",
         "Artikel löschen und Löschschutz-Regeln"
       ],
-      "wordCount": 979,
+      "wordCount": 1144,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -4469,6 +4481,18 @@
           "caption": "Sicherheitsabfrage beim endgültigen Löschen eines Artikels",
           "width": 1920,
           "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/dialog-delete-parent-warn.avif",
+          "caption": "Schritt 1 beim Löschen eines Vaterartikels: Warndialog „Artikel hat Varianten“ mit Vorschau der betroffenen Kindartikel und „Weiter zum Löschen“",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/dialog-delete-parent-confirm.avif",
+          "caption": "Schritt 2 beim Löschen eines Vaterartikels: Doppelbestätigung „Endgültig rekursiv löschen?“ mit Gesamtanzahl aller betroffenen Artikel",
+          "width": 1920,
+          "height": 1200
         }
       ],
       "relatedIds": [
@@ -4520,10 +4544,10 @@
         "3. Stückliste (Set / Bundle / Baugruppe)",
         "4. Optionsliste (Zusatz- und Pflichtoptionen)"
       ],
-      "wordCount": 946,
+      "wordCount": 982,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/artikeltypen-varianten-stueckliste-optionen.jpg",
       "ogImageAlt": "Artikeltypen: Einzelartikel, Varianten (Vater/Kind), Stückliste und Optionsliste – QuixPOS Dokumentation",
       "screenshots": [
@@ -4905,10 +4929,10 @@
         "Hintergrund entfernen und im KI-Chat bearbeiten",
         "Matrix-Mosaik & KI-Hintergrundgenerierung (Matrix)"
       ],
-      "wordCount": 757,
+      "wordCount": 805,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/artikelbilder-und-hintergrundgenerierung.jpg",
       "ogImageAlt": "Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung – QuixPOS Dokumentation",
       "screenshots": [
@@ -5753,9 +5777,9 @@
       "canonicalPath": "/docs/verwaltung-verkauf-kunden",
       "title": "QuixPOS Mgmt: Verkauf, Versand & Kunden",
       "seoTitle": "QuixPOS Mgmt: Verkauf, Versand & Kunden – QuixPOS Dokumentation",
-      "seoDescription": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln, Auslieferungen mit…",
-      "socialDescription": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln, Auslieferungen mit Bestandsbuchung und Storno, Versandarten…",
-      "abstract": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln, Auslieferungen mit Bestandsbuchung und Storno, Versandarten und DHL-Paket-DE-Anbindung, Kundenretouren, Zahlungsjournal und Konten, Kundenstamm samt Kundengruppen sowie die Konfiguration aller Nummernkreise.",
+      "seoDescription": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln (inkl.",
+      "socialDescription": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln (inkl.",
+      "abstract": "Dieser Bereich deckt den gesamten Verkaufs-, Versand- und Kundenprozess in QuixPOS Mgmt ab: Angebote erstellen und in Aufträge umwandeln (inkl. Kassen- und Webshop-Auftragsimport), Auslieferungen mit Bestandsbuchung und Storno, Versandarten und DHL-Paket-DE-Anbindung, Kundenretouren, Zahlungsjournal (Auftrag → Zahlungen) samt zentraler Kontenverwaltung und Zusammenführen (Auftrag → Konten), Kundenstamm mit Kundengruppen sowie die Konfiguration aller Nummernkreise.",
       "categoryId": "verwaltung-verkauf-kunden",
       "categoryTitle": "QuixPOS Mgmt: Verkauf, Versand & Kunden",
       "appliesTo": [],
@@ -5772,7 +5796,7 @@
         "Kunden"
       ],
       "h2Headings": [],
-      "wordCount": 498,
+      "wordCount": 524,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5818,7 +5842,7 @@
         {
           "id": "zahlungen-und-konten",
           "title": "Konten verwalten sowie Zahlungen buchen und stornieren",
-          "description": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die Erfassung von Zahlungen und Erstattungen (negative Beträge) auf Aufträgen und…",
+          "description": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die zentrale Kontenverwaltung unter Auftrag → Konten (Zahlungskonten anlegen, suchen…",
           "url": "/docs/zahlungen-und-konten"
         },
         {
@@ -5870,8 +5894,8 @@
         "Aufträge verwalten, PDFs erzeugen und Kassen-Aufträge erkennen",
         "Löschschutz bei Angeboten und Aufträgen (409)"
       ],
-      "wordCount": 722,
-      "readingMinutes": 3,
+      "wordCount": 793,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-29",
       "ogImage": "/docs/og/angebote-und-auftraege.jpg",
@@ -6068,7 +6092,7 @@
       "wordCount": 598,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/versandarten-und-dhl.jpg",
       "ogImageAlt": "Versandarten (Carriers), Pakete und DHL-Anbindung – QuixPOS Dokumentation",
       "screenshots": [
@@ -6187,9 +6211,9 @@
       "canonicalPath": "/docs/zahlungen-und-konten",
       "title": "Konten verwalten sowie Zahlungen buchen und stornieren",
       "seoTitle": "Konten verwalten sowie Zahlungen buchen und stornieren – QuixPOS Docs",
-      "seoDescription": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die Erfassung von Zahlungen und Erstattungen (negative Beträge) auf Aufträgen und…",
-      "socialDescription": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die Erfassung von Zahlungen und Erstattungen (negative Beträge) auf Aufträgen und Retouren, alle sieben Zahlungsarten, die…",
-      "abstract": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die Erfassung von Zahlungen und Erstattungen (negative Beträge) auf Aufträgen und Retouren, alle sieben Zahlungsarten, die Verwaltung von Zahlungskonten samt Löschschutz (409) sowie das revisionssichere Stornieren von Zahlungen über PAYMENT_STORNO im Buchungsjournal.",
+      "seoDescription": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die zentrale Kontenverwaltung unter Auftrag → Konten (Zahlungskonten anlegen, suchen…",
+      "socialDescription": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die zentrale Kontenverwaltung unter Auftrag → Konten (Zahlungskonten anlegen, suchen, inline umbenennen, Zahlungsart umstellen…",
+      "abstract": "Dieses Dokument erklärt das Zahlungsjournal unter Auftrag → Zahlungen, die zentrale Kontenverwaltung unter Auftrag → Konten (Zahlungskonten anlegen, suchen, inline umbenennen, Zahlungsart umstellen, zwei Konten samt Zahlungen und FinTS-Zuordnungen zusammenführen sowie ungenutzte Konten löschen), die Erfassung von Zahlungen und Erstattungen (negative Beträge) auf Aufträgen und Retouren, alle sieben Zahlungsarten sowie das revisionssichere Stornieren über PAYMENT_STORNO im Buchungsjournal.",
       "categoryId": "verwaltung-verkauf-kunden",
       "categoryTitle": "QuixPOS Mgmt: Verkauf, Versand & Kunden",
       "appliesTo": [
@@ -6210,22 +6234,34 @@
         "Zahlungen"
       ],
       "h2Headings": [
-        "Wo Sie Zahlungen einsehen und buchen",
+        "Wo Sie Zahlungen und Zahlungskonten verwalten",
+        "Zahlungskonten verwalten (Auftrag → Konten)",
         "Unterstützte Zahlungsarten",
         "Zahlung oder Erstattung erfassen",
-        "Zahlung entfernen / stornieren (PAYMENT_STORNO)",
-        "Zahlungskonten und Löschschutz (409)"
+        "Zahlung entfernen / stornieren (PAYMENT_STORNO)"
       ],
-      "wordCount": 493,
-      "readingMinutes": 2,
+      "wordCount": 950,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/zahlungen-und-konten.jpg",
       "ogImageAlt": "Konten verwalten sowie Zahlungen buchen und stornieren – QuixPOS Dokumentation",
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/11-fulfillment-returns/payments-list.avif",
           "caption": "Auftrag → Zahlungen: Zentrales Zahlungsjournal mit Filterleiste für Belegart, Kunde, Zahlungsart und Zeitraum",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/auftrag-konten-list.avif",
+          "caption": "Auftrag → Konten: Kontenübersicht mit Such-/Neuanlage-Leiste, Zahlungsarten, Buchungsstatistiken, Zusammenführen- und Löschen-Schaltflächen",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/dialog-account-merge.avif",
+          "caption": "Dialog „Konto zusammenführen“ mit Quellkonto, Zielkonto-Auswahl und Warnhinweis zur Umbuchung aller Zahlungen und FinTS-Zuordnungen",
           "width": 1920,
           "height": 1200
         },
@@ -6254,7 +6290,8 @@
         "kundenretouren",
         "buchungsjournal-und-historie",
         "barzahlung-und-wechselgeld",
-        "sumup-kartenzahlung-ablauf"
+        "sumup-kartenzahlung-ablauf",
+        "verwaltung-loesch-und-buchungsfehler"
       ],
       "howToSteps": [],
       "faqItems": [],
@@ -6386,7 +6423,7 @@
       "wordCount": 598,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/nummernkreise.jpg",
       "ogImageAlt": "Nummernkreise für Belege und Dokumente konfigurieren – QuixPOS Dokumentation",
       "screenshots": [
@@ -6436,7 +6473,7 @@
       "seoTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Docs",
       "seoDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln…",
       "socialDescription": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, Banking (FinTS…",
-      "abstract": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, Banking (FinTS 3.0), POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat mit VFS, OpenRouter-Guthabenanzeige und API-Guthaben, Applets/Skills/Timer, Telegram-Bot sowie Sicherheit und MCP (OAuth).",
+      "abstract": "Dieser Bereich deckt sämtliche Verwaltungs-, System- und KI-Funktionen in QuixPOS Mgmt ab: alle 15 Tabs des Einstellungen-Dialogs samt Sichtbarkeitsregeln, Unternehmen und Mitglieder, Banking (FinTS 3.0 inkl. Kontenabruf, TAN-Freigabe, CAMT.052/MT940-Umsätzen & Zahlungsabgleich), POS-Terminal-Verwaltung, Drucker und Drucker-Agent, Server-Backups und Mandanten-Import/Export, KI-Webchat (Standardmodell Luna) mit VFS, OpenRouter-Guthabenanzeige und API-Guthaben, Applets/Skills (inkl. virtuellem KB-Skill skills/quixpos-kb/)/Timer, Telegram-Bot sowie Sicherheit und MCP (OAuth).",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [],
@@ -6452,7 +6489,7 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 849,
+      "wordCount": 884,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -6485,8 +6522,8 @@
         },
         {
           "id": "banking-fints-konten",
-          "title": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten",
-          "description": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder…",
+          "title": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze",
+          "description": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0…",
           "url": "/docs/banking-fints-konten"
         },
         {
@@ -6578,7 +6615,7 @@
         "Welcher Tab standardmäßig geöffnet wird",
         "Alle Konfigurationsschlüssel im Tab Einstellungen"
       ],
-      "wordCount": 888,
+      "wordCount": 904,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -6587,7 +6624,7 @@
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-15-tabs-dark.avif",
-          "caption": "Einstellungen-Dialog mit allen 15 Registerkarten für Administratoren (inkl. Banking und DB-Version 44 in der Fußzeile)",
+          "caption": "Einstellungen-Dialog mit allen 15 Registerkarten für Administratoren (inkl. Banking und DB-Version 45 in der Fußzeile)",
           "width": 1920,
           "height": 1200
         },
@@ -6713,11 +6750,11 @@
       "id": "banking-fints-konten",
       "kind": "article",
       "canonicalPath": "/docs/banking-fints-konten",
-      "title": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten",
-      "seoTitle": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten – QuixPOS Docs",
-      "seoDescription": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder…",
-      "socialDescription": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder mehrere FinTS 3.0 (PIN/TAN)-Bankkonten (mit…",
-      "abstract": "Dieses Dokument erklärt den Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (verfügbar ab Datenbankschema v44): wie Administratoren ein oder mehrere FinTS 3.0 (PIN/TAN)-Bankkonten (mit integrierten Sparkasse-Vorlagen für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) einrichten, sicher per AES-256-GCM verschlüsselte Online-Banking-PINs speichern, TAN-Verfahren (pushTAN 2.0, chipTAN, smsTAN) und QuixPOS-Zahlungskonten verknüpfen sowie eingerichtete Bankkonten bearbeiten oder entfernen.",
+      "title": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze",
+      "seoTitle": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze – QuixPOS Docs",
+      "seoDescription": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0…",
+      "socialDescription": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge (mit integrierten…",
+      "abstract": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge (mit integrierten Sparkasse-Vorlagen für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) und AES-256-GCM verschlüsselten PINs einrichten, per Kontenabruf alle verfügbaren Bankkonten samt PSD2-TAN-Freigabe (pushTAN 2.0 decoupled sowie manuelles chipTAN/photoTAN/smsTAN) ermitteln, Salden und CAMT.052-/MT940-Umsätze abrufen, erkannte Konten einzelnen QuixPOS-Zahlungskonten zuordnen und synchronisierte Bankumsätze im Tab Synchronisierte Umsätze filtern und mit QuixPOS-Zahlungen abgleichen.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -6735,20 +6772,22 @@
         "Eingebetteter Android-Server",
         "Banking",
         "FinTS",
-        "Bankkonten"
+        "Bankzugänge"
       ],
       "h2Headings": [
         "Überblick, Rechte und Sicherheit",
-        "Neues FinTS-Bankkonto einrichten",
-        "Statuskarten, Bearbeiten und Entfernen",
-        "Häufige Validierungs- und Fehlermeldungen"
+        "Schritt 1: Neuen FinTS-Bankzugang einrichten",
+        "Schritt 2: Bankkonten ermitteln (Konten abrufen) & PSD2-TAN-Freigabe",
+        "Schritt 3: Erkannte Bankkonten konfigurieren und Umsätze abrufen",
+        "Schritt 4: Synchronisierte Umsätze filtern und mit Zahlungen abgleichen",
+        "Statuskarten, Bearbeiten, Fehleranzeige und Entfernen"
       ],
-      "wordCount": 823,
-      "readingMinutes": 4,
+      "wordCount": 1726,
+      "readingMinutes": 8,
       "datePublished": "2026-12-30",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/banking-fints-konten.jpg",
-      "ogImageAlt": "Banking (FinTS 3.0): Bankkonten und Sparkasse-Zugänge einrichten – QuixPOS Dokumentation",
+      "ogImageAlt": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze – QuixPOS Dokumentation",
       "screenshots": [
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-setup.avif",
@@ -6758,13 +6797,49 @@
         },
         {
           "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-connected.avif",
-          "caption": "Einstellungen → Banking (FinTS): Gespeichertes Sparkasse-Geschäftskonto mit Status „Eingerichtet“, verknüpftem Zahlungskonto sowie Schaltflächen zum Bearbeiten, Entfernen und Hinzufügen weiterer Konten",
+          "caption": "Einstellungen → Banking (FinTS): Gespeicherter Sparkasse-Zugang mit Status „Eingerichtet“ vor dem ersten Kontenabruf",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/dialog-banking-pushtan-challenge.avif",
+          "caption": "Dialog „Freigabe in der Banking-App“ bei decoupled pushTAN 2.0 mit Bankmeldung, Countdown (5:00), automatischer Statusprüfung und „Status jetzt prüfen“",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/dialog-banking-manual-tan.avif",
+          "caption": "Dialog „TAN-Eingabe erforderlich“ bei chipTAN-QR mit HHD-UC-Hinweis, 6-stelligem TAN-Feld und „TAN absenden“",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-upstream-accounts.avif",
+          "caption": "Einstellungen → Banking (FinTS): Verbundener Sparkasse-Zugang mit erkannten Bank-Fähigkeiten, erkannten Konten (Geschäftsgirokonto & Tagesgeld), Salden, Zahlungskonto-Zuordnung, Startdatum und Erfolgs-Toast nach Umsatzabruf",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-transactions.avif",
+          "caption": "Tab „Synchronisierte Umsätze“ mit Filterleiste, Zähler-Chips, gebuchten und vorgemerkten CAMT.052-Bankumsätzen sowie Abgleichsstatus",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-transactions-reconcile.avif",
+          "caption": "Inline-Zahlungsabgleich an einem synchronisierten Bankumsatz mit Eingabefeld für die QuixPOS Zahlungs-ID",
+          "width": 1920,
+          "height": 1200
+        },
+        {
+          "url": "/docs/images/kb/mgmt/kb-extra/settings-banking-error.avif",
+          "caption": "Fehlerzustand an einem FinTS-Bankzugang: rotes Abzeichen „Fehler“, Fehlerbox „Letzter Verbindungsfehler“ mit Bank-Rückmeldung (9931) und Fehler-Toast",
           "width": 1920,
           "height": 1200
         },
         {
           "url": "/docs/images/kb/mgmt/kb-extra/dialog-banking-delete-confirm.avif",
-          "caption": "Bestätigungsdialog „FinTS-Bankkonto entfernen?“ mit Hinweis auf das dauerhafte Löschen der verschlüsselt gespeicherten PIN",
+          "caption": "Bestätigungsdialog „FinTS-Bankkonto entfernen?“ mit Hinweis auf das dauerhafte Löschen von verschlüsselter PIN, erkannten Konten und Umsätzen",
           "width": 1920,
           "height": 1200
         }
@@ -6773,10 +6848,32 @@
         "einstellungen-dialog-und-rechte",
         "zahlungen-und-konten",
         "unternehmen-und-mitglieder",
+        "konfiguration-dashrust-env",
         "datenbank-sqlite-und-mssql",
         "verwaltung-login-und-sichtbarkeit"
       ],
-      "howToSteps": [],
+      "howToSteps": [
+        {
+          "name": "Schritt 1: Neuen FinTS-Bankzugang einrichten",
+          "anchor": "schritt-1-neuen-fints-bankzugang-einrichten",
+          "text": "Öffnen Sie den Einstellungen-Dialog und wählen Sie die Registerkarte Banking. Ist noch kein Zugang angelegt, öffnet sich das Einrichtungsformular direkt (bei vorhandenen Zugängen klicken Sie oben rechts auf + Bankkonto hinzufügen): Sparkasse-Vorlage (FinTS 3.0) wählen (optional): Wählen Sie Ihr Bundesland bzw."
+        },
+        {
+          "name": "Schritt 2: Bankkonten ermitteln (Konten abrufen) & PSD2-TAN-Freigabe",
+          "anchor": "schritt-2-bankkonten-ermitteln-konten-abrufen-psd2-tan-freigabe",
+          "text": "Klicken Sie auf der Zugangskarte auf Konten abrufen. QuixPOS führt eine vollständige FinTS-3.0-Synchronisation (HKSYN) samt SEPA-Kontenabruf (HIUPD + HKSPA) durch, speichert die zugewiesene Geräte-ID (systemId) sowie die erkannten Bank-Fähigkeiten (z. B."
+        },
+        {
+          "name": "Schritt 3: Erkannte Bankkonten konfigurieren und Umsätze abrufen",
+          "anchor": "schritt-3-erkannte-bankkonten-konfigurieren-und-umsaetze-abrufen",
+          "text": "Nach erfolgreicher Synchronisation wechselt das Status-Abzeichen des Zugangs auf grün (Verbunden), zeigt die Erkannten Bank-Fähigkeiten an und listet darunter jedes erkannte Bankkonto (z. B. Geschäftsgirokonto, Tagesgeld Rücklage, Kreditkarte) als eigene Zeile auf: Auswahl per Schalter (Synchronisieren): Aktivieren (Abruf aktiv) oder pausieren (Pausiert) Sie für jedes…"
+        },
+        {
+          "name": "Schritt 4: Synchronisierte Umsätze filtern und mit Zahlungen abgleichen",
+          "anchor": "schritt-4-synchronisierte-umsaetze-filtern-und-mit-zahlungen-abgleichen",
+          "text": "Im zweiten Tab Synchronisierte Umsätze sehen Sie alle abgerufenen Kontobewegungen zentral in einer durchsuchbaren Tabelle: Filterleiste: Filtern Sie nach Bankkonto, Buchungsstatus (Alle, Gebucht, Vorgemerkt), Abgleich (Alle, Offen, Zugeordnet), Volltext-Suche (Empfänger/Auftraggeber, Verwendungszweck, IBAN oder SEPA-End-to-End-Referenz EREF) sowie Zeitraum (Von / Bis) →…"
+        }
+      ],
       "faqItems": [],
       "prevId": "unternehmen-und-mitglieder",
       "nextId": "pos-terminals-verwalten",
@@ -6979,7 +7076,7 @@
       "wordCount": 487,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/backups-import-export-und-vfs.jpg",
       "ogImageAlt": "Server-Backups, VFS-Wiederherstellung, Import/Export und Systemgesundheit – QuixPOS Dokumentation",
       "screenshots": [
@@ -7056,8 +7153,8 @@
         "OpenRouter-Key-Guthaben & Warnbanner im Chat überwachen",
         "Dienst-API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 1115,
-      "readingMinutes": 5,
+      "wordCount": 1162,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
@@ -7112,8 +7209,8 @@
           "height": 2400
         },
         {
-          "url": "/docs/images/kb/mgmt/13-chat-drawer/chat-model-settings.avif",
-          "caption": "Modellauswahl und Konversationseinstellungen im oberen Bereich des Chat-Drawers",
+          "url": "/docs/images/kb/mgmt/kb-extra/chat-model-settings-luna.avif",
+          "caption": "Modellauswahl und Konversationseinstellungen im Chat-Drawer (920 px) mit Standardmodell Luna (openai/gpt-6-luna), Sol, Terra, Gemini Helium sowie Geschwindigkeit und Reasoning",
           "width": 1920,
           "height": 1200
         },
@@ -7466,7 +7563,7 @@
         "4. Modell-, Vision-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
         "5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (errors/)"
       ],
-      "wordCount": 2146,
+      "wordCount": 2182,
       "readingMinutes": 10,
       "datePublished": "2026-12-29",
       "dateModified": "2026-12-30",
@@ -7525,8 +7622,8 @@
       "title": "Applets, Skills und geplante Assistenten-Timer",
       "seoTitle": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Docs",
       "seoDescription": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte…",
-      "socialDescription": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 eingebauten…",
-      "abstract": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 eingebauten Skills (Wissens- und Ablaufanleitungen für den KI-Assistenten), die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter Einstellungen → Assistent Timer.",
+      "socialDescription": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7…",
+      "abstract": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 editierbaren Standard-Skills sowie das eingebaute virtuelle Wissensdatenbank-Verzeichnis skills/quixpos-kb/ (und API-Skills skills/api-*) für den KI-Assistenten und MCP-Clients, die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter Einstellungen → Assistent Timer.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -7551,10 +7648,10 @@
         "2. Skills (skills/<name>/SKILL.md)",
         "3. Geplante Assistenten-Timer (Einstellungen → Assistent Timer)"
       ],
-      "wordCount": 765,
+      "wordCount": 899,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-30",
       "ogImage": "/docs/og/applets-skills-und-timer.jpg",
       "ogImageAlt": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Dokumentation",
       "screenshots": [
@@ -7661,7 +7758,7 @@
         "Steuerung per Befehle, Inline-Schaltflächen & Kosten-Anzeige",
         "Wichtige Einschränkung im Telegram-Modus"
       ],
-      "wordCount": 1097,
+      "wordCount": 1125,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -7794,7 +7891,7 @@
         "2. Externe KI-Tools über MCP verbinden (OAuth 2.1 / PKCE)",
         "Sicherheitshinweis für Windows-Server im LAN / Internet"
       ],
-      "wordCount": 438,
+      "wordCount": 462,
       "readingMinutes": 2,
       "datePublished": "2026-12-30",
       "dateModified": "2026-12-30",
@@ -8328,7 +8425,7 @@
         "2. Eingebetteter Android-Server (internes Backend)",
         "3. Bedienung, Admin-PIN, Scanner und Fehler melden"
       ],
-      "wordCount": 602,
+      "wordCount": 673,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -8392,6 +8489,10 @@
         {
           "question": "Wie behebe ich: HTTPS-Port 8443 belegt oder Konflikt mit HTTP-Port?",
           "answer": "Ursache: Anderweitig belegter Port oder HTTP-Port ebenfalls auf 8443 gestellt. Lösung: QuixPOS weicht automatisch auf 8444 (bzw. HTTP) aus; empfohlen sind Standard-HTTP 4208 und HTTPS 8443."
+        },
+        {
+          "question": "Wie behebe ich: Eingebetteter Server soll kurz gestoppt werden / wurde versehentlich gestoppt?",
+          "answer": "Ursache: Die permanente Benachrichtigung QuixPOS Server bietet jetzt die Schaltfläche Beenden. Lösung: Über Beenden in der Android-Benachrichtigung lässt sich der Dienst jederzeit sauber anhalten; zum erneuten Starten öffnen Sie die App bzw. Einstellungen → Synchronisation → Server neu starten (oder aktivieren dort Internen Server verwenden)."
         },
         {
           "question": "Wie behebe ich: Zweites QuixPOS-Mgmt-Lesezeichen doppelt vorhanden?",
@@ -8542,8 +8643,8 @@
         "2. Lager, Wareneingang & Inventur",
         "3. Verkauf, Versand, Kunden, Konten & Terminals"
       ],
-      "wordCount": 680,
-      "readingMinutes": 3,
+      "wordCount": 747,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/verwaltung-loesch-und-buchungsfehler.jpg",
@@ -8590,8 +8691,8 @@
       "howToSteps": [],
       "faqItems": [
         {
-          "question": "Wie behebe ich: Artikel lässt sich nicht löschen (Article has children)?",
-          "answer": "400. Lösung: Vaterartikel besitzt noch untergeordnete Varianten (Kindartikel)"
+          "question": "Wie behebe ich: Vaterartikel mit Varianten löschen (Article has children)?",
+          "answer": "400. Lösung: Direkter API-Aufruf ohne cascade=true bei vorhandenen Kindartikeln"
         },
         {
           "question": "Wie behebe ich: Artikel lässt sich nicht löschen (Bestand vorhanden)?",
@@ -8674,7 +8775,7 @@
         "1. Warum fehlen bestimmte Tabs im Einstellungen-Dialog?",
         "2. Anmelde- und Passwort-Probleme lösen"
       ],
-      "wordCount": 624,
+      "wordCount": 628,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-30",
@@ -8735,7 +8836,7 @@
           "answer": "Ursache: Server läuft im VHost-Betrieb. Lösung: Normales Verhalten im gehosteten VHost-Modus; lokale Drucker binden Sie stattdessen über Drucker-Agent oder die Android-Druckerfreigabe an."
         },
         {
-          "question": "Wie behebe ich: Schaltflächen zum Speichern / Hinzufügen fehlen (z. B. bei Nummernkreise, Lager, Kundengruppen, Versandarten, Einstellungen, DHL, Banking (FinTS), Import/Export)?",
+          "question": "Wie behebe ich: Schaltflächen zum Speichern / Hinzufügen fehlen (z. B. bei Nummernkreise, Lager, Kundengruppen, Versandarten, Auftrag → Konten, Einstellungen, DHL, Banking (FinTS), Import/Export)?",
           "answer": "Ursache: Ansicht ist sichtbar, aber Bearbeitungsaktionen sind für Administratoren reserviert (AdminOnly). Lösung: Mit einem Administratorkonto anmelden oder Admin-Rolle erteilen lassen."
         },
         {

@@ -44,7 +44,7 @@ Der Windows-Dienst lädt seine Konfiguration automatisch über `--env-file "C:\P
 | Variable | Windows-Standard | Beschreibung |
 | --- | --- | --- |
 | `JWT_SECRET` | *(vom Installer erzeugter 64-Hex-Zufallswert)* | Signaturschlüssel für Benutzer-Sitzungstokens (mind. 32 Zeichen empfohlen; wird bei Upgrades nie überschrieben) |
-| `CREDENTIALS_ENCRYPTION_KEY` | *(leer — fällt auf `JWT_SECRET` zurück)* | Eigener 32-Byte-Schlüssel (64-Hex, Base64 oder Passphrase) für die AES-256-GCM-Verschlüsselung gespeicherter Zugangsdaten (z. B. DHL- und Telegram-Zugangsdaten). Nach dem Setzen nicht nachträglich ändern! |
+| `CREDENTIALS_ENCRYPTION_KEY` | *(leer — fällt auf `JWT_SECRET` zurück)* | Eigener 32-Byte-Schlüssel (64-Hex, Base64 oder Passphrase) für die AES-256-GCM-Verschlüsselung gespeicherter Zugangsdaten (z. B. FinTS-Banking-PINs, DHL- und Telegram-Zugangsdaten). Nach dem Setzen nicht nachträglich ändern! |
 | `PASSWORD_AUTH_ENABLED` | `true` | Aktiviert die Anmeldung per E-Mail und Passwort |
 | `PASSWORD_PEPPER` | *(vom Installer erzeugter 64-Hex-Zufallswert)* | Serverseitiger Zusatzschlüssel für alle Passwort-Hashes — **niemals im laufenden Betrieb ändern oder löschen** |
 | `PASSWORD_AUTH_INITIAL_EMAIL` | *(leer / aus Setup)* | E-Mail-Adresse für das automatische Anlegen des ersten Admin-Kontos beim Start |
@@ -98,6 +98,8 @@ Der Windows-Dienst lädt seine Konfiguration automatisch über `--env-file "C:\P
 | `DEMO_MODE` | `false` | Nur für Testserver: legt bei neuen Unternehmen automatisch Demo-Beispieldaten an (im Produktivbetrieb `false` belassen) |
 | `OPENROUTER_SERVICE_KEY` / `SERPER_API_KEY` / `TAVILY_API_KEY` | *(leer)* | Optionale API-Schlüssel für KI-Assistent, KI-Bildfunktionen und Websuche |
 | `DHL_API_KEY` / `DHL_API_SECRET` / `DHL_ENV` | *(leer)* / `sandbox` | Optionale DHL-Paket-API-Konfiguration (`sandbox` oder `production`) |
+| `FINTS_PRODUCT_ID` / `FINTS_PRODUCT_VERSION` | *(leer)* / `1.0` | Serverweite DK-Produkt-Registrierungsnummer und Produktversion für [Banking (FinTS 3.0)](/docs/banking-fints-konten) (kann pro Bankzugang überschrieben werden) |
+| `FINTS_REQUEST_TIMEOUT_MS` / `FINTS_CHALLENGE_TTL_MS` | `30000` / `300000` | Zeitlimit für FinTS-Bankanfragen (Standard `30 s`) und Gültigkeitsdauer offener PSD2-TAN-Freigaben (Standard `5 min`) |
 
 ## Konfiguration sicher vor dem Neustart prüfen
 

@@ -50,7 +50,7 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 
 ### Modell- und Unterhaltungssteuerung
 
-- **Modellauswahl & Konversationen:** Wählen Sie im oberen Einstellungsbalken das gewünschte Sprachmodell — standardmäßig **`HY 4.1 Flash (Standard)`** (`tencent/hy4.1-flash`), daneben stehen u. a. **`GPT-6.2 Sol`** (`openai/gpt-6.2-sol`) und **`Gemini Helium`** (`google/gemini-helium`) als Schnellauswahl bereit —, starten Sie neue Unterhaltungen oder wechseln Sie zwischen gespeicherten Webchat- und Telegram-Konversationen. Schreibgeschützte Telegram-Verläufe (blaues Telegram-Symbol) zeigen gesendete Telegram-VFS-/Artikelbilder direkt inline an und lassen sich bei Bedarf auch direkt aus dem Konversations-Dropdown löschen.
+- **Modellauswahl & Konversationen:** Wählen Sie im oberen Einstellungsbalken das gewünschte Sprachmodell — standardmäßig **`Luna`** (`openai/gpt-6-luna`), daneben stehen **`Sol`** (`openai/gpt-6.2-sol`), **`Terra`** (`openai/gpt-6.1-terra`) und **`Gemini Helium`** (`google/gemini-helium`) samt Geschwindigkeits-Modi (**`Floor`**, **`Normal`**, **`Nitro`**) und Reasoning-Stufe als Schnellauswahl bereit —, starten Sie neue Unterhaltungen oder wechseln Sie zwischen gespeicherten Webchat- und Telegram-Konversationen. Schreibgeschützte Telegram-Verläufe (blaues Telegram-Symbol) zeigen gesendete Telegram-VFS-/Artikelbilder direkt inline an und lassen sich bei Bedarf auch direkt aus dem Konversations-Dropdown löschen. Im Webchat werden eingebettete VFS-Bilder direkt als Rohbild (`?raw=1`) ohne dunkle Vorschaubalken dargestellt.
 - **Laufende Antwort abbrechen:** Klicken Sie während einer laufenden Generierung oder Werkzeugausführung auf **Abbrechen** — der Server bricht KI-Stream, Unteragenten und laufende Skripte sauber ab, hält den Gesprächsverlauf konsistent und rechnet nur bis dahin verbrauchte Tokens ab.
 - **Unterhaltung verzweigen (Fork):** Über das Verzweigen-Symbol ab einer früheren Benutzer-Nachricht erstellen Sie eine neue unabhängige Kopie des Gesprächs bis genau zu diesem Punkt (sogar während die ursprüngliche Konversation weiter unten noch arbeitet), um alternative Wege auszuprobieren.
 - **Kompaktieren, Kontext & Gesamtkosten:** Klicken Sie im Verbrauchs-Chip auf **`Kontext: ~…`**, um die detaillierte Token-Prognose für den nächsten Aufruf anzuzeigen, oder auf **`Compact`**, um lange Unterhaltungen sauber in eine frische Konversation mit kompaktem Projektstand zu überführen. Die angezeigte Kostensumme umfasst dabei sämtliche kostenpflichtigen Schritte der Konversation (OpenRouter LLM-Tokens, Bildanalyse `analyze_image`, Bildbearbeitung `edit_image`, Serper-Web-/Bild-/Preissuchen, Telegram-Medien sowie Webchat-Sprachtranskription).
@@ -59,7 +59,7 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 
 ![Neu angelegte komprimierte Konversation mit Hinweis „Komprimierter Kontext“ nach Klick auf Compact](/docs/images/kb/promo/desktop-1920x1200/15-compacted-conversation.avif)
 
-![Modellauswahl und Konversationseinstellungen im oberen Bereich des Chat-Drawers](/docs/images/kb/mgmt/13-chat-drawer/chat-model-settings.avif)
+![Modellauswahl und Konversationseinstellungen im Chat-Drawer (920 px) mit Standardmodell Luna (openai/gpt-6-luna), Sol, Terra, Gemini Helium sowie Geschwindigkeit und Reasoning](/docs/images/kb/mgmt/kb-extra/chat-model-settings-luna.avif)
 
 ![Schaltfläche zum Verzweigen (Fork) einer Unterhaltung beim Hovern über eine Nachricht](/docs/images/kb/mgmt/13-chat-drawer/chat-message-fork-hover.avif)
 
@@ -67,7 +67,7 @@ Der Assistent arbeitet automatisch angemeldet im aktuell gewählten Unternehmen 
 
 Jedes Unternehmen besitzt einen eigenen, streng isolierten **Datei-Arbeitsbereich (VFS)** auf dem Server (unter Windows standardmäßig unter `C:\ProgramData\quixPosServer\data\vfs\`):
 - **Typische Ordner:**
-  - `skills/<name>/SKILL.md` — [Skills](/docs/applets-skills-und-timer) (bleiben beim Aufräumen des Arbeitsbereichs standardmäßig geschützt)
+  - `skills/<name>/SKILL.md` — [Skills](/docs/applets-skills-und-timer) (bleiben beim Aufräumen des Arbeitsbereichs standardmäßig geschützt; zusätzlich stellt der Server die komplette 3-Ebenen-**QuixPOS Wissensdatenbank** als schreibgeschütztes virtuelles Skill-Verzeichnis **`skills/quixpos-kb/`** sowie API-Skills `skills/api-*` direkt im Arbeitsspeicher bereit)
   - `applets/*.applet.js` — ausführbare [Applets](/docs/applets-skills-und-timer)
   - `attachments/` — hochgeladene Rechnungen, PDFs und Telegram-Dokumente
   - `images/` — heruntergeladene Bildkandidaten (`search_images`), erzeugte AVIF-Titelbilder (`edit_image`) und Sicherungskopien vor Bildbearbeitungen

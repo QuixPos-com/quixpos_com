@@ -55,7 +55,7 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
 
 | Werkzeug-ID | Deutscher Name im Chat | Funktion & technische Grenzen | Verfügbar in |
 | :--- | :--- | :--- | :--- |
-| `search_images` | **Bildersuche** | Durchsucht Google Images über Serper, lädt Treffer automatisch herunter, skaliert sie verhältnistreu auf **`width + height <= 2500`** und speichert sie als AVIF im VFS-Ordner `images/`. | Webchat · Subagent · Telegram |
+| `search_images` | **Bildersuche** | Durchsucht Google Images über Serper, lädt Treffer automatisch herunter, schneidet transparente Außenränder (**100 %**) sowie einfarbige Außenränder (**90 %**, unter Beibehaltung von 10 % sauberem Randabstand) auf allen vier Seiten automatisch zu, skaliert verhältnistreu auf **`width + height <= 2500`** und speichert sie als AVIF im VFS-Ordner `images/`. | Webchat · Subagent · Telegram |
 | `analyze_image` | **Bildanalyse** | Analysiert **`1` bis `9` Bilder** aus dem VFS (`images/...`) oder dem Artikelbildspeicher (`image/<hash>`) über das konfigurierte Vision-Modell (`modelslugvision`, Standard **`google/gemma-4-31b-it`**) mit hoher Auflösung bis **`1536 × 1536 px`** (Einzelbild `1536×1536`, Vergleichsraster `2×1` bis `3×3` auf bis zu `1536×1536`, WebP Qualität `80`). Bilder mit **Alpha-Transparenz** (`alpha < 255`) werden automatisch auf ein sichtbares hellgrau-weißes Schachbrettmuster (`#ffffff` / `#cccccc`, Kachelgröße `8–32 px`) samt Hinweis an das Vision-Modell gerendert, sodass Freistellungen exakt geprüft werden können. Unterstützt Einzelbild-Beschreibung, Mehrbild-Vergleichsraster, Einzel-Zoom und beschriftete **Zoom-Raster** desselben Bildes über normalisierte Koordinaten (`x`, `y`, `width`, `height` jeweils `0..1`). | Webchat · Subagent · Telegram |
 | `edit_image` | **Bildbearbeitung** | Generiert oder bearbeitet Bilder über das konfigurierte OpenRouter-Bildmodell (`modelslugimage`, Standard `meta/muse-image-2`) inkl. Referenzanhängen, Größenstufe und Seitenverhältnis; speichert AVIF im VFS (`width + height <= 2500`). | Webchat · Subagent · Telegram |
 | `web_search` | **Websuche** | Google-Websuche über Serper.dev (`10` Treffer pro Seite, optionaler Zeitraumfilter `day`, `week`, `month`, `year`). Für Markt- und Händlerpreise bevorzugt der Assistent stattdessen gezielt `search_web_price`. | Webchat · Subagent · Telegram |
@@ -66,8 +66,8 @@ Der KI-Assistent wählt — je nach Aufgabe und Kanal — aus bis zu **29 spezia
 
 | Werkzeug-ID | Deutscher Name im Chat | Funktion & technische Grenzen | Verfügbar in |
 | :--- | :--- | :--- | :--- |
-| `find_files` | **Dateisuche** | Listet Dateien im VFS relativ zum Mandanten-Wurzelverzeichnis auf (`recursive`, max. Tiefe `3`, Standard `50`, max. `500` Einträge). Mit `skills: true` werden alle aktiven Skills samt Titel aufgelistet. | Webchat · Subagent · Telegram |
-| `read_file` | **Datei lesen** | Liest Text-, CSV-, JSON-, Markdown- und Skill-Dateien zeilenweise mit Paginierung (`seek`, `limit`: Standard `400`, max. `5.000` Zeilen). | Webchat · Subagent · Telegram |
+| `find_files` | **Dateisuche** | Listet Dateien im VFS relativ zum Mandanten-Wurzelverzeichnis auf (`recursive`, max. Tiefe `3`, Standard `50`, max. `500` Einträge) — einschließlich virtueller Verzeichnisse wie **`skills/quixpos-kb/`** (komplette deutsche QuixPOS Wissensdatenbank) und `skills/api-*`. Mit `skills: true` werden alle aktiven Skills samt Titel aufgelistet. | Webchat · Subagent · Telegram |
+| `read_file` | **Datei lesen** | Liest Text-, CSV-, JSON-, Markdown- und Skill-Dateien (inkl. virtueller Wissensdatenbank-Dokumente unter `skills/quixpos-kb/...`) zeilenweise mit Paginierung (`seek`, `limit`: Standard `400`, max. `5.000` Zeilen). | Webchat · Subagent · Telegram |
 | `patch` | **Datei bearbeiten** | Erstellt, überschreibt oder bearbeitet Textdateien gezielt über geordnete Suchen-und-Ersetzen-Operationen (inkl. `skip_lines` für mehrfache Vorkommen). | Webchat · Subagent · Telegram |
 | `rm` | **Datei löschen** | Löscht einzelne Dateien oder benutzerdefinierte Skills dauerhaft aus dem VFS. | Webchat · Subagent · Telegram |
 | `reset_vfs` | **Dateispeicher löschen** | Leert temporäre Dateien, Bilder und Artefakte im VFS. Der Ordner **`skills/`** bleibt dabei standardmäßig geschützt (es sei denn, `include_skills: true` wird explizit übergeben). | Webchat · Subagent · Telegram |
@@ -131,8 +131,8 @@ Neben den API-Schlüsseln (`keys.openrouter`, `keys.serper`, `keys.telegram`) ke
 
 | Schlüssel (`key`) | Standardwert | Funktion |
 | :--- | :--- | :--- |
-| `modelslug` | **`tencent/hy4.1-flash`** | Standard-Sprachmodell (**HY 4.1 Flash (Standard)**; weitere Schnellauswahl-Presets im Chat-Drawer: **`openai/gpt-6.2-sol`** / *GPT-6.2 Sol* und **`google/gemini-helium`** / *Gemini Helium*) |
-| `modelslugflag` | **`floor`** | OpenRouter-Routing-Flag (`floor` für kosteneffizientes Routing oder `nitro` für maximale Geschwindigkeit) |
+| `modelslug` | **`openai/gpt-6-luna`** | Standard-Sprachmodell (**Luna**; weitere Schnellauswahl-Presets im Chat-Drawer: **`openai/gpt-6.2-sol`** / *Sol*, **`openai/gpt-6.1-terra`** / *Terra* und **`google/gemini-helium`** / *Gemini Helium*) |
+| `modelslugflag` | **`floor`** | OpenRouter-Routing-Flag (`floor` für kosteneffizientes Routing, leer für `Normal` oder `nitro` für maximale Geschwindigkeit) |
 | `default-model` | *(leer)* | Optionaler direkter Modell-Override inkl. Flag |
 | `modelreasoning` | **`medium`** | Reasoning-Stufe für Denkprozess-Modelle |
 | `modelslugimage` | **`meta/muse-image-2`** | Primäres KI-Bildmodell für `edit_image` und Matrix-Hintergründe |

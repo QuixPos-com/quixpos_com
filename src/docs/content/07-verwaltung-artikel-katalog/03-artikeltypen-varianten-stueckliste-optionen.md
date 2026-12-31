@@ -41,7 +41,7 @@ Varianten bilden in QuixPOS eine **Baumstruktur**, sodass auch mehrdimensionale 
 - Trägt gemeinsame Basisdaten wie **Marke**, **Kategorie**, **Beschreibung** und ein **Familienfoto**, die nach unten vererbt werden.
 - Darf **keine eigenen Preise, kein Gewicht, keine Versandklassen, keine Lieferanten und keine Bestandsverfolgung** besitzen und kann **nicht** direkt auf einem Kassenbon oder Auftrag gebucht werden.
 - **Natürliche alphanumerische Sortierung der Unterartikel:** In der Varianten-Kachel der Artikelansicht (sowohl am Vaterartikel als auch in der Geschwisterliste geöffneter Variations-Kinder) sortiert QuixPOS Mgmt alle Untervarianten automatisch **natürlich alphanumerisch** inklusive deutscher und englischer Dezimalzahlen — z. B. **`0,5g` → `1g` → `2g` → `2,5g` → `5g` → `10g`** statt rein alphabetisch (`10g` vor `2g`), unabhängig von der Reihenfolge der Anlage.
-- Der Vater-Status lässt sich erst dann wieder abschalten, wenn **keine Kindartikel mehr** darunter hängen.
+- Der Vater-Status lässt sich erst dann wieder abschalten, wenn **keine Kindartikel mehr** darunter hängen. Möchten Sie hingegen den gesamten Variantenbaum entfernen, bietet **Artikel → Einstellungen → Artikel löschen** ein zweistufig bestätigtes **rekursives Löschen** von Vater und allen Kindartikeln (sofern kein Kind mehr Lagerbestand führt — siehe [Artikel anlegen, Stammdaten pflegen und Artikel löschen](/docs/artikel-anlegen-und-stammdaten)).
 
 ![Artikel als Variations-Vater aktivieren und das Auswahl-Merkmal festlegen](/docs/images/kb/mgmt/06-article-detail/article-lists-parent-creator.avif)
 

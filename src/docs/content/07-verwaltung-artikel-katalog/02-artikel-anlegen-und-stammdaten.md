@@ -90,15 +90,22 @@ Falls ein Produkt versehentlich doppelt angelegt wurde, öffnen Sie im Tab **Ein
 
 ## Artikel löschen und Löschschutz-Regeln
 
-Im Tab **Einstellungen** klicken Sie auf **Artikel löschen** und bestätigen die Sicherheitsabfrage.
+Im Tab **Einstellungen** klicken Sie auf **Artikel löschen**. Bei regulären Artikeln ohne untergeordnete Varianten erscheint eine einfache Sicherheitsabfrage (**Artikel löschen**):
 
 ![Sicherheitsabfrage beim endgültigen Löschen eines Artikels](/docs/images/kb/mgmt/06-article-detail/dialog-article-delete-confirm.avif)
 
-Das System schützt dabei aktiv Ihre Bestands- und Buchungsdaten durch folgende Prüfregeln:
+Das System schützt dabei aktiv Ihre Bestands- und Variantendaten durch folgende Prüf- und Bestätigungsregeln:
 
-1. **Artikel hat noch Lagerbestand:** Ein Artikel mit einem Lagerbestand ungleich `0` **kann nicht gelöscht werden** (Fehler `409`). Buchen Sie den Bestand zuerst über eine Bestandskorrektur auf `0` aus oder deaktivieren Sie die Bestandsverfolgung (was offene Bestände automatisch über das Journal auf `0` ausbucht).
-2. **Artikel hat Varianten (Kinder):** Ein Vaterartikel mit vorhandenen Kindartikeln lässt sich regulär **nicht löschen** (Fehler `400`: *„Article has children“*). Löschen oder lösen Sie zuerst alle Kindartikel (sofern deren Bestand `0` ist).
-3. **Gemeinsame Bilder:** Wird ein Artikel gelöscht, werden nur dessen Bildverknüpfungen entfernt; das eigentliche Bild bleibt erhalten, solange noch ein anderer Artikel oder eine Kategorie darauf verweist.
+1. **Artikel hat noch Lagerbestand (`HTTP 409`):** Ein Artikel mit einem Lagerbestand ungleich `0` **kann nicht gelöscht werden**. Buchen Sie den Bestand zuerst über eine Bestandskorrektur auf `0` aus oder deaktivieren Sie die Bestandsverfolgung (was offene Salden automatisch über das Journal auf `0` ausbucht). Diese Sperre gilt auch rekursiv: Besitzt bei einem Vaterartikel auch nur eine einzige Kindvariante noch Bestand ungleich `0`, wird der gesamte Löschvorgang abgelehnt.
+2. **Vaterartikel mit Varianten-Kindern (Warnung & Doppelbestätigung für rekursives Löschen):** Besitzt der Artikel untergeordnete Varianten (Kindartikel), warnt QuixPOS Mgmt ausdrücklich in **zwei aufeinanderfolgenden Bestätigungsdialogen** (Standardfokus sicher auf **Abbrechen**):
+   - **Schritt 1 — Warnung (`Artikel hat Varianten`):** Zeigt die Anzahl der betroffenen Kindartikel sowie eine Vorschau von bis zu **8** untergeordneten Varianten (`• SKU – Bezeichnung`, ggf. gefolgt von `• … und N weitere`) und weist darauf hin, dass Vaterartikel und alle zugehörigen Varianten unwiderruflich rekursiv gelöscht werden. Bestätigen Sie mit **`Weiter zum Löschen`**.
+   - **Schritt 2 — Doppelbestätigung (`Endgültig rekursiv löschen?`):** Nennt nochmals die exakte Gesamtanzahl aller zu entfernenden Artikel (Vater + sämtliche Varianten) und führt das rekursive Löschen erst nach Klick auf **`Endgültig rekursiv löschen`** aus (`DELETE /article/:sku?cascade=true`). *(Hinweis: Direkte API-Aufrufe ohne `cascade=true` lehnt der Server weiterhin sicher mit HTTP `400` `Article has children` ab.)*
+
+![Schritt 1 beim Löschen eines Vaterartikels: Warndialog „Artikel hat Varianten“ mit Vorschau der betroffenen Kindartikel und „Weiter zum Löschen“](/docs/images/kb/mgmt/kb-extra/dialog-delete-parent-warn.avif)
+
+![Schritt 2 beim Löschen eines Vaterartikels: Doppelbestätigung „Endgültig rekursiv löschen?“ mit Gesamtanzahl aller betroffenen Artikel](/docs/images/kb/mgmt/kb-extra/dialog-delete-parent-confirm.avif)
+
+3. **Gemeinsame Bilder:** Wird ein Artikel (oder ein ganzer Variantenbaum) gelöscht, werden nur dessen Bildverknüpfungen entfernt; das eigentliche Bild bleibt erhalten, solange noch ein anderer Artikel oder eine Kategorie darauf verweist.
 
 ## Verwandte Themen
 

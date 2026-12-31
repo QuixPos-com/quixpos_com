@@ -20,7 +20,7 @@ description: quixPosServer unterstützt unter Windows zwei vollwertige Datenbank
 | **Speicherort der Datenbank** | Lokale Datei `C:\ProgramData\quixPosServer\data\dash.db` | Datenbank auf dem konfigurierten MSSQL-Server (Standardport `1433`) |
 | **Eingebautes automatisches DB-Backup** | Ja (`VACUUM INTO`, stündlich/täglich/monatlich + `pre-upgrade-*.db`) | **Nein** — eingebaute Backups sichern bei MSSQL nur `storage` und `vfs`; DB-Backup erfolgt über SQL Server! |
 | **Dateianhänge & VFS** | Liegen in `data\storage\` und `data\vfs\` | Liegen ebenfalls lokal in `data\storage\` und `data\vfs\` (müssen zusätzlich zur MSSQL-DB gesichert werden) |
-| **Umzug Windows ↔ Linux/Docker** | Direkt per Dateikopie (`dash.db`, `storage\`, `vfs\`) | Gleiches Datenbankschema (`v44`) auf beiden Systemen |
+| **Umzug Windows ↔ Linux/Docker** | Direkt per Dateikopie (`dash.db`, `storage\`, `vfs\`) | Gleiches Datenbankschema (`v45`) auf beiden Systemen |
 
 ## SQLite-Betrieb (Standard)
 
@@ -29,7 +29,7 @@ In der Standardkonfiguration (`DB_PROVIDER=sqlite`, `SQLITE_PATH=data/dash.db`) 
 - **WAL-Modus & Parallelität:** Der Server öffnet `dash.db` im Write-Ahead-Logging-Modus (`journal_mode = WAL`, `synchronous = NORMAL`, `foreign_keys = ON`, `busy_timeout = 5000` ms) mit einer serialisierten Schreibverbindung und bis zu 4 parallelen Leseverbindungen. Im Betrieb sehen Sie daher neben `dash.db` auch die Begleitdateien `dash.db-wal` und `dash.db-shm` — löschen Sie diese Dateien niemals manuell!
 - **Sauberer Abschluss beim Stoppen:** Wenn der Dienst regulär beendet wird (über **`Stop Service`** im Tray, `service stop` oder beim Windows-Herunterfahren), führt der Server automatisch `PRAGMA wal_checkpoint(TRUNCATE)` aus. Dadurch werden alle ausstehenden Änderungen vollständig in `dash.db` zusammengeführt.
 - **Kein Netzlaufwerk verwenden:** Speichern Sie `dash.db` stets auf einer **lokalen SSD/Festplatte** des Windows-Servers (Standard `C:\ProgramData\quixPosServer\data\dash.db`), niemals auf einer SMB-/NAS-Freigabe oder einem synchronisierten Cloud-Ordner (OneDrive/Dropbox).
-- **Optimiertes Schema & automatische Migrationen (`v43` / `v44`):** Ab Datenbankschema `v43` legt `quixPosServer` sowohl auf SQLite als auch auf MSSQL automatisch zusätzliche Fremdschlüssel- und Verbundindizes (über 25 Indizes für Artikel, Kategorien, Bestände, Aufträge, Lieferungen und Auswertungen) an, sodass Listen, Filter und Berichte auch bei großen Datenbeständen dauerhaft reaktionsschnell bleiben. Schema **`v44`** ergänzt zusätzlich die Tabelle `companyfints` für verschlüsselt gespeicherte [FinTS 3.0 Bankzugänge](/docs/banking-fints-konten).
+- **Optimiertes Schema & automatische Migrationen (`v43`–`v45`):** Ab Datenbankschema `v43` legt `quixPosServer` sowohl auf SQLite als auch auf MSSQL automatisch zusätzliche Fremdschlüssel- und Verbundindizes (über 25 Indizes für Artikel, Kategorien, Bestände, Aufträge, Lieferungen und Auswertungen) an, sodass Listen, Filter und Berichte auch bei großen Datenbeständen dauerhaft reaktionsschnell bleiben. Schema **`v44`** ergänzt die Tabelle `companyfints` für verschlüsselt gespeicherte [FinTS 3.0 Bankzugänge](/docs/banking-fints-konten), und Schema **`v45`** erweitert sie um `companyfintsaccount` (erkannte Bankkonten samt Salden & Sync-Status) sowie `fintstransaction` (synchronisierte CAMT.052-/MT940-Bankumsätze mit Zahlungsabgleich).
 
 ## Windows-Defender-Ausnahmen (dringend empfohlen)
 

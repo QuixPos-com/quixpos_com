@@ -24,7 +24,7 @@ Klicken Sie in einer Artikel-Detailansicht auf die Foto-Kachel (oder beim Bearbe
 
 ### Integrierte Online-Bildsuche („Neues Suchen“)
 
-Über **Neues Suchen** im Bilder-Dialog starten Sie die integrierte Bildsuche (über den konfigurierten Suchdienst) anhand des Artikelnamens, der Marke oder der EAN und übernehmen passende Treffer mit einem Klick direkt als Produktfoto.
+Über **Neues Suchen** im Bilder-Dialog starten Sie die integrierte Bildsuche (über den konfigurierten Suchdienst) anhand des Artikelnamens, der Marke oder der EAN und übernehmen passende Treffer mit einem Klick direkt als Produktfoto. Heruntergeladene Bilder aus der Online-Bildsuche (ebenso wie über das KI-Werkzeug `search_images`) werden dabei serverseitig automatisch sauber zugeschnitten: **100 % transparenter Außenränder** und **90 % einfarbiger Außenränder** auf allen vier Seiten werden entfernt (unter Beibehaltung von 10 % proportionalem Randabstand), anschließend wird verhältnistreu auf **`width + height <= 2500`** skaliert und als AVIF gespeichert.
 
 ![Integrierte Online-Bildsuche direkt aus dem Bilder-Dialog eines Artikels](/docs/images/kb/mgmt/06-article-detail/dialog-article-image-search.avif)
 

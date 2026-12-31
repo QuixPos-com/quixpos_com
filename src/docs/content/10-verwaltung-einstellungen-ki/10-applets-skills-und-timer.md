@@ -9,7 +9,7 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten **Applets** (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 eingebauten **Skills** (Wissens- und Ablaufanleitungen für den KI-Assistenten), die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter **Einstellungen → Assistent Timer**.
+> Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten **Applets** (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 editierbaren **Standard-Skills** sowie das eingebaute virtuelle Wissensdatenbank-Verzeichnis **`skills/quixpos-kb/`** (und API-Skills `skills/api-*`) für den KI-Assistenten und MCP-Clients, die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter **Einstellungen → Assistent Timer**.
 
 ## 1. Applets (`applets/*.applet.js`)
 
@@ -49,6 +49,13 @@ description: Dieses Dokument erklärt die drei Automatisierungsbausteine von Qui
 7. **`pdfkit`** — Erstellung formatierter PDF-Berichte, Kataloge und Dokumente im VFS.
 
 ![Die 7 mitgelieferten Standard-Skills im VFS-Ordner skills/](/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-skills-expanded.avif)
+
+### Eingebaute virtuelle Skills (`skills/quixpos-kb/` und `skills/api-*`)
+Zusätzlich zu den 7 editierbaren Standard-Skills im Unternehmens-VFS stellt QuixPOS zwei schreibgeschützte virtuelle Skill-Familien direkt aus dem Server-Arbeitsspeicher bereit (sie belegen keinen Speicherplatz im Unternehmens-VFS):
+
+- **`skills/quixpos-kb/` (QuixPOS Wissensdatenbank):** Enthält die vollständige 3-stufige deutsche QuixPOS Wissensdatenbank (`skills/quixpos-kb/SKILL.md`, alle 11 Bereichs-Übersichten und alle 89 Detail-Dokumente = 101 Markdown-Dateien). Der KI-Assistent (Webchat, Subagent, Telegram) sowie verbundene [MCP-Clients](/docs/sicherheit-und-mcp) können dadurch jederzeit offizielle Anleitungen, Menüpfade, Standardwerte und Fehlercodes direkt nachschlagen — alle Abbildungen verlinken auf die öffentlichen Online-Dokumentations-URLs (`https://quixpos.com/docs/images/kb/…`), sodass der Assistent bei Bedarf sogar Screenshots herunterladen und per `analyze_image` visuell prüfen kann.
+- **`skills/api-<bereich>/SKILL.md`:** Automatisch generierte REST-API-Referenzen für präzise Datenbankabfragen (`dashback_request`).
+- **Überschreibbarkeit:** Legt ein Administrator im Unternehmens-VFS eine eigene Datei unter demselben Pfad an (z. B. `skills/quixpos-kb/...`), hat diese lokale Datei stets Vorrang vor der virtuellen Server-Vorlage.
 
 ### Standard-Applets oder Standard-Skills wiederherstellen
 Falls mitgelieferte Dateien versehentlich geändert oder gelöscht wurden, stellen Administratoren sie unter [Einstellungen → Einstellungen](/docs/einstellungen-dialog-und-rechte) mit einem Klick über **Standard-Skills wiederherstellen** bzw. **Beispiel-Applets wiederherstellen** wieder auf den aktuellen Werkszustand her *(bestehende gleichnamige Dateien werden dabei überschrieben)*.

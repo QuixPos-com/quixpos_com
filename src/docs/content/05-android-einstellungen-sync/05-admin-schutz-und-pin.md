@@ -9,7 +9,7 @@ description: Unter Einstellungen → Admin legen Sie eine numerische Admin-PIN f
 [badge:Android-App (QuixPOS):default]
 
 > [!NOTE]
-> Unter **Einstellungen → Admin** legen Sie eine numerische **Admin-PIN** fest und bestimmen, welche Kassenfunktionen – **Kunde anlegen**, **Ausliefern auf Rechnung** und **Einstellungen** – nur im freigeschalteten **Admin-Modus** erlaubt sind. Dieselbe Admin-PIN schützt außerdem das Aktivieren und Verlassen des passiven **Kundendisplay**-Modus. Zusätzlich verwalten Sie auf Android im Bereich **Admin** den **Update-Kanal** (**Release**, **Candidate**, **Snapshot**) sowie den direkten Zugriff auf das In-App-**Changelog**.
+> Unter **Einstellungen → Admin** legen Sie eine numerische **Admin-PIN** fest und bestimmen, welche Kassenfunktionen – **Kunde anlegen**, **Ausliefern auf Rechnung** und **Einstellungen** – nur im freigeschalteten **Admin-Modus** erlaubt sind. Dieselbe Admin-PIN schützt außerdem das Aktivieren und Verlassen des passiven **Kundendisplay**-Modus. Bei der **Direkt-APK-Ausgabe** (`pos.quixpos.com`) verwalten Sie unter **Admin** zusätzlich den **Update-Kanal** (**Release**, **Candidate**, **Snapshot**) sowie den Zugriff auf das In-App-**Changelog** (in der Google-Play-Store-Ausgabe erfolgen Updates ausschließlich über Google Play).
 
 ## Wo Sie die Funktion finden / Voraussetzungen
 
@@ -72,16 +72,18 @@ Sobald eine **Admin-PIN** gesetzt ist, unterscheidet QuixPOS klar zwischen zwei 
 1. Tippen Sie nach Abschluss Ihrer Änderungen auf das ausgefüllte **Schild-Symbol** in der App-Leiste.
 2. Tippen Sie im Dialog **Administrator** auf **Zu Benutzer wechseln** (hierfür ist keine PIN nötig). Das Symbol wechselt sofort zurück auf den neutralen Benutzer-Umriss.
 
-## App-Updates und Update-Kanäle (nur Android)
+## App-Updates und Update-Kanäle (Direkt-APK vs. Google Play Store)
 
-Auf Android enthält **Einstellungen → Admin** zusätzlich den Abschnitt **App-Updates** (im Webbrowser nicht sichtbar):
+QuixPOS für Android erscheint in zwei offiziellen Vertriebslinien mit identischen Release-Versionsnummern (z. B. `0.0.1`), die sich beim Update-Mechanismus bewusst unterscheiden:
 
-- **Update-Kanal wählen:** Über die drei Schaltflächen bestimmen Sie, auf welchen Kanal die automatische Update-Prüfung achtet:
-  - **Release:** Nur stabile, vollständig getestete Versionen.
-  - **Candidate** *(Standard, empfohlen)*: Release-Kandidaten in der finalen Testphase.
-  - **Snapshot:** Neueste Entwicklungsstände (können instabil sein).
-- **Versionsübersicht:** Unterhalb der Auswahl sehen Sie Ihre aktuell installierte Build- und Datenbankversion (`Installiert: <Build> · DB v<Nr>`) sowie für alle drei Kanäle den jeweils verfügbaren Build, die zugehörige Datenbankversion (`DB: v<Nr>`) und einen direkten **Herunterladen**-Link für die APK-Datei. Über das Kreispfeil-Symbol laden Sie die Kanalstände neu.
-- **Changelog ansehen:** Der Link oben rechts in der Karte **App-Updates** öffnet direkt den zweisprachigen 3-Kanal-**Changelog**-Dialog (siehe [Datenbank-Prüfung, lokales Backup, Zurücksetzen und Änderungsprotokoll](/docs/datenbank-pruefung-backup-und-reset)).
+- **Google Play Store-Ausgabe (`.aab`, Kanäle `play-release` und `play-candidate`):** Updates werden vollständig und automatisch über den **Google Play Store** ausgeliefert. Gemäß den Google-Play-Richtlinien sind der Abschnitt **App-Updates**, In-App-Update-Hinweise sowie die Android-Berechtigung *„Unbekannte Apps installieren“* (`REQUEST_INSTALL_PACKAGES`) in der Play-Store-Ausgabe vollständig entfernt.
+- **Direkt-APK-Ausgabe (`pos.quixpos.com`, Kanäle `Release`, `Candidate`, `Snapshot`):** Enthält unter **Einstellungen → Admin** den Abschnitt **App-Updates** (im Webbrowser nicht sichtbar):
+  - **Update-Kanal wählen:** Über die drei Schaltflächen bestimmen Sie, auf welchen Kanal die automatische Update-Prüfung achtet:
+    - **Release:** Nur stabile, vollständig getestete Versionen mit fester Release-Versionsnummer (z. B. `0.0.1`).
+    - **Candidate** *(Standard, empfohlen für Pilot-Tablets)*: Release-Kandidaten in der finalen Testphase mit fester Release-Versionsnummer.
+    - **Snapshot:** Neueste Entwicklungsstände (mit Build-ID / Commit-Kennung; können instabil sein).
+  - **Versionsübersicht:** Unterhalb der Auswahl sehen Sie Ihre aktuell installierte Build- und Datenbankversion (`Installiert: <Build> · DB v<Nr>`) sowie für alle drei Kanäle den jeweils verfügbaren Stand, die zugehörige Datenbankversion (`DB: v<Nr>`) und einen direkten **Herunterladen**-Link für die APK-Datei. Über das Kreispfeil-Symbol laden Sie die Kanalstände neu.
+  - **Changelog ansehen:** Der Link oben rechts in der Karte **App-Updates** öffnet direkt den zweisprachigen 3-Kanal-**Changelog**-Dialog (siehe [Datenbank-Prüfung, lokales Backup, Zurücksetzen und Änderungsprotokoll](/docs/datenbank-pruefung-backup-und-reset)).
 
 ## Wichtige Regeln und typische Fehler
 

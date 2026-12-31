@@ -25,7 +25,7 @@ Sofern auf Ihrem Server die [Passwort-Anmeldung](/docs/anmeldung-und-passwort-au
 2. Fügen Sie die URL in Ihrem MCP-Client (z. B. in VS Code über *Add MCP Server* → URL eingeben → Server-ID wie `quixpos` vergeben → Global oder Workspace wählen) ein.
 3. Der Client erkennt die OAuth-Endpunkte automatisch über `/.well-known/oauth-authorization-server` und öffnet eine QuixPOS-Bestätigungsseite im Browser.
 4. Melden Sie sich ggf. an und klicken Sie auf **Zulassen**. Die Sitzung wird sicher per OAuth 2.1 mit PKCE erstellt (der Autorisierungscode ist einmalig einlösbar).
-5. Der verbundene Client erscheint sofort in der Liste **Aktive MCP-Clients** im Tab **Sicherheit & MCP**.
+5. Der verbundene Client erscheint sofort in der Liste **Aktive MCP-Clients** im Tab **Sicherheit & MCP**. Über das MCP-Werkzeug `get-skill` kann der Client neben eigenen VFS-Skills und API-Referenzen (`skills/api-*`) auch direkt die komplette eingebaute **QuixPOS Wissensdatenbank** (`quixpos-kb` bzw. `skills/quixpos-kb/<bereich>/<thema>.md`) abrufen.
 
 ![OAuth-2.1-Bestätigungsseite beim Autorisieren eines externen MCP-Clients](/docs/images/kb/mgmt/15-sse-oauth-responsive/oauth-authorize-consent.avif)
 

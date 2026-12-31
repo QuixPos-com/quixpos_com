@@ -19,6 +19,10 @@ description: Diese Schritt-für-Schritt-Anleitung führt Sie durch die komplette
   - **Internen Server verwenden:** Aktiviert optional in einem Schritt den eingebetteten QuixPOS-Server auf dem Tablet samt **Vollem Netzwerk-Modus** (`0.0.0.0`) und mDNS (`quixposserver.local`), legt das Unternehmen unter dem eingegebenen **Firmennamen** an und zeigt im Anschluss den Dialog **Admin-Einladungs-PIN** mit einer **einmaligen 6-stelligen Admin-PIN** (**PIN kopieren**) sowie den kopierbaren **Server-Adressen im Netzwerk** (`https://quixposserver.local:8443` / `https://<LAN-IP>:8443`). Damit können Sie direkt im Browser am PC oder Tablet über **Mit PIN registrieren** ein eigenes Admin-Passwortkonto anlegen.
   - **Demo-TSE verwenden:** Konfiguriert auf Wunsch sofort die Sandbox-Cloud-TSE (`tse.quixpos.com:20001`) mit automatisch erzeugter Demo-Seriennummer für unverbindliche Tests. *(Für den produktiven Ladenbetrieb ausgeschaltet lassen und eine echte TSE einrichten!)*
   - Tippen Sie auf **Mit internem Server starten** (bzw. **Weiter**, wenn Sie stattdessen später einen separaten Windows-Server koppeln möchten).
+
+![Einrichtungsdialog „Willkommen bei QuixPOS“ beim Erststart mit aktiviertem internem Server, Firmenname und optionaler Demo-TSE](/docs/images/kb/android/first-open-android-enabled.avif)
+
+![Dialog „Admin-Einladungs-PIN“ nach Einrichtung des internen Servers mit einmaliger 6-stelliger PIN und kopierbaren LAN-Adressen](/docs/images/kb/android/first-open-android-pin.avif)
 - Die Einstellungen erreichen Sie jederzeit über das **Zahnrad-Symbol** links in der oberen App-Leiste. Dort stehen zwölf Bereiche bereit: `Basisdaten`, `Barcodes`, `Admin`, `E-Mail`, `Synchronisation`, `Drucker`, `SumUp`, `TSE`, `Oberfläche`, `Kundendisplay`, `Website-Lesezeichen` und `Import / Export`.
 - **Bedienhinweis (Inline-Speichern):** In allen Einstellungsformularen erscheint neben jedem geänderten Textfeld automatisch eine eigene Schaltfläche **Speichern** (alternativ per Bestätigungstaste auf der Tastatur). Schalter werden sofort ohne zusätzlichen Klick übernommen.
 
@@ -100,7 +104,7 @@ Wechseln Sie zurück auf den Kassenbildschirm und prüfen Sie:
 - **Katalog bleibt trotz „Gekoppelt“ leer:** Öffnen Sie QuixPOS Mgmt → **Einstellungen → POS Terminal** und prüfen Sie, ob das Terminal aktiviert ist und Kategorien für dieses Terminal freigegeben wurden. Tippen Sie danach im Sync-Status-Dialog der Kasse auf **Jetzt synchronisieren**.
 - **Fehlermeldung „Der Kopplungscode ist falsch oder abgelaufen“:** Erzeugen Sie in QuixPOS Mgmt ein neues POS-Terminal (oder entkoppeln Sie das vorhandene, um eine neue 6-stellige PIN zu erhalten) und versuchen Sie die Kopplung erneut. Achten Sie darauf, nicht Ihr QuixPOS-Mgmt-Login-Passwort einzugeben.
 - **„Keine HTTPS-Server im lokalen Netzwerk gefunden“ beim mDNS-Scan:** Prüfen Sie, ob Tablet und Server im selben WLAN/Subnetz sind, ob Android die Berechtigung für das lokale Netzwerk erteilt hat und ob auf dem Windows-Server Port `8443` (TCP) sowie Port `5353` (UDP) freigegeben sind.
-- **App-Update-Kanal prüfen:** Unter **Einstellungen → Admin → App-Updates** ist standardmäßig der Kanal `Candidate` voreingestellt (`Release`, `Candidate`, `Snapshot`). Wählen Sie für maximale Stabilität im Ladenbetrieb den Kanal `Release`.
+- **App-Updates & Bezugsquelle (Google Play vs. Direkt-APK):** Haben Sie QuixPOS über den **Google Play Store** installiert, erfolgen alle Updates automatisch über Google Play (der In-App-Updater ist in der Play-Store-Ausgabe ausgeblendet). Bei der **Direkt-APK** (`pos.quixpos.com`) wählen Sie unter **Einstellungen → Admin → App-Updates** Ihren gewünschten Update-Kanal (**`Release`** empfohlen für den produktiven Ladenbetrieb, **`Candidate`** als Standard oder **`Snapshot`**).
 
 ## Verwandte Themen
 
