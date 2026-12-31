@@ -203,6 +203,19 @@ function build() {
         },
       ],
     },
+    {
+      loc: `${SITE_URL}/video/freihand`,
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/video/og/freihand.jpg`,
+          title: 'Freihand per Sprachnachricht (Video)',
+          caption: 'Vorschaubild: QuixPOS Freihand per Sprachnachricht (Video, 0:58)',
+        },
+      ],
+    },
     { loc: `${SITE_URL}/preise`, priority: '0.9', changefreq: 'monthly', lastmod: headDate, images: [] },
     {
       loc: `${SITE_URL}/docs`,
