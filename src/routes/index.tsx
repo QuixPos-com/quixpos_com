@@ -632,6 +632,61 @@ export class IndexRoute extends Component<RouteComponentProps, IndexRouteState> 
                   </a>
                 ))}
               </div>
+              <div class="hero-play-beta" aria-label="QuixPOS Beta über Google Play testen">
+                <div class="hero-play-beta-head">
+                  <span class="hero-play-beta-tag">Beta</span>
+                  <span class="hero-play-beta-title">
+                    Quix<Pos /> über Google Play testen
+                  </span>
+                </div>
+                <p class="hero-play-beta-note">
+                  2 Schritte mit demselben Google-Konto
+                </p>
+                <ol class="hero-play-steps">
+                  <li>
+                    <span class="hero-play-step-num" aria-hidden="true">1</span>
+                    <div class="hero-play-step-body">
+                      <a
+                        class="hero-play-step-link"
+                        href="https://groups.google.com/g/quixpos-beta"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="hero-play-step-link-label">
+                          Nimm am Beta Test teil
+                        </span>
+                        <span class="hero-play-step-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <span class="hero-play-step-hint">
+                        Dort auf „Gruppe beitreten“ klicken
+                      </span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="hero-play-step-num" aria-hidden="true">2</span>
+                    <div class="hero-play-step-body">
+                      <a
+                        class="hero-play-badge"
+                        href="https://play.google.com/apps/testing/com.pos420"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="QuixPOS Testversion bei Google Play freischalten und installieren"
+                      >
+                        <img
+                          class="hero-play-badge-img"
+                          src="/google-play-badge-de.png"
+                          alt="Jetzt bei Google Play"
+                          width="239"
+                          height="71"
+                        />
+                      </a>
+                      <span class="hero-play-step-hint">
+                        „Tester werden“ → „Bei Google Play herunterladen“
+                      </span>
+                    </div>
+                  </li>
+                </ol>
+              </div>
             </div>
 
             <div class="hero-visual">

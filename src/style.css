@@ -544,6 +544,165 @@ h3 .pos-sc,
   color: var(--ink-soft);
 }
 
+.hero-play-beta {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 159, 134, 0.26);
+  background: rgba(247, 250, 252, 0.78);
+  box-shadow: 0 6px 18px rgba(11, 18, 32, 0.05);
+}
+
+.hero-play-beta-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.hero-play-beta-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--teal-deep);
+  background: rgba(15, 159, 134, 0.14);
+  border: 1px solid rgba(15, 159, 134, 0.28);
+  border-radius: 999px;
+  padding: 0.08rem 0.48rem;
+}
+
+.hero-play-beta-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.hero-play-beta-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.hero-play-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.hero-play-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.hero-play-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.45rem;
+  height: 1.45rem;
+  margin-top: 0.1rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hero-play-step-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.hero-play-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--teal-deep);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.hero-play-step-link-label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-play-step-arrow {
+  font-size: 0.86em;
+  line-height: 1;
+  transition: transform 0.2s var(--ease);
+}
+
+.hero-play-step-link:hover {
+  color: var(--teal);
+}
+
+.hero-play-step-link:hover .hero-play-step-arrow {
+  transform: translate(2px, -2px);
+}
+
+.hero-play-step-link:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hero-play-step-hint {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.hero-play-badge {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  border-radius: 7px;
+  transition:
+    transform 0.22s var(--ease),
+    filter 0.22s var(--ease);
+}
+
+.hero-play-badge:hover {
+  transform: translateY(-1px);
+  filter: drop-shadow(0 8px 18px rgba(11, 18, 32, 0.2));
+}
+
+.hero-play-badge:active {
+  transform: translateY(0);
+}
+
+.hero-play-badge:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.hero-play-badge-img {
+  display: block;
+  width: 239px;
+  height: auto;
+  max-width: 100%;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1044,6 +1203,9 @@ h3 .pos-sc,
 }
 .hero-copy > *:nth-child(6) {
   animation-delay: 0.58s;
+}
+.hero-copy > *:nth-child(7) {
+  animation-delay: 0.66s;
 }
 
 .hero-carousel {
