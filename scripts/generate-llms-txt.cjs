@@ -269,7 +269,40 @@ function writeToTargets(filename, content) {
 
 // -- Build
 
-function build() {
+async function fetchPublishedBlogPosts() {
+  const apiBase = (process.env.BLOG_SSG_API_URL || process.env.API_PROXY_TARGET || 'http://127.0.0.1:4300').replace(/\/+$/, '');
+  try {
+    const listRes = await fetch(`${apiBase}/api/blog`, { signal: AbortSignal.timeout(4000) });
+    if (!listRes.ok) return { posts: [], seriesList: [] };
+    const listJson = await listRes.json();
+    const summaries = Array.isArray(listJson?.posts) ? listJson.posts : [];
+    const seriesList = Array.isArray(listJson?.seriesList) ? listJson.seriesList : [];
+    const out = [];
+    for (const s of summaries) {
+      if (!s?.slug) continue;
+      try {
+        const detailRes = await fetch(`${apiBase}/api/blog/${encodeURIComponent(s.slug)}`, {
+          signal: AbortSignal.timeout(4000),
+        });
+        if (detailRes.ok) {
+          const detailJson = await detailRes.json();
+          if (detailJson?.post) {
+            out.push(detailJson.post);
+            continue;
+          }
+        }
+      } catch {
+        /* fallback to summary */
+      }
+      out.push(s);
+    }
+    return { posts: out, seriesList };
+  } catch {
+    return { posts: [], seriesList: [] };
+  }
+}
+
+async function build() {
   const categoryFolders = fs
     .readdirSync(CONTENT_DIR, { withFileTypes: true })
     .filter((e) => e.isDirectory())
@@ -336,6 +369,7 @@ function build() {
   indexLines.push('- [Live POS Demo](https://posdemo.quixpos.com): Try the QuixPOS browser SPA/PWA checkout directly.');
   indexLines.push('- [Live Article Management Demo](https://dashdemo.quixpos.com): Explore the QuixPOS Backoffice SPA/PWA.');
   indexLines.push(`- [Account & Cloud Portal](${SITE_URL}/account): Provision and manage cloud instances via Google Sign-In.`);
+  indexLines.push(`- [Blog & Release News](${SITE_URL}/blog): QuixPOS updates, release notes, and practical retail POS articles (RSS: ${SITE_URL}/blog/rss.xml, Atom: ${SITE_URL}/blog/atom.xml, Markdown index: ${SITE_URL}/api/blog/index.md).`);
   indexLines.push(`- [Bug Reports & Status Tracking](${SITE_URL}/bugs): Submit bug reports and track resolution status via Google Sign-In.`);
   indexLines.push(`- [Documentation Hub](${SITE_URL}/docs): Complete German user manuals, hardware guides, and configuration references.`);
   indexLines.push('');
@@ -368,6 +402,30 @@ function build() {
   indexLines.push(`- [Linux Server Beta (x86_64 .tar.gz)](${SITE_URL}/quixPosServer-v0.1.0-x86_64.tar.gz): On-premise pure-Rust backend archive for Linux Intel/AMD x86_64 (v0.1.0, free during beta until mid-2027).`);
   indexLines.push(`- [Windows Server Installation Guide](${SITE_URL}/docs/systemvoraussetzungen-und-installation): Graphical MSI & silent msiexec deployment, Tray monitor, HTTPS/mDNS, and firewall setup.`);
   indexLines.push('');
+
+  const { posts: blogPosts, seriesList: blogSeriesList } = await fetchPublishedBlogPosts();
+  if (blogPosts.length > 0) {
+    indexLines.push('## Blog Posts');
+    indexLines.push('');
+    for (const s of blogSeriesList) {
+      const seriesUrl = `${SITE_URL}/blog/series/${encodeURIComponent(s.slug)}`;
+      indexLines.push(
+        `- **Series: [${s.title}](${seriesUrl})** (${s.count} ${s.count === 1 ? 'part' : 'parts'})`,
+      );
+    }
+    for (const post of blogPosts) {
+      const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
+      const mdUrl = `${SITE_URL}/api/blog/${encodeURIComponent(post.slug)}.md`;
+      const datePart = (post.publishedAt || post.createdAt || '').slice(0, 10);
+      const seriesTag = post.seriesSlug
+        ? ` [Series: ${post.seriesTitle || post.seriesSlug}${post.seriesOrder ? `, Part ${post.seriesOrder}` : ''}]`
+        : '';
+      const prefix = datePart ? ` (${datePart})` : '';
+      const desc = post.excerpt ? `: ${post.excerpt}` : '';
+      indexLines.push(`- [${post.title}](${url})${seriesTag}${prefix}${desc} ([Markdown](${mdUrl}))`);
+    }
+    indexLines.push('');
+  }
 
   for (const { catTitle, pages } of sections) {
     indexLines.push(`## ${catTitle}`);
@@ -423,6 +481,32 @@ function build() {
   fullLines.push('');
   fullLines.push('---');
   fullLines.push('');
+  if (blogPosts.length > 0) {
+    fullLines.push('## Blog Posts');
+    fullLines.push('');
+    for (const post of blogPosts) {
+      const url = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`;
+      fullLines.push(`### [${post.title}](${url})`);
+      if (post.seriesSlug) {
+        const seriesUrl = `${SITE_URL}/blog/series/${encodeURIComponent(post.seriesSlug)}`;
+        fullLines.push(
+          `Series: [${post.seriesTitle || post.seriesSlug}](${seriesUrl})${post.seriesOrder ? ` — Part ${post.seriesOrder}` : ''}`,
+        );
+      }
+      if (post.excerpt) {
+        fullLines.push('');
+        fullLines.push(post.excerpt);
+      }
+      if (post.contentMd) {
+        fullLines.push('');
+        fullLines.push(post.contentMd.trim());
+      }
+      fullLines.push('');
+      fullLines.push('---');
+      fullLines.push('');
+    }
+  }
+
   fullLines.push('## Reference Documentation (German Source Manuals)');
   fullLines.push('');
 
@@ -448,4 +532,7 @@ function build() {
   writeToTargets('llms-full.txt', fullLines.join('\n'));
 }
 
-build();
+build().catch((err) => {
+  console.error('[generate-llms-txt] Error:', err);
+  process.exit(1);
+});

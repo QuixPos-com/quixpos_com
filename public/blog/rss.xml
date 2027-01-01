@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>QuixPOS Blog</title>
+    <link>https://quixpos.com/blog</link>
+    <atom:link href="https://quixpos.com/blog/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Neuigkeiten, Release-Highlights, Praxis-Tipps und Hintergründe rund um QuixPOS.</description>
+    <language>de-DE</language>
+    <lastBuildDate>Fri, 01 Jan 2027 17:05:15 GMT</lastBuildDate>
+    <image>
+      <url>https://quixpos.com/quixpos-logo.png</url>
+      <title>QuixPOS Blog</title>
+      <link>https://quixpos.com/blog</link>
+    </image>
+    <item>
+      <title>Utopia-proximate Pareto-knee: KI-Bildbearbeitung im Vergleich</title>
+      <link>https://quixpos.com/blog/utopia-proximate-pareto-knee-image-edit</link>
+      <guid isPermaLink="true">https://quixpos.com/blog/utopia-proximate-pareto-knee-image-edit</guid>
+      <pubDate>Fri, 01 Jan 2027 16:06:47 GMT</pubDate>
+      <category>Utopia-proximate Pareto-knee</category>
+      <description>20 OpenRouter-Modelle zur Bildbearbeitung (0,9 ¢ → 17,4 ¢/Bearbeitung) in 7 QuixPOS-Aufgaben (3 Einzelbild-, 2 Zweibild-, 1 Dreibild-Aufgaben und 1 Cannabis-Richtlinientest = 140 Bearbeitungen).</description>
+      <enclosure url="https://quixpos.com/blog/og/utopia-proximate-pareto-knee-image-edit.jpg" length="92714" type="image/jpeg" />
+      <media:content url="https://quixpos.com/blog/og/utopia-proximate-pareto-knee-image-edit.jpg" medium="image" type="image/jpeg" width="1200" height="630" />
+      <content:encoded><![CDATA[<table><thead><tr><th>Rang</th><th>Modell</th><th>Gesamt</th><th>1 Bild (inkl. Policy)</th><th>Mehrere Bilder</th><th>Kosten / 100 Edits</th><th>Latenz</th><th>Max. Refs</th></tr></thead><tbody><tr><td>💎 #1 Qualität</td><td><code>qwen/qwen-image-3</code></td><td><code>93,3 %</code></td><td><code>93 %</code></td><td><code>94 %</code></td><td>$3,47</td><td>29,5 s</td><td>3</td></tr><tr><td>💚 #1 Effizienz (Standard)</td><td><code>meta/muse-image-2</code></td><td><code>93,0 %</code></td><td><code>91 %</code></td><td><code>96 %</code></td><td>$1,00</td><td>7,9 s</td><td>10</td></tr><tr><td>⚡ #3 Schnellstes Premium</td><td><code>openai/gpt-image-2.6-flare</code></td><td><code>92,6 %</code></td><td><code>91 %</code></td><td><code>94 %</code></td><td>$5,11</td><td>7,7 s</td><td>16</td></tr><tr><td>🛡️ Bester günstiger Fallback</td><td><code>microsoft/mai-image-2.7-flash</code></td><td><code>91,7 %</code></td><td><code>90 %</code></td><td><code>94 %</code></td><td>$1,47</td><td>12,0 s</td><td>5</td></tr><tr><td>5</td><td><code>tencent/hy-image-v3.5-preview</code></td><td><code>91,5 %</code></td><td><code>90 %</code></td><td><code>94 %</code></td><td>$2,40</td><td>19,7 s</td><td>20</td></tr><tr><td>6</td><td><code>qwen/qwen-image-2.1-turbo</code></td><td><code>90,5 %</code></td><td><code>90 %</code></td><td><code>91 %</code></td><td>$1,84</td><td>13,4 s</td><td>10</td></tr></tbody></table>
+<p><img src="https://quixpos.com/api/blog/images/cb734601798710d3bb26ccbc.png" alt="Pareto Quadranten" /></p>
+<p><img src="https://quixpos.com/api/blog/images/9a0e19beee13cf3aac1e3ccf.png" alt="Top Modelle" /></p>
+<p><img src="https://quixpos.com/api/blog/images/2a90f4664e62288552c763ed.png" alt="Fehler" /></p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

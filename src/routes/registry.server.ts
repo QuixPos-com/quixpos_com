@@ -1,5 +1,6 @@
 import IndexRoute from './index'
 import PreiseRoute from './preise'
+import BlogRoute from './blog'
 import BugsRoute from './bugs'
 import DocsRoute from './docs'
 import ThreeDRoute from './3d'
@@ -13,6 +14,7 @@ import type { RouteComponent, RouteId } from './routeMap'
 const SERVER_ROUTES: Record<RouteId, RouteComponent> = {
   index: IndexRoute,
   preise: PreiseRoute,
+  blog: BlogRoute,
   bugs: BugsRoute,
   docs: DocsRoute,
   '3d': ThreeDRoute,

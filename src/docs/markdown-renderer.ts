@@ -32,6 +32,29 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;')
 }
 
+function sanitizeHref(rawUrl: string): string {
+  const trimmed = rawUrl.trim()
+  if (!trimmed) return '#'
+  if (
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('#') ||
+    /^https?:\/\//i.test(trimmed) ||
+    /^mailto:/i.test(trimmed)
+  ) {
+    return trimmed
+  }
+  return '#'
+}
+
+function sanitizeImageSrc(rawUrl: string): string {
+  const trimmed = rawUrl.trim()
+  if (!trimmed) return ''
+  if (trimmed.startsWith('/') || /^https?:\/\//i.test(trimmed)) {
+    return trimmed
+  }
+  return ''
+}
+
 function stripInlineSyntax(text: string): string {
   return text
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
@@ -153,6 +176,11 @@ function renderImageFigure(
     width = `${width}px`
   }
 
+  cleanUrl = sanitizeImageSrc(cleanUrl)
+  if (!cleanUrl) {
+    return { html: escapeHtml(cleanCaption), isKb: false }
+  }
+
   const filename = cleanUrl.split('/').pop() || ''
   const isKbImage = cleanUrl.startsWith('/docs/images/kb/')
   const isWindowShot =
@@ -223,7 +251,7 @@ function formatEmphasis(escaped: string): string {
   return s
 }
 
-function formatInline(raw: string, usedIds: Set<string> = new Set()): string {
+function formatInline(raw: string, _usedIds: Set<string> = new Set()): string {
   const tokens: string[] = []
   const pushToken = (html: string) => {
     const idx = tokens.length
@@ -238,9 +266,35 @@ function formatInline(raw: string, usedIds: Set<string> = new Set()): string {
     return pushToken(`<code class="inline-code">${escapeHtml(code)}</code>`)
   })
 
-  // 2. Protect inline images
+  // 2. Protect inline images (valid inline <img> inside paragraphs; standalone image lines use renderImageFigure)
   text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)(?:\{([^}]+)\})?/g, (_, cap, url, attrs) => {
-    return pushToken(renderImageFigure(cap, url, attrs, false, usedIds).html)
+    let cleanUrl = url.trim()
+    let cleanCap = cap.trim()
+    let width = ''
+    const urlWidthMatch = cleanUrl.match(/\s+=\s*(\d+(?:%|px)?)(?:x\d*)?$/)
+    if (urlWidthMatch) {
+      width = urlWidthMatch[1]
+      cleanUrl = cleanUrl.replace(/\s+=\s*(\d+(?:%|px)?)(?:x\d*)?$/, '').trim()
+    }
+    if (!width && attrs) {
+      const attrMatch = attrs.match(/(?:width[=:]\s*["']?|(?:\b))(\d+(?:%|px)?)(?:["']?|$)/i)
+      if (attrMatch) width = attrMatch[1]
+    }
+    if (!width && cleanCap.includes('|')) {
+      const parts = cleanCap.split('|')
+      const last = parts[parts.length - 1].trim()
+      if (/^\d+(?:%|px)?$/.test(last)) {
+        width = last
+        cleanCap = parts.slice(0, -1).join('|').trim()
+      }
+    }
+    if (width && /^\d+$/.test(width)) width = `${width}px`
+    const safeSrc = sanitizeImageSrc(cleanUrl)
+    if (!safeSrc) return pushToken(escapeHtml(cleanCap))
+    const styleAttr = width ? ` style="max-width: ${escapeHtml(width)};"` : ''
+    return pushToken(
+      `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(cleanCap)}" loading="lazy" decoding="async" class="md-inline-img"${styleAttr} />`,
+    )
   })
 
   // 3. Protect keyboard badges
@@ -257,7 +311,7 @@ function formatInline(raw: string, usedIds: Set<string> = new Set()): string {
   text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
     const rawUrl = url.trim()
     const isInternalBugs = /^https:\/\/quixpos\.com\/bugs\/?$/i.test(rawUrl)
-    const trimmedUrl = isInternalBugs ? '/bugs' : rawUrl
+    const trimmedUrl = sanitizeHref(isInternalBugs ? '/bugs' : rawUrl)
     const isExt = /^https?:\/\//i.test(trimmedUrl)
     const target = isExt ? ' target="_blank" rel="noopener noreferrer"' : ''
     const isPosApk =
@@ -483,6 +537,12 @@ export function renderMarkdown(markdown: string): RenderResult {
     // Tables
     if (trimmed.includes('|') && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
       const headers = splitTableRow(lines[i])
+      const alignments = splitTableRow(lines[i + 1]).map((cell) => {
+        const c = cell.trim()
+        if (c.startsWith(':') && c.endsWith(':')) return 'center'
+        if (c.endsWith(':')) return 'right'
+        return 'left'
+      })
       i += 2
       const rows: string[][] = []
       while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim().length > 0) {
@@ -490,9 +550,12 @@ export function renderMarkdown(markdown: string): RenderResult {
         i++
       }
 
-      const thead = `<thead><tr>${headers.map((h) => `<th scope="col">${formatInline(h, usedIds)}</th>`).join('')}</tr></thead>`
+      const alignAttr = (idx: number) =>
+        alignments[idx] && alignments[idx] !== 'left' ? ` style="text-align: ${alignments[idx]}"` : ''
+
+      const thead = `<thead><tr>${headers.map((h, idx) => `<th scope="col"${alignAttr(idx)}>${formatInline(h, usedIds)}</th>`).join('')}</tr></thead>`
       const tbody = `<tbody>${rows
-        .map((r) => `<tr>${headers.map((_, idx) => `<td>${formatInline(r[idx] ?? '', usedIds)}</td>`).join('')}</tr>`)
+        .map((r) => `<tr>${headers.map((_, idx) => `<td${alignAttr(idx)}>${formatInline(r[idx] ?? '', usedIds)}</td>`).join('')}</tr>`)
         .join('')}</tbody>`
 
       output.push(

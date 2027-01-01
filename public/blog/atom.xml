@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de-DE">
+  <id>https://quixpos.com/blog</id>
+  <title>QuixPOS Blog</title>
+  <subtitle>Neuigkeiten, Release-Highlights, Praxis-Tipps und Hintergründe rund um QuixPOS.</subtitle>
+  <updated>2027-01-01T17:05:15.252Z</updated>
+  <link rel="self" type="application/atom+xml" href="https://quixpos.com/blog/atom.xml" />
+  <link rel="alternate" type="text/html" href="https://quixpos.com/blog" />
+  <link rel="alternate" type="text/markdown" href="https://quixpos.com/api/blog/index.md" />
+  <icon>https://quixpos.com/favicon-48.png</icon>
+  <logo>https://quixpos.com/quixpos-logo.png</logo>
+  <author>
+    <name>QuixPOS (Seb Green)</name>
+    <uri>https://quixpos.com/</uri>
+    <email>quixpos@gmail.com</email>
+  </author>
+  <entry>
+    <id>https://quixpos.com/blog/utopia-proximate-pareto-knee-image-edit</id>
+    <title>Utopia-proximate Pareto-knee: KI-Bildbearbeitung im Vergleich</title>
+    <link rel="alternate" type="text/html" href="https://quixpos.com/blog/utopia-proximate-pareto-knee-image-edit" />
+    <link rel="alternate" type="text/markdown" href="https://quixpos.com/api/blog/utopia-proximate-pareto-knee-image-edit.md" />
+    <link rel="enclosure" type="image/jpeg" href="https://quixpos.com/blog/og/utopia-proximate-pareto-knee-image-edit.jpg" />
+    <published>2027-01-01T16:06:47.247Z</published>
+    <updated>2027-01-01T17:05:15.252Z</updated>
+    <category term="utopia-proximate-pareto-knee" label="Utopia-proximate Pareto-knee" />
+    <summary>20 OpenRouter-Modelle zur Bildbearbeitung (0,9 ¢ → 17,4 ¢/Bearbeitung) in 7 QuixPOS-Aufgaben (3 Einzelbild-, 2 Zweibild-, 1 Dreibild-Aufgaben und 1 Cannabis-Richtlinientest = 140 Bearbeitungen).</summary>
+    <content type="html">&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Rang&lt;/th&gt;&lt;th&gt;Modell&lt;/th&gt;&lt;th&gt;Gesamt&lt;/th&gt;&lt;th&gt;1 Bild (inkl. Policy)&lt;/th&gt;&lt;th&gt;Mehrere Bilder&lt;/th&gt;&lt;th&gt;Kosten / 100 Edits&lt;/th&gt;&lt;th&gt;Latenz&lt;/th&gt;&lt;th&gt;Max. Refs&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;💎 #1 Qualität&lt;/td&gt;&lt;td&gt;&lt;code&gt;qwen/qwen-image-3&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;93,3 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;93 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;94 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;$3,47&lt;/td&gt;&lt;td&gt;29,5 s&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;💚 #1 Effizienz (Standard)&lt;/td&gt;&lt;td&gt;&lt;code&gt;meta/muse-image-2&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;93,0 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;91 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;96 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;$1,00&lt;/td&gt;&lt;td&gt;7,9 s&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;⚡ #3 Schnellstes Premium&lt;/td&gt;&lt;td&gt;&lt;code&gt;openai/gpt-image-2.6-flare&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;92,6 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;91 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;94 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;$5,11&lt;/td&gt;&lt;td&gt;7,7 s&lt;/td&gt;&lt;td&gt;16&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;🛡️ Bester günstiger Fallback&lt;/td&gt;&lt;td&gt;&lt;code&gt;microsoft/mai-image-2.7-flash&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;91,7 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;90 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;94 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;$1,47&lt;/td&gt;&lt;td&gt;12,0 s&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;&lt;code&gt;tencent/hy-image-v3.5-preview&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;91,5 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;90 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;94 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;$2,40&lt;/td&gt;&lt;td&gt;19,7 s&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;&lt;code&gt;qwen/qwen-image-2.1-turbo&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;90,5 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;90 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;91 %&lt;/code&gt;&lt;/td&gt;&lt;td&gt;$1,84&lt;/td&gt;&lt;td&gt;13,4 s&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;&lt;img src=&quot;https://quixpos.com/api/blog/images/cb734601798710d3bb26ccbc.png&quot; alt=&quot;Pareto Quadranten&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://quixpos.com/api/blog/images/9a0e19beee13cf3aac1e3ccf.png&quot; alt=&quot;Top Modelle&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://quixpos.com/api/blog/images/2a90f4664e62288552c763ed.png&quot; alt=&quot;Fehler&quot; /&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

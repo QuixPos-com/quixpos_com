@@ -131,7 +131,92 @@ function writeToTargets(filename, content) {
   }
 }
 
-function build() {
+async function fetchPublishedBlogUrls(fallbackDate) {
+  const apiBase = (process.env.BLOG_SSG_API_URL || process.env.API_PROXY_TARGET || 'http://127.0.0.1:4300').replace(/\/+$/, '');
+  try {
+    const res = await fetch(`${apiBase}/api/blog`, { signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const posts = Array.isArray(data?.posts) ? data.posts : [];
+    const seriesList = Array.isArray(data?.seriesList) ? data.seriesList : [];
+    const results = [];
+    for (const s of seriesList) {
+      if (!s || !s.slug) continue;
+      const matchingPosts = posts.filter(
+        (p) => p?.seriesSlug && p.seriesSlug.toLowerCase() === s.slug.toLowerCase(),
+      );
+      const latestRaw =
+        matchingPosts
+          .map((p) => p.updatedAt || p.publishedAt || p.createdAt || '')
+          .sort()
+          .reverse()[0] || '';
+      const lastmod = /^\d{4}-\d{2}-\d{2}/.test(latestRaw) ? latestRaw.slice(0, 10) : fallbackDate;
+      results.push({
+        loc: `${SITE_URL}/blog/series/${encodeURIComponent(s.slug)}`,
+        priority: '0.78',
+        changefreq: 'weekly',
+        lastmod,
+        images: [
+          {
+            loc: `${SITE_URL}/blog/og/series-${encodeURIComponent(s.slug)}.jpg`,
+            title: `${s.title} – QuixPOS Blog Serie`,
+            caption: `Artikelserie „${s.title}“ im QuixPOS Blog`,
+          },
+        ],
+      });
+    }
+    for (const p of posts) {
+      if (!p || !p.slug) continue;
+      let contentMd = '';
+      try {
+        const detailRes = await fetch(`${apiBase}/api/blog/${encodeURIComponent(p.slug)}`, {
+          signal: AbortSignal.timeout(4000),
+        });
+        if (detailRes.ok) {
+          const detailJson = await detailRes.json();
+          contentMd = detailJson?.post?.contentMd || '';
+        }
+      } catch {
+        /* ignore detail error */
+      }
+      const rawDate = p.updatedAt || p.publishedAt || p.createdAt || '';
+      const lastmod = /^\d{4}-\d{2}-\d{2}/.test(rawDate) ? rawDate.slice(0, 10) : fallbackDate;
+      const images = [];
+      const seen = new Set();
+      const pushImg = (rawUrl, caption) => {
+        if (!rawUrl || (!rawUrl.startsWith('/') && !/^https?:\/\//i.test(rawUrl))) return;
+        const loc = rawUrl.startsWith('http') ? rawUrl : `${SITE_URL}${rawUrl}`;
+        if (seen.has(loc)) return;
+        seen.add(loc);
+        images.push({
+          loc,
+          title: caption || p.title,
+          caption: caption || p.title,
+        });
+      };
+      pushImg(`/blog/og/${encodeURIComponent(p.slug)}.jpg`, `${p.title} – QuixPOS Blog`);
+      if (p.coverImageUrl) pushImg(p.coverImageUrl, p.title);
+      const imgRe = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)/g;
+      let m;
+      while ((m = imgRe.exec(contentMd)) !== null) {
+        const cap = m[1].trim();
+        pushImg(m[2].trim(), cap && cap !== 'image' ? cap : p.title);
+      }
+      results.push({
+        loc: `${SITE_URL}/blog/${encodeURIComponent(p.slug)}`,
+        priority: '0.75',
+        changefreq: 'monthly',
+        lastmod,
+        images,
+      });
+    }
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+async function build() {
   const fallbackToday = new Date().toISOString().split('T')[0];
   const headDate = getGitLastMod(ROOT, fallbackToday);
   const seoPages = loadSeoManifest();
@@ -237,6 +322,19 @@ function build() {
         },
       ],
     },
+    {
+      loc: `${SITE_URL}/blog`,
+      priority: '0.8',
+      changefreq: 'weekly',
+      lastmod: headDate,
+      images: [
+        {
+          loc: `${SITE_URL}/blog/og/index.jpg`,
+          title: 'QuixPOS Blog',
+          caption: 'QuixPOS Blog – Neuigkeiten, Praxis-Tipps & Release-Highlights',
+        },
+      ],
+    },
     { loc: `${SITE_URL}/bugs`, priority: '0.6', changefreq: 'monthly', lastmod: headDate, images: [] },
     { loc: `${SITE_URL}/privacypolicy`, priority: '0.3', changefreq: 'yearly', lastmod: headDate, images: [] },
     { loc: `${SITE_URL}/terms`, priority: '0.3', changefreq: 'yearly', lastmod: headDate, images: [] },
@@ -279,7 +377,8 @@ function build() {
     }
   }
 
-  const allUrls = [...staticUrls, ...docUrls];
+  const blogUrls = await fetchPublishedBlogUrls(headDate);
+  const allUrls = [...staticUrls, ...blogUrls, ...docUrls];
 
   const xmlLines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -314,4 +413,7 @@ function build() {
   writeToTargets('sitemap.xml', xmlLines.join('\n'));
 }
 
-build();
+build().catch((err) => {
+  console.error('[generate-sitemap] Error:', err);
+  process.exit(1);
+});

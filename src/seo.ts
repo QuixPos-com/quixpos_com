@@ -4,6 +4,14 @@ import {
   findHeroVideoIndexBySlug,
   type HeroVideo,
 } from './videos'
+import {
+  getSsgBlogPost,
+  getSsgBlogPostSeries,
+  getSsgBlogPosts,
+  getSsgBlogSeriesList,
+  getSsgBlogSeriesPage,
+} from './blogSsgData'
+import type { BlogPostSummary, BlogSeriesContext, BlogSeriesSummary } from './api'
 
 export const SITE_URL = 'https://quixpos.com'
 export const SITE_NAME = 'QuixPOS'
@@ -130,6 +138,7 @@ export interface PageMeta {
   twitterLabels?: TwitterLabelPair[]
   prevUrl?: string
   nextUrl?: string
+  markdownAlternateUrl?: string
   hreflangDe?: boolean
   jsonLd?: Record<string, unknown>
 }
@@ -201,6 +210,10 @@ function websiteNode(): Record<string, unknown> {
     url: `${SITE_URL}/`,
     inLanguage: 'de-DE',
     publisher: { '@id': ORGANIZATION_ID },
+    hasPart: [
+      { '@id': `${SITE_URL}/blog#blog` },
+      { '@type': 'CollectionPage', '@id': `${SITE_URL}/docs#webpage`, name: 'QuixPOS Dokumentation', url: `${SITE_URL}/docs` },
+    ],
     potentialAction: {
       '@type': 'SearchAction',
       target: {
@@ -210,6 +223,84 @@ function websiteNode(): Record<string, unknown> {
       'query-input': 'required name=search_term_string',
     },
   }
+}
+
+function blogSeriesNode(series: {
+  slug: string
+  title: string
+  posts?: BlogPostSummary[]
+}): Record<string, unknown> {
+  const seriesUrl = `${SITE_URL}/blog/series/${encodeURIComponent(series.slug)}`
+  const node: Record<string, unknown> = {
+    '@type': 'CreativeWorkSeries',
+    '@id': `${seriesUrl}#series`,
+    name: series.title,
+    url: seriesUrl,
+    inLanguage: 'de-DE',
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: { '@id': `${SITE_URL}/blog#blog` },
+  }
+  if (series.posts && series.posts.length > 0) {
+    node.hasPart = series.posts.map((p, idx) => {
+      const postUrl = `${SITE_URL}/blog/${encodeURIComponent(p.slug)}`
+      return {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#article`,
+        headline: p.title,
+        url: postUrl,
+        position: p.seriesOrder ?? idx + 1,
+      }
+    })
+  }
+  return node
+}
+
+function blogNode(
+  posts?: ReturnType<typeof getSsgBlogPosts>,
+  seriesList?: BlogSeriesSummary[],
+): Record<string, unknown> {
+  const node: Record<string, unknown> = {
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/blog#blog`,
+    name: 'QuixPOS Blog',
+    description:
+      'Neuigkeiten, Release-Highlights, Praxis-Tipps und Hintergründe rund um QuixPOS.',
+    url: `${SITE_URL}/blog`,
+    inLanguage: 'de-DE',
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+  }
+  if (seriesList && seriesList.length > 0) {
+    node.hasPart = seriesList.map((s) => ({
+      '@id': `${SITE_URL}/blog/series/${encodeURIComponent(s.slug)}#series`,
+    }))
+  }
+  if (posts && posts.length > 0) {
+    node.blogPost = posts.map((p) => {
+      const postUrl = `${SITE_URL}/blog/${encodeURIComponent(p.slug)}`
+      return {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#article`,
+        headline: p.title,
+        description: p.excerpt,
+        url: postUrl,
+        datePublished: p.publishedAt || p.createdAt,
+        dateModified: p.updatedAt || p.publishedAt || p.createdAt,
+        image: `${SITE_URL}/blog/og/${encodeURIComponent(p.slug)}.jpg`,
+        author: { '@id': ORGANIZATION_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        ...(p.seriesSlug
+          ? {
+              isPartOf: {
+                '@id': `${SITE_URL}/blog/series/${encodeURIComponent(p.seriesSlug)}#series`,
+              },
+              ...(p.seriesOrder ? { position: p.seriesOrder } : {}),
+            }
+          : {}),
+      }
+    })
+  }
+  return node
 }
 
 function softwareOffers(): Record<string, unknown>[] {
@@ -725,6 +816,8 @@ export function getPageMeta(url: string): PageMeta {
 
   if (cleanUrl === '/') {
     const canonicalUrl = `${SITE_URL}/`
+    const ssgPosts = getSsgBlogPosts()
+    const ssgSeries = getSsgBlogSeriesList()
     return {
       title: DEFAULT_TITLE,
       description: DEFAULT_DESCRIPTION,
@@ -736,7 +829,13 @@ export function getPageMeta(url: string): PageMeta {
       hreflangDe: true,
       jsonLd: {
         '@context': 'https://schema.org',
-        '@graph': [organizationNode(), websiteNode(), softwareApplicationNode()],
+        '@graph': [
+          organizationNode(),
+          websiteNode(),
+          softwareApplicationNode(),
+          blogNode(ssgPosts, ssgSeries),
+          ...ssgSeries.map((s) => blogSeriesNode({ slug: s.slug, title: s.title })),
+        ],
       },
     }
   }
@@ -835,6 +934,110 @@ export function getPageMeta(url: string): PageMeta {
       robots: 'noindex, nofollow',
       ogType: 'website',
       image: SHOWROOM_SOCIAL_IMAGE,
+    }
+  }
+
+  if (cleanUrl === '/blog' || cleanUrl.startsWith('/blog/')) {
+    const isEditorPath = cleanUrl === '/blog/new' || cleanUrl.endsWith('/edit')
+    if (!isEditorPath && cleanUrl.startsWith('/blog/series/')) {
+      const rawSeriesSlug = cleanUrl.slice('/blog/series/'.length).split('/')[0]
+      let seriesSlug = rawSeriesSlug
+      try {
+        seriesSlug = decodeURIComponent(rawSeriesSlug)
+      } catch {
+        /* keep raw */
+      }
+      const ssgSeriesPage = seriesSlug ? getSsgBlogSeriesPage(seriesSlug) : null
+      if (ssgSeriesPage) {
+        return buildBlogSeriesPageMeta(ssgSeriesPage)
+      }
+      return buildBlogSeriesPageMeta({
+        slug: seriesSlug,
+        title: seriesSlug,
+        posts: [],
+      })
+    }
+    if (!isEditorPath && cleanUrl.startsWith('/blog/')) {
+      const rawSlug = cleanUrl.slice('/blog/'.length).split('/')[0]
+      let slug = rawSlug
+      try {
+        slug = decodeURIComponent(rawSlug)
+      } catch {
+        /* keep raw */
+      }
+      const ssgPost = slug ? getSsgBlogPost(slug) : null
+      if (ssgPost) {
+        return buildBlogPostPageMeta(ssgPost, getSsgBlogPostSeries(slug))
+      }
+    }
+    const title = isEditorPath ? 'Blog bearbeiten – QuixPOS' : 'Blog – QuixPOS'
+    const description =
+      'Neuigkeiten, Release-Highlights, Praxis-Tipps und Hintergründe rund um QuixPOS.'
+    const canonicalUrl = `${SITE_URL}${isEditorPath ? '/blog' : cleanUrl}`
+    const ssgPosts = !isEditorPath && cleanUrl === '/blog' ? getSsgBlogPosts() : null
+    const ssgSeries = !isEditorPath && cleanUrl === '/blog' ? getSsgBlogSeriesList() : []
+    const blogGraph: Record<string, unknown>[] = [
+      organizationNode(),
+      websiteNode(),
+      blogNode(ssgPosts, ssgSeries),
+      ...ssgSeries.map((s) => blogSeriesNode({ slug: s.slug, title: s.title })),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}/blog#webpage`,
+        name: title,
+        description,
+        url: `${SITE_URL}/blog`,
+        inLanguage: 'de-DE',
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntity: { '@id': `${SITE_URL}/blog#blog` },
+        breadcrumb: { '@id': `${SITE_URL}/blog#breadcrumb` },
+      },
+      {
+        ...breadcrumbNode([
+          { name: 'Startseite', url: `${SITE_URL}/` },
+          { name: 'Blog', url: `${SITE_URL}/blog` },
+        ]),
+        '@id': `${SITE_URL}/blog#breadcrumb`,
+      },
+    ]
+    if (ssgPosts && ssgPosts.length > 0) {
+      blogGraph.push({
+        '@type': 'ItemList',
+        '@id': `${SITE_URL}/blog#itemlist`,
+        name: 'Beiträge im QuixPOS Blog',
+        numberOfItems: ssgPosts.length,
+        itemListOrder: 'https://schema.org/ItemListOrderDescending',
+        itemListElement: ssgPosts.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: p.title,
+          description: p.excerpt,
+          url: `${SITE_URL}/blog/${encodeURIComponent(p.slug)}`,
+        })),
+      })
+    }
+    return {
+      title,
+      description,
+      canonicalUrl,
+      robots: isEditorPath ? 'noindex, nofollow' : INDEXABLE_ROBOTS,
+      author: SITE_AUTHOR,
+      ogType: cleanUrl === '/blog' || isEditorPath ? 'website' : 'article',
+      image: {
+        url: `${SITE_URL}/blog/og/index.jpg`,
+        type: 'image/jpeg',
+        width: 1200,
+        height: 630,
+        alt: 'QuixPOS Blog – Neuigkeiten, Praxis-Tipps & Release-Highlights',
+      },
+      markdownAlternateUrl: !isEditorPath ? `${SITE_URL}/api/blog/index.md` : undefined,
+      hreflangDe: !isEditorPath,
+      jsonLd: isEditorPath
+        ? undefined
+        : {
+            '@context': 'https://schema.org',
+            '@graph': blogGraph,
+          },
     }
   }
 
@@ -1074,6 +1277,7 @@ export function buildHeadTags(meta: PageMeta): string {
     twitterLabels,
     prevUrl,
     nextUrl,
+    markdownAlternateUrl,
     hreflangDe,
     jsonLd,
   } = meta
@@ -1093,6 +1297,15 @@ export function buildHeadTags(meta: PageMeta): string {
   }
 
   tags.push(`<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`)
+  tags.push(
+    `<link rel="alternate" type="application/rss+xml" title="QuixPOS Blog (RSS)" href="${SITE_URL}/blog/rss.xml" />`,
+    `<link rel="alternate" type="application/atom+xml" title="QuixPOS Blog (Atom)" href="${SITE_URL}/blog/atom.xml" />`,
+  )
+  if (markdownAlternateUrl) {
+    tags.push(
+      `<link rel="alternate" type="text/markdown" title="${escapeHtmlAttr(title)} (Markdown)" href="${escapeHtmlAttr(markdownAlternateUrl)}" />`,
+    )
+  }
 
   if (hreflangDe) {
     tags.push(`<link rel="alternate" hreflang="de" href="${escapeHtmlAttr(canonicalUrl)}" />`)
@@ -1220,7 +1433,334 @@ function removeLink(rel: string, extraAttr?: [string, string]): void {
 
 export function applyClientMeta(url: string): void {
   if (typeof document === 'undefined') return
-  const meta = getPageMeta(url)
+  applyResolvedMeta(getPageMeta(url))
+}
+
+export function buildBlogSeriesPageMeta(series: {
+  slug: string
+  title: string
+  posts: BlogPostSummary[]
+}): PageMeta {
+  const canonicalUrl = `${SITE_URL}/blog/series/${encodeURIComponent(series.slug)}`
+  const fullTitle = `${series.title} (Serie) – QuixPOS Blog`
+  const count = series.posts.length
+  const partLabel = count === 1 ? '1 Teil' : `${count} Teile`
+  const firstExcerpt = series.posts[0]?.excerpt
+  const description =
+    count > 0 && firstExcerpt
+      ? `Artikelserie „${series.title}“ im QuixPOS Blog (${partLabel}). ${firstExcerpt}`
+      : `Alle Beiträge der Artikelserie „${series.title}“ im QuixPOS Blog.`
+  const ogUrl = `${SITE_URL}/blog/og/series-${encodeURIComponent(series.slug)}.jpg`
+  const image: SocialImageMeta = {
+    url: ogUrl,
+    type: 'image/jpeg',
+    width: 1200,
+    height: 630,
+    alt: `${series.title} – QuixPOS Blog Serie`,
+  }
+
+  const graph: Record<string, unknown>[] = [
+    organizationNode(),
+    websiteNode(),
+    softwareApplicationNode(),
+    blogNode(),
+    blogSeriesNode(series),
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#webpage`,
+      name: fullTitle,
+      description,
+      url: canonicalUrl,
+      inLanguage: 'de-DE',
+      isPartOf: { '@id': WEBSITE_ID },
+      mainEntity: { '@id': `${canonicalUrl}#series` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogUrl,
+        contentUrl: ogUrl,
+        encodingFormat: 'image/jpeg',
+        width: 1200,
+        height: 630,
+        caption: image.alt,
+        representativeOfPage: true,
+      },
+      breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+    },
+    {
+      ...breadcrumbNode([
+        { name: 'Startseite', url: `${SITE_URL}/` },
+        { name: 'Blog', url: `${SITE_URL}/blog` },
+        { name: series.title, url: canonicalUrl },
+      ]),
+      '@id': `${canonicalUrl}#breadcrumb`,
+    },
+  ]
+
+  if (series.posts.length > 0) {
+    graph.push({
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#itemlist`,
+      name: `Beiträge der Serie ${series.title}`,
+      numberOfItems: series.posts.length,
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      itemListElement: series.posts.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: p.seriesOrder ?? idx + 1,
+        name: p.title,
+        description: p.excerpt,
+        url: `${SITE_URL}/blog/${encodeURIComponent(p.slug)}`,
+      })),
+    })
+  }
+
+  return {
+    title: fullTitle,
+    description,
+    canonicalUrl,
+    robots: INDEXABLE_ROBOTS,
+    author: SITE_AUTHOR,
+    ogType: 'website',
+    image,
+    twitterLabels:
+      count > 0
+        ? [
+            { label: 'Serie', data: series.title },
+            { label: 'Umfang', data: partLabel },
+          ]
+        : undefined,
+    markdownAlternateUrl: `${SITE_URL}/api/blog/index.md`,
+    hreflangDe: true,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    },
+  }
+}
+
+export function applyBlogSeriesMeta(series: {
+  slug: string
+  title: string
+  posts: BlogPostSummary[]
+}): void {
+  if (typeof document === 'undefined') return
+  applyResolvedMeta(buildBlogSeriesPageMeta(series))
+}
+
+export function buildBlogPostPageMeta(
+  post: {
+    slug: string
+    title: string
+    excerpt: string
+    contentMd?: string
+    coverImageUrl?: string | null
+    seriesSlug?: string | null
+    seriesTitle?: string | null
+    seriesOrder?: number | null
+    publishedAt?: string | null
+    updatedAt?: string | null
+    readingMinutes?: number
+  },
+  series?: BlogSeriesContext | null,
+): PageMeta {
+  const canonicalUrl = `${SITE_URL}/blog/${encodeURIComponent(post.slug)}`
+  const fullTitle = `${post.title} – QuixPOS Blog`
+  const description = post.excerpt || 'Beitrag im QuixPOS Blog.'
+  const brandedOgUrl = `${SITE_URL}/blog/og/${encodeURIComponent(post.slug)}.jpg`
+  const detectType = (url: string) =>
+    url.endsWith('.jpg') || url.endsWith('.jpeg')
+      ? 'image/jpeg'
+      : url.endsWith('.webp')
+        ? 'image/webp'
+        : url.endsWith('.avif')
+          ? 'image/avif'
+          : 'image/png'
+
+  const image: SocialImageMeta = {
+    url: brandedOgUrl,
+    type: 'image/jpeg',
+    width: 1200,
+    height: 630,
+    alt: `${post.title} – QuixPOS Blog`,
+  }
+
+  // Primary branded 1200x630 OG card + all inline images from Markdown for ImageObject array
+  const seenImgUrls = new Set<string>([brandedOgUrl])
+  const allImageObjects: Record<string, unknown>[] = [
+    {
+      '@type': 'ImageObject',
+      url: brandedOgUrl,
+      contentUrl: brandedOgUrl,
+      encodingFormat: 'image/jpeg',
+      width: 1200,
+      height: 630,
+      caption: `${post.title} – QuixPOS Blog`,
+      representativeOfPage: true,
+    },
+  ]
+  if (post.coverImageUrl) {
+    const absCover = post.coverImageUrl.startsWith('http')
+      ? post.coverImageUrl
+      : `${SITE_URL}${post.coverImageUrl}`
+    if (!seenImgUrls.has(absCover)) {
+      seenImgUrls.add(absCover)
+      allImageObjects.push({
+        '@type': 'ImageObject',
+        url: absCover,
+        contentUrl: absCover,
+        encodingFormat: detectType(absCover),
+        caption: post.title,
+      })
+    }
+  }
+  if (post.contentMd) {
+    const imgRe = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+[^)]*)?\)/g
+    let m: RegExpExecArray | null
+    while ((m = imgRe.exec(post.contentMd)) !== null) {
+      const rawUrl = m[2].trim()
+      if (!rawUrl.startsWith('/') && !/^https?:\/\//i.test(rawUrl)) continue
+      const absUrl = rawUrl.startsWith('http') ? rawUrl : `${SITE_URL}${rawUrl}`
+      if (seenImgUrls.has(absUrl)) continue
+      seenImgUrls.add(absUrl)
+      allImageObjects.push({
+        '@type': 'ImageObject',
+        url: absUrl,
+        contentUrl: absUrl,
+        encodingFormat: detectType(absUrl),
+        caption: m[1].trim() || post.title,
+      })
+    }
+  }
+
+  const seriesSlug = series?.slug || post.seriesSlug || null
+  const seriesTitle = series?.title || post.seriesTitle || seriesSlug
+  const seriesUrl = seriesSlug ? `${SITE_URL}/blog/series/${encodeURIComponent(seriesSlug)}` : null
+  const seriesPosition = series?.currentPart ?? post.seriesOrder ?? undefined
+
+  const webPageNode: Record<string, unknown> = {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: fullTitle,
+    description,
+    inLanguage: 'de-DE',
+    isPartOf: { '@id': WEBSITE_ID },
+    primaryImageOfPage: allImageObjects[0],
+    datePublished: post.publishedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
+    mainEntity: { '@id': `${canonicalUrl}#article` },
+    breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+  }
+
+  const blogPostingNode: Record<string, unknown> = {
+    '@type': 'BlogPosting',
+    '@id': `${canonicalUrl}#article`,
+    headline: post.title,
+    name: fullTitle,
+    description,
+    url: canonicalUrl,
+    mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
+    inLanguage: 'de-DE',
+    image: allImageObjects.length === 1 ? allImageObjects[0] : allImageObjects,
+    datePublished: post.publishedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
+    ...(post.readingMinutes ? { timeRequired: `PT${post.readingMinutes}M` } : {}),
+    author: { '@id': ORGANIZATION_ID },
+    publisher: { '@id': ORGANIZATION_ID },
+    isPartOf: seriesUrl
+      ? [{ '@id': `${SITE_URL}/blog#blog` }, { '@id': `${seriesUrl}#series` }]
+      : { '@id': `${SITE_URL}/blog#blog` },
+    ...(seriesPosition ? { position: seriesPosition } : {}),
+    about: { '@id': SOFTWARE_ID },
+  }
+
+  const crumbs = seriesUrl && seriesTitle
+    ? [
+        { name: 'Startseite', url: `${SITE_URL}/` },
+        { name: 'Blog', url: `${SITE_URL}/blog` },
+        { name: seriesTitle, url: seriesUrl },
+        { name: post.title, url: canonicalUrl },
+      ]
+    : [
+        { name: 'Startseite', url: `${SITE_URL}/` },
+        { name: 'Blog', url: `${SITE_URL}/blog` },
+        { name: post.title, url: canonicalUrl },
+      ]
+
+  const graph: Record<string, unknown>[] = [
+    organizationNode(),
+    websiteNode(),
+    softwareApplicationNode(),
+    blogNode(),
+    ...(seriesSlug && seriesTitle ? [blogSeriesNode({ slug: seriesSlug, title: seriesTitle })] : []),
+    webPageNode,
+    blogPostingNode,
+    {
+      ...breadcrumbNode(crumbs),
+      '@id': `${canonicalUrl}#breadcrumb`,
+    },
+  ]
+
+  const twitterLabels: TwitterLabelPair[] = []
+  if (seriesTitle) {
+    twitterLabels.push({
+      label: 'Serie',
+      data: series
+        ? `${seriesTitle} (${series.currentPart}/${series.totalParts})`
+        : seriesTitle,
+    })
+  }
+  if (post.readingMinutes) {
+    twitterLabels.push({ label: 'Lesezeit', data: `ca. ${post.readingMinutes} Min.` })
+  }
+
+  return {
+    title: fullTitle,
+    description,
+    canonicalUrl,
+    robots: INDEXABLE_ROBOTS,
+    author: SITE_AUTHOR,
+    ogType: 'article',
+    image,
+    article: {
+      publishedTime: post.publishedAt || undefined,
+      modifiedTime: post.updatedAt || post.publishedAt || undefined,
+      section: seriesTitle || 'Blog',
+      author: `${SITE_URL}/`,
+      ...(seriesTitle ? { tags: [seriesTitle] } : {}),
+    },
+    twitterLabels: twitterLabels.length > 0 ? twitterLabels : undefined,
+    prevUrl: series?.prev ? `${SITE_URL}/blog/${encodeURIComponent(series.prev.slug)}` : undefined,
+    nextUrl: series?.next ? `${SITE_URL}/blog/${encodeURIComponent(series.next.slug)}` : undefined,
+    markdownAlternateUrl: `${SITE_URL}/api/blog/${encodeURIComponent(post.slug)}.md`,
+    hreflangDe: true,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    },
+  }
+}
+
+export function applyBlogPostMeta(
+  post: {
+    slug: string
+    title: string
+    excerpt: string
+    contentMd?: string
+    coverImageUrl?: string | null
+    seriesSlug?: string | null
+    seriesTitle?: string | null
+    seriesOrder?: number | null
+    publishedAt?: string | null
+    updatedAt?: string | null
+    readingMinutes?: number
+  },
+  series?: BlogSeriesContext | null,
+): void {
+  if (typeof document === 'undefined') return
+  applyResolvedMeta(buildBlogPostPageMeta(post, series))
+}
+
+function applyResolvedMeta(meta: PageMeta): void {
   const socDesc = meta.socialDescription || meta.description
 
   document.title = meta.title
@@ -1252,6 +1792,14 @@ export function applyClientMeta(url: string): void {
 
   if (meta.nextUrl) upsertLink('next', meta.nextUrl)
   else removeLink('next')
+
+  upsertLink('alternate', `${SITE_URL}/blog/rss.xml`, ['type', 'application/rss+xml'])
+  upsertLink('alternate', `${SITE_URL}/blog/atom.xml`, ['type', 'application/atom+xml'])
+  if (meta.markdownAlternateUrl) {
+    upsertLink('alternate', meta.markdownAlternateUrl, ['type', 'text/markdown'])
+  } else {
+    removeLink('alternate', ['type', 'text/markdown'])
+  }
 
   // Open Graph
   upsertMeta('property', 'og:type', meta.ogType)

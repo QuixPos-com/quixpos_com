@@ -14,6 +14,7 @@ export type RouteComponent = ComponentType<RouteComponentProps>
 export type RouteId =
   | 'index'
   | 'preise'
+  | 'blog'
   | 'bugs'
   | 'docs'
   | '3d'
@@ -34,6 +35,11 @@ export const ROUTE_DEFINITIONS: readonly RouteDefinition[] = [
   { path: '/videos/:videoId', id: 'index' },
   { path: '/preise', id: 'preise' },
   { path: '/pricing', id: 'preise' },
+  { path: '/blog', id: 'blog' },
+  { path: '/blog/new', id: 'blog' },
+  { path: '/blog/series/:seriesSlug', id: 'blog' },
+  { path: '/blog/:slug/edit', id: 'blog' },
+  { path: '/blog/:slug', id: 'blog' },
   { path: '/bugs', id: 'bugs' },
   { path: '/bug', id: 'bugs' },
   { path: '/docs', id: 'docs' },
@@ -50,6 +56,7 @@ export const ROUTE_DEFINITIONS: readonly RouteDefinition[] = [
 export const ROUTE_ENTRY_FILES: Record<RouteId, string> = {
   index: 'src/routes/index.tsx',
   preise: 'src/routes/preise.tsx',
+  blog: 'src/routes/blog.tsx',
   bugs: 'src/routes/bugs.tsx',
   docs: 'src/routes/docs.tsx',
   '3d': 'src/routes/3d.tsx',

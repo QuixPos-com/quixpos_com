@@ -1,5 +1,6 @@
-import { Component, toChildArray } from 'preact'
+import { Component, createContext, toChildArray } from 'preact'
 import type { ComponentChildren, VNode } from 'preact'
+import { useContext } from 'preact/hooks'
 import {
   matchPath,
   resolveLegacyHashRedirect,
@@ -25,6 +26,12 @@ export interface RouterProps {
 
 export interface RouterState {
   currentPath: string
+}
+
+export const RouterPathContext = createContext<string>('/')
+
+export function useCurrentPath(): string {
+  return useContext(RouterPathContext)
 }
 
 let activeRouterInstance: Router | null = null
@@ -195,12 +202,14 @@ export class Router extends Component<RouterProps, RouterState> {
           child.props.component ??
           (child.props.routeId && resolveComponent ? resolveComponent(child.props.routeId) : undefined)
         return (
-          <RouteWrapper
-            child={child}
-            component={Comp}
-            params={match.params}
-            currentPath={currentPath}
-          />
+          <RouterPathContext.Provider value={currentPath}>
+            <RouteWrapper
+              child={child}
+              component={Comp}
+              params={match.params}
+              currentPath={currentPath}
+            />
+          </RouterPathContext.Provider>
         )
       }
     }
@@ -248,6 +257,7 @@ export interface LinkProps {
   children?: ComponentChildren
   title?: string
   'aria-label'?: string
+  'aria-current'?: 'page' | 'step' | 'location' | 'date' | 'time' | 'true' | 'false' | undefined
   target?: string
   rel?: string
   onClick?: (e: MouseEvent) => void
@@ -278,7 +288,18 @@ export class Link extends Component<LinkProps> {
   }
 
   render() {
-    const { href, class: cls, className, style, children, title, 'aria-label': ariaLabel, target, rel } = this.props
+    const {
+      href,
+      class: cls,
+      className,
+      style,
+      children,
+      title,
+      'aria-label': ariaLabel,
+      'aria-current': ariaCurrent,
+      target,
+      rel,
+    } = this.props
     return (
       <a
         href={href}
@@ -287,6 +308,7 @@ export class Link extends Component<LinkProps> {
         style={style}
         title={title}
         aria-label={ariaLabel}
+        aria-current={ariaCurrent}
         target={target}
         rel={rel}
         onClick={this.handleClick}

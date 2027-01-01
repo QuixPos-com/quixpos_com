@@ -194,6 +194,9 @@ export class DocsRoute extends Component<DocsRouteProps, DocsRouteState> {
             </Link>
           </div>
           <div class="docs-header-right">
+            <Link class="docs-header-bugs" href="/blog">
+              Blog
+            </Link>
             <Link class="docs-header-bugs" href="/bugs">
               Bug melden
             </Link>

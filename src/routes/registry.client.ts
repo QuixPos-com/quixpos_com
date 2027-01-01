@@ -3,6 +3,7 @@ import { resolveRouteId, type RouteComponent, type RouteId } from './routeMap'
 const routeLoaders: Record<RouteId, () => Promise<{ default: RouteComponent }>> = {
   index: () => import('./index'),
   preise: () => import('./preise'),
+  blog: () => import('./blog'),
   bugs: () => import('./bugs'),
   docs: () => import('./docs'),
   '3d': () => import('./3d'),

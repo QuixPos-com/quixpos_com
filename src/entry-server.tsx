@@ -1,4 +1,5 @@
 import renderToString from 'preact-render-to-string'
+import { getServerBlogSsgPayloadForRoute, setBlogSsgData } from './blogSsgData'
 import { App } from './components/App'
 import { findPageById, getAllPages } from './docs/docs-data'
 import docsSeoManifest from './docs/docs-seo.generated.json'
@@ -27,7 +28,7 @@ registerDocMetaLookup((pageId) => {
   }
 })
 
-export { resolveRouteEntry }
+export { resolveRouteEntry, setBlogSsgData }
 
 export interface RenderResult {
   html: string
@@ -35,6 +36,7 @@ export interface RenderResult {
   description: string
   headTags: string
   normalizedRoute: string
+  ssgDataScript?: string
 }
 
 export function getRoutes(): string[] {
@@ -43,6 +45,7 @@ export function getRoutes(): string[] {
     '/',
     ...HERO_VIDEOS.map((v) => v.route),
     '/preise',
+    '/blog',
     '/bugs',
     '/docs',
     '/3d',
@@ -62,6 +65,10 @@ export function render(url: string): RenderResult {
   const cleanUrl = normalizePath(url)
   const html = renderToString(<App url={cleanUrl} resolveComponent={getServerRouteComponent} />)
   const meta = getPageMeta(cleanUrl)
+  const blogPayload = getServerBlogSsgPayloadForRoute(cleanUrl)
+  const ssgDataScript = blogPayload
+    ? `<script id="__BLOG_SSG_DATA__" type="application/json">${JSON.stringify(blogPayload).replace(/</g, '\\u003c')}</script>`
+    : undefined
 
   return {
     html,
@@ -69,5 +76,6 @@ export function render(url: string): RenderResult {
     description: meta.description,
     headTags: buildHeadTags(meta),
     normalizedRoute: cleanUrl,
+    ssgDataScript,
   }
 }

@@ -88,13 +88,60 @@ async function prerender() {
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
     : null
 
-  const { render, getRoutes, resolveRouteEntry } = await import(pathToFileURL(serverEntry).href)
+  const { render, getRoutes, resolveRouteEntry, setBlogSsgData } = await import(pathToFileURL(serverEntry).href)
 
-  const routes = typeof getRoutes === 'function' ? getRoutes() : ['/', '/docs']
+  // Fetch published blog posts from backend API for SSG prerendering (graceful fallback if unreachable)
+  const blogApiBase = (process.env.BLOG_SSG_API_URL || process.env.API_PROXY_TARGET || 'http://127.0.0.1:4300').replace(/\/+$/, '')
+  const blogRoutes = []
+  try {
+    const listRes = await fetch(`${blogApiBase}/api/blog`, { signal: AbortSignal.timeout(4000) })
+    if (listRes.ok) {
+      const listJson = await listRes.json()
+      const posts = Array.isArray(listJson?.posts) ? listJson.posts : []
+      const seriesList = Array.isArray(listJson?.seriesList) ? listJson.seriesList : []
+      const postsBySlug = {}
+      const seriesByPostSlug = {}
+      for (const summary of posts) {
+        if (!summary?.slug) continue
+        try {
+          const detailRes = await fetch(`${blogApiBase}/api/blog/${encodeURIComponent(summary.slug)}`, {
+            signal: AbortSignal.timeout(4000),
+          })
+          if (detailRes.ok) {
+            const detailJson = await detailRes.json()
+            if (detailJson?.post) {
+              const key = String(detailJson.post.slug).toLowerCase()
+              postsBySlug[key] = detailJson.post
+              seriesByPostSlug[key] = detailJson.series ?? null
+              blogRoutes.push(`/blog/${detailJson.post.slug}`)
+            }
+          }
+        } catch (err) {
+          console.warn(`[prerender] Skipped blog post ${summary.slug}:`, err?.message || err)
+        }
+      }
+      for (const s of seriesList) {
+        if (s?.slug) {
+          blogRoutes.push(`/blog/series/${s.slug}`)
+        }
+      }
+      if (typeof setBlogSsgData === 'function') {
+        setBlogSsgData({ posts, seriesList, postsBySlug, seriesByPostSlug })
+      }
+      console.log(
+        `[prerender] Loaded ${posts.length} published blog post(s) and ${seriesList.length} series for SSG from ${blogApiBase}`,
+      )
+    }
+  } catch (err) {
+    console.warn(`[prerender] Blog API unreachable at ${blogApiBase}; prerendering /blog shell only (${err?.message || err})`)
+  }
+
+  const baseRoutes = typeof getRoutes === 'function' ? getRoutes() : ['/', '/docs']
+  const routes = [...baseRoutes, ...blogRoutes]
   console.log(`[prerender] Prerendering ${routes.length} routes...`)
 
   for (const route of routes) {
-    const { html, title, description, headTags, normalizedRoute } = render(route)
+    const { html, title, description, headTags, normalizedRoute, ssgDataScript } = render(route)
     const entryKey = typeof resolveRouteEntry === 'function' ? resolveRouteEntry(route) : null
     const routeAssetTags = buildRouteAssetTags(template, manifest, entryKey)
 
@@ -102,6 +149,10 @@ async function prerender() {
       /<div id="app"><!--ssr-outlet--><\/div>/,
       () => `<div id="app" data-ssr-route="${escapeHtmlAttr(normalizedRoute || route)}">${html}</div>`,
     )
+
+    if (ssgDataScript) {
+      pageHtml = pageHtml.replace(/<\/body>/i, () => `    ${ssgDataScript}\n  </body>`)
+    }
 
     if (title) {
       pageHtml = pageHtml.replace(/<title>.*?<\/title>/, () => `<title>${escapeHtmlText(title)}</title>`)
