@@ -23,7 +23,7 @@ description: Dieses Dokument erklärt den Versandprozess von Aufträgen unter Au
 QuixPOS nummeriert Auslieferungen automatisch auf Basis der zugehörigen Auftragsnummer nach dem Schema **`<Auftragsnummer>-L-1`**, **`<Auftragsnummer>-L-2`** usw. (konfigurierbar über den [Nummernkreis `shipment`](/docs/nummernkreise)).
 
 Beim Anlegen einer Auslieferung wählen Sie:
-1. **Positionen & Mengen:** Einzelne Zeilen per Checkbox auswählen (Teillieferung) oder alle offenen Mengen auf einmal übernehmen. Es darf nicht mehr als die noch offene Restmenge ausgeliefert werden.
+1. **Positionen & Mengen:** Einzelne Zeilen per Checkbox auswählen (Teillieferung) oder alle offenen Mengen auf einmal übernehmen. Es darf nicht mehr als die noch offene Restmenge ausgeliefert werden. Jede Auslieferungsposition unterstützt zudem sowohl einen druckbaren **`PDF-Kommentar:`** (`comment`) als auch eine rein interne Positionsnotiz **`Intern:`** (`note`, niemals auf dem PDF gedruckt, max. `10.000` Zeichen).
 2. **Versandart (Carrier):** Auswahl aus den konfigurierten ausgehenden [Versandarten](/docs/versandarten-und-dhl) (bei [Kundenretouren](/docs/kundenretouren) werden bevorzugt Retouren-Versandarten mit aktivierter Rücksende-Option angeboten).
 3. **Datum, optionale externe Nummer & Sendungsnummer (Trackingcode).**
 4. **Lager & Versandstatus:** Sie können wahlweise im **Ein-Schritt-Verfahren** oder im **Zwei-Schritt-Verfahren** ausliefern:

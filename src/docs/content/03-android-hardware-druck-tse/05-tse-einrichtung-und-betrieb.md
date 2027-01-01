@@ -64,7 +64,7 @@ Unter **Einstellungen → TSE** sehen Sie **Hersteller / Typ**, **BSI-Zertifizie
 
 Wenn Sie statt einer Drucker-TSE eine Cloud-TSE einsetzen:
 
-1. Wählen Sie oben **Cloud-TSE**.
+1. Wählen Sie oben **Cloud-TSE**. Solange noch keine Cloud-TSE verbunden ist, blendet die Seite direkt einen markierbaren Infokasten **Demo-TSE-Server** mit sofort nutzbaren Testdaten ein (**Host:** `tse.quixpos.com`, **Port:** `20001`, **Bind-PIN:** `12345678`, **Seriennr.:** beliebig).
 2. Konfigurieren Sie folgende Felder:
    - **Protokoll** *(nur in der Android-App wählbar)*: **`HTTPS`** *(Standard)* oder **`HTTP`**.
    - **TSE-Server-Host:** Hostname oder IP-Adresse Ihres Cloud-TSE-Servers.

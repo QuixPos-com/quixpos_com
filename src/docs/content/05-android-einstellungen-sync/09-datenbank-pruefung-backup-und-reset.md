@@ -42,7 +42,9 @@ Ganz oben unter **Einstellungen → Import / Export** zeigt das schreibgeschütz
 
 Wenn Sie ein Kassen-Tablet komplett neu aufsetzen oder Testdaten entfernen möchten:
 
-1. Öffnen Sie **Einstellungen → Import / Export** und tippen Sie auf **Datenbank zurücksetzen**.
+- **Export-Schutz ab dem ersten Beleg:** Sobald mindestens **ein Beleg** in der lokalen Datenbank vorhanden ist, sperrt QuixPOS die Schaltfläche **Datenbank zurücksetzen** automatisch und zeigt den Hinweis *„Datenbank erst exportieren, um das Zurücksetzen zu aktivieren.“* an. Führen Sie zuerst einen erfolgreichen **Datenbank exportieren**-Lauf aus — erst danach wird **Datenbank zurücksetzen** freigegeben (bei fehlgeschlagenem Export bleibt die Sperre aktiv; nach dem Import einer Datenbank mit Belegen oder nach einem Reset wird sie automatisch wieder scharfgeschaltet). Der Reparaturdialog beim Start (**Datenbankproblem erkannt**) und der Web-Demomodus bleiben davon unberührt.
+
+1. Öffnen Sie **Einstellungen → Import / Export** (führen Sie bei vorhandenen Belegen zunächst **Datenbank exportieren** aus) und tippen Sie auf **Datenbank zurücksetzen**.
 2. Lesen Sie die Warnung im Dialog **Datenbank zurücksetzen?**: *„Löscht alle lokalen Daten (Einstellungen, Katalog, Belege, Abschlüsse) und erzeugt eine leere Datenbank. Das kann nicht rückgängig gemacht werden.“*
 3. Bestätigen Sie erneut mit **Datenbank zurücksetzen**.
 
@@ -68,11 +70,12 @@ In der **Web-Version** erlaubt der Browser immer nur genau **einem** geöffneten
 ## Über QuixPOS, 3-Kanal-Changelog und Fehlerberichte
 
 ### Dialog „Über QuixPOS“ (Android)
-Tippen Sie im Katalog auf die **Logo-Kachel** links oben, öffnet sich **Über QuixPOS** mit vier wichtigen Angaben:
+Tippen Sie im Katalog auf die **Logo-Kachel** links oben, öffnet sich **Über QuixPOS** mit allen wichtigen, markier- und kopierbaren Diagnoseangaben:
 - **Website:** `https://quixpos.com/`
 - **Changelog:** Direktlink **Changelog ansehen** (`https://quixpos.com/android_changelog/`)
-- **Kassen-Seriennummer:** die in den TSE-Einstellungen hinterlegte Kassen-ID (markier- und kopierbar)
-- **Build-ID:** die exakt installierte App-Version / Build-Kennung (markier- und kopierbar – wichtig für Support-Anfragen)
+- **Kassen-Seriennummer:** die in den TSE-Einstellungen hinterlegte Kassen-ID
+- **Version & Versionscode:** Release-Versionsname (`Version: …`) sowie Android-`versionCode` (`Versionscode: …`) bei APK- und Google-Play-AAB-Builds
+- **Build-ID (`Pos420`) sowie eingebettete Server-Build-IDs (`dashrust`, `dashfront`):** die exakt installierte App-Build-Kennung sowie die zur Build-Zeit eingebetteten `dashrust`- und `dashfront`-Build-IDs des internen Servers (jederzeit offline abrufbar — wichtig für Support-Anfragen und Fehlerberichte)
 
 ### Zweisprachiges Changelog & 5-Kanal-Versionsmodell
 QuixPOS verwendet für alle Kandidaten- und Produktiv-Releases feste semantische Versionsnummern (`MAJOR.MINOR.PATCH`, z. B. `0.0.1`) über **fünf Release-Kanäle**: **Direkt-APK** (`Release` + `pos.quixpos.com`, `Candidate`, `Snapshot` + Demo-Web-Apps `posdemo.quixpos.com` / `posdemo2.quixpos.com`) sowie **Google Play Store** (`play-release` und `play-candidate`). Das In-App-**Changelog** erreichen Sie in der Direkt-APK-Ausgabe unter **Einstellungen → Admin → Changelog ansehen** sowie über den **Info**-Dialog (bei verfügbarem Update zeigt der **Info**-Dialog zusätzlich direkt bis zu 6 **Neuigkeiten** als Vorschau an; ein Tipp darauf öffnet den vollen Dialog); in der Google-Play-Ausgabe rufen Sie das Änderungsprotokoll jederzeit über **Über QuixPOS → Changelog ansehen** im Browser auf:

@@ -28,7 +28,7 @@ description: Dieses Dokument beschreibt die Abwicklung von Kundenrücksendungen 
 ### 1. Retoure anlegen
 
 - Öffnen Sie **Auftrag → Retoure** und legen Sie eine neue Retoure an (automatische Belegnummer aus dem [Nummernkreis `retoure`](/docs/nummernkreise), typisch `RET-…`).
-- Ordnen Sie den **Kunden** und die zurückgesendeten **Artikelpositionen** (mit Menge, Preis und Steuersatz) zu.
+- Ordnen Sie den **Kunden** und die zurückgesendeten **Artikelpositionen** (mit Menge, Preis, Steuersatz sowie optionalen **`+ Interne Notiz`** / **`Intern:`** [nicht auf PDF] und **`+ Kommentar (PDF)`** / **`PDF-Kommentar:`**) zu.
 
 ![Formular zum Anlegen einer neuen Kundenretoure mit Retourendatum, Kunde, RET-Nummer und Positionen](/docs/images/kb/mgmt/11-fulfillment-returns/retoure-new.avif)
 

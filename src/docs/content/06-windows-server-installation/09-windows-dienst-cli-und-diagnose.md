@@ -62,7 +62,7 @@ Zusätzlich zu den `service`-Unterbefehlen bietet `quixPosServer.exe` direkte We
 | `--check-config [--json]` | Prüft Konfiguration, Bind-Adressen, Passwort-Auth-Schlüssel, Datenbankparameter und Ordnerrechte **ohne** die Datenbank zu öffnen oder zu verändern |
 | `--self-test` | Prüft Konfiguration, Datenbankschema/Migrationen, Storage und Routen im Prozess, **ohne Ports zu binden**. Ideal als risikofreier Funktionstest mit `--sqlite-path :memory:` |
 | `--healthcheck` | Prüft lokal `GET http://127.0.0.1:<PORT>/api/health` (3 s Timeout) und liefert Exit-Code `0` (gesund) oder `1` (nicht erreichbar) |
-| `-V` / `--version` | Zeigt Version, `buildId`, Zielplattform und Schema-Version (`v45`) an |
+| `-V` / `--version` | Zeigt Version, `buildId`, Zielplattform und Schema-Version (`v46`) an |
 | `-h` / `--help` | Zeigt die komplette Befehlszeilenhilfe mit allen Flags und Schlüsselvariablen |
 | `--list-users` | Listet alle in der Datenbank vorhandenen Benutzerkonten (E-Mail-Adressen) auf |
 | `--create-password-user <EMAIL>` | Legt einen neuen Passwort-Benutzer an (Passwort via Umgebungsvariable `PASSWORD_AUTH_CLI_PASSWORD` oder `stdin`) |

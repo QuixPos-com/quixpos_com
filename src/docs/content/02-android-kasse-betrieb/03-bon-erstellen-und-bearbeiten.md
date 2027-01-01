@@ -9,7 +9,7 @@ description: Ein neuer Bon startet in QuixPOS entweder über Beleg starten oder 
 [badge:Android-App (QuixPOS):default]
 
 > [!NOTE]
-> Ein neuer Bon startet in QuixPOS entweder über **Beleg starten** oder automatisch beim ersten Antippen bzw. Scannen eines Artikels, vergibt sofort die nächste Belegnummer und eröffnet die TSE-Transaktion. Bestehende Positionen bearbeiten Sie im Vollbild-Entwurfsmodus für Name, Preis (Cent-Shift-Ziffernblock), Menge, Rabatt und Steuersatz, ohne Änderungen versehentlich live zu speichern; freie Artikel ohne Katalogeintrag erfassen Sie jederzeit über die Kachel **+ Position**. Unfertige Bons lassen sich mit einem Tipp über **Parken** zwischenspeichern und später über **Geparkten öffnen** nahtlos fortsetzen.
+> Ein neuer Bon startet in QuixPOS entweder über **Beleg starten** oder automatisch beim ersten Antippen bzw. Scannen eines Artikels, vergibt sofort die nächste Belegnummer und eröffnet die TSE-Transaktion. Bestehende Positionen bearbeiten Sie im Vollbild-Entwurfsmodus für Name, interne Positionsnotiz (**Notiz - nicht auf dem Beleg**), Preis (Cent-Shift-Ziffernblock), Menge, Rabatt und Steuersatz, ohne Änderungen versehentlich live zu speichern; freie Artikel ohne Katalogeintrag erfassen Sie jederzeit über die Kachel **+ Position**. Unfertige Bons lassen sich mit einem Tipp über **Parken** zwischenspeichern und später über **Geparkten öffnen** nahtlos fortsetzen.
 
 ## Wo Sie die Funktion finden / Voraussetzungen
 
@@ -39,7 +39,7 @@ Sie können einen Verkauf auf zwei Wegen beginnen:
 Für individuelle Leistungen oder Artikel, die nicht im Produktkatalog stehen, nutzen Sie die Kachel **+ Position** am Ende der Katalog-Startebene:
 
 1. Tippen Sie auf **+ Position** — es öffnet sich der Vollbild-Dialog **Position hinzufügen** (ohne Scrollbalken; auf sehr großen Bildschirmen gerahmt auf Milchglas-Hintergrund).
-2. Prüfen oder ändern Sie **Name auf dem Beleg** (vorbelegt mit `Artikel`; freie Positionen werden nicht im Produktkatalog gespeichert).
+2. Prüfen oder ändern Sie **Name auf dem Beleg** (vorbelegt mit `Artikel`; freie Positionen werden nicht im Produktkatalog gespeichert). Direkt darunter können Sie optional eine **Notiz - nicht auf dem Beleg** eintragen — sie erscheint **nicht** auf dem Kundenbon, sondern wird pro Position gespeichert und beim Sync an das Backoffice übermittelt (`orderItems[].note`), ohne in die Auftrags-Kopfnotiz zu wandern.
 3. Geben Sie den **Preis (€)** über den Ziffernblock links unten ein. Der Ziffernblock arbeitet im **2-stelligen Cent-Shift-Modus**: Tippen Sie z. B. `4` `9` `0` für `4,90 €` oder `1` `5` `00` für `15,00 €`. Mit **`±`** wechseln Sie das Vorzeichen (auch negative Beträge sind möglich), mit `⌫` löschen Sie die letzte Ziffer und mit `C` setzen Sie den Preis auf `0,00 €`.
 4. Wählen Sie den **Steuersatz**: **`0%`**, **`7%`** oder **`19%`**. Vorausgewählt ist der Wert aus **Einstellungen → Basisdaten → Standard-Steuersatz (+ Position)** (Werkseinstellung: `19%`).
 5. Stellen Sie bei Bedarf **Menge** (`Weniger` / `Mehr`; überspringt `0`, sodass auch negative Mengen möglich sind) und **Rabatt** (`0%` bis `100%` in 1-%-Schritten) ein. Die Vorschaukarte zeigt live **Brutto**, **Rabatt** und **Zeilensumme**.
@@ -52,7 +52,7 @@ Für individuelle Leistungen oder Artikel, die nicht im Produktkatalog stehen, n
 Tippen Sie im offenen Beleg eine beliebige Zeile an, öffnet sich **Belegposition bearbeiten** im selben übersichtlichen Rasterlayout wie **+ Position**:
 
 - **Artikel-Kurzinfo:** Bei Katalogartikeln zeigt eine kompakte Leiste direkt **SKU**, **Barcode** und **Bestand** an. Änderungen hier wirken sich ausschließlich auf den aktuellen Beleg aus — die Produktdatenbank wird nicht verändert.
-- **Lokaler Entwurfsmodus:** Alle Änderungen an **Name auf dem Beleg**, **Preis (€)**, **Steuersatz**, **Menge** und **Rabatt** werden zunächst nur im Dialog vorgemerkt:
+- **Lokaler Entwurfsmodus:** Alle Änderungen an **Name auf dem Beleg**, **Notiz - nicht auf dem Beleg** (optional, wird nicht auf dem Bon gedruckt, sondern gezielt je Position an das Backoffice synchronisiert), **Preis (€)**, **Steuersatz**, **Menge** und **Rabatt** werden zunächst nur im Dialog vorgemerkt:
   - **Übernehmen:** Speichert gezielt nur die geänderten Felder auf den Beleg und schließt den Dialog.
   - **Schließen** (oder Tipp außerhalb des Rahmens auf großen Displays): Verwirft alle ungespeicherten Änderungen.
   - **Entfernen:** Löscht die Position sofort vom Beleg (bei Stücklisten- oder Hauptartikeln mit Pflicht-Optionen werden die abhängigen Zeilen automatisch mit angepasst bzw. entfernt).

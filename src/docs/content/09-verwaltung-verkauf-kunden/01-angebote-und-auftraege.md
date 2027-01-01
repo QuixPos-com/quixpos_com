@@ -31,7 +31,9 @@ Im Hauptmenü **Auftrag** stehen für den Verkauf zwei zentrale Ansichten bereit
 
 ### 2. Artikelpositionen hinzufügen und speichern
 
-Fügen Sie über **Artikel suchen** oder direkt in der Positionstabelle **Artikelpositionen** (Einzelartikel, verkaufbare Varianten oder Stücklisten — **keine** abstrakten [Vaterartikel](/docs/artikeltypen-varianten-stueckliste-optionen)) mit Menge, Nettopreis, Rabatt in % (`0–100 %`) und Steuersatz hinzu.
+Fügen Sie über **Artikel suchen** oder direkt in der Positionstabelle **Artikelpositionen** (Einzelartikel, verkaufbare Varianten oder Stücklisten — **keine** abstrakten [Vaterartikel](/docs/artikeltypen-varianten-stueckliste-optionen)) mit Menge, Nettopreis, Rabatt in % (`0–100 %`) und Steuersatz hinzu. Unter jeder Position lassen sich zudem zwei getrennte Textfelder pflegen (jeweils bis `10.000` Zeichen, Übernahme mit `Enter`, Zeilenumbruch mit `Shift+Enter`, nach vollständiger Buchung schreibgeschützt):
+- **`+ Interne Notiz`** (oranges Badge **`Intern:`**, Datenbankfeld `note` ab Schema `v46`): rein interne Positionsnotiz — wird **niemals auf dem PDF** gedruckt.
+- **`+ Kommentar (PDF)`** (blaues Badge **`PDF-Kommentar:`**, Datenbankfeld `comment`): Kundenkommentar zur Position — wird **auf dem Angebots- bzw. Auftrags-PDF gedruckt**.
 
 ![Dialog „Artikel auswählen“ zum Hinzufügen von Artikeln zu einem Angebot oder Auftrag](/docs/images/kb/mgmt/10-quotes-orders/dialog-quote-article-search.avif)
 
@@ -47,7 +49,7 @@ Alternativ können Sie Artikelbestand, Verkaufspreis und Kundenangebot mehrstufi
 
 Sobald der Kunde das Angebot annimmt, wandeln Sie es direkt in der Detailansicht des Angebots über **Bestellung erstellen** in einen **Auftrag** um:
 
-- **Was passiert beim Umwandeln:** QuixPOS kopiert sämtliche Positionen und Kopfdaten in einen neuen Auftragsbeleg (`order`) und vergibt automatisch eine neue Auftragsnummer aus dem [Nummernkreis `order`](/docs/nummernkreise).
+- **Was passiert beim Umwandeln:** QuixPOS kopiert sämtliche Positionen (inkl. **`Intern:`**-Positionsnotizen und **`PDF-Kommentar:`**) und Kopfdaten in einen neuen Auftragsbeleg (`order`) und vergibt automatisch eine neue Auftragsnummer aus dem [Nummernkreis `order`](/docs/nummernkreise).
 - **Original bleibt erhalten:** Das ursprüngliche Angebot wird dabei **nicht gelöscht**, sondern bleibt unverändert in Ihrer Angebotsliste dokumentiert.
 - **Wichtig — nicht idempotent:** Wenn Sie die Umwandlung für dasselbe Angebot ein zweites Mal auslösen, entsteht ein **weiterer neuer Auftrag**. Prüfen Sie daher vor einem erneuten Auslösen immer, ob der Auftrag bereits unter **Auftrag → Auftrag** angelegt wurde.
 
@@ -66,7 +68,7 @@ In der Detailansicht eines Auftrags bündelt QuixPOS Mgmt alle weiteren Schritte
 - **Auslieferungen & Versand:** Über den Versanddialog kommissionieren und versenden Sie Teil- oder Gesamtmengen — siehe [Auslieferungen, Versandstatus, Bestandsbuchung und Storno](/docs/auslieferung-und-versandstatus).
 - **Zahlungen:** Erfassen und überwachen Sie Zahlungseingänge (z. B. Banküberweisung, Barzahlung, EC-/Kreditkarte, PayPal) direkt am Auftrag — siehe [Konten verwalten sowie Zahlungen buchen und stornieren](/docs/zahlungen-und-konten).
 - **Journal-Ansicht:** Zeigt alle zugehörigen Lager- und Zahlungsbuchungen direkt am Auftrag.
-- **Synchronisierte Kassenbons & Webshop-Aufträge:** Belege, die auf einer gekoppelten Android-Kasse kassiert wurden, laufen automatisch als Aufträge ein (inkl. Kunden-, Zahlungs- und ggf. TSE-Metadaten) und fließen direkt in die [Statistiken](/docs/statistiken-und-auswertungen) ein. Über denselben Sync-Endpunkt (`POST /v1/order`) können auch gekoppelte **Webshops** Bestellungen inklusive Versandfähigkeit je Position (`shippable`), deduplizierter Rechnungs- und Lieferadressen (ohne bestehende Standardadressen zu überschreiben), bis zu **5 PDF-/XML-Dateianhängen** pro Auftrag (max. `4 MiB` je Datei, per SHA-256 dedupliziert) sowie erweiterter Rückmeldungen (`?extended=1`) übertragen; exakte Wiederholungen werden idempotent übersprungen (wobei fehlende Adressen oder Anhänge nachgetragen werden), abweichende Kollisionen auf derselben externen Nummer erhalten sauber ein eindeutiges Suffix (z. B. `-001`).
+- **Synchronisierte Kassenbons & Webshop-Aufträge:** Belege, die auf einer gekoppelten Android-Kasse kassiert wurden, laufen automatisch als Aufträge ein (inkl. Kunden-, Zahlungs-, Positionsnotiz- und ggf. TSE-Metadaten) und fließen direkt in die [Statistiken](/docs/statistiken-und-auswertungen) ein. Über denselben Sync-Endpunkt (`POST /v1/order`) können auch gekoppelte **Webshops** Bestellungen inklusive Versandfähigkeit je Position (`shippable`), Positionskommentar für das PDF (`orderItems[].note` → `manifestarticle.comment`), rein interner Positionsnotiz (`orderItems[].internalNote` bzw. `internal_note` → `manifestarticle.note`, niemals auf dem PDF gedruckt), deduplizierter Rechnungs- und Lieferadressen (ohne bestehende Standardadressen zu überschreiben), bis zu **5 PDF-/XML-Dateianhängen** pro Auftrag (max. `4 MiB` je Datei, per SHA-256 dedupliziert) sowie erweiterter Rückmeldungen (`?extended=1`) übertragen; exakte Wiederholungen (einschließlich identischer Positionsnotizen) werden idempotent übersprungen (wobei fehlende Adressen oder Anhänge nachgetragen werden), abweichende Kollisionen auf derselben externen Nummer erhalten sauber ein eindeutiges Suffix (z. B. `-001`).
 
 ![Auftrag mit erzeugtem Auftrags-PDF, Margenübersicht sowie offenen Bereichen für Lieferscheine und Zahlungen](/docs/images/kb/mgmt/10-quotes-orders/order-pdf-preview.avif)
 

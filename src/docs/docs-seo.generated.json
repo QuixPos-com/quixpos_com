@@ -376,7 +376,7 @@
       "wordCount": 1485,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/erstinbetriebnahme-android.jpg",
       "ogImageAlt": "Erstinbetriebnahme der QuixPOS Android-App – QuixPOS Dokumentation",
       "screenshots": [
@@ -720,7 +720,7 @@
         "Verkauf"
       ],
       "h2Headings": [],
-      "wordCount": 985,
+      "wordCount": 992,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -968,7 +968,7 @@
       "seoTitle": "Bon erstellen, Positionen bearbeiten und freie Artikel – QuixPOS Docs",
       "seoDescription": "Ein neuer Bon startet in QuixPOS entweder über Beleg starten oder automatisch beim ersten Antippen bzw.",
       "socialDescription": "Ein neuer Bon startet in QuixPOS entweder über Beleg starten oder automatisch beim ersten Antippen bzw. Scannen eines Artikels, vergibt sofort die nächste Belegnummer und eröffnet die…",
-      "abstract": "Ein neuer Bon startet in QuixPOS entweder über Beleg starten oder automatisch beim ersten Antippen bzw. Scannen eines Artikels, vergibt sofort die nächste Belegnummer und eröffnet die TSE-Transaktion. Bestehende Positionen bearbeiten Sie im Vollbild-Entwurfsmodus für Name, Preis (Cent-Shift-Ziffernblock), Menge, Rabatt und Steuersatz, ohne Änderungen versehentlich live zu speichern; freie Artikel ohne Katalogeintrag erfassen Sie jederzeit über die Kachel + Position. Unfertige Bons lassen sich mit einem Tipp über Parken zwischenspeichern und später über Geparkten öffnen nahtlos fortsetzen.",
+      "abstract": "Ein neuer Bon startet in QuixPOS entweder über Beleg starten oder automatisch beim ersten Antippen bzw. Scannen eines Artikels, vergibt sofort die nächste Belegnummer und eröffnet die TSE-Transaktion. Bestehende Positionen bearbeiten Sie im Vollbild-Entwurfsmodus für Name, interne Positionsnotiz (Notiz - nicht auf dem Beleg), Preis (Cent-Shift-Ziffernblock), Menge, Rabatt und Steuersatz, ohne Änderungen versehentlich live zu speichern; freie Artikel ohne Katalogeintrag erfassen Sie jederzeit über die Kachel + Position. Unfertige Bons lassen sich mit einem Tipp über Parken zwischenspeichern und später über Geparkten öffnen nahtlos fortsetzen.",
       "categoryId": "android-kasse-betrieb",
       "categoryTitle": "Android-Kasse: Tagesbetrieb & Verkauf",
       "appliesTo": [
@@ -994,7 +994,7 @@
         "Beleg parken und später fortsetzen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1090,
+      "wordCount": 1154,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -1965,7 +1965,7 @@
         "Zertifikatsdetails anzeigen und prüfen",
         "Finanzamt-Kassenmeldung (§ 146a Abs. 4 AO) erstellen"
       ],
-      "wordCount": 1396,
+      "wordCount": 1423,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3105,7 +3105,7 @@
       "wordCount": 1110,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/admin-schutz-und-pin.jpg",
       "ogImageAlt": "Admin-Schutz und PIN-Sperre – QuixPOS Dokumentation",
       "screenshots": [
@@ -3404,8 +3404,8 @@
         "Automatische Datenbank-Prüfung beim App-Start & „Datenbank gesperrt“",
         "Über QuixPOS, 3-Kanal-Changelog und Fehlerberichte"
       ],
-      "wordCount": 1346,
-      "readingMinutes": 6,
+      "wordCount": 1468,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
       "ogImage": "/docs/og/datenbank-pruefung-backup-und-reset.jpg",
@@ -3993,7 +3993,7 @@
         "Microsoft SQL Server (MSSQL) einrichten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1079,
+      "wordCount": 1095,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
@@ -4930,7 +4930,7 @@
         "Hintergrund entfernen und im KI-Chat bearbeiten",
         "Matrix-Mosaik & KI-Hintergrundgenerierung (Matrix)"
       ],
-      "wordCount": 805,
+      "wordCount": 893,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
@@ -5341,7 +5341,7 @@
         "Umgang mit Entwürfen",
         "Wichtig: Speichern ≠ Bestand einbuchen"
       ],
-      "wordCount": 634,
+      "wordCount": 709,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-29",
@@ -5431,7 +5431,7 @@
         "Schutz gegen Doppelbuchung und Löschschutz (409)",
         "Lieferantenretouren (Rücksendung an Lieferanten)"
       ],
-      "wordCount": 565,
+      "wordCount": 576,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -5895,7 +5895,7 @@
         "Aufträge verwalten, PDFs erzeugen und Kassen-Aufträge erkennen",
         "Löschschutz bei Angeboten und Aufträgen (409)"
       ],
-      "wordCount": 793,
+      "wordCount": 879,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
@@ -6006,7 +6006,7 @@
         "Statusübergänge und Lagerbestandsbuchung",
         "Auslieferung löschen oder stornieren — die drei Fälle"
       ],
-      "wordCount": 590,
+      "wordCount": 615,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -6167,7 +6167,7 @@
         "Schritt-für-Schritt: Kundenretoure abwickeln",
         "Schutzregeln bei Kundenretouren (409)"
       ],
-      "wordCount": 459,
+      "wordCount": 470,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -7154,7 +7154,7 @@
         "OpenRouter-Key-Guthaben & Warnbanner im Chat überwachen",
         "Dienst-API-Guthaben überwachen (Einstellungen → API-Guthaben)"
       ],
-      "wordCount": 1162,
+      "wordCount": 1190,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
@@ -7564,8 +7564,8 @@
         "4. Modell-, Vision-, Transkriptions- & BYOK-Endpunkt-Konfiguration",
         "5. Mandantenisolation, Datenschutz & bereinigte Fehlerprotokolle (errors/)"
       ],
-      "wordCount": 2182,
-      "readingMinutes": 10,
+      "wordCount": 2306,
+      "readingMinutes": 11,
       "datePublished": "2026-12-29",
       "dateModified": "2026-12-31",
       "ogImage": "/docs/og/ki-werkzeuge-architektur-und-technik.jpg",
@@ -7623,8 +7623,8 @@
       "title": "Applets, Skills und geplante Assistenten-Timer",
       "seoTitle": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Docs",
       "seoDescription": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte…",
-      "socialDescription": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7…",
-      "abstract": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 7 editierbaren Standard-Skills sowie das eingebaute virtuelle Wissensdatenbank-Verzeichnis skills/quixpos-kb/ (und API-Skills skills/api-*) für den KI-Assistenten und MCP-Clients, die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter Einstellungen → Assistent Timer.",
+      "socialDescription": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 8…",
+      "abstract": "Dieses Dokument erklärt die drei Automatisierungsbausteine von QuixPOS Mgmt: die 6 mitgelieferten Applets (wiederverwendbare Auswertungs- und Aktionsskripte in isolierter Sandbox), die 8 editierbaren Standard-Skills sowie das eingebaute virtuelle Wissensdatenbank-Verzeichnis skills/quixpos-kb/ (und API-Skills skills/api-*) für den KI-Assistenten und MCP-Clients, die Wiederherstellung der Werksvorlagen sowie die Verwaltung zeitgesteuerter Aufgaben unter Einstellungen → Assistent Timer.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -7649,8 +7649,8 @@
         "2. Skills (skills/<name>/SKILL.md)",
         "3. Geplante Assistenten-Timer (Einstellungen → Assistent Timer)"
       ],
-      "wordCount": 899,
-      "readingMinutes": 4,
+      "wordCount": 983,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
       "ogImage": "/docs/og/applets-skills-und-timer.jpg",
@@ -7688,7 +7688,7 @@
         },
         {
           "url": "/docs/images/kb/mgmt/14-vfs-applets-skills/vfs-skills-expanded.avif",
-          "caption": "Die 7 mitgelieferten Standard-Skills im VFS-Ordner skills/",
+          "caption": "Die mitgelieferten Standard-Skills im VFS-Ordner skills/",
           "width": 1920,
           "height": 1200
         },
@@ -7962,7 +7962,7 @@
       "wordCount": 543,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/fehlerbehebung-faq.jpg",
       "ogImageAlt": "Fehlerbehebung & Häufige Fragen – QuixPOS Dokumentation",
       "screenshots": [],
@@ -8429,7 +8429,7 @@
       "wordCount": 847,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/android-datenbank-und-app-probleme.jpg",
       "ogImageAlt": "Fehlerbehebung: Datenbank gesperrt, interner Server und App-Probleme – QuixPOS Dokumentation",
       "screenshots": [
