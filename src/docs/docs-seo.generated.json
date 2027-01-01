@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31",
+  "generatedAt": "2027-01-01",
   "pages": {
     "uebersicht": {
       "id": "uebersicht",
@@ -35,7 +35,7 @@
       "wordCount": 765,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/uebersicht.jpg",
       "ogImageAlt": "QuixPOS Dokumentation – Handbuch für Android-Kasse, Windows-Server & QuixPOS Mgmt",
       "screenshots": [],
@@ -373,10 +373,10 @@
         "Schritt 4: Ersten Funktionscheck durchführen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1462,
+      "wordCount": 1485,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/erstinbetriebnahme-android.jpg",
       "ogImageAlt": "Erstinbetriebnahme der QuixPOS Android-App – QuixPOS Dokumentation",
       "screenshots": [
@@ -679,7 +679,7 @@
       "wordCount": 1427,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/glossar-begriffe.jpg",
       "ogImageAlt": "Glossar: Wichtige QuixPOS-Begriffe und Abkürzungen – QuixPOS Dokumentation",
       "screenshots": [],
@@ -911,7 +911,7 @@
       "wordCount": 1383,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/katalog-suche-und-varianten.jpg",
       "ogImageAlt": "Katalog, Artikelsuche, Barcode-Scan und Varianten – QuixPOS Dokumentation",
       "screenshots": [
@@ -2696,7 +2696,7 @@
       "wordCount": 931,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-28",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/android-einstellungen-sync.jpg",
       "ogImageAlt": "Android-Kasse: Einstellungen, Synchronisation & Backups – QuixPOS Dokumentation",
       "screenshots": [],
@@ -2969,7 +2969,7 @@
       "wordCount": 1351,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/eingebetteter-android-server.jpg",
       "ogImageAlt": "Eingebetteter Android-Server (internes quixPosServer-Backend) – QuixPOS Dokumentation",
       "screenshots": [
@@ -3102,10 +3102,10 @@
         "App-Updates und Update-Kanäle (Direkt-APK vs. Google Play Store)",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1018,
+      "wordCount": 1110,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/admin-schutz-und-pin.jpg",
       "ogImageAlt": "Admin-Schutz und PIN-Sperre – QuixPOS Dokumentation",
       "screenshots": [
@@ -3127,7 +3127,8 @@
         "kundendisplay-showroom-und-matrix",
         "kasse-kunden-und-kundengruppen",
         "datenbank-pruefung-backup-und-reset",
-        "kassenoberflaeche-und-navigation"
+        "kassenoberflaeche-und-navigation",
+        "android-datenbank-und-app-probleme"
       ],
       "howToSteps": [],
       "faqItems": [],
@@ -3406,7 +3407,7 @@
       "wordCount": 1346,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/datenbank-pruefung-backup-und-reset.jpg",
       "ogImageAlt": "Datenbank-Prüfung, lokales Backup, Zurücksetzen und Änderungsprotokoll – QuixPOS Dokumentation",
       "screenshots": [
@@ -3941,7 +3942,7 @@
       "wordCount": 1141,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/konfiguration-dashrust-env.jpg",
       "ogImageAlt": "Konfigurationsdatei dashrust.env und wichtige Server-Parameter – QuixPOS Dokumentation",
       "screenshots": [],
@@ -3995,7 +3996,7 @@
       "wordCount": 1079,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/datenbank-sqlite-und-mssql.jpg",
       "ogImageAlt": "Datenbank-Betrieb: SQLite (Standard), MSSQL und Windows-Defender-Ausnahmen – QuixPOS Dokumentation",
       "screenshots": [
@@ -4147,7 +4148,7 @@
       "wordCount": 1084,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/windows-dienst-cli-und-diagnose.jpg",
       "ogImageAlt": "Windows-Dienst, Befehlszeile (CLI), Protokolle und Ereignisanzeige – QuixPOS Dokumentation",
       "screenshots": [
@@ -4316,7 +4317,7 @@
       "wordCount": 776,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/navigation-und-artikeluebersicht.jpg",
       "ogImageAlt": "Navigation in QuixPOS Mgmt, Artikelliste und Tabellenansicht – QuixPOS Dokumentation",
       "screenshots": [
@@ -4418,7 +4419,7 @@
       "wordCount": 1144,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/artikel-anlegen-und-stammdaten.jpg",
       "ogImageAlt": "Artikel anlegen, Stammdaten pflegen und Artikel löschen – QuixPOS Dokumentation",
       "screenshots": [
@@ -4547,7 +4548,7 @@
       "wordCount": 982,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/artikeltypen-varianten-stueckliste-optionen.jpg",
       "ogImageAlt": "Artikeltypen: Einzelartikel, Varianten (Vater/Kind), Stückliste und Optionsliste – QuixPOS Dokumentation",
       "screenshots": [
@@ -4932,7 +4933,7 @@
       "wordCount": 805,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/artikelbilder-und-hintergrundgenerierung.jpg",
       "ogImageAlt": "Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung – QuixPOS Dokumentation",
       "screenshots": [
@@ -5799,7 +5800,7 @@
       "wordCount": 524,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/verwaltung-verkauf-kunden.jpg",
       "ogImageAlt": "QuixPOS Mgmt: Verkauf, Versand & Kunden – QuixPOS Dokumentation",
       "screenshots": [],
@@ -5897,7 +5898,7 @@
       "wordCount": 793,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/angebote-und-auftraege.jpg",
       "ogImageAlt": "Angebote erstellen und in Aufträge/Bestellungen umwandeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6243,7 +6244,7 @@
       "wordCount": 950,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/zahlungen-und-konten.jpg",
       "ogImageAlt": "Konten verwalten sowie Zahlungen buchen und stornieren – QuixPOS Dokumentation",
       "screenshots": [
@@ -6492,7 +6493,7 @@
       "wordCount": 884,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/verwaltung-einstellungen-ki.jpg",
       "ogImageAlt": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Dokumentation",
       "screenshots": [],
@@ -6618,7 +6619,7 @@
       "wordCount": 904,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/einstellungen-dialog-und-rechte.jpg",
       "ogImageAlt": "Einstellungen-Dialog: Alle 15 Tabs und Sichtbarkeitsregeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6785,7 +6786,7 @@
       "wordCount": 1726,
       "readingMinutes": 8,
       "datePublished": "2026-12-30",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/banking-fints-konten.jpg",
       "ogImageAlt": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze – QuixPOS Dokumentation",
       "screenshots": [
@@ -7156,7 +7157,7 @@
       "wordCount": 1162,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
       "ogImageAlt": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben – QuixPOS Dokumentation",
       "screenshots": [
@@ -7566,7 +7567,7 @@
       "wordCount": 2182,
       "readingMinutes": 10,
       "datePublished": "2026-12-29",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/ki-werkzeuge-architektur-und-technik.jpg",
       "ogImageAlt": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Dokumentation",
       "screenshots": [
@@ -7651,7 +7652,7 @@
       "wordCount": 899,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/applets-skills-und-timer.jpg",
       "ogImageAlt": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Dokumentation",
       "screenshots": [
@@ -7761,7 +7762,7 @@
       "wordCount": 1125,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/telegram-bot.jpg",
       "ogImageAlt": "Telegram-Bot einrichten und im Alltag nutzen – QuixPOS Dokumentation",
       "screenshots": [
@@ -7894,7 +7895,7 @@
       "wordCount": 462,
       "readingMinutes": 2,
       "datePublished": "2026-12-30",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/sicherheit-und-mcp.jpg",
       "ogImageAlt": "Sicherheit und MCP-Anbindungen (OAuth) – QuixPOS Dokumentation",
       "screenshots": [
@@ -7958,7 +7959,7 @@
         "Fragen"
       ],
       "h2Headings": [],
-      "wordCount": 537,
+      "wordCount": 543,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -8401,7 +8402,7 @@
       "seoTitle": "Fehlerbehebung: Datenbank gesperrt, interner Server und App-Probleme – QuixPOS Docs",
       "seoDescription": "Dieses Dokument behebt allgemeine Probleme der QuixPOS Android-App und der Web-Kasse: gesperrte lokale Datenbank (Exklusiver Webspeicher), beschädigte…",
       "socialDescription": "Dieses Dokument behebt allgemeine Probleme der QuixPOS Android-App und der Web-Kasse: gesperrte lokale Datenbank (Exklusiver Webspeicher), beschädigte Datenbank beim Start (Datenbank zurücksetzen)…",
-      "abstract": "Dieses Dokument behebt allgemeine Probleme der QuixPOS Android-App und der Web-Kasse: gesperrte lokale Datenbank (Exklusiver Webspeicher), beschädigte Datenbank beim Start (Datenbank zurücksetzen), Abbrüche des eingebetteten Android-Servers im Hintergrund (Akku-Optimierung, Portkonflikte), verschwundene Einstellungen bei aktiver Admin-PIN, versehentliche Barcodescanner-Eingaben in Lesezeichen sowie Fehlerberichte und Änderungsprotokoll.",
+      "abstract": "Dieses Dokument behebt allgemeine Probleme der QuixPOS Android-App und der Web-Kasse: gesperrte lokale Datenbank (Exklusiver Webspeicher), beschädigte Datenbank beim Start (Datenbank zurücksetzen), Abbrüche des eingebetteten Android-Servers im Hintergrund (Akku-Optimierung, Portkonflikte), verschwundene Einstellungen bei aktiver Admin-PIN, versehentliche Barcodescanner-Eingaben in Lesezeichen, ausbleibende Google Play Store-Updates (veralteter Play-Store-Cache) sowie Fehlerberichte und Änderungsprotokoll.",
       "categoryId": "fehlerbehebung-faq",
       "categoryTitle": "Fehlerbehebung & Häufige Fragen",
       "appliesTo": [
@@ -8423,12 +8424,12 @@
       "h2Headings": [
         "1. Datenbank-Meldungen (Datenbank gesperrt / Datenbank zurücksetzen)",
         "2. Eingebetteter Android-Server (internes Backend)",
-        "3. Bedienung, Admin-PIN, Scanner und Fehler melden"
+        "3. Bedienung, Admin-PIN, Scanner, App-Updates und Fehler melden"
       ],
-      "wordCount": 673,
-      "readingMinutes": 3,
+      "wordCount": 847,
+      "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/android-datenbank-und-app-probleme.jpg",
       "ogImageAlt": "Fehlerbehebung: Datenbank gesperrt, interner Server und App-Probleme – QuixPOS Dokumentation",
       "screenshots": [
@@ -8646,7 +8647,7 @@
       "wordCount": 747,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/verwaltung-loesch-und-buchungsfehler.jpg",
       "ogImageAlt": "Fehlerbehebung: Löschen, Bestandsbuchung und Versand blockiert (400/409) – QuixPOS Dokumentation",
       "screenshots": [
@@ -8778,7 +8779,7 @@
       "wordCount": 628,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "ogImage": "/docs/og/verwaltung-login-und-sichtbarkeit.jpg",
       "ogImageAlt": "Fehlerbehebung: Anmeldung, Passwort-Login und fehlende Einstellungs-Tabs – QuixPOS Dokumentation",
       "screenshots": [
