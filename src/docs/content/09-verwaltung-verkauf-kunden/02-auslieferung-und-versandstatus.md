@@ -14,7 +14,7 @@ description: Dieses Dokument erklärt den Versandprozess von Aufträgen unter Au
 ## Wo Sie Auslieferungen erstellen und verwalten
 
 - **Aus einem Auftrag heraus:** Öffnen Sie eine Bestellung unter **Auftrag → Auftrag** und starten Sie den Dialog zum **Ausliefern**. Dort sehen Sie pro Artikel die bestellte Menge, die bereits ausgelieferte Menge und die offene Restmenge.
-- **Zentrale Übersicht:** Alle Auslieferungen (Shipments) und Lieferscheine des Unternehmens finden Sie gebündelt unter **Auftrag → Ausliefern**.
+- **Zentrale Übersicht:** Alle Auslieferungen (Shipments) und Lieferscheine des Unternehmens finden Sie gebündelt unter **Auftrag → Ausliefern**. Auch beim Erstellen über **Neuen Lieferschein erstellen** lädt QuixPOS Mgmt beim Auswählen eines Auftrags automatisch die vollständigen Auftragsdetails (`GET /api/order/:id`), sodass bereits gelieferte Mengen, offene Restmengen und die Vorschau der nächsten Lieferscheinnummer (`<Auftragsnummer>-L-<N>`) stets exakt stimmen.
 
 ![Auftrag → Ausliefern: Zentrale Übersicht aller Auslieferungen und Lieferscheine](/docs/images/kb/mgmt/11-fulfillment-returns/fulfillment-queue.avif)
 
@@ -27,7 +27,7 @@ Beim Anlegen einer Auslieferung wählen Sie:
 2. **Versandart (Carrier):** Auswahl aus den konfigurierten ausgehenden [Versandarten](/docs/versandarten-und-dhl) (bei [Kundenretouren](/docs/kundenretouren) werden bevorzugt Retouren-Versandarten mit aktivierter Rücksende-Option angeboten).
 3. **Datum, optionale externe Nummer & Sendungsnummer (Trackingcode).**
 4. **Lager & Versandstatus:** Sie können wahlweise im **Ein-Schritt-Verfahren** oder im **Zwei-Schritt-Verfahren** ausliefern:
-   - **Ein-Schritt-Versand (`shipped`):** Erstellt die Auslieferung und bucht den Lagerbestand sofort atomar ab.
+   - **Ein-Schritt-Versand (`shipped` / `delivered`):** Erstellt die Auslieferung, bucht den Lagerbestand sofort atomar ab und aktualisiert den Lieferstatus des Auftrags (`shipped` / `delivered`).
    - **Zwei-Schritt-Versand (`draft` → `shipped`):** Legt die Sendung zunächst als Entwurf (`draft`) an (z. B. zum Kommissionieren und Paketlabel-Druck). Erst wenn Sie den Versandstatus auf **`shipped`** umstellen (oder die Auslieferung explizit als versendet buchen), erfolgt die Bestandsabbuchung.
 
 ![Dialog „Lieferschein erstellen“ mit gewählter Versandart, Lager und offenen Liefermengen](/docs/images/kb/mgmt/10-quotes-orders/dialog-order-shipment.avif)

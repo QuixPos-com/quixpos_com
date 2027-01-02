@@ -9,13 +9,13 @@ description: QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengesch�
 [badge:Android-App (QuixPOS):default]
 
 > [!NOTE]
-> QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengeschäft anpassen: Unter **Einstellungen → Oberfläche** wählen Sie zwischen vier Farbdesigns (**Dunkel**, **Gruvbox**, **Hell** und **Eigen** samt integriertem Farbeditor und JSON-Vorlagen) sowie vier Katalog-Kachelgrößen (**S**, **M**, **L**, **XL**). Unter **Einstellungen → Basisdaten** hinterlegen Sie Ihr eigenes Katalog-Logo und wählen zwischen **Deutsch**, **Englisch** oder einer individuell bearbeitbaren **Eigen**-Sprache. Akustische Kassensignale werden auf Android gezielt über den eingebauten Tablet-Lautsprecher ausgegeben, sodass Musik auf Bluetooth-Lautsprechern ungestört weiterläuft.
+> QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengeschäft anpassen: Unter **Einstellungen → Oberfläche** wählen Sie zwischen vier Farbdesigns (**Dunkel**, **Gruvbox**, **Hell** und **Eigen** samt integriertem Farbeditor und JSON-Vorlagen), vier Katalog-Kachelgrößen (**S**, **M**, **L**, **XL**) sowie individuell konfigurierbaren **Kachel-Hintergrundfarben** für Logo-, Kategorie-, Artikel- und **`+ Position`**-Kacheln. Unter **Einstellungen → Basisdaten** hinterlegen Sie Ihr eigenes Katalog-Logo und wählen zwischen **Deutsch**, **Englisch** oder einer individuell bearbeitbaren **Eigen**-Sprache. Akustische Kassensignale werden auf Android gezielt über den eingebauten Tablet-Lautsprecher ausgegeben, sodass Musik auf Bluetooth-Lautsprechern ungestört weiterläuft.
 
 ## Wo Sie die Funktion finden / Voraussetzungen
 
-- **Design (Theme) und Kachelgröße:** **Einstellungen → Oberfläche**
+- **Design (Theme), Kachelgröße und Kachel-Hintergrundfarben:** **Einstellungen → Oberfläche**
 - **Sprache, eigene Übersetzungen und eigenes Logo:** **Einstellungen → Basisdaten**
-- Alle Auswahländerungen bei Design, Kachelgröße, Sprache und Logo werden **sofort ohne zusätzlichen Speichern-Button** wirksam.
+- Alle Auswahländerungen bei Design, Kachelgröße, Kachel-Hintergrundfarben, Sprache und Logo werden **sofort ohne zusätzlichen Speichern-Button** wirksam.
 
 ## Farbdesigns (Themes) und eigenes Design erstellen
 
@@ -62,7 +62,22 @@ Unter **Einstellungen → Oberfläche → Kachelgröße** stellen Sie ein, wie v
 
 Artikel- und Kategoriebilder werden innerhalb der Kacheln vollständig und unbeschnitten dargestellt; bei Artikeln oder Kategorien mit mehreren Bildern überblendet QuixPOS passende Bilder sanft nacheinander.
 
-![Einstellungen → Oberfläche mit Auswahl für Farbdesign und Katalog-Kachelgröße (S, M, L, XL)](/docs/images/kb/android/settings-ui.avif)
+![Einstellungen → Oberfläche mit Auswahl für Farbdesign, Katalog-Kachelgröße (S, M, L, XL) und Kachel-Hintergrundfarben](/docs/images/kb/android/settings-ui.avif)
+
+## Kachel-Hintergrundfarben anpassen
+
+Direkt unterhalb der Kachelgröße können Sie unter **Einstellungen → Oberfläche → Kachel-Hintergrundfarben** die Hintergrundfarbe jeder Kachelgruppe im Artikelkatalog gezielt festlegen – ohne dafür ein komplettes eigenes Farbdesign anlegen zu müssen:
+
+| Kachelgruppe | Wirkung |
+| --- | --- |
+| **Logo-Kachel** | Hintergrund der obersten Firmenlogo-Kachel im Katalog sowie der Logo-Vorschau unter **Einstellungen → Basisdaten**. |
+| **Kategorie-Kacheln** | Hintergrund aller Kategorie-Kacheln im Katalograster. |
+| **Artikel-Kacheln** | Hintergrund aller Artikel-Kacheln im Katalograster. |
+| **`+ Position`-Kachel** | Hintergrund der Kachel **+ Position** zum Erfassen freier Artikel. |
+
+- **Sofortige Wirkung & Farbwähler:** Ein Tipp auf ein Farbfeld öffnet den bekannten Farbwähler (`ColorDialog`) mit Farbfeld, Farbton-Regler, Schnellfarben und **Hex**-Eingabe (`#RRGGBB`). Änderungen werden sofort im Katalog und in der Logo-Vorschau sichtbar.
+- **Design-spezifische Standardwerte:** Jedes integrierte Design (**Hell**, **Dunkel**, **Gruvbox**) behält seine eigenen Standardfarben. Eine benutzerdefinierte Kachelfarbe überschreibt gezielt nur die gewählte Kachelgruppe.
+- **Zurücksetzen:** Über das Zurücksetzen-Symbol neben einem Feld stellen Sie eine einzelne Kachelfarbe wieder her; über **Alle zurücksetzen** entfernen Sie alle eigenen Kachel-Hintergrundfarben auf einmal.
 
 ## Eigenes Logo in der Artikelansicht
 
@@ -72,7 +87,7 @@ Unter **Einstellungen → Basisdaten → Logo in der Artikelansicht** können Si
 2. QuixPOS verkleinert das Bild automatisch proportional auf maximal **512 Pixel** Kantenlänge und speichert es lokal in den Einstellungen.
 3. Über **Zurücksetzen** stellen Sie das standardmäßige QuixPOS-Logo wieder her.
 
-**Hinweis zur Hintergrundfarbe:** Das Standard-QuixPOS-Logo passt seinen Kachelhintergrund automatisch an das aktive Design an (Weiß in hellen Designs, dunkles Petrol in dunklen Designs). Ihr eigenes Logo verwendet stattdessen die reguläre Kachel-Hintergrundfarbe (`tileBackground`) des aktiven Designs.
+**Hinweis zur Hintergrundfarbe:** Das Standard-QuixPOS-Logo passt seinen Kachelhintergrund automatisch an das aktive Design an (Weiß in hellen Designs, dunkles Petrol in dunklen Designs). Ihr eigenes Logo verwendet stattdessen die reguläre Kachel-Hintergrundfarbe (`tileBackground`) des aktiven Designs – oder, sobald unter **Einstellungen → Oberfläche → Kachel-Hintergrundfarben** eine eigene Farbe für die **Logo-Kachel** hinterlegt ist, diese konfigurierte Hintergrundfarbe (inklusive direkter Vorschau unter **Einstellungen → Basisdaten**).
 
 ## Sprache und eigene Übersetzungen
 

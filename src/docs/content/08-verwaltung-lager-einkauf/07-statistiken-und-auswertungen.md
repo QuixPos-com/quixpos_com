@@ -42,7 +42,7 @@ Im oberen Bereich von **Infos → Statistik** stehen zwei zentrale Filter zur Ve
 ## Ablesen der Werte in den Diagrammen
 
 - Fahren Sie mit der Maus (oder tippen Sie auf dem Tablet) auf einen beliebigen Balken eines Umsatzdiagramms, zeigt der Tooltip exakt die **Anzahl der Verkäufe** sowie den **Netto-Umsatz in Euro** für diesen Zeitabschnitt an.
-- **Wichtige Berechnungsgrundlage:** Alle Umsatzbeträge in den Statistiken sind **Netto-Umsätze** (ohne Mehrwertsteuer), damit unterschiedliche Steuersätze (z. B. 7 % und 19 %) sauber vergleichbar bleiben.
+- **Wichtige Berechnungsgrundlage:** Alle Umsatzbeträge in den Statistiken sind **Netto-Umsätze** (ohne Mehrwertsteuer), damit unterschiedliche Steuersätze (z. B. 7 % und 19 %) sauber vergleichbar bleiben. Die gerundeten Balkenwerte werden über das Höchstzahlverfahren (Largest-Remainder-Rundung) auf den Gesamt-Netto-Umsatz (`totalNet`) abgestimmt, sodass die Summe aller Balken stets centgenau dem Gesamtwert entspricht.
 
 ## Einzelartikel-Auswertung im Artikel-Tab `Stats`
 

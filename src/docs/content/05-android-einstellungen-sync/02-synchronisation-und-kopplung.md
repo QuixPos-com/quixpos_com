@@ -90,7 +90,7 @@ Tippen Sie auf das Wolken-Symbol, öffnet sich der Dialog **Synchronisation** mi
 
 - **Linke Spalte:** **Server**, **Protokoll**, **Firma**, **Version** (Build-Version des Backends), **Letzte Aktualisierung** sowie lokale Zähler für **Kategorien**, **Produkte**, **Kunden**, **Kundengruppen** und **Bilder · Ausstehend**.
 - **Rechte Spalte:** Status aller acht Synchronisations-Worker, **Live-Stream**-Status (`verbunden`, `verbindet…`, `verbindet neu…`, `getrennt`, `Fehler`, `Polling-Fallback`), **Letzter Heartbeat** sowie (falls vorhanden) **Bestellungen zu synchronisieren**.
-- **Fehlermeldung:** Auftretende Sync- oder Bild-Download-Fehler erscheinen in Rot und sind **markierbar**, sodass Sie den Text zur Diagnose kopieren können.
+- **Fehlermeldung & Einrichtungs-Hinweis:** Auftretende Sync- oder Bild-Download-Fehler erscheinen in Rot und sind **markierbar**, sodass Sie den Text zur Diagnose kopieren können. Ist auf dem [eingebetteten Android-Server](/docs/eingebetteter-android-server) noch keine Firma angelegt, zeigt der Dialog den Hinweis *„Auf dem internen Server wurde noch keine Firma angelegt.“* mit der Schaltfläche **QuixPOS Mgmt öffnen**.
 - **Schalter (Ein/Aus):** Pausiert die Synchronisation vorübergehend oder startet sie wieder (ohne die Kopplung zu lösen).
 - **Jetzt synchronisieren:** Löst sofort einen manuellen Abgleich aus.
 - **Leeren:** Löscht lokal zwischengespeicherte Katalog-, Bild-, Kunden- und Kundengruppendaten sowie alle Sync-Zähler und die gespeicherte Server-Datenbank-UUID, damit der Katalog komplett frisch geladen wird. **Ihre lokalen Belege, Z-Berichte und Einstellungen bleiben beim „Leeren“ vollständig erhalten.** Ist die Synchronisation per Schalter pausiert, bleibt sie auch nach **Leeren** pausiert.

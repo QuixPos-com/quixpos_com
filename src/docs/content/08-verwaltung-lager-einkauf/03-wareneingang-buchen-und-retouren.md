@@ -50,8 +50,8 @@ Nach Abschluss der Buchung wechselt der Status rechts auf **Vollständig gebucht
 Wenn Sie gelieferte Ware (z. B. beschädigt oder falsch geliefert) an den Lieferanten zurücksenden:
 
 1. Legen Sie eine **Lieferantenretoure** (`return`) mit dem Lieferanten und den zurückgesendeten Positionen inkl. Menge, VPE sowie optionalen **`+ Interne Notiz`** (`Intern:`, nicht auf PDF) bzw. **`+ Kommentar (PDF)`** (`PDF-Kommentar:`) an.
-2. **Einbuchen der Lieferantenretoure:** Beim Buchen schreibt QuixPOS jede Position genau einmal als **`RETURN`** mit negativem Lagerbestandseffekt (**`-abs(Menge) × VPE`**) für bestandsgeführte Artikel in das Buchungsjournal und aktualisiert die Retouren-Übersicht.
-3. Auch hier verhindert eine atomare Sperre jede Doppelbuchung (`409`), und bereits gebuchte Retouren sind dauerhaft vor dem Löschen geschützt.
+2. **Einbuchen der Lieferantenretoure:** Beim Buchen schreibt QuixPOS jede Position genau einmal als **`RETURN`** mit negativem Lagerbestandseffekt (**`-abs(Menge) × VPE`**) für bestandsgeführte Artikel in das Buchungsjournal und aktualisiert die Retouren-Übersicht mit den gebuchten Positions- und Mengenzählern (`bookedPositions`, `bookedQuantity`, `isBooked`).
+3. Auch hier verhindert eine atomare Sperre jede Doppelbuchung (**HTTP `409`**, *„Return line already booked on ledger“*), und bereits gebuchte Retouren sind dauerhaft vor dem Löschen geschützt.
 
 > **Abgrenzung:** Rücksendungen von **Kunden** an Ihren Shop (mit positivem Bestandszugang und optionaler Kaufpreis-Erstattung) werden unter [Auftrag → Retoure](/docs/kundenretouren) abgewickelt.
 

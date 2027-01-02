@@ -1,7 +1,7 @@
 ---
 id: banking-fints-konten
 title: Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze
-description: Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0…
+description: Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt: wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge…
 ---
 
 # Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze
@@ -9,7 +9,7 @@ description: Dieses Dokument erklärt den kompletten Tab Einstellungen → Banki
 [badge:QuixPOS Mgmt:default] [badge:Windows-Server (quixPosServer):default] [badge:Eingebetteter Android-Server:default]
 
 > [!NOTE]
-> Dieses Dokument erklärt den kompletten Tab **Einstellungen → Banking** (**Banking (FinTS)**) in QuixPOS Mgmt (Datenbankschema `v45`): wie Administratoren **FinTS 3.0 (PIN/TAN)**-Bankzugänge (mit integrierten **Sparkasse-Vorlagen** für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) und AES-256-GCM verschlüsselten PINs einrichten, per **Kontenabruf** alle verfügbaren Bankkonten samt PSD2-**TAN-Freigabe** (`pushTAN 2.0` decoupled sowie manuelles `chipTAN`/`photoTAN`/`smsTAN`) ermitteln, Salden und **CAMT.052-/MT940-Umsätze** abrufen, erkannte Konten einzelnen QuixPOS-Zahlungskonten zuordnen und synchronisierte Bankumsätze im Tab **Synchronisierte Umsätze** filtern und mit QuixPOS-Zahlungen abgleichen.
+> Dieses Dokument erklärt den kompletten Tab **Einstellungen → Banking** (**Banking (FinTS)**) in QuixPOS Mgmt: wie Administratoren **FinTS 3.0 (PIN/TAN)**-Bankzugänge (mit integrierten **Sparkasse-Vorlagen** für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) und AES-256-GCM verschlüsselten PINs einrichten, per **Kontenabruf** alle verfügbaren Bankkonten samt PSD2-**TAN-Freigabe** (`pushTAN 2.0` decoupled sowie manuelles `chipTAN`/`photoTAN`/`smsTAN`) ermitteln, Salden und **CAMT.052-/MT940-Umsätze** abrufen, erkannte Konten einzelnen QuixPOS-Zahlungskonten zuordnen und synchronisierte Bankumsätze im Tab **Synchronisierte Umsätze** filtern und mit QuixPOS-Zahlungen abgleichen.
 
 ## Überblick, Rechte und Sicherheit
 
@@ -132,5 +132,5 @@ Jeder Bankzugang zeigt jederzeit seinen aktuellen Verbindungszustand direkt übe
 - [Konten verwalten sowie Zahlungen buchen und stornieren](/docs/zahlungen-und-konten) — QuixPOS-Zahlungskonten unter `Auftrag → Konten` pflegen, zusammenführen und mit FinTS-Konten verknüpfen
 - [Unternehmensdaten, Mandantenwechsel, Mitglieder und Auto-Einladung](/docs/unternehmen-und-mitglieder) — Administrator-Rechte im Tab `Mitglieder` vergeben
 - [Konfigurationsdatei dashrust.env und wichtige Server-Parameter](/docs/konfiguration-dashrust-env) — Server-Parameter `FINTS_PRODUCT_ID`, `FINTS_PRODUCT_VERSION`, `FINTS_REQUEST_TIMEOUT_MS` und `FINTS_CHALLENGE_TTL_MS`
-- [Datenbank-Betrieb: SQLite (Standard), MSSQL und Windows-Defender-Ausnahmen](/docs/datenbank-sqlite-und-mssql) — Automatische Schema-Migration (`v45`) für `companyfints`, `companyfintsaccount` und `fintstransaction`
+- [Datenbank-Betrieb: SQLite (Standard), MSSQL und Windows-Defender-Ausnahmen](/docs/datenbank-sqlite-und-mssql) — Tabellen `companyfints`, `companyfintsaccount` und `fintstransaction` auf SQLite und MSSQL
 - [Fehlerbehebung: Anmeldung, Passwort-Login und fehlende Einstellungs-Tabs](/docs/verwaltung-login-und-sichtbarkeit) — Warum Bearbeitungs-Schaltflächen nur für Administratoren sichtbar sind

@@ -46,7 +46,7 @@ description: Dieses Dokument beschreibt die Erfassung neuer Wareneingänge unter
 - **Bestehenden Artikel zuordnen:** Wählen Sie in der Zeile über **Artikel suchen** einen vorhandenen Artikel aus; QuixPOS verknüpft ihn sofort dauerhaft mit dem Lieferanten und dessen `LiefArtNr`.
 - **Fehlenden Artikel direkt anlegen:** Existiert ein Produkt noch nicht, legen Sie es direkt aus der Zeile heraus an — es wird sofort erstellt und dem Lieferanten zugeordnet (*„Artikel … erstellt und Lieferanten-Artikel … zugeordnet.“*).
 - **Positionsnotizen & PDF-Kommentare:** Unter jeder Positionszeile lassen sich zwei getrennte Textfelder pflegen (jeweils bis `10.000` Zeichen, mehrzeilig mit `Shift+Enter`, Übernahme per `Enter`):
-  - **`+ Interne Notiz`** (oranges Badge **`Intern:`**, Feld `note` ab Schema `v46`): rein interne Positionsnotiz (z. B. Prüfbemerkung oder Reklamationshinweis) — wird **niemals auf dem PDF** gedruckt.
+  - **`+ Interne Notiz`** (oranges Badge **`Intern:`**, Feld `note`): rein interne Positionsnotiz (z. B. Prüfbemerkung oder Reklamationshinweis) — wird **niemals auf dem PDF** gedruckt.
   - **`+ Kommentar (PDF)`** (blaues Badge **`PDF-Kommentar:`**, Feld `comment`): positionsbezogener Text, der **auf dem PDF gedruckt** wird.
   Sobald eine Position vollständig im Lager-Journal verbucht ist, sind beide Felder gegen nachträgliche Änderungen gesperrt.
 - Nicht-Produktzeilen wie Versandkosten, Verpackungspauschalen oder Bearbeitungsgebühren gehören nicht als Artikelpositionen in den Wareneingang.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01",
+  "generatedAt": "2027-01-02",
   "pages": {
     "uebersicht": {
       "id": "uebersicht",
@@ -723,7 +723,7 @@
       "wordCount": 992,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/android-kasse-betrieb.jpg",
       "ogImageAlt": "Android-Kasse: Tagesbetrieb & Verkauf – QuixPOS Dokumentation",
       "screenshots": [],
@@ -994,10 +994,10 @@
         "Beleg parken und später fortsetzen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1154,
-      "readingMinutes": 5,
+      "wordCount": 1167,
+      "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/bon-erstellen-und-bearbeiten.jpg",
       "ogImageAlt": "Bon erstellen, Positionen bearbeiten und freie Artikel – QuixPOS Dokumentation",
       "screenshots": [
@@ -1968,7 +1968,7 @@
       "wordCount": 1423,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/tse-einrichtung-und-betrieb.jpg",
       "ogImageAlt": "TSE-Einrichtung (Epson TSE), Zertifikat und Finanzamtsmeldung – QuixPOS Dokumentation",
       "screenshots": [
@@ -2693,7 +2693,7 @@
         "Backups"
       ],
       "h2Headings": [],
-      "wordCount": 931,
+      "wordCount": 940,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
@@ -2884,7 +2884,7 @@
         "Status-Symbol und Sync-Status-Dialog bedienen",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1441,
+      "wordCount": 1471,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -2966,8 +2966,8 @@
         "Live-Statuskarte „Interner Server – Infos“ und Bedienung",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1351,
-      "readingMinutes": 6,
+      "wordCount": 1386,
+      "readingMinutes": 7,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-31",
       "ogImage": "/docs/og/eingebetteter-android-server.jpg",
@@ -3144,7 +3144,7 @@
       "seoTitle": "Oberfläche, Kachelgröße, eigenes Logo, Themes, Sprache und Töne – QuixPOS Docs",
       "seoDescription": "QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengeschäft anpassen: Unter Einstellungen → Oberfläche wählen Sie zwischen vier Farbdesigns…",
       "socialDescription": "QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengeschäft anpassen: Unter Einstellungen → Oberfläche wählen Sie zwischen vier Farbdesigns (Dunkel, Gruvbox, Hell und Eigen samt…",
-      "abstract": "QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengeschäft anpassen: Unter Einstellungen → Oberfläche wählen Sie zwischen vier Farbdesigns (Dunkel, Gruvbox, Hell und Eigen samt integriertem Farbeditor und JSON-Vorlagen) sowie vier Katalog-Kachelgrößen (S, M, L, XL). Unter Einstellungen → Basisdaten hinterlegen Sie Ihr eigenes Katalog-Logo und wählen zwischen Deutsch, Englisch oder einer individuell bearbeitbaren Eigen-Sprache. Akustische Kassensignale werden auf Android gezielt über den eingebauten Tablet-Lautsprecher ausgegeben, sodass Musik auf Bluetooth-Lautsprechern ungestört weiterläuft.",
+      "abstract": "QuixPOS lässt sich optisch und sprachlich exakt an Ihr Ladengeschäft anpassen: Unter Einstellungen → Oberfläche wählen Sie zwischen vier Farbdesigns (Dunkel, Gruvbox, Hell und Eigen samt integriertem Farbeditor und JSON-Vorlagen), vier Katalog-Kachelgrößen (S, M, L, XL) sowie individuell konfigurierbaren Kachel-Hintergrundfarben für Logo-, Kategorie-, Artikel- und + Position-Kacheln. Unter Einstellungen → Basisdaten hinterlegen Sie Ihr eigenes Katalog-Logo und wählen zwischen Deutsch, Englisch oder einer individuell bearbeitbaren Eigen-Sprache. Akustische Kassensignale werden auf Android gezielt über den eingebauten Tablet-Lautsprecher ausgegeben, sodass Musik auf Bluetooth-Lautsprechern ungestört weiterläuft.",
       "categoryId": "android-einstellungen-sync",
       "categoryTitle": "Android-Kasse: Einstellungen, Synchronisation & Backups",
       "appliesTo": [
@@ -3166,11 +3166,11 @@
         "Wo Sie die Funktion finden / Voraussetzungen",
         "Farbdesigns (Themes) und eigenes Design erstellen",
         "Kachelgröße im Artikelkatalog",
+        "Kachel-Hintergrundfarben anpassen",
         "Eigenes Logo in der Artikelansicht",
-        "Sprache und eigene Übersetzungen",
-        "Kassentöne und Lautsprecher-Routing (Android)"
+        "Sprache und eigene Übersetzungen"
       ],
-      "wordCount": 1177,
+      "wordCount": 1352,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
@@ -3197,7 +3197,7 @@
         },
         {
           "url": "/docs/images/kb/android/settings-ui.avif",
-          "caption": "Einstellungen → Oberfläche mit Auswahl für Farbdesign und Katalog-Kachelgröße (S, M, L, XL)",
+          "caption": "Einstellungen → Oberfläche mit Auswahl für Farbdesign, Katalog-Kachelgröße (S, M, L, XL) und Kachel-Hintergrundfarben",
           "width": 2800,
           "height": 1752
         },
@@ -3407,7 +3407,7 @@
       "wordCount": 1468,
       "readingMinutes": 7,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/datenbank-pruefung-backup-und-reset.jpg",
       "ogImageAlt": "Datenbank-Prüfung, lokales Backup, Zurücksetzen und Änderungsprotokoll – QuixPOS Dokumentation",
       "screenshots": [
@@ -3993,10 +3993,10 @@
         "Microsoft SQL Server (MSSQL) einrichten",
         "Wichtige Regeln und typische Fehler"
       ],
-      "wordCount": 1095,
+      "wordCount": 1077,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/datenbank-sqlite-und-mssql.jpg",
       "ogImageAlt": "Datenbank-Betrieb: SQLite (Standard), MSSQL und Windows-Defender-Ausnahmen – QuixPOS Dokumentation",
       "screenshots": [
@@ -4148,7 +4148,7 @@
       "wordCount": 1084,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/windows-dienst-cli-und-diagnose.jpg",
       "ogImageAlt": "Windows-Dienst, Befehlszeile (CLI), Protokolle und Ereignisanzeige – QuixPOS Dokumentation",
       "screenshots": [
@@ -4933,7 +4933,7 @@
       "wordCount": 893,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/artikelbilder-und-hintergrundgenerierung.jpg",
       "ogImageAlt": "Artikelbilder, Bildupload und KI-Hintergrund-/Mosaik-Generierung – QuixPOS Dokumentation",
       "screenshots": [
@@ -5341,10 +5341,10 @@
         "Umgang mit Entwürfen",
         "Wichtig: Speichern ≠ Bestand einbuchen"
       ],
-      "wordCount": 709,
+      "wordCount": 706,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-29",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/wareneingang-und-belegscan.jpg",
       "ogImageAlt": "Wareneingang erfassen mit PDF-/Rechnungs-Belegscan und OCR – QuixPOS Dokumentation",
       "screenshots": [
@@ -5431,10 +5431,10 @@
         "Schutz gegen Doppelbuchung und Löschschutz (409)",
         "Lieferantenretouren (Rücksendung an Lieferanten)"
       ],
-      "wordCount": 576,
+      "wordCount": 592,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/wareneingang-buchen-und-retouren.jpg",
       "ogImageAlt": "Wareneingang einbuchen und Lieferantenretouren – QuixPOS Dokumentation",
       "screenshots": [
@@ -5739,8 +5739,8 @@
         "Ablesen der Werte in den Diagrammen",
         "Einzelartikel-Auswertung im Artikel-Tab Stats"
       ],
-      "wordCount": 503,
-      "readingMinutes": 2,
+      "wordCount": 526,
+      "readingMinutes": 3,
       "datePublished": "2026-12-27",
       "dateModified": "2026-12-27",
       "ogImage": "/docs/og/statistiken-und-auswertungen.jpg",
@@ -5895,10 +5895,10 @@
         "Aufträge verwalten, PDFs erzeugen und Kassen-Aufträge erkennen",
         "Löschschutz bei Angeboten und Aufträgen (409)"
       ],
-      "wordCount": 879,
-      "readingMinutes": 4,
+      "wordCount": 959,
+      "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/angebote-und-auftraege.jpg",
       "ogImageAlt": "Angebote erstellen und in Aufträge/Bestellungen umwandeln – QuixPOS Dokumentation",
       "screenshots": [
@@ -6006,10 +6006,10 @@
         "Statusübergänge und Lagerbestandsbuchung",
         "Auslieferung löschen oder stornieren — die drei Fälle"
       ],
-      "wordCount": 615,
+      "wordCount": 659,
       "readingMinutes": 3,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/auslieferung-und-versandstatus.jpg",
       "ogImageAlt": "Auslieferungen, Versandstatus, Bestandsbuchung und Storno – QuixPOS Dokumentation",
       "screenshots": [
@@ -6170,7 +6170,7 @@
       "wordCount": 470,
       "readingMinutes": 2,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-27",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/kundenretouren.jpg",
       "ogImageAlt": "Kundenretouren erfassen, einbuchen und erstatten – QuixPOS Dokumentation",
       "screenshots": [
@@ -6490,10 +6490,10 @@
         "Druck-Agent"
       ],
       "h2Headings": [],
-      "wordCount": 884,
+      "wordCount": 882,
       "readingMinutes": 4,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/verwaltung-einstellungen-ki.jpg",
       "ogImageAlt": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent – QuixPOS Dokumentation",
       "screenshots": [],
@@ -6524,7 +6524,7 @@
         {
           "id": "banking-fints-konten",
           "title": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze",
-          "description": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0…",
+          "description": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt: wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge…",
           "url": "/docs/banking-fints-konten"
         },
         {
@@ -6753,9 +6753,9 @@
       "canonicalPath": "/docs/banking-fints-konten",
       "title": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze",
       "seoTitle": "Banking (FinTS 3.0): Bankzugänge, Kontenabruf, TAN-Freigabe und Umsätze – QuixPOS Docs",
-      "seoDescription": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0…",
-      "socialDescription": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge (mit integrierten…",
-      "abstract": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt (Datenbankschema v45): wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge (mit integrierten Sparkasse-Vorlagen für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) und AES-256-GCM verschlüsselten PINs einrichten, per Kontenabruf alle verfügbaren Bankkonten samt PSD2-TAN-Freigabe (pushTAN 2.0 decoupled sowie manuelles chipTAN/photoTAN/smsTAN) ermitteln, Salden und CAMT.052-/MT940-Umsätze abrufen, erkannte Konten einzelnen QuixPOS-Zahlungskonten zuordnen und synchronisierte Bankumsätze im Tab Synchronisierte Umsätze filtern und mit QuixPOS-Zahlungen abgleichen.",
+      "seoDescription": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt: wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge…",
+      "socialDescription": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt: wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge (mit integrierten Sparkasse-Vorlagen für…",
+      "abstract": "Dieses Dokument erklärt den kompletten Tab Einstellungen → Banking (Banking (FinTS)) in QuixPOS Mgmt: wie Administratoren FinTS 3.0 (PIN/TAN)-Bankzugänge (mit integrierten Sparkasse-Vorlagen für alle 16 Bundesländer oder benutzerdefinierter Bank-URL) und AES-256-GCM verschlüsselten PINs einrichten, per Kontenabruf alle verfügbaren Bankkonten samt PSD2-TAN-Freigabe (pushTAN 2.0 decoupled sowie manuelles chipTAN/photoTAN/smsTAN) ermitteln, Salden und CAMT.052-/MT940-Umsätze abrufen, erkannte Konten einzelnen QuixPOS-Zahlungskonten zuordnen und synchronisierte Bankumsätze im Tab Synchronisierte Umsätze filtern und mit QuixPOS-Zahlungen abgleichen.",
       "categoryId": "verwaltung-einstellungen-ki",
       "categoryTitle": "QuixPOS Mgmt: Einstellungen, Druck-Agent & KI-Assistent",
       "appliesTo": [
@@ -6783,7 +6783,7 @@
         "Schritt 4: Synchronisierte Umsätze filtern und mit Zahlungen abgleichen",
         "Statuskarten, Bearbeiten, Fehleranzeige und Entfernen"
       ],
-      "wordCount": 1726,
+      "wordCount": 1725,
       "readingMinutes": 8,
       "datePublished": "2026-12-30",
       "dateModified": "2026-12-31",
@@ -7157,7 +7157,7 @@
       "wordCount": 1190,
       "readingMinutes": 6,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/ki-assistent-webchat-und-vfs.jpg",
       "ogImageAlt": "KI-Assistent (Webchat), Datei-Arbeitsbereich (VFS) und API-Guthaben – QuixPOS Dokumentation",
       "screenshots": [
@@ -7567,7 +7567,7 @@
       "wordCount": 2306,
       "readingMinutes": 11,
       "datePublished": "2026-12-29",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/ki-werkzeuge-architektur-und-technik.jpg",
       "ogImageAlt": "KI-Werkzeuge, Modelle, Kontext & technische Details – QuixPOS Dokumentation",
       "screenshots": [
@@ -7652,7 +7652,7 @@
       "wordCount": 983,
       "readingMinutes": 5,
       "datePublished": "2026-12-27",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "ogImage": "/docs/og/applets-skills-und-timer.jpg",
       "ogImageAlt": "Applets, Skills und geplante Assistenten-Timer – QuixPOS Dokumentation",
       "screenshots": [
